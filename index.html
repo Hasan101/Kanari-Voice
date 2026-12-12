@@ -8,7 +8,7 @@
   color-scheme:dark;
   --bg:#0b1322; --panel:#141e33; --panel2:#1c2944; --line:#263453; --fg:#eef3ff; --muted:#92a2c2;
   --s1:#ff5d73; --s2:#ff9a3d; --s3:#ffd23f; --s4:#3ddc97; --s5:#4cc3ff; --s6:#b79bff;
-  --coral:#ff8a65; --sky:#79d0ff; --good:#5fd39a; --warn:#ffc857; --bad:#ff6b7a;
+  --coral:#ff8a65; --sky:#79d0ff; --good:#5fd39a; --warn:#ffc857; --bad:#ff6b7a; --ready:#ff3348;
   --display:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;
   --body:"Inter",ui-sans-serif,system-ui,-apple-system,sans-serif;
   --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
@@ -66,6 +66,7 @@ p{margin:0}
 .target{font-family:var(--display);font-weight:800;font-size:56px;line-height:1}
 .phase{font:600 12px var(--body);text-transform:uppercase;letter-spacing:.12em;color:var(--sky)}
 .phase.sing{color:var(--coral)}
+.phase.ready{color:var(--ready)}
 .timer{height:6px;border-radius:3px;background:var(--panel2);overflow:hidden}
 .timer i{display:block;height:100%;width:0;background:var(--coral)}
 .cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
@@ -73,7 +74,8 @@ p{margin:0}
 .nc .n{font-family:var(--display);font-weight:600;font-size:18px}
 .nc .s{font-family:var(--mono);font-size:22px}
 .nc .l{font-size:11px;color:var(--muted);overflow-wrap:anywhere}
-.nc.now{border-color:var(--coral)}
+.nc.now{border-color:var(--sky)}
+.nc.now.sing{border-color:var(--coral)}
 .modes{display:grid;gap:6px}.modes p{font-size:13px;margin:0}.modes .chip:disabled{opacity:.5;cursor:default}
 .scalehead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .scalehead small{display:block;font:600 11px var(--body);text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
@@ -1295,6 +1297,7 @@ function VoiceGate(sr, opt) {
   this.age = opt.floor != null ? 1e9 : 0;                // ms since the gate started listening
   this.open = false; this.passMs = 0; this.failMs = 0; this.openFor = 0;
   this.clock = 0; this.ups = []; this.kept = [];   // see _upOk
+  this.keep = false;     // true while a test counts one long held note: see the background rule in filter
   this.last = null;      // diagnostics of the newest frame
 }
 // The gate can move a reading up by one or two octaves (see `check` in filter). That is right for a
@@ -1366,7 +1369,11 @@ VoiceGate.prototype.filter = function (win, cands, dt, muted) {
   // A voice pauses to breathe; a sound that never lets up for over 5 s may be background (an engine
   // whose hum happens to pass the voice checks), so then the background is learned faster (1 dB/s:
   // a long held note well above the background still lasts tens of seconds).
-  var rise = !(this.open || pass) ? 0.003 : this.openFor < 5000 ? 0.0003 : 0.001;
+  // But "tens of seconds" is exactly what Long tone asks for: a note 35 dB above the room was taken
+  // for background after about 32 s (5 s + 27.5 dB at 1 dB/s), a softer one or a louder room sooner,
+  // and the hold ended while the singer was still singing. So while a test is counting a held note
+  // (keep), a sound that passes the voice checks never raises the background.
+  var rise = !(this.open || pass) ? 0.003 : this.keep ? 0 : this.openFor < 5000 ? 0.0003 : 0.001;
   if (L < this.floor) this.floor += Math.min(1, 0.02 * dt) * (L - this.floor);
   else if (!muted) this.floor += Math.min(L - this.floor, rise * dt);
   this.last = { level: L, floor: this.floor, snr: snr, per: bestPer, pass: pass };
@@ -1379,14 +1386,14 @@ VoiceGate.prototype.reset = function () { this.floor = null; this.age = 0; this.
 // ---- Scores out of 100 for the exercises ----
 // Long tone: how long and how steady (pitch spread in cents around the held note: under 5 cents is
 // perfect, 30 or more counts as unsteady). `full` is the hold in seconds that gets full marks for
-// duration: 35 s for the low voice types, 30 s for the high ones (LONG_FULL). Healthy adults
-// usually manage 15-25 s, so full marks ask for clearly trained breath control.
-var LONG_FULL = { low: 35, high: 30 }, LONG_DRIFT = 0.5;   // LONG_DRIFT: semitones off the held note that end the hold
+// duration: 30 s for every voice (LONG_FULL; Hasan's choice, it was 35 s for the low voice types).
+// Healthy adults usually manage 15-25 s, so full marks ask for clearly trained breath control.
+var LONG_FULL = 30, LONG_DRIFT = 0.5;   // LONG_DRIFT: semitones off the held note that end the hold
 var HIGH_TYPES = ['contralto', 'mezzo-soprano', 'soprano', 'countertenor'];
 // Is this a high voice? By voice type name when there is one, else by a sung note (MIDI; A#3 and up).
 function isHighVoice(name, m) { return name ? HIGH_TYPES.indexOf(name) >= 0 : m != null && m >= 58; }
 function scoreLongTone(sec, wobble, full) {
-  full = full || LONG_FULL.low;
+  full = full || LONG_FULL;
   var dur = Math.pow(clamp01(sec / full), 0.7), steady = clamp01((30 - wobble) / 25);
   return { score: Math.round(100 * dur * (0.5 + 0.5 * steady)), duration: Math.round(100 * dur), steadiness: Math.round(100 * steady), full: full };
 }
@@ -1900,7 +1907,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var css = getComputedStyle(document.documentElement);
-  var C = {}; ['bg', 'panel2', 'line', 'fg', 'muted', 'coral', 'sky', 'good', 'warn', 'bad'].forEach(function (k) { C[k] = css.getPropertyValue('--' + k).trim(); });
+  var C = {}; ['bg', 'panel2', 'line', 'fg', 'muted', 'coral', 'sky', 'good', 'warn', 'bad', 'ready'].forEach(function (k) { C[k] = css.getPropertyValue('--' + k).trim(); });
   var store = { get: function (k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { } } };
   var savedBreaks = store.get('pitchlab.breaks'); if (savedBreaks && savedBreaks.whistleFloor != null) REG_CTX.whistleFloor = savedBreaks.whistleFloor;
   var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
@@ -2056,6 +2063,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     // so the newest part of the line can be corrected once more evidence has arrived.
     var muted = now <= eng.muteUntil, cands = level > 0.003 && !muted ? pyinCandidates(win, sr) : [];
     // keep only what sounds like a voice: steady background (car engine, fan, hum) is learned and ignored
+    eng.gate.keep = longHolding();   // a held note in Long tone is the singer, however long it lasts
     cands = eng.gate.filter(win, cands, eng.lastT ? Math.min(100, now - eng.lastT) : 16.7, muted); eng.lastT = now;
     var path = eng.tracker.push(cands);
     eng.trail.push({ t: now, m: null });
@@ -3412,11 +3420,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     return { note: Math.round((z.lo + z.hi) / 2), from: z.mine ? 'range' : 'default', lo: z.lo, hi: z.hi };
   }
   function exBest(k) { return store.get('pitchlab.ex.' + k); }
-  // Seconds of hold that earn full marks for length: by voice type, else by the note that was held.
-  function longFull(m) { var vt = voiceTypeFor(); return isHighVoice(vt ? vt.name : null, vt ? null : m) ? LONG_FULL.high : LONG_FULL.low; }
   function exPhase(p, len, label) {
     ex.phase = p; ex.ps = performance.now(); ex.plen = len || 1;
-    var el = $('exPhase'); el.className = 'phase' + (p === 'sing' ? ' sing' : ''); el.textContent = label || { listen: 'Listen', sing: 'Sing now', idle: 'Ready', done: 'Done' }[p];
+    var el = $('exPhase'); el.className = 'phase' + (p === 'sing' ? ' sing' : p === 'ready' ? ' ready' : ''); el.textContent = label || { listen: 'Listen', sing: 'Sing now', idle: 'Ready', done: 'Done' }[p];
   }
   function exShow() {
     var z = exZone();
@@ -3424,7 +3430,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     else if (ex.kind === 'long') { var ln = longNote(); $('exZone').textContent = ln.from === 'comfort' ? 'An easy note from your comfortable range (' + noteName(ln.note) + ')' : ln.from === 'voice' ? 'Note for the voice type you chose: ' + capital(ln.vt.name) + ' (' + noteName(ln.note) + ')' : ln.from === 'range' ? 'Using the middle of your range, ' + noteName(ln.lo) + '–' + noteName(ln.hi) : 'Take the Voice Type test on the home page to get a note that fits your voice'; }
     else $('exZone').textContent = z.mine ? 'Using the middle of your range, ' + noteName(z.lo) + '–' + noteName(z.hi) : 'Do the range test first to use notes from your own range';
     $('exTitle').textContent = EX[ex.kind].name;
-    $('exDesc').textContent = EX[ex.kind].desc + (ex.kind === 'long' ? ' Full marks for length: ' + longFull() + ' seconds for your voice type' + (voiceTypeFor() ? '' : ' (take the Voice Type test to set it)') + '. Drifting more than a quarter tone off the note ends the hold.' : '');
+    $('exDesc').textContent = EX[ex.kind].desc + (ex.kind === 'long' ? ' Full marks for length: ' + LONG_FULL + ' seconds. Drifting more than a quarter tone off the note ends the hold.' : '');
     $('exModes').hidden = ex.kind !== 'scale'; drawModes();
     if (!ex.running) {
       var best = pbGet(ex.kind);
@@ -3457,7 +3463,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
   // LONG_READY: the pause after the piano (ms). LONG_WAIT: how long the test waits for the singer to
   // start (ms). LONG_MIN: a hold shorter than this (s) is a false start (a cough, a noise, the piano's
   // echo), so it is not scored and the test keeps waiting.
-  var LONG_READY = 1800, LONG_WAIT = 20000, LONG_MIN = 2;
+  var LONG_READY = 3000, LONG_WAIT = 20000, LONG_MIN = 2;
   var LONG_SING = 'Sing this note (or any comfortable note) and hold it as long as you can.';
   async function exLong(tok) {
     var ref = longNote().note;
@@ -3468,10 +3474,17 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     // A pause before listening: time to breathe in, and the piano must be completely gone first. Phone
     // speakers and Bluetooth play late, and the mic would take the piano's tail for the singer's note.
     var gap = LONG_READY + Math.min(600, ((eng.ctx && eng.ctx.outputLatency) || 0) * 1000);
-    exPhase('ready', gap, 'Get ready'); $('exMsg').textContent = 'Take a deep breath…';
+    // The pause counts down 3, 2, 1 where the note's name was (as in Scale match), so nobody takes
+    // Get ready for the sign to start; the name comes back with "Sing now".
+    exPhase('ready', gap, 'Get ready'); $('exMsg').textContent = 'Take a deep breath. Start singing after the countdown.';
     eng.muteUntil = Math.max(eng.muteUntil, performance.now() + gap);
-    await sleep(gap);
-    if (tok !== ex.token) return;
+    var R0 = performance.now();
+    for (var k = 3; k >= 1; k--) {
+      $('exBig').textContent = k;
+      await sleep(Math.max(0, R0 + (4 - k) * gap / 3 - performance.now()));
+      if (tok !== ex.token) return;
+    }
+    $('exBig').textContent = noteName(ref);
     ex.ln = { ref: ref, started: false, lock: null, t0: 0, lastOn: 0, cents: [], since: performance.now() };
     exPhase('sing', LONG_WAIT); $('exMsg').textContent = LONG_SING;
   }
@@ -3500,9 +3513,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
       $('exMsg').textContent = 'That was too short to count. Take a breath and try again when you are ready.';
     }
   });
+  // Is Long tone counting a hold right now? The voice gate then stops learning the note as background.
+  function longHolding() { return ex.running && ex.kind === 'long' && ex.phase === 'sing' && !!ex.ln && ex.ln.started; }
   function exLongFinish() {
     var L = ex.ln, sec = Math.max(0, (L.lastOn - L.t0) / 1000), wob = L.cents.length > 10 ? stdev(L.cents) : 0;
-    var steady = wob < 6 ? 'rock solid' : wob < 12 ? 'steady' : wob < 22 ? 'a little wavery' : 'shaky', full = longFull(L.lock);
+    var steady = wob < 6 ? 'rock solid' : wob < 12 ? 'steady' : wob < 22 ? 'a little wavery' : 'shaky', full = LONG_FULL;
     var best = exBest('long');
     if ((!best || sec > best.sec) && sec > 0.5) store.set('pitchlab.ex.long', { sec: sec, note: Math.round(L.lock) }); // longest hold, for the progress bar
     var sc = scoreLongTone(sec, wob, full), pbr = pbSet('long', sc.score);
@@ -3541,15 +3556,16 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     exScaleCards(ex.scale.notes, res, now);
   }
   $('exShuffle').onclick = function () { if (ex.running || ex.kind !== 'scale') return; $('exResult').hidden = true; $('exBig').textContent = '–'; exPhase('idle'); exScaleNew(); $('exMsg').textContent = 'Press start.'; };
-  function exScaleCards(notes, res, now) {
+  function exScaleCards(notes, res, now, sing) {
     $('exCards').hidden = false;
     $('exCards').innerHTML = notes.map(function (n, i) {
       var r = res[i], cls = 'nc', s = '·', l = '&nbsp;';
       if (r) { cls += r.score >= 75 ? ' g' : r.score >= 50 ? ' w' : ' b'; s = r.score; l = r.none ? 'not heard' : (Math.abs(r.bias) < 15 ? 'spot on' : Math.round(Math.abs(r.bias)) + '¢ ' + (r.bias > 0 ? 'sharp' : 'flat')); }
-      if (i === now) cls += ' now';
+      if (i === now) cls += sing ? ' now sing' : ' now';   // blue while the piano plays it, orange when it is the singer's turn
       return '<div class="' + cls + '"><div class="n">' + noteName(n) + '</div><div class="s">' + s + '</div><div class="l">' + l + '</div></div>';
     }).join('');
   }
+  var SCALE_COUNT = 3;   // beats of "Get ready" (a 3, 2, 1 count-in) before the singer's turn
   async function exScale(tok) {
     if (ex.scaleSung || !ex.scale) exScaleNew();
     var notes = ex.scale.notes, res = [], i;
@@ -3563,15 +3579,23 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
       await playPiano(notes[i], SCALE_BEAT / 1000 - 0.35);   // with the pause after it: one note every SCALE_BEAT
     }
     if (tok !== ex.token) return;
-    // One beat of rest, then the singer's turn at the piano's speed: the same time for every note,
-    // one straight after the other. The scores come once the last note is over (see scoreScale).
-    exScaleCards(notes, res, 0); ex.target = notes[0]; $('exBig').textContent = noteName(notes[0]);
-    exPhase('ready', SCALE_BEAT, 'Get ready'); $('exMsg').textContent = 'Your turn: the same 5 notes, at the same speed.';
-    await sleep(SCALE_BEAT);
+    // Get ready: a count-in of SCALE_COUNT beats at the piano's speed (3, 2, 1). Nothing on the page
+    // points at a note yet (no note name at the top, no lit card, no target line), because people took
+    // those for the sign to start singing. Then the singer's turn at the piano's speed: the same time
+    // for every note, one straight after the other. The scores come once the last note is over (see
+    // scoreScale).
+    exScaleCards(notes, res, -1); ex.target = null;
+    exPhase('ready', SCALE_COUNT * SCALE_BEAT, 'Get ready'); $('exMsg').textContent = 'Do not sing yet. Your turn starts after the countdown: the same 5 notes, at the same speed.';
+    var R0 = performance.now();
+    for (i = SCALE_COUNT; i >= 1; i--) {
+      $('exBig').textContent = i;
+      await sleep(Math.max(0, R0 + (SCALE_COUNT - i + 1) * SCALE_BEAT - performance.now()));
+      if (tok !== ex.token) return;
+    }
     var T0 = performance.now();
     for (i = 0; i < notes.length; i++) {
       if (tok !== ex.token) return;
-      exScaleCards(notes, res, i); ex.target = notes[i]; $('exBig').textContent = noteName(notes[i]);
+      exScaleCards(notes, res, i, true); ex.target = notes[i]; $('exBig').textContent = noteName(notes[i]);
       exPhase('sing', SCALE_BEAT); $('exMsg').textContent = 'Sing note ' + (i + 1) + ' of 5' + (ex.practice ? '.' : ' by ear.');
       var seg = { t0: ex.ps, t1: null, target: notes[i] }; ex.segs.push(seg);
       await sleep(Math.max(0, T0 + (i + 1) * SCALE_BEAT - performance.now())); seg.t1 = performance.now();
@@ -3653,7 +3677,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     var p = ex.phase === 'idle' || ex.phase === 'done' ? 0 : Math.min(1, (now - ex.ps) / ex.plen);
     if (ex.kind === 'long' && ex.phase === 'sing' && ex.ln && ex.ln.started) { var best = exBest('long'); p = Math.min(1, (ex.ln.lastOn - ex.ln.t0) / 1000 / (best ? best.sec : 20)); }
     $('exTimer').style.width = (p * 100) + '%';
-    $('exTimer').style.background = ex.phase === 'sing' ? C.coral : C.sky;
+    $('exTimer').style.background = ex.phase === 'sing' ? C.coral : ex.phase === 'ready' ? C.ready : C.sky;
   }
   // ---------- tone quality ----------
   // Sing "ah" on three comfortable notes (low, middle, high) for 4 seconds each. Which note you hit
