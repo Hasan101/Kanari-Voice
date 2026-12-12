@@ -3474,10 +3474,17 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     // A pause before listening: time to breathe in, and the piano must be completely gone first. Phone
     // speakers and Bluetooth play late, and the mic would take the piano's tail for the singer's note.
     var gap = LONG_READY + Math.min(600, ((eng.ctx && eng.ctx.outputLatency) || 0) * 1000);
-    exPhase('ready', gap, 'Get ready'); $('exMsg').textContent = 'Take a deep breath…';
+    // The pause counts down 3, 2, 1 where the note's name was (as in Scale match), so nobody takes
+    // Get ready for the sign to start; the name comes back with "Sing now".
+    exPhase('ready', gap, 'Get ready'); $('exMsg').textContent = 'Take a deep breath. Start singing after the countdown.';
     eng.muteUntil = Math.max(eng.muteUntil, performance.now() + gap);
-    await sleep(gap);
-    if (tok !== ex.token) return;
+    var R0 = performance.now();
+    for (var k = 3; k >= 1; k--) {
+      $('exBig').textContent = k;
+      await sleep(Math.max(0, R0 + (4 - k) * gap / 3 - performance.now()));
+      if (tok !== ex.token) return;
+    }
+    $('exBig').textContent = noteName(ref);
     ex.ln = { ref: ref, started: false, lock: null, t0: 0, lastOn: 0, cents: [], since: performance.now() };
     exPhase('sing', LONG_WAIT); $('exMsg').textContent = LONG_SING;
   }
