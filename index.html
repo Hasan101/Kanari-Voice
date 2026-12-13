@@ -2493,9 +2493,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
   // Scoring became stricter in version 2 (December 2026). Bests reached with the easier scoring are
   // set aside (kept in pitchlab.pb.v1, never deleted) so that ranks show the new scoring. The range
   // and the Siren exercise are scored as before and keep their bests.
-  // Version 3 (December 2026): Tone quality is scored on different things (the ring is out, vibrato
-  // and consistency are in), so its old best is set aside the same way, in pitchlab.pb.v2.
-  var PB_VERSION = 3, PB_RESCORED = { 2: ['pitch', 'scale', 'long', 'tone', 'trans'], 3: ['tone'] };
+  // Tone quality changed what it scores on 2026-12-13 (the ring is out, vibrato and consistency are
+  // in). Hasan chose to keep the old Tone quality bests, so nothing is set aside for that change.
+  var PB_VERSION = 2, PB_RESCORED = { 2: ['pitch', 'scale', 'long', 'tone', 'trans'] };
   function pbVersion() { return store.get('pitchlab.pbv') || 1; }
   function pbAll() {
     var pb = store.get('pitchlab.pb') || {};
