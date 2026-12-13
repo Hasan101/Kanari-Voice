@@ -149,6 +149,7 @@ ul.tips{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:
 .toneslider{position:relative;height:12px;border-radius:99px;margin:20px 9px 8px;background:linear-gradient(90deg,#27346e,#6b5fd0 32%,#ff9a3d 68%,#fff0a3)}
 .toneslider i{position:absolute;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--fg);border:3px solid var(--bg);box-shadow:0 0 0 2px var(--fg)}
 .tonescale{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:6px}
+.toneslider.ring{background:linear-gradient(90deg,#34405f,#2f7a78 45%,#5fd0a8 78%,#d8ffe9);margin-top:22px}
 .profile .facts .wide{grid-column:1/-1}
 /* note transition */
 #ntPhase{scroll-margin-top:14px} #ntMsg{min-height:6em}
@@ -402,7 +403,7 @@ footer{color:var(--muted);font-size:12px;line-height:1.6}
     <h2 class="eyebrow">Tests</h2>
     <div class="tlist">
       <button class="tile tt" data-go="range-finder"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4v24"/><path d="M10 6h12"/><path d="M10 26h12"/><circle cx="16" cy="13" r="2.5" fill="currentColor"/><circle cx="16" cy="19" r="2.5" fill="currentColor"/></svg></span><div><h3>Range finder</h3><p>The lowest and highest note you can reach.</p></div><span class="pbw"><span class="pbr"></span><span class="pb"><small>Best</small><b>–</b></span></span><span class="prog"><span class="bar"><i></i></span><small></small></span></button>
-      <button class="tile tt" data-go="tone-quality"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="8" cy="16" r="3" fill="currentColor"/><path d="M15 10a8.5 8.5 0 0 1 0 12"/><path d="M20 6a14 14 0 0 1 0 20"/><path d="M25 2.5a19 19 0 0 1 0 27" opacity=".45"/></svg></span><div><h3>Tone quality</h3><p>How clear and ringing you sound.</p></div><span class="pbw"><span class="pbr"></span><span class="pb"><small>Best</small><b>–</b></span></span><span class="prog"><span class="bar"><i></i></span><small></small></span></button>
+      <button class="tile tt" data-go="tone-quality"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="8" cy="16" r="3" fill="currentColor"/><path d="M15 10a8.5 8.5 0 0 1 0 12"/><path d="M20 6a14 14 0 0 1 0 20"/><path d="M25 2.5a19 19 0 0 1 0 27" opacity=".45"/></svg></span><div><h3>Tone quality</h3><p>How clear, steady and even you sound.</p></div><span class="pbw"><span class="pbr"></span><span class="pb"><small>Best</small><b>–</b></span></span><span class="prog"><span class="bar"><i></i></span><small></small></span></button>
       <button class="tile tt" data-go="pitch-match"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 22h26" opacity=".35"/><path d="M3 10h26" opacity=".35"/><circle cx="10" cy="16" r="4"/><circle cx="22" cy="16" r="4" fill="currentColor"/><path d="M14 16h4"/></svg></span><div><h3>Pitch match</h3><p>Hear a note, sing it back.</p></div><span class="pbw"><span class="pbr"></span><span class="pb"><small>Best</small><b>–</b></span></span><span class="prog"><span class="bar"><i></i></span><small></small></span></button>
       <button class="tile tt" data-go="scale-match"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 26h5v-5h5v-5h5v-5h5v-5h4"/></svg></span><div><h3>Scale match</h3><p>Sing five notes from a new scale each time.</p></div><span class="pbw"><span class="pbr"></span><span class="pb"><small>Best</small><b>–</b></span></span><span class="prog"><span class="bar"><i></i></span><small></small></span></button>
       <button class="tile tt" data-go="note-transition"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="7" cy="23" r="3.5" fill="currentColor"/><circle cx="25" cy="9" r="3.5" fill="currentColor"/><path d="M11.5 22.5c6.5-.5 2.5-13 9-13.5"/></svg></span><div><h3>Note transition</h3><p>Jump and slide cleanly between notes.</p></div><span class="pbw"><span class="pbr"></span><span class="pb"><small>Best</small><b>–</b></span></span><span class="prog"><span class="bar"><i></i></span><small></small></span></button>
@@ -573,7 +574,7 @@ footer{color:var(--muted);font-size:12px;line-height:1.6}
       <h2>Tone quality</h2>
       <span class="muted" style="font-size:13px">3 notes · sing "ah" for 4 seconds each</span>
     </div>
-    <p class="muted" style="font-size:14px">This test listens to how your voice sounds, not which note you hit. Your score out of 100 is the average of the three notes. Each note is scored on clarity, resonance (the ring that makes a voice carry) and steadiness. Consistency from low to high is shown too, but does not change your score. Full marks ask for the tone of a trained singer. You also get your tone colour, from dark to bright, which is never scored.</p>
+    <p class="muted" style="font-size:14px">This test listens to how your voice sounds, not which note you hit. Your score out of 100 adds up four parts: clarity, steadiness and vibrato on each note, and consistency from low to high. Full marks ask for the tone of a trained singer. You also get your tone colour, from dark to bright, and your ring, the edge that makes a voice carry. Those two are never scored.</p>
     <p class="muted" id="tqZone" style="font-size:13px;margin:0"></p>
     <div class="stage">
       <div>
@@ -625,7 +626,7 @@ footer{color:var(--muted);font-size:12px;line-height:1.6}
   </section>
 
   <footer>
-    Pitch detection: pYIN (probabilistic YIN) with HMM tracking on raw microphone audio (echo cancellation, noise suppression and auto gain all off), about 60 readings a second. Low notes use a ~100 ms window plus the loudness envelope, so very low sounds draw a continuous line down to about F0 (22 Hz). A voice gate ignores steady background sound such as a car engine, fan or hum: it learns the background level and only shows a pitch when sound in the voice range (250-4000 Hz) rises above it and repeats at that pitch, as a human voice does even on the lowest notes. On synthetic test voices it stays within 1 cent from C1 to C7 and 5 cents up to C8. Many phone mics barely pick up notes below about E1, and very rough, creaky sounds can still break up. Use headphones or a quiet room; the mic is muted while reference notes play. Tone quality: each reading of a held note is resampled so every vocal-fold cycle has the same length (so vibrato does not blur it), then measured for how much of the sound repeats from cycle to cycle (clarity), the strongest overtone in 2-4 kHz against the strongest below 2 kHz (ring, with the hiss between overtones subtracted) and changes in loudness (steadiness). Microphones colour the sound, so treat that score as a guide. Note transition: a jump is timed from the moment your voice moves 50 cents away from the first note until it comes within 25 cents of the second; the detector needs about 50 ms to follow even an instant jump, and full marks start well above that. Piano sound: Salamander Grand Piano by Alexander Holm (CC BY 3.0).
+    Pitch detection: pYIN (probabilistic YIN) with HMM tracking on raw microphone audio (echo cancellation, noise suppression and auto gain all off), about 60 readings a second. Low notes use a ~100 ms window plus the loudness envelope, so very low sounds draw a continuous line down to about F0 (22 Hz). A voice gate ignores steady background sound such as a car engine, fan or hum: it learns the background level and only shows a pitch when sound in the voice range (250-4000 Hz) rises above it and repeats at that pitch, as a human voice does even on the lowest notes. On synthetic test voices it stays within 1 cent from C1 to C7 and 5 cents up to C8. Many phone mics barely pick up notes below about E1, and very rough, creaky sounds can still break up. Use headphones or a quiet room; the mic is muted while reference notes play. Tone quality: each reading of a held note is resampled so every vocal-fold cycle has the same length (so vibrato does not blur it), then measured for how much of the sound repeats from cycle to cycle (clarity) and for changes in loudness (steadiness; the loudness changes that follow a vibrato are left out). Vibrato is the regular wave in the pitch: full marks for 4.5 to 7 waves a second, up to a semitone either side of the note, each wave like the one before; a straight, steady note keeps 70% of those points. Consistency compares clarity and loudness across the three notes. Not scored: the ring (the strongest overtone in 2-4 kHz against the strongest below 2 kHz, with the hiss between overtones subtracted; it grows with loudness) and tone colour. Tone colour comes from the first two formants of your "ah", the overtone bands your mouth and throat strengthen: the overtones below about 2 kHz are matched against a model voice with two formant peaks, with the source's slope (which is what loudness changes) fitted separately, and the result is compared with the usual "ah" for your voice type (averages from Peterson and Barney 1952 and Hillenbrand and others 1995). Low notes count most, because the overtones of high notes are too far apart to place a formant well. Microphones colour the sound, so treat that score as a guide. Note transition: a jump is timed from the moment your voice moves 50 cents away from the first note until it comes within 25 cents of the second; the detector needs about 50 ms to follow even an instant jump, and full marks start well above that. Piano sound: Salamander Grand Piano by Alexander Holm (CC BY 3.0).
   </footer>
 </div>
 
@@ -1704,15 +1705,20 @@ function pickTransitions(zone, last, rnd) {
 // Measures HOW a held "ah" sounds, not which note it is. toneFrame() takes one reading from the
 // newest 8 vocal-fold cycles; toneNote() sums up the readings of one held note; scoreTone() turns
 // three notes (low, middle, high) into a score out of 100 plus an unscored tone profile.
+// Scored:
 //  hnr     harmonics-to-noise ratio in dB: how much of the sound repeats exactly one period later
 //          (cross-correlation over 3 periods). Clear voices 18-25 dB, breathy ones 5-12 dB.
+//  level   loudness in dB; wobble: how much it shakes; shim: loudness change from one vocal-fold
+//          cycle to the next in dB (near 0.2-0.4 dB for a smooth voice, over 1 dB when rough or gravelly)
+//  vib     vibrato: the regular wave in the pitch (how fast, how wide, how even), see toneVibrato()
+// Shown, never scored (they describe a style, not how good a voice is):
 //  spr     "singing power ratio" in dB: the strongest overtone in 2-4 kHz (the singer's ring, which
-//          makes a voice carry) relative to the strongest one below 2 kHz. Trained singers roughly
-//          -10 to -20 dB, untrained voices -25 to -35 dB.
-//  bright  overtone energy above 1.5 kHz relative to below it, in dB (tone colour, dark to bright)
+//          makes a voice carry) relative to the strongest one below 2 kHz. It grows with loudness:
+//          the same singer has little ring when soft and a lot when strong.
+//  F1, F2  the first two formants of the "ah" (the overtone bands the mouth and throat strengthen),
+//          see toneFormants(). Tone colour, dark to bright, is how far they sit below or above the
+//          usual "ah" of the singer's voice type. Loudness does not move them.
 //  rich    how many overtones carry the sound (1 = a pure whistle-like tone, 5+ = many strong overtones)
-//  level   loudness in dB; shim: loudness change from one vocal-fold cycle to the next in dB
-//          (near 0.2-0.4 dB for a smooth voice, over 1 dB when rough or gravelly)
 // Only the overtones themselves are measured: each reading is first "straightened" (resampled so
 // that every vocal-fold cycle is exactly the same length, which undoes vibrato and drift), then the
 // hiss found between the overtones is subtracted, so breath noise does not count as ring or brightness.
@@ -1791,6 +1797,113 @@ function toneFrame(x, sr, f0) {
     shim: e1 > 0 && e2 > 0 ? Math.abs(10 * Math.log10(e2 / e1)) : 0, clip: pk >= 0.985 };
 }
 
+// The vibrato of one held note: the regular wave in its pitch. u: readings [{t (ms), f0 (Hz)}].
+// The pitch is laid on an even 10 ms grid in cents, its slow drift (anything slower than about
+// 2 waves a second) is taken away, and what is left is compared with itself one wave later.
+// Returns null under 1.2 s of unbroken readings, else:
+//  sd    how far the pitch strays from its own slow average, in cents (wave or wobble alike)
+//  even  0..1: how well each wave repeats the one before (1 = every wave the same speed and depth)
+//  rate  waves a second (null when no wave between 3 and 12 a second stands out)
+//  ext   how far the waves go above and below the note, in cents (half the full swing)
+//  cv    how much the depth changes from wave to wave (0 = every wave equally deep)
+//  p     0..1: is there a vibrato at all (deep enough and regular enough)
+//  at(t) the pitch wave at time t in cents (used to tell vibrato's own loudness changes from shaking)
+function toneVibrato(u) {
+  var H = 10, i, j, a = 0, b0 = 0, best = [0, 0];
+  for (i = 1; i <= u.length; i++) if (i === u.length || u[i].t - u[i - 1].t > 150) { if (u[i - 1].t - u[b0].t > u[best[1]].t - u[best[0]].t) best = [b0, i - 1]; b0 = i; }
+  var v = u.slice(best[0], best[1] + 1), n = Math.floor((v[v.length - 1].t - v[0].t) / H) + 1;
+  if (v.length < 20 || n < 120) return null;
+  var med = median(v.map(function (fr) { return fr.f0; })), c = new Float64Array(n), dt = (v[v.length - 1].t - v[0].t) / (v.length - 1) / 1000;
+  var cents = v.map(function (fr) { return Math.max(-300, Math.min(300, 1200 * Math.log2(fr.f0 / med))); });
+  for (i = 0, j = 0; i < n; i++) {
+    var t = v[0].t + i * H; while (j < v.length - 2 && v[j + 1].t <= t) j++;
+    var w = Math.min(1, Math.max(0, (t - v[j].t) / (v[j + 1].t - v[j].t))); c[i] = cents[j] + w * (cents[j + 1] - cents[j]);
+  }
+  var box = function (x, half) {   // moving average over 2*half+1 points (shorter at the two ends)
+    var y = new Float64Array(n), acc = new Float64Array(n + 1), k;
+    for (k = 0; k < n; k++) acc[k + 1] = acc[k] + x[k];
+    for (k = 0; k < n; k++) { var h = Math.min(half, k, n - 1 - k); y[k] = (acc[k + h + 1] - acc[k - h]) / (2 * h + 1); }
+    return y;
+  };
+  var sm = box(c, 1), slow = box(box(sm, 15), 15), x = new Float64Array(n), e = 0;
+  for (i = 0; i < n; i++) { x[i] = sm[i] - slow[i]; e += x[i] * x[i]; }
+  var sd = Math.sqrt(e / n), out = { sd: sd, even: 0, rate: null, ext: 0, cv: 0, p: 0, sec: n * H / 1000,
+    at: function (t) { var k = Math.round((t - v[0].t) / H); return k >= 0 && k < n ? x[k] : null; } };
+  if (!(sd > 0.5)) return out;
+  // the pitch against itself one wave later, for waves of 3 to 12 a second (the fastest that fits wins,
+  // so that a fast flutter is not read as a wave of half its speed)
+  var L0 = Math.floor(1000 / H / 12) - 1, L1 = Math.ceil(1000 / H / 3) + 1, r = [], L, bestL = -1, top = 0;
+  for (L = L0; L <= L1; L++) {
+    var sxy = 0, sxx = 0, syy = 0;
+    for (i = 0; i + L < n; i++) { sxy += x[i] * x[i + L]; sxx += x[i] * x[i]; syy += x[i + L] * x[i + L]; }
+    r.push(sxx > 0 && syy > 0 ? sxy / Math.sqrt(sxx * syy) : 0);
+  }
+  for (i = 1; i < r.length - 1; i++) if (r[i] >= r[i - 1] && r[i] >= r[i + 1] && r[i] > top) top = r[i];
+  for (i = 1; i < r.length - 1 && bestL < 0; i++) if (r[i] >= r[i - 1] && r[i] >= r[i + 1] && r[i] >= 0.9 * top && r[i] > 0) bestL = i;
+  if (bestL < 0) return out;
+  var den = r[bestL - 1] - 2 * r[bestL] + r[bestL + 1], sh = den < 0 ? 0.5 * (r[bestL - 1] - r[bestL + 1]) / den : 0;
+  var per = (L0 + bestL + Math.max(-1, Math.min(1, sh))) * H / 1000, rate = 1 / per;
+  // the readings come about 30 times a second and were smoothed: give the wave back the depth that cost it
+  var sinc = function (z) { return z === 0 ? 1 : Math.sin(Math.PI * z) / (Math.PI * z); };
+  var gain = Math.max(0.5, Math.pow(sinc(rate * dt), 2) * sinc(rate * 3 * H / 1000) * (1 - Math.pow(sinc(rate * 31 * H / 1000), 2)));
+  // depth of every single wave; a vibrato often sets in after a straight start, so only the waves
+  // that are at least half as deep as the deep ones are taken as "the vibrato"
+  var Lp = Math.max(4, Math.round(per * 1000 / H)), amps = [];
+  for (i = 0; i + Lp <= n; i += Lp) { var q = 0; for (j = i; j < i + Lp; j++) q += x[j] * x[j]; amps.push(Math.sqrt(2 * q / Lp) / gain); }
+  var sorted = amps.slice().sort(function (p1, p2) { return p1 - p2; }), deep = sorted[Math.floor(0.75 * (sorted.length - 1))];
+  var act = amps.filter(function (v1) { return v1 >= 0.5 * deep; }), C = TONE_CAL.vib;
+  out.even = Math.max(0, r[bestL]); out.rate = rate; out.ext = mean(act);
+  out.cv = act.length > 2 && out.ext > 0 ? stdev(act) / out.ext : 0;
+  out.p = _lin(out.ext, C.depth[0], C.depth[1]) * _lin(out.even, C.present[0], C.present[1]) * _lin(act.length * per, 0.4, 0.9);
+  return out;
+}
+
+// The first two formants of a held "ah": the two overtone bands (around 700 and 1200 Hz) that the
+// mouth and throat strengthen. They set the vowel's colour: a long, open throat and rounded lips
+// lower them (dark, towards "aw"), a spread, forward mouth raises them (bright, towards the "a"
+// of "cat"). Unlike the amount of high overtones, they do not move with loudness.
+// The measured overtone levels below about 2 kHz (N.ot, hiss taken away) are matched against a
+// model voice: two formant peaks at F1 and F2 on top of a source that slopes down evenly (the slope,
+// which is what loudness changes, and the overall level are fitted freely and then thrown away).
+// The ring band above is left out, apart from a fixed third formant whose skirt reaches down.
+// ref: { F1, F2 (the usual "ah" of this voice type), F3, top (highest overtone used, Hz) }.
+// Returns { F1, F2, d (octaves above the usual "ah": below 0 dark, above 0 bright), w (how far to
+// trust it, 1 = low note with many overtones, 0.1 = high note) } or null (under 4 overtones to go on).
+function _res(f, F, B) { var b = B * B / 4, n = F * F + b; return 10 * Math.log10(n * n / (((f - F) * (f - F) + b) * ((f + F) * (f + F) + b))); }
+function toneFormants(N, ref) {
+  var C = TONE_CAL.formant, f = [], y = [], w = [], i, pmax = 0;
+  if (!N || !N.ot || !(N.f0 > 0)) return null;
+  for (i = 0; i < N.ot.length; i++) if ((i + 1) * N.f0 <= ref.top && N.ot[i] > pmax) pmax = N.ot[i];
+  for (i = 0; i < N.ot.length; i++) {
+    var fh = (i + 1) * N.f0;
+    if (fh > ref.top || !(N.ot[i] > pmax * 1e-6)) continue;
+    // the lowest overtone depends on how the vocal folds close (breathy or pressed), so it counts less
+    f.push(fh); y.push(10 * Math.log10(N.ot[i]) - _res(fh, ref.F3, C.bw[2])); w.push(i === 0 ? C.w1 : 1);
+  }
+  var n = f.length; if (n < 4) return null;
+  var lf = f.map(function (v) { return Math.log2(v / 500); }), best = null, step = Math.pow(2, 1 / 36), usual = Math.log2(ref.F2 / ref.F1), z = new Float64Array(n);
+  for (var F1 = ref.F1 * C.span[0]; F1 <= ref.F1 * C.span[1]; F1 *= step) {
+    var r1 = f.map(function (v) { return _res(v, F1, C.bw[0]); });
+    for (var F2 = Math.max(F1 * 1.18, ref.F2 * C.span[0]); F2 <= ref.F2 * C.span[1]; F2 *= step) {
+      var sw = 0, sx = 0, sy = 0, sxx = 0, sxy = 0;
+      for (i = 0; i < n; i++) { z[i] = y[i] - r1[i] - _res(f[i], F2, C.bw[1]); sw += w[i]; sx += w[i] * lf[i]; sy += w[i] * z[i]; sxx += w[i] * lf[i] * lf[i]; sxy += w[i] * lf[i] * z[i]; }
+      var den = sw * sxx - sx * sx, t = den > 1e-9 ? (sw * sxy - sx * sy) / den : 0;
+      t = Math.min(C.slope[1], Math.max(C.slope[0], t));
+      var g = (sy - t * sx) / sw, e = 0;
+      for (i = 0; i < n; i++) { var d = z[i] - g - t * lf[i]; e += w[i] * d * d; }
+      e = e / sw + C.pull * Math.pow(Math.log2(F2 / F1) - usual, 2);   // a light pull towards the usual gap between the two
+      if (!best || e < best.e) best = { F1: F1, F2: F2, e: e };
+    }
+  }
+  return { F1: best.F1, F2: best.F2, d: C.mix * Math.log2(best.F1 / ref.F1) + (1 - C.mix) * Math.log2(best.F2 / ref.F2),
+    w: Math.max(0.1, Math.min(1, Math.pow(C.trust / N.f0, 2))) };
+}
+// The usual "ah" for a voice type (or, without one, for a low or a high voice).
+function toneRef(voice, high) {
+  var C = TONE_CAL, a = C.ah[voice] || (high ? C.ah.high : C.ah.low);
+  return { F1: a[0], F2: a[1], F3: high ? 2900 : 2600, top: high ? 2300 : 2000 };
+}
+
 // One held note from its readings [{t (ms), ...toneFrame}]. The first 0.3 s (settling onto the note)
 // and the last 0.15 s are left out. Returns null when there is under about half a second of voice.
 function toneNote(frames) {
@@ -1807,101 +1920,179 @@ function toneNote(frames) {
     for (var j = 0; j < u.length; j++) if (Math.abs(u[j].t - u[i].t) <= 250) { s += u[j].level; n++; }
     res.push(u[i].level - s / n);
   }
+  // Vibrato moves every overtone up and down past the formants, so the loudness rises and falls with
+  // the pitch wave. That is part of the vibrato, not a shaky voice: the share of the loudness changes
+  // that follows the pitch wave (and its square and its slope) is taken out before measuring the shake.
+  var vib = toneVibrato(u), wobble = stdev(res);
+  if (vib && vib.p > 0) {
+    var rows = [], ys = [];
+    for (i = 0; i < u.length; i++) {
+      var c0 = vib.at(u[i].t), ca = vib.at(u[i].t - 20), cb = vib.at(u[i].t + 20);
+      if (c0 != null && ca != null && cb != null) { rows.push([1, c0, c0 * c0, cb - ca]); ys.push(res[i]); }
+    }
+    var left = rows.length > 12 ? _lsqRest(rows, ys) : null;
+    if (left != null) wobble = (1 - vib.p) * wobble + vib.p * Math.min(wobble, left);
+  }
   // overtones: average the spectra of all readings first (the random part of the hiss averages out),
   // then take the hiss level away from each overtone
   var f0 = median(col('f0')), sig = [], noise = [], cnt = [];
   u.forEach(function (fr) { for (var h = 1; h < fr.sig.length; h++) { sig[h] = (sig[h] || 0) + fr.sig[h]; noise[h] = (noise[h] || 0) + fr.noise[h]; cnt[h] = (cnt[h] || 0) + 1; } });
-  var lowMax = 0, ringMax = 0, sumLo = 0, sumHi = 0, sumA = 0, sumP = 0, top = 0;
+  var lowMax = 0, ringMax = 0, sumA = 0, sumP = 0, top = 0, ot = [];
   for (var h = 1; h < sig.length; h++) {
     if (cnt[h] < u.length / 2) break;
     var raw = (sig[h] - noise[h]) / cnt[h], P = Math.max(0, raw), fh = h * f0; top = fh;
     if (fh < 2000) { if (P > lowMax) lowMax = P; } else if (fh <= 4000 && P > ringMax) ringMax = P;
-    if (fh > 1500) sumHi += raw; else sumLo += raw;   // band totals: unclipped, so leftover hiss cancels out
-    sumA += Math.sqrt(P); sumP += P;
+    sumA += Math.sqrt(P); sumP += P; ot.push(raw);
   }
-  if (!(lowMax > 0) || !(sumLo > 0)) return null;
-  sumHi = Math.max(0, sumHi);
-  return { m: f2m(f0), sec: sec, hnr: median(col('hnr')), spr: top >= 3500 ? Math.max(-60, 10 * Math.log10(ringMax / lowMax + 1e-9)) : null,
-    bright: Math.max(-60, 10 * Math.log10((sumHi + sumP * 1e-9) / (sumLo + sumP * 1e-9))), rich: sumA * sumA / sumP,
+  if (!(lowMax > 0)) return null;
+  return { m: f2m(f0), f0: f0, ot: ot, sec: sec, hnr: median(col('hnr')), spr: top >= 3500 ? Math.max(-60, 10 * Math.log10(ringMax / lowMax + 1e-9)) : null,
+    rich: sumA * sumA / sumP,
     level: 10 * Math.log10(mean(lv.map(function (d) { return Math.pow(10, d / 10); }))), shim: mean(col('shim').map(function (v) { return Math.min(v, 6); })),
-    wobble: stdev(res), clip: u.filter(function (fr) { return fr.clip; }).length / u.length };
+    wobble: wobble, wobble0: stdev(res), vib: vib ? { p: vib.p, rate: vib.rate, ext: vib.ext, even: vib.even, cv: vib.cv, sd: vib.sd } : null,
+    clip: u.filter(function (fr) { return fr.clip; }).length / u.length };
+}
+// Least squares: what is left of y (as a standard deviation) once the best mix of the columns in rows is taken out.
+function _lsqRest(rows, y) {
+  var k = rows[0].length, A = [], i, j, r, c;
+  for (i = 0; i < k; i++) { A.push(new Float64Array(k + 1)); }
+  for (r = 0; r < rows.length; r++) for (i = 0; i < k; i++) { for (j = 0; j < k; j++) A[i][j] += rows[r][i] * rows[r][j]; A[i][k] += rows[r][i] * y[r]; }
+  for (i = 0; i < k; i++) A[i][i] *= 1 + 1e-9;
+  for (c = 0; c < k; c++) {
+    var pv = c; for (i = c + 1; i < k; i++) if (Math.abs(A[i][c]) > Math.abs(A[pv][c])) pv = i;
+    if (Math.abs(A[pv][c]) < 1e-12) return null;
+    var tmp = A[c]; A[c] = A[pv]; A[pv] = tmp;
+    for (i = 0; i < k; i++) if (i !== c) { var m = A[i][c] / A[c][c]; for (j = c; j <= k; j++) A[i][j] -= m * A[c][j]; }
+  }
+  var e = 0;
+  for (r = 0; r < rows.length; r++) { var p = 0; for (i = 0; i < k; i++) p += rows[r][i] * A[i][k] / A[i][i]; e += (y[r] - p) * (y[r] - p); }
+  return Math.sqrt(e / rows.length);
 }
 
 // Where each measurement starts to score and where it gets full marks. Full marks are set at the
-// level of trained singers, not of a healthy untrained voice: a clean voice alone (which trained
-// and untrained people share) is worth little, the ring that training builds is worth most.
-// Classical professionals measure a ring of about -10 dB (men) and -18 dB (women), amateurs with
-// lessons about -19 and -23 dB, so the ring has its own full-marks point for low and high voices.
+// level of trained singers, not of a healthy untrained voice.
+// Not scored since December 2026: the ring (it follows loudness, so it describes a style and how far
+// a voice carries, not how good it is) and tone colour. Both are shown as a line from one end to the other.
 var TONE_CAL = {
   periods: 1.5,        // length of the window used for the harmonics-to-noise ratio, in vocal-fold cycles
-  w: { clarity: 20, resonance: 35, consistency: 25, steadiness: 20 },   // points shown per part (consistency is shown, not scored)
+  w: { clarity: 40, steadiness: 30, vibrato: 15, consistency: 15 },   // points per part: they add up to the score
   hnr: [8, 22],        // clarity: dB, breathy/noisy to clear
-  spr: [-40, -12],     // resonance: dB, no ring to strong ring (low voice types)
-  sprHigh: [-40, -16], // resonance for the high voice types
-  ringWord: -24.4,     // the tone words say "ringing" from this ring on (not scored)
   wobble: [0.5, 3],    // steadiness: dB of loudness shake (full marks below the first number)
   shim: [0.3, 1.5],    // steadiness: dB of cycle-to-cycle roughness
   hold: 3.3,           // seconds of voice a note needs for full credit (of the 4 s it is sung)
-  bright: [-33, -11],  // tone colour slider: dark to bright (not scored)
-  evenHnr: [2, 8], evenSpr: [3.5, 12], evenLevel: [3, 10]   // consistency: allowed spread between the notes, dB
+  vib: {
+    depth: [8, 18],      // cents above and below the note: under the first no vibrato, from the second on a clear one
+    present: [0.3, 0.55],// how well each wave must repeat the one before to count as a vibrato
+    rate: [3.5, 4.5, 7, 8.5],   // waves a second: no marks below the first, full between the middle two, none above the last
+    wide: [100, 200],    // cents: full marks up to the first (a semitone either side), none from the second on
+    even: [0.5, 0.85],   // how well the waves repeat: none to full
+    cv: [0.2, 0.6],      // changes of depth from wave to wave: up to the first is even, the second takes half off
+    straight: 0.7,       // a steady note with no vibrato earns this share of the vibrato points
+    waver: [10, 40],     // cents of irregular pitch wander on a straight note: full to lowest
+    floor: 0.35          // a vibrato that is too slow, too fast, too wide or uneven earns at least this share
+  },
+  // ---- shown, not scored ----
+  spr: [-40, -12],     // ring line: dB, little ring to strong ring (low voice types)
+  sprHigh: [-40, -16], // ring line for the high voice types
+  ringWord: -24.4,     // the tone words say "ringing" from this ring on
+  // The usual first two formants (Hz) of "ah" as in "father". Men 750 / 1210 and women 895 / 1385
+  // are the averages of two large studies of spoken vowels (Peterson and Barney 1952; Hillenbrand
+  // and others 1995). Within each, the lower voice types have a longer vocal tract and sit about
+  // 6% lower, the higher types about 6% higher. These are starting points, not measured on singers.
+  ah: { bass: [705, 1140], baritone: [750, 1210], tenor: [795, 1285], countertenor: [750, 1210],
+    contralto: [850, 1315], 'mezzo-soprano': [895, 1385], soprano: [940, 1455], low: [750, 1210], high: [895, 1385] },
+  colour: 0.35,        // tone colour line: this many octaves below the usual "ah" is fully dark, above it fully bright
+  formant: {
+    bw: [110, 130, 150], // widths (Hz) of the three formant peaks in the model voice
+    w1: 0.3,             // weight of the lowest overtone in the fit
+    span: [0.55, 1.6],   // how far below and above the usual place each formant is looked for
+    slope: [-24, 2],     // allowed slope of the source in dB per octave
+    pull: 20,            // strength of the pull towards the usual gap between the two formants
+    mix: 0.4,            // share of the first formant in the colour (the second moves more between dark and bright)
+    trust: 170           // Hz: notes up to here count fully, higher ones less (their overtones are too far apart)
+  },
+  evenHnr: [2, 8], evenLevel: [3, 10]   // consistency: allowed spread between the notes, dB
 };
 function _lin(v, a, b) { return clamp01((v - a) / (b - a)); }
-// One note's marks, each 0..1: clarity, ring, steady, and hold (was it held long enough), plus its own score out of 100.
-// high: a high voice type (true/false). Left out, the note itself decides.
+// Vibrato marks for one note, 0..1, from toneNote().vib. A steady note without vibrato is a style of
+// its own and keeps most of the marks; a regular vibrato at a natural speed and depth earns them all;
+// a pitch that wanders without a pattern, or a vibrato that is too slow, fast, wide or uneven, earns less.
+function toneVibMark(V) {
+  var C = TONE_CAL.vib;
+  if (!V) return { mark: C.straight, q: null, rate: 1, depth: 1, even: 1 };
+  var rate = V.rate == null ? 0 : Math.min(_lin(V.rate, C.rate[0], C.rate[1]), 1 - _lin(V.rate, C.rate[2], C.rate[3]));
+  var depth = 1 - _lin(V.ext, C.wide[0], C.wide[1]);
+  var even = _lin(V.even, C.even[0], C.even[1]) * (1 - 0.5 * _lin(V.cv, C.cv[0], C.cv[1]));
+  var q = rate * depth * even, straight = C.straight * (1 - 0.6 * _lin(V.sd, C.waver[0], C.waver[1]));
+  return { mark: (1 - V.p) * straight + V.p * (C.floor + (1 - C.floor) * q), q: q, rate: rate, depth: depth, even: even };
+}
+// One note's marks, each 0..1: clarity, steady, vib, and hold (was it held long enough), plus its own
+// score out of 100 (clarity, steadiness and vibrato in the proportions 40 : 30 : 15).
+// ring (0..1) is worked out for the ring line only. high: a high voice type (true/false). Left out, the note itself decides.
 function tonePart(N, high) {
   if (high == null) high = isHighVoice(null, N.m);
-  var C = TONE_CAL, W = C.w, R = high ? C.sprHigh : C.spr, o = { m: N.m, clarity: _lin(N.hnr, C.hnr[0], C.hnr[1]), ring: N.spr == null ? 0.5 : _lin(N.spr, R[0], R[1]),
-    steady: 0.5 * (1 - _lin(N.wobble, C.wobble[0], C.wobble[1])) + 0.5 * (1 - _lin(N.shim, C.shim[0], C.shim[1])), hold: Math.min(1, N.sec / C.hold) };
-  o.score = Math.round(100 * o.hold * (W.clarity * o.clarity + W.resonance * o.ring + W.steadiness * o.steady) / (W.clarity + W.resonance + W.steadiness));
+  var C = TONE_CAL, W = C.w, R = high ? C.sprHigh : C.spr, vm = toneVibMark(N.vib), o = { m: N.m, clarity: _lin(N.hnr, C.hnr[0], C.hnr[1]), ring: N.spr == null ? null : _lin(N.spr, R[0], R[1]),
+    steady: 0.5 * (1 - _lin(N.wobble, C.wobble[0], C.wobble[1])) + 0.5 * (1 - _lin(N.shim, C.shim[0], C.shim[1])), vib: vm.mark, vibQ: vm.q, vibP: N.vib ? N.vib.p : 0, hold: Math.min(1, N.sec / C.hold) };
+  // what holds a vibrato back, when something does: its speed, its width or its evenness
+  o.vibWord = !(o.vibP >= 0.5) ? null : vm.q >= 0.7 ? 'even' : vm.rate <= vm.depth && vm.rate <= vm.even ? (N.vib.rate < 5.5 ? 'slow' : 'fast') : vm.depth <= vm.even ? 'wide' : 'uneven';
+  o.score = Math.round(100 * o.hold * (W.clarity * o.clarity + W.steadiness * o.steady + W.vibrato * o.vib) / (W.clarity + W.steadiness + W.vibrato));
   return o;
 }
 // notes: toneNote() results for the low, middle and high note (null = not heard).
-// Score out of 100 = the plain average of the three note scores (a note that was not heard counts 0).
-// Each note score is clarity, resonance and steadiness in the proportions 20 : 35 : 20 (TONE_CAL.w).
-// Consistency between the notes (out of 25) is worked out and shown, but is not part of the score
-// (Hasan, 2026-12-10: the overall must be the average of the three numbers on the note cards).
+// Score out of 100 = clarity (40) + steadiness (30) + vibrato (15), each averaged over the three
+// notes (a note that was not heard counts 0), + consistency between the notes (15): how alike they
+// are in clarity and loudness. The four parts add up to the score exactly.
+// (Hasan, 2026-12-13: the ring is no longer scored, vibrato is, and consistency counts again.)
 // opt.high: a high voice type (true/false). Left out, the middle of the sung notes decides.
+// opt.voice: the voice type's name, for the usual "ah" that tone colour is measured against.
 function scoreTone(notes, opt) {
   var C = TONE_CAL, W = C.w, heard = notes.filter(Boolean), n = notes.length;
   if (heard.length < 2) return null;
   var high = opt && opt.high != null ? !!opt.high : isHighVoice(null, median(heard.map(function (N) { return N.m; })));
-  var SPR = high ? C.sprHigh : C.spr;
-  var cl = 0, rg = 0, st = 0;
+  var cl = 0, st = 0, vb = 0;
   var per = notes.map(function (N) {
     if (!N) return null;
     var o = tonePart(N, high);
-    cl += o.clarity * o.hold; rg += o.ring * o.hold; st += o.steady * o.hold;
+    cl += o.clarity * o.hold; st += o.steady * o.hold; vb += o.vib * o.hold;
     return o;
   });
   var spread = function (v) { return Math.max.apply(null, v) - Math.min.apply(null, v); };
   var capd = function (v, lo, hi) { return Math.min(hi, Math.max(lo, v)); };
   var sHnr = spread(heard.map(function (N) { return capd(N.hnr, C.hnr[0], C.hnr[1] + 2); }));
-  var sprs = heard.filter(function (N) { return N.spr != null; }).map(function (N) { return capd(N.spr, SPR[0] - 2, SPR[1] + 4); });
-  var sSpr = sprs.length > 1 ? spread(sprs) : 0, sLev = spread(heard.map(function (N) { return N.level; }));
+  var sLev = spread(heard.map(function (N) { return N.level; }));
   var span = spread(heard.map(function (N) { return N.m; }));
-  var even = 0.35 * (1 - _lin(sHnr, C.evenHnr[0], C.evenHnr[1])) + 0.35 * (1 - _lin(sSpr, C.evenSpr[0], C.evenSpr[1])) + 0.3 * (1 - _lin(sLev, C.evenLevel[0], C.evenLevel[1]));
+  var even = 0.5 * (1 - _lin(sHnr, C.evenHnr[0], C.evenHnr[1])) + 0.5 * (1 - _lin(sLev, C.evenLevel[0], C.evenLevel[1]));
   // evenness only means something across different notes: the same note three times earns half
   var cons = even * (heard.length / n) * (0.5 + 0.5 * Math.min(1, span / 6));
-  var parts = { clarity: Math.round(W.clarity * cl / n), resonance: Math.round(W.resonance * rg / n), consistency: Math.round(W.consistency * cons), steadiness: Math.round(W.steadiness * st / n) };
+  var parts = { clarity: Math.round(W.clarity * cl / n), steadiness: Math.round(W.steadiness * st / n), vibrato: Math.round(W.vibrato * vb / n), consistency: Math.round(W.consistency * cons) };
   var avg = function (k) { var v = heard.map(function (N) { return N[k]; }).filter(function (x) { return x != null; }); return v.length ? mean(v) : null; };
-  var prof = { hnr: avg('hnr'), spr: avg('spr'), bright: avg('bright'), rich: avg('rich'), shim: avg('shim'), wobble: avg('wobble'), clip: avg('clip') };
-  prof.pos = _lin(prof.bright, C.bright[0], C.bright[1]);   // 0 = dark, 1 = bright
+  var prof = { hnr: avg('hnr'), spr: avg('spr'), rich: avg('rich'), shim: avg('shim'), wobble: avg('wobble'), clip: avg('clip') };
+  // ring line: 0 = little ring, 1 = strong ring (null when no note reached up to the ring band)
+  var rings = per.filter(function (o) { return o && o.ring != null; }).map(function (o) { return o.ring; });
+  prof.ring = rings.length ? mean(rings) : null;
+  // tone colour: the formants of each note against the usual "ah" of the voice type; low notes count most
+  var ref = toneRef(opt && opt.voice, high), sw = 0, sd = 0, s1 = 0, s2 = 0;
+  heard.forEach(function (N) { var fm = toneFormants(N, ref); if (fm) { sw += fm.w; sd += fm.w * fm.d; s1 += fm.w * Math.log(fm.F1); s2 += fm.w * Math.log(fm.F2); } });
+  prof.F1 = sw ? Math.exp(s1 / sw) : null; prof.F2 = sw ? Math.exp(s2 / sw) : null;
+  prof.colour = sw ? sd / sw : null;                                              // octaves from the usual "ah"
+  prof.pos = sw ? clamp01(0.5 + prof.colour / (2 * C.colour)) : null;             // 0 = dark, 1 = bright
+  // vibrato: the notes that had one
+  var vs = heard.filter(function (N) { return N.vib && N.vib.p >= 0.5; });
+  prof.vib = vs.length ? { n: vs.length, rate: mean(vs.map(function (N) { return N.vib.rate; })), ext: mean(vs.map(function (N) { return N.vib.ext; })) } : null;
   prof.words = toneWords(prof);
-  var score = Math.round(mean(per.map(function (o) { return o ? o.score : 0; })));
-  return { score: score, parts: parts, notes: per, heard: heard.length, span: span, high: high,
-    spread: { hnr: sHnr, spr: sSpr, level: sLev }, profile: prof };
+  return { score: parts.clarity + parts.steadiness + parts.vibrato + parts.consistency, parts: parts, notes: per, heard: heard.length, span: span, high: high,
+    spread: { hnr: sHnr, level: sLev }, profile: prof };
 }
-// Three plain words for a tone profile: its colour, its body and its texture.
+// Plain words for a tone profile: its colour (left out when it could not be measured), its body and its texture.
 // There is no right or wrong here, so these are never scored.
 function toneWords(p) {
-  var C = TONE_CAL, b = p.pos != null ? p.pos : _lin(p.bright, C.bright[0], C.bright[1]);
-  var colour = b < 0.2 ? 'dark' : b < 0.42 ? 'warm' : b < 0.6 ? 'balanced' : b < 0.8 ? 'bright' : 'brilliant';
-  var body = p.spr != null && p.spr >= C.ringWord ? 'ringing' : p.rich >= 6 ? (b < 0.5 ? 'rich' : 'full') : p.rich <= 2.6 ? (b < 0.5 ? 'soft' : 'light') : b < 0.5 ? 'mellow' : 'focused';
+  var C = TONE_CAL, b = p.pos, dark = b == null ? true : b < 0.5;
+  var colour = b == null ? null : b < 0.2 ? 'dark' : b < 0.42 ? 'warm' : b < 0.6 ? 'balanced' : b < 0.8 ? 'bright' : 'brilliant';
+  var body = p.spr != null && p.spr >= C.ringWord ? 'ringing' : p.rich >= 6 ? (dark ? 'rich' : 'full') : p.rich <= 2.6 ? (dark ? 'soft' : 'light') : dark ? 'mellow' : 'focused';
   var texture = p.shim >= 2 ? 'gravelly' : p.shim >= 1.3 ? 'slightly rough' : p.hnr >= 15 ? 'clear' : p.hnr >= 10 ? 'slightly breathy' : 'breathy';
-  return [colour, body, texture];
+  return (colour ? [colour] : []).concat([body, texture]);
 }
 
-if (typeof module !== 'undefined' && module.exports) module.exports = { trClean: trClean, smoothFlicks: smoothFlicks, FLICK: FLICK, SCALE_BEAT: SCALE_BEAT, SCALE_LAG: SCALE_LAG, scoreScale: scoreScale, LONG_FULL: LONG_FULL, LONG_DRIFT: LONG_DRIFT, isHighVoice: isHighVoice, comfortZoneOf: comfortZoneOf, voiceTypeFromComfort: voiceTypeFromComfort, comfortNotes: comfortNotes, scoreJump: scoreJump, scoreSlide: scoreSlide, pickTransitions: pickTransitions, transOctave: transOctave, intervalName: intervalName, LONG_NOTES: LONG_NOTES, toneFrame: toneFrame, toneNote: toneNote, tonePart: tonePart, scoreTone: scoreTone, toneWords: toneWords, TONE_CAL: TONE_CAL, highPass: highPass, SCALES: SCALES, SCALE_SHAPES: SCALE_SHAPES, scaleOffsets: scaleOffsets, pickScale: pickScale, scoreLongTone: scoreLongTone, scoreSiren: scoreSiren, VoiceGate: VoiceGate, voiceBandLevel: voiceBandLevel, harmonicRichness: harmonicRichness, classifyRegister: classifyRegister, heldNoteInfo: heldNoteInfo, tessitura: tessitura, pyinCandidates: pyinCandidates, PitchTracker: PitchTracker, yinDiff: yinDiff, pyinBand: pyinBand, voiceTypeLikelihood: voiceTypeLikelihood, yin: yin, rms: rms, f2m: f2m, m2f: m2f, noteName: noteName, scoreNote: scoreNote, heldNote: heldNote, guessVoiceType: guessVoiceType, median: median };
+if (typeof module !== 'undefined' && module.exports) module.exports = { trClean: trClean, smoothFlicks: smoothFlicks, FLICK: FLICK, SCALE_BEAT: SCALE_BEAT, SCALE_LAG: SCALE_LAG, scoreScale: scoreScale, LONG_FULL: LONG_FULL, LONG_DRIFT: LONG_DRIFT, isHighVoice: isHighVoice, comfortZoneOf: comfortZoneOf, voiceTypeFromComfort: voiceTypeFromComfort, comfortNotes: comfortNotes, scoreJump: scoreJump, scoreSlide: scoreSlide, pickTransitions: pickTransitions, transOctave: transOctave, intervalName: intervalName, LONG_NOTES: LONG_NOTES, toneFrame: toneFrame, toneNote: toneNote, toneVibrato: toneVibrato, toneVibMark: toneVibMark, toneFormants: toneFormants, toneRef: toneRef, tonePart: tonePart, scoreTone: scoreTone, toneWords: toneWords, TONE_CAL: TONE_CAL, highPass: highPass, SCALES: SCALES, SCALE_SHAPES: SCALE_SHAPES, scaleOffsets: scaleOffsets, pickScale: pickScale, scoreLongTone: scoreLongTone, scoreSiren: scoreSiren, VoiceGate: VoiceGate, voiceBandLevel: voiceBandLevel, harmonicRichness: harmonicRichness, classifyRegister: classifyRegister, heldNoteInfo: heldNoteInfo, tessitura: tessitura, pyinCandidates: pyinCandidates, PitchTracker: PitchTracker, yinDiff: yinDiff, pyinBand: pyinBand, voiceTypeLikelihood: voiceTypeLikelihood, yin: yin, rms: rms, f2m: f2m, m2f: m2f, noteName: noteName, scoreNote: scoreNote, heldNote: heldNote, guessVoiceType: guessVoiceType, median: median };
 
 // ---- App (browser only) ----
 (function () {
@@ -2302,20 +2493,26 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
   // Scoring became stricter in version 2 (December 2026). Bests reached with the easier scoring are
   // set aside (kept in pitchlab.pb.v1, never deleted) so that ranks show the new scoring. The range
   // and the Siren exercise are scored as before and keep their bests.
-  var PB_VERSION = 2, PB_RESCORED = ['pitch', 'scale', 'long', 'tone', 'trans'];
+  // Tone quality changed what it scores on 2026-12-13 (the ring is out, vibrato and consistency are
+  // in). Hasan chose to keep the old Tone quality bests, so nothing is set aside for that change.
+  var PB_VERSION = 2, PB_RESCORED = { 2: ['pitch', 'scale', 'long', 'tone', 'trans'] };
   function pbVersion() { return store.get('pitchlab.pbv') || 1; }
   function pbAll() {
     var pb = store.get('pitchlab.pb') || {};
     // carry over bests saved before scores existed
-    var old = store.get('pitchlab.best'); if (typeof old === 'number' && !('pitch' in pb) && pbVersion() < PB_VERSION) pb.pitch = old;
+    var old = store.get('pitchlab.best'); if (typeof old === 'number' && !('pitch' in pb) && pbVersion() < 2) pb.pitch = old;
     var r = store.get('pitchlab.range'); if (r && r.hi != null && !('range' in pb)) pb.range = r.hi - r.lo;
     return pb;
   }
   (function () {
-    if (pbVersion() >= PB_VERSION) return;
-    var pb = pbAll(), old = {}, any = false;
-    PB_RESCORED.forEach(function (k) { if (typeof pb[k] === 'number') { old[k] = pb[k]; delete pb[k]; any = true; } });
-    if (any) { store.set('pitchlab.pb.v1', old); store.set('pitchlab.pb', pb); }
+    var from = pbVersion(); if (from >= PB_VERSION) return;
+    var pb = pbAll(), changed = false;
+    for (var v = from + 1; v <= PB_VERSION; v++) {
+      var old = {}, any = false;
+      (PB_RESCORED[v] || []).forEach(function (k) { if (typeof pb[k] === 'number') { old[k] = pb[k]; delete pb[k]; any = true; } });
+      if (any) { store.set('pitchlab.pb.v' + (v - 1), old); changed = true; }
+    }
+    if (changed) store.set('pitchlab.pb', pb);
     store.set('pitchlab.pbv', PB_VERSION);
   })();
   function pbGet(k) { var v = pbAll()[k]; return typeof v === 'number' ? v : null; }
@@ -3697,13 +3894,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
   // is not scored here, only how it sounds: see toneFrame / toneNote / scoreTone in the core above.
   // The notes come from the voice type, like Pitch match. The canvas shows the live overtones.
   var TQ_SING = 4000, TQ_LABEL = ['Low', 'Middle', 'High'];
-  var tq = { running: false, done: false, high: null, token: 0, notes: [], res: [], raw: [], idx: -1, phase: 'idle', ps: 0, plen: 1, frames: null, lastT: 0, spec: null, peak: -50 };
+  var tq = { running: false, done: false, high: null, voice: null, token: 0, notes: [], res: [], raw: [], idx: -1, phase: 'idle', ps: 0, plen: 1, frames: null, lastT: 0, spec: null, peak: -50 };
   function tqNotes() { var z = gameZone(), e = Math.round((z.hi - z.lo) / 12); return z.from === 'default' ? [50, 55, 60] : [z.lo + e, Math.round((z.lo + z.hi) / 2), z.hi - e]; }
   function tqPhase(p, len, label) {
     tq.phase = p; tq.ps = performance.now(); tq.plen = len || 1;
     var el = $('tqPhase'); el.className = 'phase' + (p === 'sing' ? ' sing' : ''); el.textContent = label || { listen: 'Listen', sing: 'Sing "ah" now', rest: 'Nice', idle: 'Ready' }[p];
   }
-  function tqNoteWord(r) { return r.clarity < 0.45 ? 'airy' : r.steady < 0.5 ? 'shaky' : r.ring >= 0.7 ? 'ringing' : r.ring < 0.3 ? 'clear, soft ring' : 'clear'; }
+  function tqNoteWord(r) { return r.clarity < 0.45 ? 'airy' : r.steady < 0.5 ? 'shaky' : r.vibWord ? r.vibWord + ' vibrato' : r.vib < 0.5 ? 'wavering' : 'clear'; }
   function tqCards() {
     $('tqCards').innerHTML = tq.notes.map(function (n, i) {
       var r = tq.res[i], cls = 'nc', s = '·', l = TQ_LABEL[i] + ' note', name = noteName(n);
@@ -3730,8 +3927,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     if (!(await ensureMic())) return;
     var tok = ++tq.token;
     tq.running = true; tq.done = false; tq.notes = tqNotes(); tq.res = []; tq.raw = []; tq.idx = -1;
-    // low or high voice (it sets how much ring earns full marks): by voice type, else by the middle note
-    var vt = voiceTypeFor(); tq.high = isHighVoice(vt ? vt.name : null, vt ? null : tq.notes[1]);
+    // low or high voice, by voice type, else by the middle note. The voice type also sets the usual "ah"
+    // that tone colour is measured against, and how much ring fills the ring line.
+    var vt = voiceTypeFor(); tq.high = isHighVoice(vt ? vt.name : null, vt ? null : tq.notes[1]); tq.voice = vt ? vt.name : null;
     $('tqFinal').hidden = true; $('tqStart').textContent = 'Stop';
     for (var i = 0; i < tq.notes.length; i++) {
       tq.idx = i; tqCards();
@@ -3760,41 +3958,57 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     if (fr) { fr.t = now; tq.frames.push(fr); tq.lastT = now; }
   });
   function tqFinish() {
-    var R = scoreTone(tq.raw, { high: tq.high });
+    var R = scoreTone(tq.raw, { high: tq.high, voice: tq.voice });
     if (!R) { $('tqMsg').textContent = 'Not enough singing was heard to score your tone. Check that the mic level bar moves when you sing, then try again.'; return; }
     tq.done = true;
     var pbr = pbSet('tone', R.score), P = R.profile, p = R.parts, C = TONE_CAL, W = C.w;
-    store.set('pitchlab.tone', { pos: P.pos, words: P.words, score: R.score });
+    store.set('pitchlab.tone', { pos: P.pos, ring: P.ring, words: P.words, score: R.score });
     $('tqMsg').textContent = 'Score: ' + R.score + ' out of 100. Your tone: ' + P.words.join(', ') + '.';
     var heardIdx = tq.raw.map(function (N, i) { return N ? i : -1; }).filter(function (i) { return i >= 0; });
     var lowest = function (k) { return TQ_LABEL[heardIdx.slice().sort(function (a, b) { return tq.raw[a][k] - tq.raw[b][k]; })[0]].toLowerCase(); };
-    var fc = p.clarity / W.clarity, fr = p.resonance / W.resonance, fk = p.consistency / W.consistency, fs = p.steadiness / W.steadiness;
+    var fc = p.clarity / W.clarity, fk = p.consistency / W.consistency, fs = p.steadiness / W.steadiness, fv = p.vibrato / W.vibrato;
     var tClar = fc >= 0.85 ? 'A clean tone with very little air noise.' : fc >= 0.55 ? (P.hnr >= 15 ? 'A clean tone. The clearest trained voices measure a little higher still: a quiet room helps, and so does starting each note gently but firmly, as if saying "uh-oh".' : 'Mostly clean, with some air in the sound. Start each note gently but firmly, as if saying "uh-oh".') : 'A lot of air or noise in the sound. Sing closer to the microphone in a quiet room, and aim for a clear "ah" rather than a sigh.';
-    var tRing = fr >= 0.8 ? 'Strong ring: your voice has the bright edge that makes it carry.' : fr >= 0.45 ? 'Some ring. A slightly brighter "ah", with a small smile and an open throat, adds more.' : 'Little ring so far. Try a bright "nyah" first, then keep that buzz as you open to "ah".';
     var tEven;
     if (R.heard < tq.raw.length) tEven = 'One note was not heard, which lowers this part.';
     else if (R.span < 5) tEven = 'You sang almost the same note each time. Follow the low, middle and high notes for full marks here.';
     else if (fk >= 0.8) tEven = 'Your tone stays even from low to high.';
-    else {
-      var worst = [['hnr', (R.spread.hnr - C.evenHnr[0]) / (C.evenHnr[1] - C.evenHnr[0])], ['spr', (R.spread.spr - C.evenSpr[0]) / (C.evenSpr[1] - C.evenSpr[0])], ['level', (R.spread.level - C.evenLevel[0]) / (C.evenLevel[1] - C.evenLevel[0])]].sort(function (a, b) { return b[1] - a[1]; })[0][0];
-      tEven = worst === 'hnr' ? 'Your ' + lowest('hnr') + ' note was airier than the others.' : worst === 'spr' ? 'Your ' + lowest('spr') + ' note lost some of its ring.' : 'Your ' + lowest('level') + ' note was much quieter than the others. Keep the same easy loudness on all three.';
-    }
+    else tEven = (R.spread.hnr - C.evenHnr[0]) / (C.evenHnr[1] - C.evenHnr[0]) >= (R.spread.level - C.evenLevel[0]) / (C.evenLevel[1] - C.evenLevel[0]) ? 'Your ' + lowest('hnr') + ' note was airier than the others.' : 'Your ' + lowest('level') + ' note was much quieter than the others. Keep the same easy loudness on all three.';
     var tSteady = fs >= 0.8 ? 'A steady, smooth sound.' : P.shim >= 1.2 ? 'Some roughness in the sound. A relaxed throat and steady air help. Stop if your voice feels strained.' : 'Your loudness wavered. Keep the air flowing evenly through the whole note.';
+    // vibrato: the notes that had one decide the wording
+    var heardN = tq.raw.filter(Boolean), vibN = heardN.filter(function (N) { return N.vib && N.vib.p >= 0.5; }), tVib;
+    if (vibN.length) {
+      var vr = mean(vibN.map(function (N) { return N.vib.rate; })), ve = mean(vibN.map(function (N) { return N.vib.ext; })), vm = vibN.map(function (N) { return toneVibMark(N.vib); });
+      var mk = function (k) { return mean(vm.map(function (o) { return o[k]; })); }, times = (Math.round(vr * 10) / 10) + ' times a second';
+      var where = vibN.length < heardN.length ? ' on ' + vibN.length + ' of ' + heardN.length + ' notes' : '';
+      if (mk('rate') < 0.7 && vr < 5) tVib = 'Your vibrato is slow (' + times + '). Around 5 to 7 sounds most natural.';
+      else if (mk('rate') < 0.7) tVib = 'Your vibrato is fast (' + times + '). Around 5 to 7 sounds most natural.';
+      else if (mk('depth') < 0.7) tVib = 'Your vibrato is very wide (' + Math.round(ve) + ' cents either side of the note). Half a semitone or less sounds most natural.';
+      else if (mk('even') < 0.7) tVib = 'Your vibrato is uneven: its speed or depth changes from wave to wave.';
+      else tVib = 'An even vibrato' + where + ', ' + times + '.';
+    } else if (fv >= 0.6) tVib = 'No vibrato: a straight, steady tone. An even vibrato earns the last points here.';
+    else tVib = 'Your pitch wandered without a regular pattern. Hold the note still, or let it swing evenly.';
     var part = function (name, v, max, text) { return '<div class="part"><div class="top"><span>' + name + '</span><b>' + v + '/' + max + '</b></div><div class="bar"><i style="width:' + Math.round(100 * v / max) + '%"></i></div><p>' + text + '</p></div>'; };
     var about = {
-      dark: 'most of your sound sits in the low overtones', warm: 'your sound leans toward the low overtones', balanced: 'low and high overtones are evenly mixed', bright: 'your sound has plenty of high overtones', brilliant: 'your sound is full of high overtones',
+      dark: 'a deep, rounded "ah", the shape of a long, open throat', warm: 'a rounded "ah" that leans to the dark side', balanced: 'an "ah" in the middle for your voice type', bright: 'a forward, open "ah" that leans to the bright side', brilliant: 'a very forward, bright "ah"',
       ringing: 'a strong overtone peak around 3 kHz, the part that carries', rich: 'many strong overtones at once', full: 'many strong overtones at once', soft: 'the main note dominates, with few overtones', light: 'the main note dominates, with few overtones', mellow: 'a rounded mix of overtones without a sharp edge', focused: 'a compact set of clear overtones',
       clear: 'almost no air noise', 'slightly breathy': 'a little air in the sound', breathy: 'a lot of air in the sound', 'slightly rough': 'a little grit from cycle to cycle', gravelly: 'a clearly gritty texture'
     };
     var tips = P.words.map(function (w) { return '<li><b>' + capital(w) + ':</b> ' + about[w] + '.</li>'; });
     if (P.clip > 0.1) tips.push('<li>The microphone was overloading, which changes the reading. Sing a little further from it next time.</li>');
+    var line = function (cls, pos, label, ends) {
+      return '<div class="toneslider' + cls + '" role="img" aria-label="' + label + '"><i style="left:' + Math.round(pos * 100) + '%"></i></div><div class="tonescale">' + ends.map(function (e) { return '<span>' + e + '</span>'; }).join('') + '</div>';
+    };
+    var measured = 'voice-to-noise ' + Math.round(P.hnr) + ' dB, loudness shake ' + P.wobble.toFixed(1) + ' dB, roughness ' + P.shim.toFixed(1) + ' dB, '
+      + (P.vib ? 'vibrato ' + P.vib.rate.toFixed(1) + ' a second, ' + Math.round(P.vib.ext) + ' cents either side' : 'no vibrato')
+      + ', ring ' + (P.spr == null ? 'not available' : Math.round(P.spr) + ' dB') + ', "ah" formants ' + (P.F1 == null ? 'not available' : Math.round(P.F1) + ' and ' + Math.round(P.F2) + ' Hz');
     $('tqFinal').innerHTML = '<div class="final"><div><div class="big">' + R.score + '<span style="font-size:24px">/100</span></div><div class="muted" style="font-size:13px">' + bestLine(pbr) + '</div>' + rankHTML(rankFor(R.score)) + '</div>'
       + '<div><h3>' + (R.score >= 90 ? 'A polished tone' : R.score >= 75 ? 'A strong, clear tone' : R.score >= 55 ? 'A good base to build on' : 'Room to grow') + '</h3><div class="parts">'
-      + part('Clarity', p.clarity, W.clarity, tClar) + part('Resonance', p.resonance, W.resonance, tRing) + part('Consistency', p.consistency, W.consistency, tEven) + part('Steadiness', p.steadiness, W.steadiness, tSteady) + '</div>'
-      + '<p class="muted" style="font-size:12px;margin-top:12px">Measured: voice-to-noise ' + Math.round(P.hnr) + ' dB, ring ' + (P.spr == null ? 'not available' : Math.round(P.spr) + ' dB') + ', loudness shake ' + P.wobble.toFixed(1) + ' dB, roughness ' + P.shim.toFixed(1) + ' dB. Microphones colour the sound, so compare runs made on the same device.</p></div>'
-      + '<div><div class="row between"><h3>Your tone colour</h3><span class="pill">not scored</span></div><div class="tonewords">' + capital(P.words.join(', ')) + '</div>'
-      + '<div class="toneslider" role="img" aria-label="Tone colour: ' + Math.round(P.pos * 100) + ' percent of the way from dark to bright"><i style="left:' + Math.round(P.pos * 100) + '%"></i></div><div class="tonescale"><span>Dark</span><span>Balanced</span><span>Bright</span></div>'
-      + '<ul class="tips">' + tips.join('') + '</ul><p class="muted" style="font-size:13px;margin-top:8px">There is no right or wrong tone colour, and these words are never scored. Clarity, ring and steadiness are. A voice with a strong ring usually also measures brighter.</p></div></div>';
+      + part('Clarity', p.clarity, W.clarity, tClar) + part('Steadiness', p.steadiness, W.steadiness, tSteady) + part('Vibrato', p.vibrato, W.vibrato, tVib) + part('Consistency', p.consistency, W.consistency, tEven) + '</div>'
+      + '<p class="muted" style="font-size:12px;margin-top:12px">Measured: ' + measured + '. Microphones colour the sound, so compare runs made on the same device.</p></div>'
+      + '<div><div class="row between"><h3>Your tone colour and ring</h3><span class="pill">not scored</span></div><div class="tonewords">' + capital(P.words.join(', ')) + '</div>'
+      + (P.pos == null ? '' : line('', P.pos, 'Tone colour: ' + Math.round(P.pos * 100) + ' percent of the way from dark to bright', ['Dark', 'Balanced', 'Bright']))
+      + (P.ring == null ? '' : line(' ring', P.ring, 'Ring: ' + Math.round(P.ring * 100) + ' percent of the way from little ring to strong ring', ['Little ring', 'Some ring', 'Strong ring']))
+      + '<ul class="tips">' + tips.join('') + '</ul></div></div>';
     $('tqFinal').hidden = false; celebrate('tone', R.score, pbr, $('tqFinal'));
     $('tqFinal').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
