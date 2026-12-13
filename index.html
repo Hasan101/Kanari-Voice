@@ -2571,7 +2571,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
   function pbReset(k) {
     var pb = pbAll(); pb[k] = null; store.set('pitchlab.pb', pb);
     if (k === 'pitch') store.set('pitchlab.best', null);
-    if (k === 'long') store.set('pitchlab.ex.long', null);   // longest hold (progress bar)
+    if (k === 'long') store.set('pitchlab.ex.long', null);   // longest hold
     if (k === 'siren') store.set('pitchlab.ex.siren', null); // widest glide (next goal)
   }
   function drawResets() {
@@ -3519,7 +3519,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     var L = ex.ln, sec = Math.max(0, (L.lastOn - L.t0) / 1000), wob = L.cents.length > 10 ? stdev(L.cents) : 0;
     var steady = wob < 6 ? 'rock solid' : wob < 12 ? 'steady' : wob < 22 ? 'a little wavery' : 'shaky', full = LONG_FULL;
     var best = exBest('long');
-    if ((!best || sec > best.sec) && sec > 0.5) store.set('pitchlab.ex.long', { sec: sec, note: Math.round(L.lock) }); // longest hold, for the progress bar
+    if ((!best || sec > best.sec) && sec > 0.5) store.set('pitchlab.ex.long', { sec: sec, note: Math.round(L.lock) }); // longest hold (kept; the bar no longer uses it)
     var sc = scoreLongTone(sec, wob, full), pbr = pbSet('long', sc.score);
     exStop(); exPhase('done'); $('exBig').textContent = sc.score;
     $('exMsg').textContent = 'You held ' + noteName(L.lock) + ' for ' + sec.toFixed(1) + ' seconds. Score: ' + sc.score + ' out of 100.';
@@ -3675,7 +3675,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     drawTrail($('cEx'), eng.trail, Object.assign(w, ex.target != null && ex.kind !== 'siren' ? { target: ex.target, band: ex.kind === 'long' ? LONG_DRIFT : 0.5, show: ear ? [] : null, segs: ex.kind === 'scale' ? ex.segs : null } : { show: ear ? [] : null, segs: ex.kind === 'scale' ? ex.segs : null }));
     if (ear && ex.segs && ex.segs.length) drawEarNote($('cEx'), w, ex.segs[0].t0, 'your line shows after the 5 notes');
     var p = ex.phase === 'idle' || ex.phase === 'done' ? 0 : Math.min(1, (now - ex.ps) / ex.plen);
-    if (ex.kind === 'long' && ex.phase === 'sing' && ex.ln && ex.ln.started) { var best = exBest('long'); p = Math.min(1, (ex.ln.lastOn - ex.ln.t0) / 1000 / (best ? best.sec : 20)); }
+    // Long tone: the bar is full at the hold that earns full marks for length (it used to run to the
+    // singer's own longest hold, so after a 35 s hold it was full only at 35 s)
+    if (ex.kind === 'long' && ex.phase === 'sing' && ex.ln && ex.ln.started) p = Math.min(1, (ex.ln.lastOn - ex.ln.t0) / 1000 / LONG_FULL);
     $('exTimer').style.width = (p * 100) + '%';
     $('exTimer').style.background = ex.phase === 'sing' ? C.coral : ex.phase === 'ready' ? C.ready : C.sky;
   }
