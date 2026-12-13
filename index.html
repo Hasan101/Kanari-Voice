@@ -2571,7 +2571,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
   function pbReset(k) {
     var pb = pbAll(); pb[k] = null; store.set('pitchlab.pb', pb);
     if (k === 'pitch') store.set('pitchlab.best', null);
-    if (k === 'long') store.set('pitchlab.ex.long', null);   // longest hold (progress bar)
+    if (k === 'long') store.set('pitchlab.ex.long', null);   // longest hold
     if (k === 'siren') store.set('pitchlab.ex.siren', null); // widest glide (next goal)
   }
   function drawResets() {
@@ -2740,6 +2740,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
   // The result animation inside a test's own result box (el holds the big score and the rank).
   // o: { rank, best (a new personal best), quiet (a scene follows, which brings its own sound) }
   function celInline(el, o, then) {
+    var gen = celGen;
     var big = el && el.querySelector('.big'), node = big && big.firstChild, rk = el && el.querySelector('.rank'), k = RANKS.indexOf(o.rank);
     if (!node || node.nodeType !== 3 || !rk) { if (then) then(); return; }
     var target = parseFloat(node.nodeValue), dec = (node.nodeValue.split('.')[1] || '').length, dur = reduceMotion() ? 0 : 500 + 6 * Math.min(100, o.pct), note = el.querySelector('.muted');
@@ -2754,7 +2755,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     } catch (e) { }
     countUp(node, target, dec, dur, function (there) {
       rk.style.visibility = '';
-      if (there) {
+      if (there && gen === celGen) {   // not once the test's button was pressed again (celQuiet)
         rk.classList.add('celpop');
         if (o.best && note) note.classList.add('pbnew');
         if (o.best && !o.quiet) { var b = big.getBoundingClientRect(); fxBurst(b.left + Math.min(b.width, 160) / 2, b.top + b.height / 2, 46, rankColors(o.rank), 520); }
@@ -2762,6 +2763,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
       if (then) then();
     });
   }
+
+  // A test's own button was pressed (Start, Try again, Stop, Another scale): whatever the last run
+  // was still celebrating goes quiet at once. The rank's sound stops (it also kept the microphone
+  // muted until its end), no sparks are thrown, and a scene that had not opened yet stays closed, so
+  // nothing plays or pops up over the run that is starting.
+  var celGen = 0;
+  function celQuiet() { celGen++; stopSound(); }
 
   // The full-screen scenes. s: { kind: 'up' | 'all', kicker, from (rank, for 'up'), to (rank), sub, num, dec, unit, note }
   var cel = { el: null, queue: [], timers: [], back: null };
@@ -2824,7 +2832,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
   // semitones for the range), pbr: what pbSet returned (null for a practice run), el: the result box.
   function celebrate(k, v, pbr, el) {
     var isR = k === 'range', rk = function (x) { return isR ? rankForRange(x) : rankFor(x); }, ix = function (r) { return RANKS.indexOf(r); };
-    var r = rk(v), was = pbr && pbr.prev != null ? rk(pbr.prev) : null, scenes = [], here = tab;
+    var r = rk(v), was = pbr && pbr.prev != null ? rk(pbr.prev) : null, scenes = [], here = tab, gen = celGen;
     if (pbr && pbr.isNew && was && ix(r) > ix(was)) scenes.push({ kind: 'up', kicker: 'Rank up', from: was, to: r, sub: PB_NAMES[k], num: isR ? +octaves(v) : v, dec: isR ? 1 : 0, unit: isR ? ' octaves' : '/100', note: 'New personal best' });
     if (pbr && pbr.isNew && pbr.overall) {
       var avg = Math.round(mean(SCORED.map(pbGet)));
@@ -2832,7 +2840,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
       else if (ix(pbr.overall) > ix(pbr.overallWas)) scenes.push({ kind: 'up', big: true, kicker: 'Overall rank up', from: pbr.overallWas, to: pbr.overall, sub: 'Overall rank', num: avg, dec: 0, unit: '/100', note: 'The average of your best scores' });
     }
     celInline(el, { rank: r, best: !!(pbr && pbr.isNew), quiet: scenes.length > 0, pct: isR ? Math.min(100, v / 72 * 100) : v }, function () {
-      if (scenes.length) setTimeout(function () { if (tab === here) celRun(scenes); }, 350);
+      if (scenes.length) setTimeout(function () { if (tab === here && gen === celGen) celRun(scenes); }, 350);
     });
   }
 
@@ -2998,7 +3006,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     game.token++; game.running = false; game.idx = -1; game.target = null; setPhase('idle', 1); stopSound(); drawModes();
     $('gStart').textContent = 'Start'; $('gReplay').disabled = true; $('gMsg').textContent = 'Stopped.'; $('gTarget').textContent = '–'; drawCards();
   }
-  $('gStart').onclick = function () { if (game.running) gameStop(); else runGame(); };
+  $('gStart').onclick = function () { celQuiet(); if (game.running) gameStop(); else runGame(); };
   $('gReplay').onclick = function () { if (game.target != null && game.phase === 'sing') playTone(game.target, 1.0); };
   function fixedView(notes, minHalf) {
     var mn = Math.min.apply(null, notes), mx = Math.max.apply(null, notes), c = (mn + mx) / 2, half = Math.max(minHalf, (mx - mn) / 2 + 3);
@@ -3063,7 +3071,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     $('rMsg').textContent = MSG.lo; holdUI(0, null);
     setRangeUI();
   }
-  $('rCancel').onclick = rngReset;
+  $('rCancel').onclick = function () { celQuiet(); rngReset(); };
 
   function isUsable(x) { return x.reg !== 'fry' && x.reg !== 'whistle'; }
   function addHeld(list, h) {
@@ -3120,6 +3128,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     document.querySelectorAll('#rSteps li').forEach(function (li, i) { li.className = i === at ? 'on' : i < at ? 'done' : ''; });
   }
   $('rNext').onclick = async function () {
+    celQuiet();
     if (!(await ensureMic())) return;
     var E = ends();
     if (rng.step === 'lo') {
@@ -3137,6 +3146,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
   };
   $('rSkip').onclick = function () { if (rng && rng.step === 'tess') finishTess(true); };
   $('rReset').onclick = function () {
+    celQuiet();
     saved.abs = null; saved.use = null; REG_CTX.useTop = null;
     REG_CTX.whistleFloor = null; if (eng.breaks) eng.breaks.whistleFloor = null; store.set('pitchlab.breaks', null);
     store.set('pitchlab.abs', null); store.set('pitchlab.range', null);    rebuildPresets(); showResults(); rngReset();
@@ -3447,6 +3457,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     if (msg) $('exMsg').textContent = msg;
   }
   $('exStart').onclick = async function () {
+    celQuiet();
     if (ex.running) {
       if (ex.kind === 'siren' && ex.phase === 'sing') { exSirenFinish(); return; }
       stopSound(); exStop('Stopped.'); return;
@@ -3519,7 +3530,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     var L = ex.ln, sec = Math.max(0, (L.lastOn - L.t0) / 1000), wob = L.cents.length > 10 ? stdev(L.cents) : 0;
     var steady = wob < 6 ? 'rock solid' : wob < 12 ? 'steady' : wob < 22 ? 'a little wavery' : 'shaky', full = LONG_FULL;
     var best = exBest('long');
-    if ((!best || sec > best.sec) && sec > 0.5) store.set('pitchlab.ex.long', { sec: sec, note: Math.round(L.lock) }); // longest hold, for the progress bar
+    if ((!best || sec > best.sec) && sec > 0.5) store.set('pitchlab.ex.long', { sec: sec, note: Math.round(L.lock) }); // longest hold (kept; the bar no longer uses it)
     var sc = scoreLongTone(sec, wob, full), pbr = pbSet('long', sc.score);
     exStop(); exPhase('done'); $('exBig').textContent = sc.score;
     $('exMsg').textContent = 'You held ' + noteName(L.lock) + ' for ' + sec.toFixed(1) + ' seconds. Score: ' + sc.score + ' out of 100.';
@@ -3555,7 +3566,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     $('exScaleName').textContent = ex.scale.label; $('exScaleShape').textContent = capital(ex.scale.shapeName);
     exScaleCards(ex.scale.notes, res, now);
   }
-  $('exShuffle').onclick = function () { if (ex.running || ex.kind !== 'scale') return; $('exResult').hidden = true; $('exBig').textContent = '–'; exPhase('idle'); exScaleNew(); $('exMsg').textContent = 'Press start.'; };
+  $('exShuffle').onclick = function () { if (ex.running || ex.kind !== 'scale') return; celQuiet(); $('exResult').hidden = true; $('exBig').textContent = '–'; exPhase('idle'); exScaleNew(); $('exMsg').textContent = 'Press start.'; };
   function exScaleCards(notes, res, now, sing) {
     $('exCards').hidden = false;
     $('exCards').innerHTML = notes.map(function (n, i) {
@@ -3675,7 +3686,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     drawTrail($('cEx'), eng.trail, Object.assign(w, ex.target != null && ex.kind !== 'siren' ? { target: ex.target, band: ex.kind === 'long' ? LONG_DRIFT : 0.5, show: ear ? [] : null, segs: ex.kind === 'scale' ? ex.segs : null } : { show: ear ? [] : null, segs: ex.kind === 'scale' ? ex.segs : null }));
     if (ear && ex.segs && ex.segs.length) drawEarNote($('cEx'), w, ex.segs[0].t0, 'your line shows after the 5 notes');
     var p = ex.phase === 'idle' || ex.phase === 'done' ? 0 : Math.min(1, (now - ex.ps) / ex.plen);
-    if (ex.kind === 'long' && ex.phase === 'sing' && ex.ln && ex.ln.started) { var best = exBest('long'); p = Math.min(1, (ex.ln.lastOn - ex.ln.t0) / 1000 / (best ? best.sec : 20)); }
+    // Long tone: the bar is full at the hold that earns full marks for length (it used to run to the
+    // singer's own longest hold, so after a 35 s hold it was full only at 35 s)
+    if (ex.kind === 'long' && ex.phase === 'sing' && ex.ln && ex.ln.started) p = Math.min(1, (ex.ln.lastOn - ex.ln.t0) / 1000 / LONG_FULL);
     $('exTimer').style.width = (p * 100) + '%';
     $('exTimer').style.background = ex.phase === 'sing' ? C.coral : ex.phase === 'ready' ? C.ready : C.sky;
   }
@@ -3739,7 +3752,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     tq.running = false; tq.idx = -1; tqPhase('idle'); $('tqStart').textContent = 'Try again'; $('tqTarget').textContent = '–';
     tqFinish();
   }
-  $('tqStart').onclick = function () { if (tq.running) { stopSound(); tqStop('Stopped.'); } else tqRun(); };
+  $('tqStart').onclick = function () { celQuiet(); if (tq.running) { stopSound(); tqStop('Stopped.'); } else tqRun(); };
   // one reading about every 30 ms while a note is being sung
   eng.subs.push(function (m, now) {
     if (!tq.running || tq.phase !== 'sing' || !tq.frames || m == null || now - tq.lastT < 30) return;
@@ -3940,7 +3953,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     nt.running = false; nt.sung = true; nt.idx = -1; nt.trial = null; ntPhase('idle'); $('ntStart').textContent = 'Try again'; ntTarget(null); drawModes();
     ntFinish();
   }
-  $('ntStart').onclick = function () { if (nt.running) { stopSound(); ntStop('Stopped.'); } else ntRun(); };
+  $('ntStart').onclick = function () { celQuiet(); if (nt.running) { stopSound(); ntStop('Stopped.'); } else ntRun(); };
 
   // The guide and the sung line of one item.
   // o: { it, T, samples: [{t (ms from the start of the item), m}], res (once scored), now (ms, live), full (show the whole item),
