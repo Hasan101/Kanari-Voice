@@ -83,6 +83,9 @@ p{margin:0}
 .scalehead span{font-size:14px;color:var(--muted)}
 .scalehead .btn{padding:8px 16px;font-size:14px}
 .scalehead .btn:disabled{opacity:.4;cursor:default}
+.acc{display:inline-block;height:1em;width:.5em;vertical-align:-.14em;margin-left:.03em;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.acc .th{stroke-width:2.1}
+.qnote{font-size:13px;margin:0}
 .nc.g{border-color:color-mix(in srgb,var(--good) 60%,transparent)}
 .nc.w{border-color:color-mix(in srgb,var(--warn) 60%,transparent)}
 .nc.b{border-color:color-mix(in srgb,var(--bad) 50%,transparent)}
@@ -406,7 +409,7 @@ footer{color:var(--muted);font-size:12px;line-height:1.6}
       <button class="tile tt" data-go="range-finder"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4v24"/><path d="M10 6h12"/><path d="M10 26h12"/><circle cx="16" cy="13" r="2.5" fill="currentColor"/><circle cx="16" cy="19" r="2.5" fill="currentColor"/></svg></span><div><h3>Range finder</h3><p>The lowest and highest note you can reach.</p></div><span class="pbw"><span class="pbr"></span><span class="pb"><small>Best</small><b>–</b></span></span><span class="prog"><span class="bar"><i></i></span><small></small></span></button>
       <button class="tile tt" data-go="tone-quality"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="8" cy="16" r="3" fill="currentColor"/><path d="M15 10a8.5 8.5 0 0 1 0 12"/><path d="M20 6a14 14 0 0 1 0 20"/><path d="M25 2.5a19 19 0 0 1 0 27" opacity=".45"/></svg></span><div><h3>Tone quality</h3><p>How clear, steady and even you sound.</p></div><span class="pbw"><span class="pbr"></span><span class="pb"><small>Best</small><b>–</b></span></span><span class="prog"><span class="bar"><i></i></span><small></small></span></button>
       <button class="tile tt" data-go="pitch-match"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 22h26" opacity=".35"/><path d="M3 10h26" opacity=".35"/><circle cx="10" cy="16" r="4"/><circle cx="22" cy="16" r="4" fill="currentColor"/><path d="M14 16h4"/></svg></span><div><h3>Pitch match</h3><p>Hear a note, sing it back.</p></div><span class="pbw"><span class="pbr"></span><span class="pb"><small>Best</small><b>–</b></span></span><span class="prog"><span class="bar"><i></i></span><small></small></span></button>
-      <button class="tile tt" data-go="scale-match"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 26h5v-5h5v-5h5v-5h5v-5h4"/></svg></span><div><h3>Scale match</h3><p>Sing five notes from a new scale each time.</p></div><span class="pbw"><span class="pbr"></span><span class="pb"><small>Best</small><b>–</b></span></span><span class="prog"><span class="bar"><i></i></span><small></small></span></button>
+      <button class="tile tt" data-go="scale-match"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 26h5v-5h5v-5h5v-5h5v-5h4"/></svg></span><div><h3>Maqam match</h3><p>Sing five notes from an Arabic maqam, a new one each time.</p></div><span class="pbw"><span class="pbr"></span><span class="pb"><small>Best</small><b>–</b></span></span><span class="prog"><span class="bar"><i></i></span><small></small></span></button>
       <button class="tile tt" data-go="note-transition"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="7" cy="23" r="3.5" fill="currentColor"/><circle cx="25" cy="9" r="3.5" fill="currentColor"/><path d="M11.5 22.5c6.5-.5 2.5-13 9-13.5"/></svg></span><div><h3>Note transition</h3><p>Jump and slide cleanly between notes.</p></div><span class="pbw"><span class="pbr"></span><span class="pb"><small>Best</small><b>–</b></span></span><span class="prog"><span class="bar"><i></i></span><small></small></span></button>
       <button class="tile tt" data-go="long-tone"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h26"/><path d="M3 11v10" opacity=".45"/><path d="M29 11v10" opacity=".45"/><circle cx="16" cy="16" r="3" fill="currentColor"/></svg></span><div><h3>Long tone</h3><p>Hold one note as steady as you can.</p></div><span class="pbw"><span class="pbr"></span><span class="pb"><small>Best</small><b>–</b></span></span><span class="prog"><span class="bar"><i></i></span><small></small></span></button>
     </div>
@@ -563,8 +566,9 @@ footer{color:var(--muted);font-size:12px;line-height:1.6}
     </div>
     <div class="timer"><i id="exTimer"></i></div>
     <canvas class="trail" id="cEx"></canvas>
-    <div class="scalehead" id="exScaleHead" hidden><div><small>This scale</small><b id="exScaleName"></b><span id="exScaleShape"></span></div><button class="btn ghost" id="exShuffle">Another scale</button></div>
+    <div class="scalehead" id="exScaleHead" hidden><div><small>This maqam</small><b id="exScaleName"></b><span id="exScaleShape"></span></div><button class="btn ghost" id="exShuffle">Another maqam</button></div>
     <div class="cards" id="exCards" hidden></div>
+    <p class="muted qnote" id="exQNote" hidden></p>
     <div id="exResult" hidden></div>
     <div class="pbreset" data-pb="ex"></div>
   </section>
@@ -702,7 +706,7 @@ function scoreNote(samples, target, needFrac) {
 }
 function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
 
-// Scale match: the piano plays a note every SCALE_BEAT ms, and the singer gets exactly the same time
+// Maqam match: the piano plays a note every SCALE_BEAT ms, and the singer gets exactly the same time
 // for each note, one straight after the other. samples: the pitch line from before t0 until after the
 // last note; t0: when the first note's time began. A singer who follows the lights comes in a little
 // after each one, and a microphone (Bluetooth above all) adds its own delay, so the phrase is first
@@ -774,20 +778,28 @@ function comfortNotes(c, min) {
   return { lo: lo, hi: hi };
 }
 
-// Scale match: every run sings five notes from a different scale. A scale is its steps in semitones
-// above the home note, up to the octave. Scales that only differ from major or minor in their top
-// notes (harmonic minor, Dorian, Mixolydian) are only used with the shapes that reach those notes.
-// `w` is how often a scale comes up compared with the others.
-var SCALES = [
-  { id: 'major', w: 3, name: 'major', steps: [0, 2, 4, 5, 7, 9, 11, 12] },
-  { id: 'minor', w: 3, name: 'minor', steps: [0, 2, 3, 5, 7, 8, 10, 12] },
-  { id: 'majpent', w: 3, name: 'major pentatonic', steps: [0, 2, 4, 7, 9, 12] },
-  { id: 'minpent', w: 3, name: 'minor pentatonic', steps: [0, 3, 5, 7, 10, 12] },
-  { id: 'blues', w: 2, name: 'blues', steps: [0, 3, 5, 6, 7, 10, 12] },
-  { id: 'harmonic', w: 2, name: 'harmonic minor', steps: [0, 2, 3, 5, 7, 8, 11, 12], topOnly: true },
-  { id: 'dorian', w: 1, name: 'Dorian', steps: [0, 2, 3, 5, 7, 9, 10, 12], topOnly: true },
-  { id: 'mixolydian', w: 1, name: 'Mixolydian', steps: [0, 2, 4, 5, 7, 9, 10, 12], topOnly: true }];
-// Shapes: which five notes of the scale, in order. Negative numbers count back from the octave (-1).
+// Maqam match: every run sings five notes from a different Arabic maqam. A maqam is its steps in
+// semitones above its home note (the tonic), one step per degree. Half steps of a semitone are the
+// quarter tones: 3.5 above C is E half-flat, the note between E flat and E. The forms are the usual
+// ascending ones:
+//   Rast      C D E½♭ F G A B½♭ C        Bayati  D E½♭ F G A B♭ C D
+//   Hijaz     D E♭ F♯ G A B♭ C D         Nahawand C D E♭ F G A♭ B C
+//   Kurd      D E♭ F G A B♭ C D          Ajam    C D E F G A B C
+//   Saba      D E½♭ F G♭ A B♭ C D♭ (it does not reach the octave: its eighth note is D♭)
+//   Sikah     E½♭ F G A B½♭ C D E½♭ (its home note is itself a half-flat)
+// `top`: the five notes sung by the "top half" shapes when they are not simply the last five (Saba:
+// F G♭ A B♭ C, its Hijaz on the third). `lowOnly`: the top half is the same as Bayati's (G A B♭ C D),
+// so only the shapes on the lower notes are used. `half`: the home note sits on a quarter tone.
+var MAQAMAT = [
+  { id: 'rast', name: 'Rast', steps: [0, 2, 3.5, 5, 7, 9, 10.5, 12] },
+  { id: 'bayati', name: 'Bayati', steps: [0, 1.5, 3, 5, 7, 8, 10, 12] },
+  { id: 'hijaz', name: 'Hijaz', steps: [0, 1, 4, 5, 7, 8, 10, 12], lowOnly: true },
+  { id: 'nahawand', name: 'Nahawand', steps: [0, 2, 3, 5, 7, 8, 11, 12] },
+  { id: 'kurd', name: 'Kurd', steps: [0, 1, 3, 5, 7, 8, 10, 12], lowOnly: true },
+  { id: 'ajam', name: 'Ajam', steps: [0, 2, 4, 5, 7, 9, 11, 12] },
+  { id: 'saba', name: 'Saba', steps: [0, 1.5, 3, 4, 7, 8, 10, 11], top: [3, 4, 7, 8, 10] },
+  { id: 'sikah', name: 'Sikah', steps: [0, 1.5, 3.5, 5.5, 7, 8.5, 10.5, 12], half: true }];
+// Shapes: which five notes of the maqam, in order. Negative numbers count back from the top (-1).
 var SCALE_SHAPES = [
   { id: 'up', name: 'climbing', deg: [0, 1, 2, 3, 4] },
   { id: 'down', name: 'coming down', deg: [4, 3, 2, 1, 0] },
@@ -797,33 +809,72 @@ var SCALE_SHAPES = [
   { id: 'zigzag', name: 'zigzag', deg: [0, 2, 1, 3, 2] },
   { id: 'topup', name: 'top half, climbing', deg: [-5, -4, -3, -2, -1], top: true },
   { id: 'topdown', name: 'top half, coming down', deg: [-1, -2, -3, -4, -5], top: true }];
-function scaleOffsets(scale, shape) { var n = scale.steps.length; return shape.deg.map(function (d) { return scale.steps[d < 0 ? n + d : d]; }); }
-// Pick a scale, a shape and a home note so that all five notes sit between zone.lo and zone.hi
-// (MIDI). `last` is the previous pick: the new one uses a different scale, shape and home note
-// whenever the zone leaves a choice. `rnd` is Math.random unless a test passes its own.
+function scaleOffsets(mq, shape) { var top = mq.top || mq.steps.slice(-5); return shape.deg.map(function (d) { return d < 0 ? top[5 + d] : mq.steps[d]; }); }
+
+// Note names for a maqam on a given home note (MIDI, a whole number or a half for a quarter tone).
+// Every degree takes the next letter, as in written music, so Rast on C is C D E½♭ F G A B½♭ and
+// Rast on D is D E F half-sharp G A B C half-sharp. In the names a half-flat is written 𝄳 and a
+// half-sharp 𝄲 (the page draws its own signs for them, see noteHTML). Of the ways to name the home
+// note (C♯ or D♭) the one with the fewest and simplest signs is taken. Returns { root: the home
+// note's name without its octave, names: one per step, with octave, cost, clean: no sign beyond a
+// sharp or a flat was needed }.
+var LETTERS = ['C', 'D', 'E', 'F', 'G', 'A', 'B'], LETTER_PC = [0, 2, 4, 5, 7, 9, 11];
+var ACC_SIGN = { '-2': '♭♭', '-1.5': '𝄳♭', '-1': '♭', '-0.5': '𝄳', '0': '', '0.5': '𝄲', '1': '♯', '1.5': '𝄲♯', '2': '♯♯' };
+function spellMaqam(root, steps) {
+  var best = null;
+  for (var L = 0; L < 7; L++) {
+    var cost = 0, clean = true, names = [], rootName = null;
+    for (var i = 0; i < steps.length; i++) {
+      var li = (L + i) % 7, m = root + steps[i], acc = ((m - LETTER_PC[li]) % 12 + 18) % 12 - 6;   // -6..6
+      if (Math.abs(acc) > 2) { cost = Infinity; break; }
+      if (Math.abs(acc) > 1) clean = false;
+      cost += acc === 0 ? 0 : Math.abs(acc) > 1 ? 20 : acc === 0.5 ? 1.25 : 1;   // a half-sharp is the least familiar of the four signs
+      names.push(LETTERS[li] + ACC_SIGN[acc] + (Math.floor((m - acc + 0.001) / 12) - 1));
+      if (i === 0) rootName = LETTERS[li] + ACC_SIGN[acc];
+    }
+    if (cost < Infinity && (!best || cost < best.cost)) best = { root: rootName, names: names, cost: cost, clean: clean };
+  }
+  return best;
+}
+// Pick a maqam, a shape and a home note so that all five notes sit between zone.lo and zone.hi
+// (MIDI). The maqam is moved to whatever home note fits the voice, as singers do. `last` is the
+// previous pick: the new one uses a different maqam, shape and home note whenever the zone leaves
+// a choice. Home notes whose names would need a double sign, a half-sharp, or many sharps and flats
+// are left out when others fit.
+// `rnd` is Math.random unless a test passes its own.
+// Returns { scale: the maqam's id, shape, root, notes (MIDI, halves for quarter tones), names (with
+// octave, one per note), label ("Rast on C"), shapeName, quarter: some note is a quarter tone }.
 function pickScale(zone, last, rnd) {
   rnd = rnd || Math.random; last = last || {};
   var lo = Math.round(zone.lo), hi = Math.round(zone.hi);
-  if (hi - lo < 7) { var c = (lo + hi) / 2; lo = Math.round(c - 3.5); hi = lo + 7; } // too narrow for any scale: open it to a fifth
+  if (hi - lo < 7) { var c = (lo + hi) / 2; lo = Math.round(c - 3.5); hi = lo + 7; } // too narrow for five notes: open it to a fifth
   function any(a) { return a[Math.floor(rnd() * a.length)]; }
   function prefer(a, f) { var b = a.filter(f); return b.length ? b : a; }
   var combos = [];
-  SCALES.forEach(function (sc) {
+  MAQAMAT.forEach(function (mq) {
     SCALE_SHAPES.forEach(function (sh) {
-      if (sc.topOnly && !sh.top) return;
-      var off = scaleOffsets(sc, sh), mn = Math.min.apply(null, off), mx = Math.max.apply(null, off);
-      if (mx - mn <= hi - lo) combos.push({ scale: sc, shape: sh, off: off, rootLo: lo - mn, rootHi: hi - mx });
+      if (mq.lowOnly && sh.top) return;
+      var off = scaleOffsets(mq, sh), mn = Math.min.apply(null, off), mx = Math.max.apply(null, off), shift = mq.half ? 0.5 : 0, roots = [];
+      for (var r = Math.ceil(lo - mn - shift) + shift; r + mx <= hi; r++) roots.push(r);
+      if (roots.length) combos.push({ scale: mq, shape: sh, off: off, roots: roots });
     });
   });
-  var scaleIds = [];
-  SCALES.forEach(function (sc) { if (combos.some(function (c) { return c.scale === sc; })) for (var k = 0; k < sc.w; k++) scaleIds.push(sc.id); });
-  var sid = any(prefer(scaleIds, function (id) { return id !== last.scale; }));
+  var ids = [];
+  MAQAMAT.forEach(function (mq) { if (combos.some(function (c) { return c.scale === mq; })) ids.push(mq.id); });
+  var sid = any(prefer(ids, function (id) { return id !== last.scale; }));
   var pool = prefer(combos.filter(function (c) { return c.scale.id === sid; }), function (c) { return c.shape.id !== last.shape; });
-  var pick = any(pool), roots = [];
-  for (var r = pick.rootLo; r <= pick.rootHi; r++) roots.push(r);
+  var pick = any(pool), mq = pick.scale;
+  var roots = prefer(pick.roots, function (r) { return spellMaqam(r, mq.steps).clean; });
+  // the plainer keys, when the voice leaves a choice: quarter tones written as half-flats, as Arabic
+  // music usually has them (Rast on C, F or B♭ rather than on D, which needs F and C half-sharp)
+  roots = prefer(roots, function (r) { return spellMaqam(r, mq.steps).names.join('').indexOf('𝄲') < 0; });
+  roots = prefer(roots, function (r) { return spellMaqam(r, mq.steps).cost <= 6; });
   var root = any(prefer(roots, function (r) { return last.root == null || ((r - last.root) % 12 + 12) % 12 !== 0; }));
-  return { scale: pick.scale.id, shape: pick.shape.id, root: root, notes: pick.off.map(function (o) { return root + o; }),
-    label: NOTE_NAMES[((root % 12) + 12) % 12] + ' ' + pick.scale.name, shapeName: pick.shape.name };
+  var sp = spellMaqam(root, mq.steps), notes = pick.off.map(function (o) { return root + o; });
+  return { scale: mq.id, shape: pick.shape.id, root: root, notes: notes,
+    names: pick.off.map(function (o) { return sp.names[mq.steps.indexOf(o)]; }),
+    label: mq.name + ' on ' + sp.root, shapeName: pick.shape.name,
+    quarter: notes.some(function (n) { return n !== Math.round(n); }) };
 }
 
 
@@ -2120,7 +2171,7 @@ function toneWords(p) {
   return (colour ? [colour] : []).concat([body, texture]);
 }
 
-if (typeof module !== 'undefined' && module.exports) module.exports = { trClean: trClean, smoothFlicks: smoothFlicks, FLICK: FLICK, SCALE_BEAT: SCALE_BEAT, SCALE_LAG: SCALE_LAG, scoreScale: scoreScale, LONG_FULL: LONG_FULL, LONG_DRIFT: LONG_DRIFT, isHighVoice: isHighVoice, comfortZoneOf: comfortZoneOf, voiceTypeFromComfort: voiceTypeFromComfort, comfortNotes: comfortNotes, scoreJump: scoreJump, scoreSlide: scoreSlide, pickTransitions: pickTransitions, transOctave: transOctave, intervalName: intervalName, LONG_NOTES: LONG_NOTES, toneFrame: toneFrame, toneNote: toneNote, toneVibrato: toneVibrato, toneVibMark: toneVibMark, toneFormants: toneFormants, toneRef: toneRef, tonePart: tonePart, scoreTone: scoreTone, toneWords: toneWords, TONE_CAL: TONE_CAL, highPass: highPass, SCALES: SCALES, SCALE_SHAPES: SCALE_SHAPES, scaleOffsets: scaleOffsets, pickScale: pickScale, scoreLongTone: scoreLongTone, scoreSiren: scoreSiren, VoiceGate: VoiceGate, voiceBandLevel: voiceBandLevel, harmonicRichness: harmonicRichness, classifyRegister: classifyRegister, heldNoteInfo: heldNoteInfo, tessitura: tessitura, pyinCandidates: pyinCandidates, PitchTracker: PitchTracker, yinDiff: yinDiff, pyinBand: pyinBand, voiceTypeLikelihood: voiceTypeLikelihood, yin: yin, rms: rms, f2m: f2m, m2f: m2f, noteName: noteName, scoreNote: scoreNote, heldNote: heldNote, guessVoiceType: guessVoiceType, median: median };
+if (typeof module !== 'undefined' && module.exports) module.exports = { trClean: trClean, smoothFlicks: smoothFlicks, FLICK: FLICK, SCALE_BEAT: SCALE_BEAT, SCALE_LAG: SCALE_LAG, scoreScale: scoreScale, LONG_FULL: LONG_FULL, LONG_DRIFT: LONG_DRIFT, isHighVoice: isHighVoice, comfortZoneOf: comfortZoneOf, voiceTypeFromComfort: voiceTypeFromComfort, comfortNotes: comfortNotes, scoreJump: scoreJump, scoreSlide: scoreSlide, pickTransitions: pickTransitions, transOctave: transOctave, intervalName: intervalName, LONG_NOTES: LONG_NOTES, toneFrame: toneFrame, toneNote: toneNote, toneVibrato: toneVibrato, toneVibMark: toneVibMark, toneFormants: toneFormants, toneRef: toneRef, tonePart: tonePart, scoreTone: scoreTone, toneWords: toneWords, TONE_CAL: TONE_CAL, highPass: highPass, MAQAMAT: MAQAMAT, SCALE_SHAPES: SCALE_SHAPES, scaleOffsets: scaleOffsets, spellMaqam: spellMaqam, pickScale: pickScale, scoreLongTone: scoreLongTone, scoreSiren: scoreSiren, VoiceGate: VoiceGate, voiceBandLevel: voiceBandLevel, harmonicRichness: harmonicRichness, classifyRegister: classifyRegister, heldNoteInfo: heldNoteInfo, tessitura: tessitura, pyinCandidates: pyinCandidates, PitchTracker: PitchTracker, yinDiff: yinDiff, pyinBand: pyinBand, voiceTypeLikelihood: voiceTypeLikelihood, yin: yin, rms: rms, f2m: f2m, m2f: m2f, noteName: noteName, scoreNote: scoreNote, heldNote: heldNote, guessVoiceType: guessVoiceType, median: median };
 
 // ---- App (browser only) ----
 (function () {
@@ -2545,7 +2596,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     store.set('pitchlab.pbv', PB_VERSION);
   })();
   function pbGet(k) { var v = pbAll()[k]; return typeof v === 'number' ? v : null; }
-  // Test or practice, in Pitch match, Scale match and Note transition. A test is sung by ear: the
+  // Test or practice, in Pitch match, Maqam match and Note transition. A test is sung by ear: the
   // pitch line stays hidden from Start on and shows only for a note (or move) that is over; in Scale
   // match, once all five notes are over. In practice the line is always there, and nothing is saved.
   var earMode = true;
@@ -2793,7 +2844,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     });
   }
   // "Reset personal best" at the bottom of each test page, with an are-you-sure step
-  var PB_NAMES = { pitch: 'Pitch match', range: 'Range finder', long: 'Long tone', scale: 'Scale match', trans: 'Note transition', siren: 'Siren', tone: 'Tone quality' };
+  var PB_NAMES = { pitch: 'Pitch match', range: 'Range finder', long: 'Long tone', scale: 'Maqam match', trans: 'Note transition', siren: 'Siren', tone: 'Tone quality' };
   function pbReset(k) {
     var pb = pbAll(); pb[k] = null; store.set('pitchlab.pb', pb);
     if (k === 'pitch') store.set('pitchlab.best', null);
@@ -2990,7 +3041,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     });
   }
 
-  // A test's own button was pressed (Start, Try again, Stop, Another scale): whatever the last run
+  // A test's own button was pressed (Start, Try again, Stop, Another maqam): whatever the last run
   // was still celebrating goes quiet at once. The rank's sound stops (it also kept the microphone
   // muted until its end), no sparks are thrown, and a scene that had not opened yet stays closed, so
   // nothing plays or pops up over the run that is starting.
@@ -3609,7 +3660,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     var tz = comfortZoneOf(tested);
     var html = '<h3>Why ' + tested.name + '</h3><p>The middle of your comfortable range (' + noteName(Math.round(R.centre)) + ') sits closest to where a ' + tested.name + ' is most at ease, around ' + noteName(tz.lo) + ' to ' + noteName(tz.hi) + '. A ' + tested.name + ' is ' + tested.about + '.</p>';
     if (R.alts.length) html += '<p>' + R.alts.map(function (v) { return capital(v.name); }).join(' and ') + (R.alts.length > 1 ? ' are' : ' is') + ' also close: ' + R.alts.map(function (v) { return 'a ' + v.name + ' is ' + v.about; }).join('; ') + '.</p>';
-    html += '<h3>What it changes</h3><p>With "Use test result" chosen under Voice type on the home page, Pitch match, Tone quality, Scale match, Note transition and Long tone take their notes from your comfortable range, ' + noteName(c.lo) + ' to ' + noteName(c.hi) + '. You can also choose another voice type there to try its usual notes.</p>';
+    html += '<h3>What it changes</h3><p>With "Use test result" chosen under Voice type on the home page, Pitch match, Tone quality, Maqam match, Note transition and Long tone take their notes from your comfortable range, ' + noteName(c.lo) + ' to ' + noteName(c.hi) + '. You can also choose another voice type there to try its usual notes.</p>';
     if (U && (c.lo < U.lo || c.hi > U.hi)) html += '<p>Your comfortable range reaches past the range you measured in <a href="#range-finder">Range finder</a> (' + noteName(U.lo) + ' to ' + noteName(U.hi) + '), so that result looks out of date. Redo it when you have a minute.</p>';
     html += '<p class="muted">Pitch alone cannot tell everything. Voice type also depends on tone colour and on where your voice changes register, and a high male voice and a low female voice can share the same notes. If the name looks wrong, you can choose another type under Voice type on the home page.</p>';
     $('vtWhy').innerHTML = html;
@@ -3652,11 +3703,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
   vtReset();
 
   // ---------- exercises ----------
-  // Long note (breath control), Scale match (pitch accuracy), Siren (range). Siren uses the middle of
+  // Long note (breath control), Maqam match (pitch accuracy), Siren (range). Siren uses the middle of
   // the tested range when there is one, otherwise a middle default (C3-C4).
   var EX = {
     long: { name: 'Long tone', desc: 'Breath control. Listen to the note, then hold one comfortable note as long as you can on a single breath. Your score out of 100 is how long you held it and how steady it stayed.' },
-    scale: { name: 'Scale match', desc: 'Pitch accuracy. The piano plays 5 notes from a scale, and the scale changes every time: major, minor, pentatonic, blues and more, in different shapes and keys, always on notes that fit your voice. Then sing them back at the same speed, one note after the other as each one lights up. Each note gets a score out of 100 and your result is the average, like Pitch match.' },
+    scale: { name: 'Maqam match', desc: 'Pitch accuracy. The piano plays 5 notes from an Arabic maqam, and the maqam changes every time: Rast, Bayati, Hijaz, Nahawand, Kurd, Ajam, Saba and Sikah, in different shapes and on different home notes, always on notes that fit your voice. Some of them use quarter tones, the notes that sit between two piano keys. Then sing them back at the same speed, one note after the other as each one lights up. Each note gets a score out of 100 and your result is the average, like Pitch match.' },
     siren: { name: 'Siren', desc: 'An exercise for smooth gliding and for stretching your range. Slide slowly from a low note up as high as you can and back down, like a siren, on "oo" or "ng". Your score out of 100 is how smooth the glide was: no wobbles, no gaps, no sudden jumps. Cover at least an octave for full marks.' }
   };
   var ex = { kind: 'long', running: false, practice: false, segs: null, token: 0, phase: 'idle', ps: 0, plen: 1, target: null, ln: null, sir: null, scale: null, scaleSung: false };
@@ -3677,7 +3728,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
   }
   function exShow() {
     var z = exZone();
-    if (ex.kind === 'scale') { var sz = scaleZone(); $('exZone').textContent = sz.from === 'comfort' ? 'Scales inside your comfortable range, ' + noteName(sz.lo) + '–' + noteName(sz.hi) : sz.from === 'range' ? 'Scales inside your range, ' + noteName(sz.lo) + '–' + noteName(sz.hi) : sz.from === 'voice' ? 'Scales for the voice type you chose: ' + sz.vt.name + ' (' + noteName(sz.lo) + '–' + noteName(sz.hi) + ')' : 'Take the Voice Type test on the home page to get scales that fit your voice'; }
+    if (ex.kind === 'scale') { var sz = scaleZone(); $('exZone').textContent = sz.from === 'comfort' ? 'Maqamat inside your comfortable range, ' + noteName(sz.lo) + '–' + noteName(sz.hi) : sz.from === 'range' ? 'Maqamat inside your range, ' + noteName(sz.lo) + '–' + noteName(sz.hi) : sz.from === 'voice' ? 'Maqamat for the voice type you chose: ' + sz.vt.name + ' (' + noteName(sz.lo) + '–' + noteName(sz.hi) + ')' : 'Take the Voice Type test on the home page to get maqamat that fit your voice'; }
     else if (ex.kind === 'long') { var ln = longNote(); $('exZone').textContent = ln.from === 'comfort' ? 'An easy note from your comfortable range (' + noteName(ln.note) + ')' : ln.from === 'voice' ? 'Note for the voice type you chose: ' + capital(ln.vt.name) + ' (' + noteName(ln.note) + ')' : ln.from === 'range' ? 'Using the middle of your range, ' + noteName(ln.lo) + '–' + noteName(ln.hi) : 'Take the Voice Type test on the home page to get a note that fits your voice'; }
     else $('exZone').textContent = z.mine ? 'Using the middle of your range, ' + noteName(z.lo) + '–' + noteName(z.hi) : 'Do the range test first to use notes from your own range';
     $('exTitle').textContent = EX[ex.kind].name;
@@ -3690,7 +3741,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
       $('exResult').hidden = true; $('exCards').hidden = ex.kind !== 'scale'; exPhase('idle');
       if (ex.kind === 'scale') exScaleNew();
     }
-    $('exScaleHead').hidden = ex.kind !== 'scale';
+    $('exScaleHead').hidden = ex.kind !== 'scale'; if (ex.kind !== 'scale') $('exQNote').hidden = true;
     $('exShuffle').disabled = ex.running;
   }
   function exStop(msg) {
@@ -3726,7 +3777,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     // A pause before listening: time to breathe in, and the piano must be completely gone first. Phone
     // speakers and Bluetooth play late, and the mic would take the piano's tail for the singer's note.
     var gap = LONG_READY + Math.min(600, ((eng.ctx && eng.ctx.outputLatency) || 0) * 1000);
-    // The pause counts down 3, 2, 1 where the note's name was (as in Scale match), so nobody takes
+    // The pause counts down 3, 2, 1 where the note's name was (as in Maqam match), so nobody takes
     // Get ready for the sign to start; the name comes back with "Sing now".
     exPhase('ready', gap, 'Get ready'); $('exMsg').textContent = 'Take a deep breath. Start singing after the countdown.';
     eng.muteUntil = Math.max(eng.muteUntil, performance.now() + gap);
@@ -3780,7 +3831,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     exResult('<div class="final"><div><div class="big">' + sc.score + '<span style="font-size:24px">/100</span></div><div class="muted" style="font-size:13px">' + bestLine(pbr) + '</div>' + rankHTML(rankFor(sc.score)) + '</div><div><h3>' + sec.toFixed(1) + ' seconds, ' + steady + '</h3><ul class="tips"><li>Length: ' + sc.duration + '/100. Steadiness: ' + sc.steadiness + '/100.</li><li>Your pitch stayed within about ±' + Math.round(wob) + ' cents (100 cents = one semitone).</li><li>' + tip + tip2 + '</li></ul></div></div>'); celebrate('long', sc.score, pbr, $('exResult'));
   }
 
-  // --- Scale match: five notes from a scale that changes every run ---
+  // --- Maqam match: five notes from an Arabic maqam that changes every run ---
   // Where the notes may sit. With a voice type chosen from the list: the lower-middle of that type's
   // range. With "Use test result": the comfortable range from the Voice Type test; before that test
   // was taken, the range from Range finder without its extreme ends, else a middle octave.
@@ -3795,7 +3846,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     }
     return { lo: 48, hi: 62, from: 'default' };
   }
-  // The scale on the page. A new one is drawn when the page opens, on "Another scale", and at Start
+  // The maqam on the page. A new one is drawn when the page opens, on "Another maqam", and at Start
   // once the one shown has been sung. The last pick is remembered so the next visit differs too.
   function exScaleNew() {
     ex.scale = pickScale(scaleZone(), ex.scale || store.get('pitchlab.scale.last'));
@@ -3804,8 +3855,25 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     exScaleDraw([], -1);
   }
   function exScaleDraw(res, now) {
-    $('exScaleName').textContent = ex.scale.label; $('exScaleShape').textContent = capital(ex.scale.shapeName);
+    $('exScaleName').innerHTML = noteHTML(ex.scale.label); $('exScaleShape').textContent = capital(ex.scale.shapeName);
     exScaleCards(ex.scale.notes, res, now);
+    // what the quarter-tone signs mean, under the cards, when this maqam's five notes have one
+    var all = ex.scale.names.join(''), hf = all.indexOf('𝄳') >= 0, hs = all.indexOf('𝄲') >= 0, q = [];
+    if (hf) q.push(noteHTML('𝄳') + ' is a half-flat: a quarter tone lower, halfway down to the flat.');
+    if (hs) q.push(noteHTML('𝄲') + ' is a half-sharp: a quarter tone higher, halfway up to the sharp.');
+    if (q.length) q.push('A piano has no key for ' + (hf && hs ? 'these notes' : 'this note') + ': listen closely and copy what you hear.');
+    $('exQNote').innerHTML = q.join(' '); $('exQNote').hidden = !q.length;
+  }
+  // Note names as the page shows them. The sharps and flats are drawn, because most phones have no
+  // letter for a half-flat (a flat with a stroke through its stem, as in Arabic sheet music) or a
+  // half-sharp (a sharp with one upright instead of two), and drawn signs match each other.
+  var ACC_SVG = {
+    '♭': ['flat', '<path d="M2.5 1.5V16.5M2.5 10.5C5 8 8.6 8.6 8 11.6 7.5 14 4.5 15.2 2.5 16.5"/>'],
+    '𝄳': ['half-flat', '<path d="M2.5 1.5V16.5M2.5 10.5C5 8 8.6 8.6 8 11.6 7.5 14 4.5 15.2 2.5 16.5M-.4 7.2L5.8 3.6"/>'],
+    '♯': ['sharp', '<path d="M3.5 3.2V18M6.7 2V16.8"/><path class="th" d="M1 8.4L9.2 6M1 13.8L9.2 11.4"/>'],
+    '𝄲': ['half-sharp', '<path d="M5 2.4V17.6"/><path class="th" d="M1.6 8.2L8.4 6.2M1.6 13.6L8.4 11.6"/>'] };
+  function noteHTML(name) {
+    return name.replace(/♭|♯|𝄳|𝄲/g, function (c) { return '<svg class="acc" viewBox="0 0 10 20" role="img" aria-label="' + ACC_SVG[c][0] + '">' + ACC_SVG[c][1] + '</svg>'; });
   }
   $('exShuffle').onclick = function () { if (ex.running || ex.kind !== 'scale') return; celQuiet(); $('exResult').hidden = true; $('exBig').textContent = '–'; exPhase('idle'); exScaleNew(); $('exMsg').textContent = 'Press start.'; };
   function exScaleCards(notes, res, now, sing) {
@@ -3814,20 +3882,20 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
       var r = res[i], cls = 'nc', s = '·', l = '&nbsp;';
       if (r) { cls += r.score >= 75 ? ' g' : r.score >= 50 ? ' w' : ' b'; s = r.score; l = r.none ? 'not heard' : (Math.abs(r.bias) < 15 ? 'spot on' : Math.round(Math.abs(r.bias)) + '¢ ' + (r.bias > 0 ? 'sharp' : 'flat')); }
       if (i === now) cls += sing ? ' now sing' : ' now';   // blue while the piano plays it, orange when it is the singer's turn
-      return '<div class="' + cls + '"><div class="n">' + noteName(n) + '</div><div class="s">' + s + '</div><div class="l">' + l + '</div></div>';
+      return '<div class="' + cls + '"><div class="n">' + noteHTML(ex.scale.names[i]) + '</div><div class="s">' + s + '</div><div class="l">' + l + '</div></div>';
     }).join('');
   }
   var SCALE_COUNT = 3;   // beats of "Get ready" (a 3, 2, 1 count-in) before the singer's turn
   async function exScale(tok) {
     if (ex.scaleSung || !ex.scale) exScaleNew();
-    var notes = ex.scale.notes, res = [], i;
+    var notes = ex.scale.notes, names = ex.scale.names, res = [], i;
     // the recordings must be there before the first note, or a slow download would stretch the beat
     await Promise.race([Promise.all(notes.map(function (n) { return loadPiano(pianoSample(n).name).catch(function () { }); })), sleep(3000)]);
     if (tok !== ex.token) return;
-    exPhase('listen', notes.length * SCALE_BEAT); $('exMsg').textContent = 'Listen to the 5 notes of ' + ex.scale.label + '.';
+    exPhase('listen', notes.length * SCALE_BEAT); $('exMsg').innerHTML = 'Listen to the 5 notes of ' + noteHTML(ex.scale.label) + '.';
     for (i = 0; i < notes.length; i++) {
       if (tok !== ex.token) return;
-      exScaleCards(notes, res, i); ex.target = notes[i]; $('exBig').textContent = noteName(notes[i]);
+      exScaleCards(notes, res, i); ex.target = notes[i]; $('exBig').innerHTML = noteHTML(names[i]);
       await playPiano(notes[i], SCALE_BEAT / 1000 - 0.35);   // with the pause after it: one note every SCALE_BEAT
     }
     if (tok !== ex.token) return;
@@ -3847,7 +3915,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     var T0 = performance.now();
     for (i = 0; i < notes.length; i++) {
       if (tok !== ex.token) return;
-      exScaleCards(notes, res, i, true); ex.target = notes[i]; $('exBig').textContent = noteName(notes[i]);
+      exScaleCards(notes, res, i, true); ex.target = notes[i]; $('exBig').innerHTML = noteHTML(names[i]);
       exPhase('sing', SCALE_BEAT); $('exMsg').textContent = 'Sing note ' + (i + 1) + ' of 5' + (ex.practice ? '.' : ' by ear.');
       var seg = { t0: ex.ps, t1: null, target: notes[i] }; ex.segs.push(seg);
       await sleep(Math.max(0, T0 + (i + 1) * SCALE_BEAT - performance.now())); seg.t1 = performance.now();
@@ -3861,14 +3929,17 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     res = sc.res; exScaleCards(notes, res, -1);
     ex.segs.forEach(function (sg) { sg.t0 += sc.lag; sg.t1 += sc.lag; });   // the picture shows each note where it was scored
     var total = Math.round(mean(res.map(function (r) { return r.score; }))), pbr = ex.practice ? null : pbSet('scale', total);
-    ex.scaleSung = true; // the next start draws a different scale
+    ex.scaleSung = true; // the next start draws a different maqam
     exStop(); exPhase('done'); ex.target = null; $('exBig').textContent = total;
     $('exMsg').textContent = 'Score: ' + total + ' out of 100, the average of the 5 notes.';
     var heard = res.filter(function (r) { return !r.none; }), bias = heard.length ? mean(heard.map(function (r) { return r.bias; })) : 0;
     var tips = [];
-    tips.push(total >= 90 ? 'Excellent. Press start for a different scale, and redo the range test now and then so the scales move with your voice.' : total >= 60 ? 'Good. Each note scores how close you landed (70%) and how steady you held it (30%).' : 'Keep at it. Hum the note quietly first, then open into the vowel.');
+    tips.push(total >= 90 ? 'Excellent. Press start for a different maqam.' : total >= 60 ? 'Good. Each note scores how close you landed (70%) and how steady you held it (30%).' : 'Keep at it. Hum the note quietly first, then open into the vowel.');
     if (heard.length && Math.abs(bias) >= 20) tips.push('You tend to land ' + (bias > 0 ? 'sharp (a bit high)' : 'flat (a bit low)') + ', by about ' + Math.round(Math.abs(bias)) + ' cents.');
-    exResult('<div class="final"><div><div class="big">' + total + '<span style="font-size:24px">/100</span></div><div class="muted" style="font-size:13px">' + (pbr ? bestLine(pbr) : practiceLine()) + '</div>' + rankHTML(rankFor(total)) + '</div><div><h3>' + (total >= 90 ? 'Spot-on scale' : total >= 60 ? 'Nice work' : 'Warming up') + '</h3><ul class="tips"><li>' + tips.join('</li><li>') + '</li></ul></div></div>'); celebrate('scale', total, pbr, $('exResult'));
+    // a quarter tone sung as the piano key next to it: 50 cents off, the most common slip in a maqam
+    var slip = -1; res.forEach(function (r, k) { if (slip < 0 && !r.none && notes[k] !== Math.round(notes[k]) && Math.abs(r.bias) >= 35 && Math.abs(r.bias) <= 65) slip = k; });
+    if (slip >= 0) tips.push(noteHTML(names[slip].replace(/-?\d+$/, '')) + ' is a quarter tone, between two piano keys. You sang it close to the key ' + (res[slip].bias > 0 ? 'above' : 'below') + ' it. Use Practice to see the line settle in between.');
+    exResult('<div class="final"><div><div class="big">' + total + '<span style="font-size:24px">/100</span></div><div class="muted" style="font-size:13px">' + (pbr ? bestLine(pbr) : practiceLine()) + '</div>' + rankHTML(rankFor(total)) + '</div><div><h3>' + (total >= 90 ? 'Spot-on maqam' : total >= 60 ? 'Nice work' : 'Warming up') + '</h3><ul class="tips"><li>' + tips.join('</li><li>') + '</li></ul></div></div>'); celebrate('scale', total, pbr, $('exResult'));
   }
 
   // --- Siren: record a slide, measure how low and high it went ---
@@ -4112,10 +4183,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
   // Four items in one run: two jumps, then two slides. Each item: a demonstration tone plays the move
   // (it holds the first note, then jumps or glides to the second at the speed the singer should use),
   // then the singer does the same. The canvas shows a guide (where the voice should be at each moment).
-  // In a test the sung line is hidden while the move is sung (by ear, like Pitch match and Scale match)
+  // In a test the sung line is hidden while the move is sung (by ear, like Pitch match and Maqam match)
   // and only in practice is it drawn live on the guide; after each item the line stays up, coloured by
   // what happened (see scoreJump / scoreSlide in the core). A practice run saves no best.
-  // The notes come from the tested range or the voice type, like Scale match.
+  // The notes come from the tested range or the voice type, like Maqam match.
   // hold: how long the first note is held; ramp: how long a slide takes; total: the whole item;
   // demo: how long the demonstration holds the second note (it is cut shorter than the singer's turn)
   var NT = { jump: { hold: 1600, total: 3800, demo: 1300 }, slide: { hold: 1200, ramp: 2000, total: 4400, demo: 800 } };
