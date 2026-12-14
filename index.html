@@ -409,7 +409,7 @@ footer{color:var(--muted);font-size:12px;line-height:1.6}
       <button class="tile tt" data-go="range-finder"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4v24"/><path d="M10 6h12"/><path d="M10 26h12"/><circle cx="16" cy="13" r="2.5" fill="currentColor"/><circle cx="16" cy="19" r="2.5" fill="currentColor"/></svg></span><div><h3>Range finder</h3><p>The lowest and highest note you can reach.</p></div><span class="pbw"><span class="pbr"></span><span class="pb"><small>Best</small><b>–</b></span></span><span class="prog"><span class="bar"><i></i></span><small></small></span></button>
       <button class="tile tt" data-go="tone-quality"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="8" cy="16" r="3" fill="currentColor"/><path d="M15 10a8.5 8.5 0 0 1 0 12"/><path d="M20 6a14 14 0 0 1 0 20"/><path d="M25 2.5a19 19 0 0 1 0 27" opacity=".45"/></svg></span><div><h3>Tone quality</h3><p>How clear, steady and even you sound.</p></div><span class="pbw"><span class="pbr"></span><span class="pb"><small>Best</small><b>–</b></span></span><span class="prog"><span class="bar"><i></i></span><small></small></span></button>
       <button class="tile tt" data-go="pitch-match"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 22h26" opacity=".35"/><path d="M3 10h26" opacity=".35"/><circle cx="10" cy="16" r="4"/><circle cx="22" cy="16" r="4" fill="currentColor"/><path d="M14 16h4"/></svg></span><div><h3>Pitch match</h3><p>Hear a note, sing it back.</p></div><span class="pbw"><span class="pbr"></span><span class="pb"><small>Best</small><b>–</b></span></span><span class="prog"><span class="bar"><i></i></span><small></small></span></button>
-      <button class="tile tt" data-go="scale-match"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 26h5v-5h5v-5h5v-5h5v-5h4"/></svg></span><div><h3>Scale match</h3><p>Sing five notes from an Arabic maqam, a new one each time.</p></div><span class="pbw"><span class="pbr"></span><span class="pb"><small>Best</small><b>–</b></span></span><span class="prog"><span class="bar"><i></i></span><small></small></span></button>
+      <button class="tile tt" data-go="scale-match"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 26h5v-5h5v-5h5v-5h5v-5h4"/></svg></span><div><h3>Maqam match</h3><p>Sing five notes from an Arabic maqam, a new one each time.</p></div><span class="pbw"><span class="pbr"></span><span class="pb"><small>Best</small><b>–</b></span></span><span class="prog"><span class="bar"><i></i></span><small></small></span></button>
       <button class="tile tt" data-go="note-transition"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="7" cy="23" r="3.5" fill="currentColor"/><circle cx="25" cy="9" r="3.5" fill="currentColor"/><path d="M11.5 22.5c6.5-.5 2.5-13 9-13.5"/></svg></span><div><h3>Note transition</h3><p>Jump and slide cleanly between notes.</p></div><span class="pbw"><span class="pbr"></span><span class="pb"><small>Best</small><b>–</b></span></span><span class="prog"><span class="bar"><i></i></span><small></small></span></button>
       <button class="tile tt" data-go="long-tone"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h26"/><path d="M3 11v10" opacity=".45"/><path d="M29 11v10" opacity=".45"/><circle cx="16" cy="16" r="3" fill="currentColor"/></svg></span><div><h3>Long tone</h3><p>Hold one note as steady as you can.</p></div><span class="pbw"><span class="pbr"></span><span class="pb"><small>Best</small><b>–</b></span></span><span class="prog"><span class="bar"><i></i></span><small></small></span></button>
     </div>
@@ -706,7 +706,7 @@ function scoreNote(samples, target, needFrac) {
 }
 function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
 
-// Scale match: the piano plays a note every SCALE_BEAT ms, and the singer gets exactly the same time
+// Maqam match: the piano plays a note every SCALE_BEAT ms, and the singer gets exactly the same time
 // for each note, one straight after the other. samples: the pitch line from before t0 until after the
 // last note; t0: when the first note's time began. A singer who follows the lights comes in a little
 // after each one, and a microphone (Bluetooth above all) adds its own delay, so the phrase is first
@@ -778,7 +778,7 @@ function comfortNotes(c, min) {
   return { lo: lo, hi: hi };
 }
 
-// Scale match: every run sings five notes from a different Arabic maqam. A maqam is its steps in
+// Maqam match: every run sings five notes from a different Arabic maqam. A maqam is its steps in
 // semitones above its home note (the tonic), one step per degree. Half steps of a semitone are the
 // quarter tones: 3.5 above C is E half-flat, the note between E flat and E. The forms are the usual
 // ascending ones:
@@ -2596,7 +2596,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     store.set('pitchlab.pbv', PB_VERSION);
   })();
   function pbGet(k) { var v = pbAll()[k]; return typeof v === 'number' ? v : null; }
-  // Test or practice, in Pitch match, Scale match and Note transition. A test is sung by ear: the
+  // Test or practice, in Pitch match, Maqam match and Note transition. A test is sung by ear: the
   // pitch line stays hidden from Start on and shows only for a note (or move) that is over; in Scale
   // match, once all five notes are over. In practice the line is always there, and nothing is saved.
   var earMode = true;
@@ -2844,7 +2844,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     });
   }
   // "Reset personal best" at the bottom of each test page, with an are-you-sure step
-  var PB_NAMES = { pitch: 'Pitch match', range: 'Range finder', long: 'Long tone', scale: 'Scale match', trans: 'Note transition', siren: 'Siren', tone: 'Tone quality' };
+  var PB_NAMES = { pitch: 'Pitch match', range: 'Range finder', long: 'Long tone', scale: 'Maqam match', trans: 'Note transition', siren: 'Siren', tone: 'Tone quality' };
   function pbReset(k) {
     var pb = pbAll(); pb[k] = null; store.set('pitchlab.pb', pb);
     if (k === 'pitch') store.set('pitchlab.best', null);
@@ -3660,7 +3660,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     var tz = comfortZoneOf(tested);
     var html = '<h3>Why ' + tested.name + '</h3><p>The middle of your comfortable range (' + noteName(Math.round(R.centre)) + ') sits closest to where a ' + tested.name + ' is most at ease, around ' + noteName(tz.lo) + ' to ' + noteName(tz.hi) + '. A ' + tested.name + ' is ' + tested.about + '.</p>';
     if (R.alts.length) html += '<p>' + R.alts.map(function (v) { return capital(v.name); }).join(' and ') + (R.alts.length > 1 ? ' are' : ' is') + ' also close: ' + R.alts.map(function (v) { return 'a ' + v.name + ' is ' + v.about; }).join('; ') + '.</p>';
-    html += '<h3>What it changes</h3><p>With "Use test result" chosen under Voice type on the home page, Pitch match, Tone quality, Scale match, Note transition and Long tone take their notes from your comfortable range, ' + noteName(c.lo) + ' to ' + noteName(c.hi) + '. You can also choose another voice type there to try its usual notes.</p>';
+    html += '<h3>What it changes</h3><p>With "Use test result" chosen under Voice type on the home page, Pitch match, Tone quality, Maqam match, Note transition and Long tone take their notes from your comfortable range, ' + noteName(c.lo) + ' to ' + noteName(c.hi) + '. You can also choose another voice type there to try its usual notes.</p>';
     if (U && (c.lo < U.lo || c.hi > U.hi)) html += '<p>Your comfortable range reaches past the range you measured in <a href="#range-finder">Range finder</a> (' + noteName(U.lo) + ' to ' + noteName(U.hi) + '), so that result looks out of date. Redo it when you have a minute.</p>';
     html += '<p class="muted">Pitch alone cannot tell everything. Voice type also depends on tone colour and on where your voice changes register, and a high male voice and a low female voice can share the same notes. If the name looks wrong, you can choose another type under Voice type on the home page.</p>';
     $('vtWhy').innerHTML = html;
@@ -3703,11 +3703,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
   vtReset();
 
   // ---------- exercises ----------
-  // Long note (breath control), Scale match (pitch accuracy), Siren (range). Siren uses the middle of
+  // Long note (breath control), Maqam match (pitch accuracy), Siren (range). Siren uses the middle of
   // the tested range when there is one, otherwise a middle default (C3-C4).
   var EX = {
     long: { name: 'Long tone', desc: 'Breath control. Listen to the note, then hold one comfortable note as long as you can on a single breath. Your score out of 100 is how long you held it and how steady it stayed.' },
-    scale: { name: 'Scale match', desc: 'Pitch accuracy. The piano plays 5 notes from an Arabic maqam, and the maqam changes every time: Rast, Bayati, Hijaz, Nahawand, Kurd, Ajam, Saba and Sikah, in different shapes and on different home notes, always on notes that fit your voice. Some of them use quarter tones, the notes that sit between two piano keys. Then sing them back at the same speed, one note after the other as each one lights up. Each note gets a score out of 100 and your result is the average, like Pitch match.' },
+    scale: { name: 'Maqam match', desc: 'Pitch accuracy. The piano plays 5 notes from an Arabic maqam, and the maqam changes every time: Rast, Bayati, Hijaz, Nahawand, Kurd, Ajam, Saba and Sikah, in different shapes and on different home notes, always on notes that fit your voice. Some of them use quarter tones, the notes that sit between two piano keys. Then sing them back at the same speed, one note after the other as each one lights up. Each note gets a score out of 100 and your result is the average, like Pitch match.' },
     siren: { name: 'Siren', desc: 'An exercise for smooth gliding and for stretching your range. Slide slowly from a low note up as high as you can and back down, like a siren, on "oo" or "ng". Your score out of 100 is how smooth the glide was: no wobbles, no gaps, no sudden jumps. Cover at least an octave for full marks.' }
   };
   var ex = { kind: 'long', running: false, practice: false, segs: null, token: 0, phase: 'idle', ps: 0, plen: 1, target: null, ln: null, sir: null, scale: null, scaleSung: false };
@@ -3777,7 +3777,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     // A pause before listening: time to breathe in, and the piano must be completely gone first. Phone
     // speakers and Bluetooth play late, and the mic would take the piano's tail for the singer's note.
     var gap = LONG_READY + Math.min(600, ((eng.ctx && eng.ctx.outputLatency) || 0) * 1000);
-    // The pause counts down 3, 2, 1 where the note's name was (as in Scale match), so nobody takes
+    // The pause counts down 3, 2, 1 where the note's name was (as in Maqam match), so nobody takes
     // Get ready for the sign to start; the name comes back with "Sing now".
     exPhase('ready', gap, 'Get ready'); $('exMsg').textContent = 'Take a deep breath. Start singing after the countdown.';
     eng.muteUntil = Math.max(eng.muteUntil, performance.now() + gap);
@@ -3831,7 +3831,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     exResult('<div class="final"><div><div class="big">' + sc.score + '<span style="font-size:24px">/100</span></div><div class="muted" style="font-size:13px">' + bestLine(pbr) + '</div>' + rankHTML(rankFor(sc.score)) + '</div><div><h3>' + sec.toFixed(1) + ' seconds, ' + steady + '</h3><ul class="tips"><li>Length: ' + sc.duration + '/100. Steadiness: ' + sc.steadiness + '/100.</li><li>Your pitch stayed within about ±' + Math.round(wob) + ' cents (100 cents = one semitone).</li><li>' + tip + tip2 + '</li></ul></div></div>'); celebrate('long', sc.score, pbr, $('exResult'));
   }
 
-  // --- Scale match: five notes from an Arabic maqam that changes every run ---
+  // --- Maqam match: five notes from an Arabic maqam that changes every run ---
   // Where the notes may sit. With a voice type chosen from the list: the lower-middle of that type's
   // range. With "Use test result": the comfortable range from the Voice Type test; before that test
   // was taken, the range from Range finder without its extreme ends, else a middle octave.
@@ -4183,10 +4183,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
   // Four items in one run: two jumps, then two slides. Each item: a demonstration tone plays the move
   // (it holds the first note, then jumps or glides to the second at the speed the singer should use),
   // then the singer does the same. The canvas shows a guide (where the voice should be at each moment).
-  // In a test the sung line is hidden while the move is sung (by ear, like Pitch match and Scale match)
+  // In a test the sung line is hidden while the move is sung (by ear, like Pitch match and Maqam match)
   // and only in practice is it drawn live on the guide; after each item the line stays up, coloured by
   // what happened (see scoreJump / scoreSlide in the core). A practice run saves no best.
-  // The notes come from the tested range or the voice type, like Scale match.
+  // The notes come from the tested range or the voice type, like Maqam match.
   // hold: how long the first note is held; ramp: how long a slide takes; total: the whole item;
   // demo: how long the demonstration holds the second note (it is cut shorter than the singer's turn)
   var NT = { jump: { hold: 1600, total: 3800, demo: 1300 }, slide: { hold: 1200, ramp: 2000, total: 4400, demo: 800 } };
