@@ -3126,12 +3126,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
   function rebuildPresets() { $('presetRow').innerHTML = zoneLine(gameZone(), 'Notes'); }
   rebuildPresets();
 
-  // how long each note is sung for (ms). Short on purpose: the first 250 ms are still deaf from the
-  // reference note and a singer needs about half a second to come in, which leaves over a second of
-  // held note to score. Full marks need GAME_NEED of the time sung (0.8 s): a singer who comes in up
-  // to 1.2 s after the cue, slow microphone included, loses nothing for it.
+  // how long each note is sung for (ms). Short on purpose: a singer needs about half a second to come
+  // in, which leaves well over a second of held note to score. Full marks need GAME_NEED of the time
+  // sung (0.8 s): a singer who comes in up to 1.2 s after the cue, slow microphone included, loses
+  // nothing for it.
   var GAME_SING = 2000, GAME_NEED = 0.4, GAME_SING_TXT = (GAME_SING / 1000) + ' seconds';
-  var game = { running: false, practice: false, segs: [], notes: [], idx: -1, results: [], target: null, phase: 'idle', phaseStart: 0, phaseLen: 1, token: 0 };
+  var game = { running: false, practice: false, again: null, segs: [], notes: [], idx: -1, results: [], target: null, phase: 'idle', phaseStart: 0, phaseLen: 1, token: 0 };
   function pickNotes() {
     var p = gameZone(), lo = p.lo, hi = p.hi, out = [];
     while (out.length < 5) { var n = lo + Math.floor(Math.random() * (hi - lo + 1)); if (!out.length || Math.abs(n - out[out.length - 1]) >= 2) out.push(n); }
@@ -3164,10 +3164,20 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
       setPhase('listen', 1300); $('gMsg').textContent = 'Listen to the note.';
       await playTone(game.target, 1.3);
       if (tok !== game.token) return;
-      setPhase('sing', GAME_SING); $('gMsg').textContent = game.practice ? 'Sing it and hold it steady. Stay inside the green band.' : 'Sing it by ear and hold it steady. Your line shows after the note.';
-      var seg = { t0: performance.now(), t1: null, target: game.target }; game.segs.push(seg);
-      var samples = await capture(GAME_SING); seg.t1 = seg.t0 + GAME_SING;
-      if (tok !== game.token) return;
+      $('gReplay').disabled = false;
+      for (var samples = null; !samples;) {
+        setPhase('sing', GAME_SING); $('gMsg').textContent = game.practice ? 'Sing it and hold it steady. Stay inside the green band.' : 'Sing it by ear and hold it steady. Your line shows after the note.';
+        var seg = { t0: performance.now(), t1: null, target: game.target }; game.segs.push(seg);
+        samples = await Promise.race([capture(GAME_SING), new Promise(function (res) { game.again = res; })]); game.again = null;
+        if (tok !== game.token) return;
+        if (samples) { seg.t1 = seg.t0 + GAME_SING; break; }
+        // Replay note (once per note): the note plays again and the singing time starts afresh, since
+        // the microphone is deaf while it plays and little would be left of the 2 seconds
+        game.segs.pop(); $('gReplay').disabled = true;
+        setPhase('listen', 1000); $('gMsg').textContent = 'Listen to the note.';
+        await playTone(game.target, 1.0);
+        if (tok !== game.token) return;
+      }
       var r = scoreNote(samples, game.target, GAME_NEED); game.results.push(r); drawCards();
       $('gMsg').textContent = r.none ? 'No voice heard on that one. Sing a bit louder next time.' : verdict(r) === 'bullseye' ? 'Bullseye!' : 'Scored ' + r.score + '. ' + capital(verdict(r)) + '.';
       setPhase('rest', 900); await sleep(900);
@@ -3210,7 +3220,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     $('gStart').textContent = 'Start'; $('gReplay').disabled = true; $('gMsg').textContent = 'Stopped.'; $('gTarget').textContent = '–'; drawCards();
   }
   $('gStart').onclick = function () { celQuiet(); if (game.running) gameStop(); else runGame(); };
-  $('gReplay').onclick = function () { if (game.target != null && game.phase === 'sing') playTone(game.target, 1.0); };
+  $('gReplay').onclick = function () { if (game.target != null && game.phase === 'sing' && game.again) game.again(null); };
   function fixedView(notes, minHalf) {
     var mn = Math.min.apply(null, notes), mx = Math.max.apply(null, notes), c = (mn + mx) / 2, half = Math.max(minHalf, (mx - mn) / 2 + 3);
     return { c: c, lo: c - half, hi: c + half };
