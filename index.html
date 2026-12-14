@@ -251,6 +251,7 @@ footer{color:var(--muted);font-size:12px;line-height:1.6}
 .pbreset .btn{padding:8px 16px;font-size:14px}
 .pbreset .btn.danger{background:var(--bad);color:#fff}
 .pbreset p{margin:0;font-size:14px;flex-basis:100%}
+.homereset{border-top:0;padding-top:0;margin-top:-2px}
 .tt .prog{grid-column:1/-1;display:flex;flex-direction:column;gap:6px}
 .tt .prog .bar{height:8px;border-radius:99px;background:rgba(11,19,34,.18);overflow:hidden}
 .tt .prog .bar i{display:block;height:100%;width:0;border-radius:99px;background:#0b1322;transition:width .4s}
@@ -413,6 +414,7 @@ footer{color:var(--muted);font-size:12px;line-height:1.6}
       <button class="tile tt" data-go="note-transition"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="7" cy="23" r="3.5" fill="currentColor"/><circle cx="25" cy="9" r="3.5" fill="currentColor"/><path d="M11.5 22.5c6.5-.5 2.5-13 9-13.5"/></svg></span><div><h3>Note transition</h3><p>Jump and slide cleanly between notes.</p></div><span class="pbw"><span class="pbr"></span><span class="pb"><small>Best</small><b>–</b></span></span><span class="prog"><span class="bar"><i></i></span><small></small></span></button>
       <button class="tile tt" data-go="long-tone"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h26"/><path d="M3 11v10" opacity=".45"/><path d="M29 11v10" opacity=".45"/><circle cx="16" cy="16" r="3" fill="currentColor"/></svg></span><div><h3>Long tone</h3><p>Hold one note as steady as you can.</p></div><span class="pbw"><span class="pbr"></span><span class="pb"><small>Best</small><b>–</b></span></span><span class="prog"><span class="bar"><i></i></span><small></small></span></button>
     </div>
+    <div class="pbreset homereset" id="resetAll" hidden></div>
     <h2 class="eyebrow">Exercises</h2>
     <div class="xlist">
       <button class="tile xt" data-go="siren"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 24C8 24 9 8 16 8s8 16 13 16"/></svg></span><div><h3>Siren</h3><p>Glide smoothly from low to high and back.</p></div><span class="pb"><small>Best</small><b>–</b></span></button>
@@ -2725,7 +2727,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
       var hi = i < RANKS.length - 1 ? RANKS[i + 1].min - 1 : 100;
       return '<div>' + rankBanner(r) + '<b>' + r.name + '</b><span>' + r.min + (i === RANKS.length - 1 ? '+' : '–' + hi) + '</span></div>';
     }).join('');
-    $('rankNote').textContent = 'Range finder ranks by octaves: Bronze from ' + RANGE_OCT[1] + ', Silver ' + RANGE_OCT[2] + ', Gold ' + RANGE_OCT[3] + ', Platinum ' + RANGE_OCT[4] + ', Diamond ' + RANGE_OCT[5] + ', Master ' + RANGE_OCT[6] + ' octaves or more.';
+    $('rankNote').textContent = 'Range finder ranks by octaves: Bronze from ' + RANGE_OCT[1] + ', Silver ' + RANGE_OCT[2] + ', Gold ' + RANGE_OCT[3] + ', Platinum ' + RANGE_OCT[4] + ', Diamond ' + RANGE_OCT[5] + ', Master ' + RANGE_OCT[6] + ' octaves or more. In your overall rank, your range counts as the top score of its rank: '
+      + RANKS.slice().reverse().map(function (r) { return r.name + ' ' + rangePoints(RANGE_OCT[RANKS.indexOf(r)] * 12); }).join(', ') + '.';
   }
   function octaves(st) { return (st / 12).toFixed(1); }
   // How far a personal best is from the next rank: { frac: 0..1 through the current rank, text }
@@ -2777,11 +2780,16 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
   // The card at the top of the home page: overall rank, voice type, range and tone
   // (the tests that count toward the overall rank; Siren became an exercise and no longer counts)
   var SCORED = ['tone', 'pitch', 'scale', 'trans', 'long'], PB_ROUTE = { pitch: 'pitch-match', range: 'range-finder', long: 'long-tone', scale: 'scale-match', trans: 'note-transition', siren: 'siren', tone: 'tone-quality' };
-  // the overall rank (average of the best scores), or null until every test has a result
-  function overallRank() {
-    var have = SCORED.filter(function (k) { return pbGet(k) != null; });
-    return have.length === SCORED.length && pbGet('range') != null ? rankFor(Math.round(mean(have.map(pbGet)))) : null;
+  // What a range counts for in the overall average: the top score of its rank (Hasan, 2026-12-14),
+  // so Master 100, Diamond 97, Platinum 92, Gold 84, Silver 74, Bronze 59, Rookie 39.
+  function rangePoints(st) { var i = RANKS.indexOf(rankForRange(st)); return i < RANKS.length - 1 ? RANKS[i + 1].min - 1 : 100; }
+  // the average of the best scores of every test (the range as rangePoints), or null until every test has a result
+  function overallScore() {
+    var rb = pbGet('range'), have = SCORED.filter(function (k) { return pbGet(k) != null; });
+    return have.length === SCORED.length && rb != null ? Math.round(mean(have.map(pbGet).concat(rangePoints(rb)))) : null;
   }
+  // the overall rank, or null until every test has a result
+  function overallRank() { var s = overallScore(); return s == null ? null : rankFor(s); }
   // outline a card in the colours of the overall rank (a plain line until there is one)
   function rankLine(el) {
     var r = overallRank(), i = RANKS.indexOf(r);
@@ -2793,7 +2801,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     var top;
     var done = have.length + (rangeBest != null ? 1 : 0), total = SCORED.length + 1;
     if (done === total) { // the overall rank appears only once every test has a result
-      var avg = Math.round(mean(have.map(pbGet))), r = rankFor(avg);
+      var avg = overallScore(), r = rankFor(avg);
       top = rankBanner(r) + '<div><small>Overall rank</small><span class="opn rkw rk' + RANKS.indexOf(r) + '">' + BRUSH + '<i>' + r.name + '</i></span><p>Average of your best scores: <strong>' + avg + '</strong></p></div>';
     } else if (done) top = '<div><small>Overall rank</small><b>' + done + ' of ' + total + ' tests done</b><p>Complete all ' + total + ' tests to get your overall rank.</p></div>';
     else top = '<div><small>Your voice</small><b>Welcome</b><p>' + (voiceTypeFor() ? 'Your voice type is set, so the tests use notes that fit you.' : 'Start with Voice Type. It finds your voice type and sets the notes the tests use.') + ' Complete all ' + total + ' tests to get your overall rank.</p></div>';
@@ -2864,6 +2872,29 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
       el.innerHTML = '<button class="btn ghost">Reset personal best</button><span class="muted" style="font-size:13px">Current best: ' + (k === 'range' ? octaves(v || 0) + ' octaves' : v) + '</span>';
       el.querySelector('button').onclick = ask;
     });
+  }
+  // "Reset all test scores" under the Tests list on the home page, with the same are-you-sure step.
+  // It clears the personal best of every test (the six cards above it). The Siren exercise, the
+  // voice type and the notes of the measured range are not scores and stay.
+  var resetAllDone = false;
+  function resetAllScores() {
+    celQuiet();
+    Object.keys(PB_KEYS).forEach(function (route) { pbReset(PB_KEYS[route]); });
+    tq.done = false; nt.done = false;   // a result still on a test page is no longer the best
+  }
+  function drawResetAll() {
+    var el = $('resetAll'), any = Object.keys(PB_KEYS).some(function (route) { return pbGet(PB_KEYS[route]) != null; });
+    el.hidden = !any && !resetAllDone;
+    if (!any) { el.innerHTML = resetAllDone ? '<p class="muted">All test scores were reset.</p>' : ''; return; }
+    resetAllDone = false;
+    el.innerHTML = '<button class="btn ghost">Reset all test scores</button>';
+    el.querySelector('button').onclick = function () {
+      el.innerHTML = '<p>Reset your personal best in every test? Your overall rank starts again too. This can\'t be undone.</p><button class="btn danger">Yes, reset all</button><button class="btn ghost">Cancel</button>';
+      var b = el.querySelectorAll('button');
+      b[0].onclick = function () { resetAllScores(); resetAllDone = true; drawProfile(); drawVtTile(); drawHomeBests(); drawRankList(); drawResetAll(); };
+      b[1].onclick = drawResetAll;
+      b[1].focus();
+    };
   }
   function bestLine(r, unit) { return r.isNew ? 'New personal best!' : 'Personal best: ' + r.prev + (unit || ''); }
 
@@ -3112,7 +3143,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     var r = rk(v), was = pbr && pbr.prev != null ? rk(pbr.prev) : null, scenes = [], here = tab, gen = celGen;
     if (pbr && pbr.isNew && was && ix(r) > ix(was)) scenes.push({ kind: 'up', kicker: 'Rank up', from: was, to: r, sub: PB_NAMES[k], num: isR ? +octaves(v) : v, dec: isR ? 1 : 0, unit: isR ? ' octaves' : '/100', note: 'New personal best' });
     if (pbr && pbr.isNew && pbr.overall) {
-      var avg = Math.round(mean(SCORED.map(pbGet)));
+      var avg = overallScore();
       if (!pbr.overallWas) scenes.push({ kind: 'all', kicker: 'All tests complete', to: pbr.overall, sub: 'Your overall rank', num: avg, dec: 0, unit: '/100', note: 'The average of your best scores' });
       else if (ix(pbr.overall) > ix(pbr.overallWas)) scenes.push({ kind: 'up', big: true, kicker: 'Overall rank up', from: pbr.overallWas, to: pbr.overall, sub: 'Overall rank', num: avg, dec: 0, unit: '/100', note: 'The average of your best scores' });
     }
@@ -3140,7 +3171,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     if (tab === 'file') drawFile(); else if (!eng.on) renderIdle();
     if (tab === 'range') showResults();
     if (tab === 'vtype') vtShow();
-    if (tab === 'home') { drawProfile(); drawVtTile(); drawHomeBests(); drawRankList(); } else drawResets();
+    if (tab === 'home') { drawProfile(); drawVtTile(); drawHomeBests(); drawRankList(); drawResetAll(); } else { resetAllDone = false; drawResets(); }
   }
   function routeFromHash() { return location.hash.replace(/^#/, ''); }
   document.querySelectorAll('[data-go]').forEach(function (b) {
