@@ -716,7 +716,9 @@ function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
 // SCALE_LAG[1] ms, taken where the notes fit best (the latest shift wins a tie: it is the one that
 // sits on the singer's own note starts). Each note is then scored over its own beat with scoreNote.
 // Returns { res: [one per note], lag (ms) }.
-var SCALE_BEAT = 950, SCALE_LAG = [-200, 500];
+// The beat was 950 ms until the scales became maqamat; a quarter tone takes longer to find by ear,
+// so each note now gets 1250 ms, from the piano and for the singer alike.
+var SCALE_BEAT = 1250, SCALE_LAG = [-200, 500];
 function scoreScale(samples, notes, t0, beat) {
   beat = beat || SCALE_BEAT;
   var best = null;
@@ -4024,6 +4026,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     // a test is sung by ear: no line at all from Start until the five notes are scored (the notes
     // follow each other without a pause, so a line shown after one note would come up during the next)
     var ear = ex.kind === 'scale' && ex.running && !ex.practice;
+    // the picture holds all five notes until a moment after their lines are shown, whatever the beat
+    if (ex.kind === 'scale') w.t0 = now - Math.max(6000, 5 * SCALE_BEAT + SCALE_LAG[1] + 750);
     if (ex.kind === 'scale' && ex.running && ex.scale) { var fv = fixedView(ex.scale.notes, 8); w.lo = fv.lo; w.hi = fv.hi; view.c = fv.c; }
     else if (ex.target != null && ex.kind !== 'siren') { view.c += (ex.target - view.c) * 0.15; w.lo = view.c - 8; w.hi = view.c + 8; }
     drawTrail($('cEx'), eng.trail, Object.assign(w, ex.target != null && ex.kind !== 'siren' ? { target: ex.target, band: ex.kind === 'long' ? LONG_DRIFT : 0.5, show: ear ? [] : null, segs: ex.kind === 'scale' ? ex.segs : null } : { show: ear ? [] : null, segs: ex.kind === 'scale' ? ex.segs : null }));
