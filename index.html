@@ -146,11 +146,11 @@ ul.tips{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:
 .cards.n8{grid-template-columns:repeat(8,minmax(0,1fr))}
 @media (max-width:700px){.cards.n8{grid-template-columns:repeat(4,minmax(0,1fr))}}
 /* Maqamat training: the list of maqamat (cards like the tests on the home page, each maqam its own
-   colour) */
+   dark colour, with white writing) */
 #mqList .tt{background:var(--mc)}
-#mqList .tt.lt,#mqList .tt.lt .pb b{color:#fff6ea}
-#mqList .tt.lt p{color:rgba(255,246,234,.82)} #mqList .tt.lt .pb small{color:rgba(255,246,234,.68)} #mqList .tt.lt .prog small{color:rgba(255,246,234,.88)}
-#mqList .tt.lt .ico{background:rgba(255,246,234,.14)} #mqList .tt.lt .prog .bar{background:rgba(255,246,234,.2)} #mqList .tt.lt .prog .bar i{background:#fff6ea}
+#mqList .tt,#mqList .tt .pb b{color:#fff}
+#mqList .tt p{color:rgba(255,255,255,.84)} #mqList .tt .pb small{color:rgba(255,255,255,.7)} #mqList .tt .prog small{color:rgba(255,255,255,.9)}
+#mqList .tt .ico{background:rgba(255,255,255,.14)} #mqList .tt .prog .bar{background:rgba(255,255,255,.2)} #mqList .tt .prog .bar i{background:#fff}
 .mqlead p{font-size:14px;margin-top:4px}
 /* a maqam's page: the picture of the maqam (notes spaced by their real steps, a
    bracket over each jins) and the four steps */
@@ -4260,11 +4260,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
   }
   // The list of maqamat. Each card: a small picture of the maqam's lower jins (its notes as rising
   // dots, spaced by their real steps), its name, a few words on its sound, the steps learned and a
-  // bar for them. The colours are the ones Hasan chose: Rast grey, Bayati brown, Hijaz a lighter
-  // brown, Nahawand maroon, Kurd sand, Ajam light yellow, Saba purple, Sikah orange. MQ_LIGHT: the
-  // cards dark enough to need light writing.
-  var MQ_COLOR = { rast: '#b7bec9', bayati: '#7b4a2a', hijaz: '#c0906a', nahawand: '#7e1f37', kurd: '#ecd29c', ajam: '#fff2a3', saba: '#a66bf5', sikah: '#ff8f2e' };
-  var MQ_LIGHT = { bayati: true, nahawand: true };
+  // bar for them. The colours are the ones Hasan chose, all dark with white writing: Rast dark grey,
+  // Bayati brown, Hijaz dark green, Nahawand maroon, Kurd dark blue, Ajam golden, Saba dark purple,
+  // Sikah dark orange.
+  var MQ_COLOR = { rast: '#4a5361', bayati: '#7b4a2a', hijaz: '#1f6b45', nahawand: '#7e1f37', kurd: '#2146a6', ajam: '#9a6f08', saba: '#5b2a9e', sikah: '#b8500a' };
   function mqIcon(m) {
     var j = MAQAM_LEARN[m.id].ajnas[0], st = m.steps.slice(j[1], j[2] + 1), span = st[st.length - 1] - st[0];
     var pts = st.map(function (o, i) { return [f1(5 + i * 22 / (st.length - 1)), f1(26 - (o - st[0]) / span * 20)]; });
@@ -4276,7 +4275,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     $('mqList').innerHTML = MAQAMAT.map(function (m) {
       var pr = mqProg(m.id), n = mqOk(m.id), any = pr.some(Boolean), next = pr.findIndex(function (x) { return !(x && x.ok); });
       var note = n === 4 ? 'Learned: all 4 steps' : any ? n + ' of 4 steps learned · next: ' + noteHTML(maqamLesson(m.id, zone).steps[next].title) : 'Not started yet';
-      return '<button class="tile tt' + (MQ_LIGHT[m.id] ? ' lt' : '') + '" data-mq="' + m.id + '" style="--mc:' + MQ_COLOR[m.id] + '" aria-label="Maqam ' + m.name + ', ' + (n === 4 ? 'learned' : n + ' of 4 steps learned') + '"><span class="ico">' + mqIcon(m) + '</span><div><h3>' + m.name + '</h3><p>' + MAQAM_LEARN[m.id].short + '</p></div><span class="pbw"><span class="pb"><small>Steps</small><b>' + (n === 4 ? '✓' : any ? n + '/4' : '–') + '</b></span></span><span class="prog"><span class="bar"' + (any ? '' : ' hidden') + '><i style="width:' + n * 25 + '%"></i></span><small>' + note + '</small></span></button>';
+      return '<button class="tile tt" data-mq="' + m.id + '" style="--mc:' + MQ_COLOR[m.id] + '" aria-label="Maqam ' + m.name + ', ' + (n === 4 ? 'learned' : n + ' of 4 steps learned') + '"><span class="ico">' + mqIcon(m) + '</span><div><h3>' + m.name + '</h3><p>' + MAQAM_LEARN[m.id].short + '</p></div><span class="pbw"><span class="pb"><small>Steps</small><b>' + (n === 4 ? '✓' : any ? n + '/4' : '–') + '</b></span></span><span class="prog"><span class="bar"' + (any ? '' : ' hidden') + '><i style="width:' + n * 25 + '%"></i></span><small>' + note + '</small></span></button>';
     }).join('');
     // "Reset all training progress" under the list, as "Reset all test scores" on the home page
     var el = $('mqResetAll'), some = mqAny();
