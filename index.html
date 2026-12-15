@@ -3980,7 +3980,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     // A pause before listening: time to breathe in, and the piano must be completely gone first. Phone
     // speakers and Bluetooth play late, and the mic would take the piano's tail for the singer's note.
     var gap = LONG_READY + Math.min(600, ((eng.ctx && eng.ctx.outputLatency) || 0) * 1000);
-    // The pause counts down 3, 2, 1 where the note's name was (as in Maqam match), so nobody takes
+    // The pause counts down 3, 2, 1 where the note's name was, so nobody takes
     // Get ready for the sign to start; the name comes back with "Sing now".
     exPhase('ready', gap, 'Get ready'); $('exMsg').textContent = 'Take a deep breath. Start singing after the countdown.';
     eng.muteUntil = Math.max(eng.muteUntil, performance.now() + gap);
@@ -4093,7 +4093,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
       return '<div class="' + cls + '"><div class="n">' + noteHTML(ex.run.names[i]) + '</div><div class="s">' + s + '</div><div class="l">' + l + '</div></div>';
     }).join('');
   }
-  var SCALE_COUNT = 3;   // beats of "Get ready" (a 3, 2, 1 count-in) before the singer's turn
   // Maqamat training runs the same way on the notes of its step (3 to 8 of them, see mqDraw).
   async function exScale(tok) {
     var M = ex.kind === 'maqam';
@@ -4103,27 +4102,20 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     // the recordings must be there before the first note, or a slow download would stretch the beat
     await Promise.race([Promise.all(notes.map(function (n) { return loadPiano(pianoSample(n).name).catch(function () { }); })), sleep(3000)]);
     if (tok !== ex.token) return;
-    exPhase('listen', notes.length * SCALE_PLAY); $('exMsg').innerHTML = 'Listen to the ' + N + ' notes of ' + noteHTML(what) + '.';
+    exPhase('listen', notes.length * SCALE_PLAY); $('exMsg').innerHTML = 'Listen to the ' + N + ' notes of ' + noteHTML(what) + '. Your turn starts straight after the last one.';
     for (i = 0; i < notes.length; i++) {
       if (tok !== ex.token) return;
       exScaleCards(notes, res, i); ex.target = notes[i]; $('exBig').innerHTML = noteHTML(names[i]); if (M) mqRuler(run.deg[i]);
       await playPiano(notes[i], SCALE_PLAY / 1000 - 0.35);   // with the pause after it: one note every SCALE_PLAY
     }
     if (tok !== ex.token) return;
-    // Get ready: a count-in of SCALE_COUNT beats at the singer's speed (3, 2, 1), so the count sets
-    // the pace of the turn that follows. Nothing on the page points at a note yet (no note name at the
-    // top, no lit card, no target line), because people took those for the sign to start singing. Then
-    // the singer's turn, a little slower than the piano: the same time for every note, one straight
-    // after the other. The scores come once the last note is over (see
-    // scoreScale).
-    exScaleCards(notes, res, -1); ex.target = null; if (M) mqRuler();
-    exPhase('ready', SCALE_COUNT * SCALE_BEAT, 'Get ready'); $('exMsg').textContent = 'Do not sing yet. Your turn starts after the countdown: the same ' + N + ' notes, a little slower, at the speed of the countdown.';
-    var R0 = performance.now();
-    for (i = SCALE_COUNT; i >= 1; i--) {
-      $('exBig').textContent = i;
-      await sleep(Math.max(0, R0 + (SCALE_COUNT - i + 1) * SCALE_BEAT - performance.now()));
-      if (tok !== ex.token) return;
-    }
+    // The singer's turn starts straight after the piano's last note, with no Get ready step and no
+    // count-in (there was one of three beats until Hasan asked to take it out, 2026-12-15). It is a
+    // little slower than the piano: the same time for every note, one straight after the other. The
+    // scores come once the last note is over (see scoreScale, which also allows for a late start).
+    // The microphone stays closed a moment longer where the speaker plays late (Bluetooth), so the end
+    // of the piano's last note is not taken for the singer's first.
+    eng.muteUntil = Math.max(eng.muteUntil, performance.now() + Math.min(300, ((eng.ctx && eng.ctx.outputLatency) || 0) * 1000));
     var T0 = performance.now();
     for (i = 0; i < notes.length; i++) {
       if (tok !== ex.token) return;
