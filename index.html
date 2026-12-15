@@ -146,7 +146,7 @@ ul.tips{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:
 .cards.n8{grid-template-columns:repeat(8,minmax(0,1fr))}
 @media (max-width:700px){.cards.n8{grid-template-columns:repeat(4,minmax(0,1fr))}}
 /* Maqamat training: the list of maqamat (cards like the tests on the home page, each maqam its own
-   dark colour, with white writing) */
+   colour, from dark blue to green, with white writing) */
 #mqList .tt{background:var(--mc)}
 #mqList .tt,#mqList .tt .pb b{color:#fff}
 #mqList .tt p{color:rgba(255,255,255,.84)} #mqList .tt .pb small{color:rgba(255,255,255,.7)} #mqList .tt .prog small{color:rgba(255,255,255,.9)}
@@ -4260,10 +4260,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
   }
   // The list of maqamat. Each card: a small picture of the maqam's lower jins (its notes as rising
   // dots, spaced by their real steps), its name, a few words on its sound, the steps learned and a
-  // bar for them. The colours are the ones Hasan chose, all dark with white writing: Rast dark grey,
-  // Bayati brown, Hijaz dark green, Nahawand maroon, Kurd dark blue, Ajam golden, Saba dark purple,
-  // Sikah dark orange.
-  var MQ_COLOR = { rast: '#353c46', bayati: '#59351e', hijaz: '#164d32', nahawand: '#5b1628', kurd: '#183278', ajam: '#6f5006', saba: '#421e72', sikah: '#843a07' };
+  // bar for them. The colours are the set Hasan chose from four ("Ocean"): one family that flows
+  // down the list from dark blue through teal to green, with white writing.
+  var MQ_COLOR = { rast: '#1b2f6e', bayati: '#1f3f8a', hijaz: '#1f5299', nahawand: '#1a66a3', kurd: '#157a9e', ajam: '#128a8f', saba: '#108f78', sikah: '#1a8f5f' };
   function mqIcon(m) {
     var j = MAQAM_LEARN[m.id].ajnas[0], st = m.steps.slice(j[1], j[2] + 1), span = st[st.length - 1] - st[0];
     var pts = st.map(function (o, i) { return [f1(5 + i * 22 / (st.length - 1)), f1(26 - (o - st[0]) / span * 20)]; });
