@@ -4252,7 +4252,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
   }
   // The list of maqamat. Each card: a small picture of the maqam's lower jins (its notes as rising
   // dots, spaced by their real steps), its name, a few words on its sound, the steps learned and a
-  // bar for them. The colours are the set Hasan chose from four ("Ocean"): one family that flows
+  // bar for them. Once all four steps are learned the card shows the maqam's best score in their
+  // place: the best of the last step alone, the whole maqam by ear (Hasan's rule). The colours are the set Hasan chose from four ("Ocean"): one family that flows
   // down the list from dark blue through teal to green, with white writing.
   var MQ_COLOR = { rast: '#1b2f6e', bayati: '#1f3f8a', hijaz: '#1f5299', nahawand: '#1a66a3', kurd: '#157a9e', ajam: '#128a8f', saba: '#108f78', sikah: '#1a8f5f' };
   function mqIcon(m) {
@@ -4266,7 +4267,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     $('mqList').innerHTML = MAQAMAT.map(function (m) {
       var pr = mqProg(m.id), n = mqOk(m.id), any = pr.some(Boolean), next = pr.findIndex(function (x) { return !(x && x.ok); });
       var note = n === 4 ? 'Learned: all 4 steps' : any ? n + ' of 4 steps learned · next: ' + noteHTML(maqamLesson(m.id, zone).steps[next].title) : 'Not started yet';
-      return '<button class="tile tt" data-mq="' + m.id + '" style="--mc:' + MQ_COLOR[m.id] + '" aria-label="Maqam ' + m.name + ', ' + (n === 4 ? 'learned' : n + ' of 4 steps learned') + '"><span class="ico">' + mqIcon(m) + '</span><div><h3>' + m.name + '</h3><p>' + MAQAM_LEARN[m.id].short + '</p></div><span class="pbw"><span class="pb"><small>Steps</small><b>' + (n === 4 ? '✓' : any ? n + '/4' : '–') + '</b></span></span><span class="prog"><span class="bar"' + (any ? '' : ' hidden') + '><i style="width:' + n * 25 + '%"></i></span><small>' + note + '</small></span></button>';
+      return '<button class="tile tt" data-mq="' + m.id + '" style="--mc:' + MQ_COLOR[m.id] + '" aria-label="Maqam ' + m.name + ', ' + (n === 4 ? 'learned, best score ' + pr[3].b + ' out of 100' : n + ' of 4 steps learned') + '"><span class="ico">' + mqIcon(m) + '</span><div><h3>' + m.name + '</h3><p>' + MAQAM_LEARN[m.id].short + '</p></div><span class="pbw"><span class="pb"><small>' + (n === 4 ? 'Best' : 'Steps') + '</small><b>' + (n === 4 ? pr[3].b : any ? n + '/4' : '–') + '</b></span></span><span class="prog"><span class="bar"' + (any ? '' : ' hidden') + '><i style="width:' + n * 25 + '%"></i></span><small>' + note + '</small></span></button>';
     }).join('');
     // "Reset all training progress" under the list, as "Reset all test scores" on the home page
     var el = $('mqResetAll'), some = mqAny();
