@@ -633,7 +633,7 @@ footer{color:var(--muted);font-size:12px;line-height:1.6}
   </section>
 
   <footer>
-    Pitch detection: pYIN (probabilistic YIN) with HMM tracking on raw microphone audio (echo cancellation, noise suppression and auto gain all off), about 60 readings a second. Low notes use a ~100 ms window plus the loudness envelope, so very low sounds draw a continuous line down to about F0 (22 Hz). A voice gate ignores steady background sound such as a car engine, fan or hum: it learns the background level and only shows a pitch when sound in the voice range (250-4000 Hz) rises above it and repeats at that pitch, as a human voice does even on the lowest notes. On synthetic test voices it stays within 1 cent from C1 to C7 and 5 cents up to C8. Many phone mics barely pick up notes below about E1, and very rough, creaky sounds can still break up. Use headphones or a quiet room; the mic is muted while reference notes play. Tone quality: each reading of a held note is resampled so every vocal-fold cycle has the same length (so vibrato does not blur it), then measured. Clarity is the part of the sound that repeats from one vocal-fold cycle to the next against the part that does not (air noise), read both from the waveform and from the hiss between the overtones, taking the higher of the two; full marks from 32 dB. Steadiness is three things in equal parts: loudness shake (full marks under 0.1 dB; the loudness changes that follow a vibrato are left out), roughness from cycle to cycle (under 0.08 dB) and pitch movement (under 3 cents of drift and irregular movement; an even vibrato is left out). These three are judged on a ratio scale, so halving one is worth the same marks wherever you start. Consistency compares the three notes in clarity (full marks within 1.5 dB), loudness (within 3 dB) and steadiness. Not scored: the ring (the strongest overtone in 2-4 kHz against the strongest below 2 kHz, with the hiss between overtones subtracted; it grows with loudness), vibrato (the regular wave in the pitch: how many waves a second, how far either side of the note, and how alike the waves are) and tone colour. Tone colour comes from the first two formants of your "ah", the overtone bands your mouth and throat strengthen: the overtones below about 2 kHz are matched against a model voice with two formant peaks, with the source's slope (which is what loudness changes) fitted separately, and the result is compared with the usual "ah" for your voice type (averages from Peterson and Barney 1952 and Hillenbrand and others 1995). Low notes count most, because the overtones of high notes are too far apart to place a formant well. Microphones colour the sound, so treat that score as a guide. Note transition: a jump is timed from the moment your voice moves 50 cents away from the first note until it comes within 25 cents of the second; the detector needs about 50 ms to follow even an instant jump, and full marks start well above that. Piano sound: Salamander Grand Piano by Alexander Holm (CC BY 3.0).
+    Pitch detection: pYIN (probabilistic YIN) with HMM tracking on raw microphone audio (echo cancellation, noise suppression and auto gain all off), about 60 readings a second. Low notes use a ~100 ms window plus the loudness envelope, so very low sounds draw a continuous line down to about F0 (22 Hz). A voice gate ignores steady background sound such as a car engine, fan or hum: it learns the background level and only shows a pitch when sound in the voice range (250-4000 Hz) rises above it and repeats at that pitch, as a human voice does even on the lowest notes. On synthetic test voices it stays within 1 cent from C1 to C7 and 5 cents up to C8. Many phone mics barely pick up notes below about E1, and very rough, creaky sounds can still break up. Use headphones or a quiet room; the mic is muted while reference notes play. Tone quality: each reading of a held note is resampled so every vocal-fold cycle has the same length (so vibrato does not blur it), then measured. Clarity is the part of the sound that repeats from one vocal-fold cycle to the next against the part that does not (air noise), read both from the waveform and from the hiss between the overtones, taking the higher of the two; full marks from 30 dB. Steadiness is three things in equal parts: loudness shake (full marks under 0.25 dB; the loudness changes that follow a vibrato are left out), roughness from cycle to cycle (under 0.12 dB) and pitch movement (under 4 cents of drift and irregular movement, read from the pitch averaged over about an eighth of a second so the natural flutter between single cycles does not count; an even vibrato is left out). These three are judged on a ratio scale, so halving one is worth the same marks wherever you start. Consistency compares the three notes in clarity (full marks within 3 dB, counted only up to the 30 dB that earns full clarity), loudness (within 3 dB, after taking out the natural rise of up to 6 dB an octave as the voice goes up) and steadiness. Not scored: the ring (the strongest overtone in 2-4 kHz against the strongest below 2 kHz, with the hiss between overtones subtracted; it grows with loudness), vibrato (the regular wave in the pitch: how many waves a second, how far either side of the note, and how alike the waves are) and tone colour. Tone colour comes from the first two formants of your "ah", the overtone bands your mouth and throat strengthen: the overtones below about 2 kHz are matched against a model voice with two formant peaks, with the source's slope (which is what loudness changes) fitted separately, and the result is compared with the usual "ah" for your voice type (averages from Peterson and Barney 1952 and Hillenbrand and others 1995). Low notes count most, because the overtones of high notes are too far apart to place a formant well. Microphones colour the sound, so treat that score as a guide. Note transition: a jump is timed from the moment your voice moves 50 cents away from the first note until it comes within 25 cents of the second; the detector needs about 50 ms to follow even an instant jump, and full marks start well above that. Piano sound: Salamander Grand Piano by Alexander Holm (CC BY 3.0).
   </footer>
 </div>
 
@@ -1858,6 +1858,9 @@ function toneFrame(x, sr, f0) {
 // Returns null under 1.2 s of unbroken readings, else:
 //  sd    how far the pitch strays from its own slow average, in cents (wave or wobble alike)
 //  drift how far that slow average itself moves during the note, in cents (sagging, creeping up)
+//  wob   like sd, but of the pitch averaged over about an eighth of a second, which is roughly how
+//        the ear takes in pitch: the tiny differences from one vocal-fold cycle to the next
+//        (jitter, 0.3-0.5% in any healthy voice) mostly cancel out in it, a real wobble does not
 //  even  0..1: how well each wave repeats the one before (1 = every wave the same speed and depth)
 //  rate  waves a second (null when no wave between 3 and 12 a second stands out)
 //  ext   how far the waves go above and below the note, in cents (half the full swing)
@@ -1881,9 +1884,9 @@ function toneVibrato(u) {
     for (k = 0; k < n; k++) { var h = Math.min(half, k, n - 1 - k); y[k] = (acc[k + h + 1] - acc[k - h]) / (2 * h + 1); }
     return y;
   };
-  var sm = box(c, 1), slow = box(box(sm, 15), 15), x = new Float64Array(n), e = 0;
-  for (i = 0; i < n; i++) { x[i] = sm[i] - slow[i]; e += x[i] * x[i]; }
-  var sd = Math.sqrt(e / n), out = { sd: sd, drift: stdev(Array.prototype.slice.call(slow)), even: 0, rate: null, ext: 0, cv: 0, p: 0, sec: n * H / 1000,
+  var sm = box(c, 1), slow = box(box(sm, 15), 15), x = new Float64Array(n), e = 0, heard = box(c, 6), eh = 0;
+  for (i = 0; i < n; i++) { x[i] = sm[i] - slow[i]; e += x[i] * x[i]; eh += (heard[i] - slow[i]) * (heard[i] - slow[i]); }
+  var sd = Math.sqrt(e / n), out = { sd: sd, wob: Math.sqrt(eh / n), drift: stdev(Array.prototype.slice.call(slow)), even: 0, rate: null, ext: 0, cv: 0, p: 0, sec: n * H / 1000,
     at: function (t) { var k = Math.round((t - v[0].t) / H); return k >= 0 && k < n ? x[k] : null; } };
   if (!(sd > 0.5)) return out;
   // the pitch against itself one wave later, for waves of 3 to 12 a second (the fastest that fits wins,
@@ -2012,15 +2015,15 @@ function toneNote(frames) {
     rich: sumA * sumA / sumP,
     level: 10 * Math.log10(mean(lv.map(function (d) { return Math.pow(10, d / 10); }))), shim: mean(col('shim').map(function (v) { return Math.min(v, 6); })),
     wobble: wobble, wobble0: stdev(res), pitch: vib ? tonePitchWander(vib) : null,
-    vib: vib ? { p: vib.p, rate: vib.rate, ext: vib.ext, even: vib.even, cv: vib.cv, sd: vib.sd, drift: vib.drift } : null,
+    vib: vib ? { p: vib.p, rate: vib.rate, ext: vib.ext, even: vib.even, cv: vib.cv, sd: vib.sd, wob: vib.wob, drift: vib.drift } : null,
     clip: u.filter(function (fr) { return fr.clip; }).length / u.length };
 }
 // How far the pitch of a held note moves when it should stay still, in cents: the slow drift of the
-// note's centre, plus the irregular movement around it. A vibrato is meant to move, so the share of
+// note's centre, plus the irregular movement around it that is slow enough to hear as movement (wob). A vibrato is meant to move, so the share of
 // the movement that is a regular, even wave is left out; an uneven wobble is not.
 function tonePitchWander(V) {
   var C = TONE_CAL.vib, regular = V.p * _lin(V.even, C.even[0], C.even[1]);
-  return Math.sqrt(V.drift * V.drift + V.sd * V.sd * (1 - regular));
+  return Math.sqrt(V.drift * V.drift + V.wob * V.wob * (1 - regular));
 }
 // Least squares: what is left of y (as a standard deviation) once the best mix of the columns in rows is taken out.
 function _lsqRest(rows, y) {
@@ -2039,11 +2042,14 @@ function _lsqRest(rows, y) {
   return Math.sqrt(e / rows.length);
 }
 
-// Where each measurement starts to score and where it gets full marks. Full marks are set at the
-// level of the best trained singers, not of a healthy untrained voice. Clinics' norms put an ordinary
-// healthy voice at a roughness (shimmer) of about 0.18 dB, with 0.35 dB as the edge of normal; on
-// 2026-12-14 Hasan's own run read clarity 34 dB, shake 0.2 dB and roughness 0.1 dB and scored 100
-// under the old limits (22 dB, 0.5 dB, 0.3 dB), which he found too easy.
+// Where each measurement starts to score and where it gets full marks. Full marks are set where a
+// listener stops hearing the fault (a few cents of pitch movement, a fraction of a dB of loudness),
+// which a well-trained voice reaches and an ordinary healthy one comes near. Clinics' norms put an
+// ordinary healthy voice at a roughness (shimmer) of about 0.18 dB, with 0.35 dB as the edge of normal.
+// History: the first limits (22 dB, 0.5 dB, 0.3 dB) gave Hasan 100 on the first try on 2026-12-14
+// (clarity 34 dB, shake 0.2 dB, roughness 0.1 dB), too easy. The next ones (32 dB, 0.1 dB, 0.08 dB,
+// 3 cents) he found too strict a day later, steadiness most of all: 3 cents sat below the natural
+// cycle-to-cycle flutter of any voice, which the pitch measurement was still counting. These sit between.
 // Shake, roughness and pitch wander are judged on a ratio scale (_log): halving one of them is worth
 // the same number of marks wherever you start, so there is still something to gain near the top.
 // Not scored since December 2026: the ring (it follows loudness, so it describes a style and how far
@@ -2051,10 +2057,10 @@ function _lsqRest(rows, y) {
 var TONE_CAL = {
   periods: 1.5,        // length of the window used for the harmonics-to-noise ratio, in vocal-fold cycles
   w: { clarity: 50, steadiness: 35, consistency: 15 },   // points per part: they add up to the score
-  hnr: [12, 32],       // clarity: dB, breathy/noisy to clear
-  wobble: [0.1, 2],    // steadiness: dB of loudness shake (full marks below the first number, none above the second)
-  shim: [0.08, 1.5],   // steadiness: dB of cycle-to-cycle roughness
-  pitch: [3, 50],      // steadiness: cents of pitch wander (drift and irregular movement; an even vibrato is left out)
+  hnr: [10, 30],       // clarity: dB, breathy/noisy to clear
+  wobble: [0.25, 3.5],   // steadiness: dB of loudness shake (full marks below the first number, none above the second)
+  shim: [0.12, 2],     // steadiness: dB of cycle-to-cycle roughness
+  pitch: [4, 60],      // steadiness: cents of pitch wander (drift and irregular movement; an even vibrato is left out)
   hold: 3.3,           // seconds of voice a note needs for full credit (of the 4 s it is sung)
   // ---- shown, not scored ----
   vib: {
@@ -2084,8 +2090,14 @@ var TONE_CAL = {
     mix: 0.4,            // share of the first formant in the colour (the second moves more between dark and bright)
     trust: 170           // Hz: notes up to here count fully, higher ones less (their overtones are too far apart)
   },
-  // consistency: allowed spread between the notes, in clarity (dB), loudness (dB) and steadiness (marks, 0..1)
-  evenHnr: [1.5, 7], evenLevel: [3, 9], evenSteady: [0.08, 0.4]
+  // consistency: allowed spread between the notes, in clarity (dB), loudness (dB) and steadiness (marks, 0..1).
+  // Clarity is compared up to its full-marks point only: above it the differences come from the room and
+  // the microphone, not the voice. Loudness: a voice gets louder as it goes up, so a rise of up to `rise`
+  // dB per semitone from the low note to the high one is not counted.
+  // Hasan's run of 2026-12-15 (A2, D3, G3; cards 79, 83, 96; 5.5 dB apart in clarity with every note
+  // above 28 dB, 8 dB in loudness with the low note the quietest) got 4 of 15 under the limits before
+  // ([1.5, 7] dB, [3, 9] dB, [0.08, 0.4]), which he found unfair.
+  evenHnr: [3, 12], evenLevel: [3, 10], evenSteady: [0.15, 0.6], rise: 0.5
 };
 function _lin(v, a, b) { return clamp01((v - a) / (b - a)); }
 function _log(v, a, b) { return v <= a ? 0 : v >= b ? 1 : Math.log(v / a) / Math.log(b / a); }   // like _lin, on a ratio scale
@@ -2136,8 +2148,14 @@ function scoreTone(notes, opt) {
   });
   var spread = function (v) { return Math.max.apply(null, v) - Math.min.apply(null, v); };
   var capd = function (v, lo, hi) { return Math.min(hi, Math.max(lo, v)); };
-  var sHnr = spread(heard.map(function (N) { return capd(N.hnr, C.hnr[0], C.hnr[1] + 2); }));
-  var sLev = spread(heard.map(function (N) { return N.level; }));
+  var sHnr = spread(heard.map(function (N) { return capd(N.hnr, C.hnr[0], C.hnr[1]); }));
+  // loudness without the natural rise with pitch: the straight line through the notes, as far as it
+  // climbs by no more than C.rise dB a semitone, is taken out first
+  var mm = mean(heard.map(function (N) { return N.m; })), ml = mean(heard.map(function (N) { return N.level; })), sxx = 0, sxy = 0;
+  heard.forEach(function (N) { sxx += (N.m - mm) * (N.m - mm); sxy += (N.m - mm) * (N.level - ml); });
+  var rise = sxx > 0 ? capd(sxy / sxx, 0, C.rise) : 0;
+  var levels = notes.map(function (N) { return N ? N.level - ml - rise * (N.m - mm) : null; });
+  var sLev = spread(levels.filter(function (v) { return v != null; }));
   var sSte = spread(per.filter(Boolean).map(function (o) { return o.steady; }));
   var span = spread(heard.map(function (N) { return N.m; }));
   var even = ((1 - _lin(sHnr, C.evenHnr[0], C.evenHnr[1])) + (1 - _lin(sLev, C.evenLevel[0], C.evenLevel[1])) + (1 - _lin(sSte, C.evenSteady[0], C.evenSteady[1]))) / 3;
@@ -2161,7 +2179,7 @@ function scoreTone(notes, opt) {
   prof.vibPos = mean(heard.map(function (N) { return N.vib ? N.vib.p * clamp01(N.vib.ext / C.vib.wide[0]) : 0; }));
   prof.words = toneWords(prof);
   return { score: parts.clarity + parts.steadiness + parts.consistency, parts: parts, notes: per, heard: heard.length, span: span, high: high,
-    spread: { hnr: sHnr, level: sLev, steady: sSte }, profile: prof };
+    spread: { hnr: sHnr, level: sLev, steady: sSte }, levels: levels, profile: prof };
 }
 // Plain words for a tone profile: its colour (left out when it could not be measured), its body and its texture.
 // There is no right or wrong here, so these are never scored.
@@ -4046,7 +4064,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     tq.phase = p; tq.ps = performance.now(); tq.plen = len || 1;
     var el = $('tqPhase'); el.className = 'phase' + (p === 'sing' ? ' sing' : ''); el.textContent = label || { listen: 'Listen', sing: 'Sing "ah" now', rest: 'Nice', idle: 'Ready' }[p];
   }
-  function tqNoteWord(r) { return r.clarity < 0.4 ? 'airy' : r.steady < 0.35 ? 'shaky' : r.clarity < 0.7 ? 'a little airy' : r.steady < 0.6 ? 'a little shaky' : r.vibWord ? 'clear, ' + (r.vibWord === 'even' ? '' : r.vibWord + ' ') + 'vibrato' : 'clear'; }
+  function tqNoteWord(r) { return r.clarity < 0.3 ? 'airy' : r.steady < 0.3 ? 'shaky' : r.clarity < 0.5 ? 'a little airy' : r.steady < 0.5 ? 'a little shaky' : r.vibWord ? 'clear, ' + (r.vibWord === 'even' ? '' : r.vibWord + ' ') + 'vibrato' : 'clear'; }
   function tqCards() {
     $('tqCards').innerHTML = tq.notes.map(function (n, i) {
       var r = tq.res[i], cls = 'nc', s = '·', l = TQ_LABEL[i] + ' note', name = noteName(n);
@@ -4113,7 +4131,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     var heardIdx = tq.raw.map(function (N, i) { return N ? i : -1; }).filter(function (i) { return i >= 0; });
     var lowest = function (k) { return TQ_LABEL[heardIdx.slice().sort(function (a, b) { return tq.raw[a][k] - tq.raw[b][k]; })[0]].toLowerCase(); };
     var fc = p.clarity / W.clarity, fk = p.consistency / W.consistency, fs = p.steadiness / W.steadiness;
-    var tClar = fc >= 0.9 ? 'A clean tone with very little air noise.' : fc >= 0.7 ? 'A clean tone. The clearest trained voices measure a little higher still: a quiet room helps, and so does starting each note gently but firmly, as if saying "uh-oh".' : fc >= 0.45 ? 'Mostly clean, with some air in the sound. Start each note gently but firmly, as if saying "uh-oh".' : 'A lot of air or noise in the sound. Sing closer to the microphone in a quiet room, and aim for a clear "ah" rather than a sigh.';
+    var tClar = fc >= 0.9 ? 'A clean tone with very little air noise.' : fc >= 0.65 ? 'A clean tone. The clearest trained voices measure a little higher still: a quiet room helps, and so does starting each note gently but firmly, as if saying "uh-oh".' : fc >= 0.4 ? 'Mostly clean, with some air in the sound. Start each note gently but firmly, as if saying "uh-oh".' : 'A lot of air or noise in the sound. Sing closer to the microphone in a quiet room, and aim for a clear "ah" rather than a sigh.';
     var tEven;
     if (R.heard < tq.raw.length) tEven = 'One note was not heard, which lowers this part.';
     else if (R.span < 5) tEven = 'You sang almost the same note each time. Follow the low, middle and high notes for full marks here.';
@@ -4122,16 +4140,19 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
       var heardParts = R.notes.map(function (o, i) { return o ? i : -1; }).filter(function (i) { return i >= 0; });
       var worst = [['hnr', _lin(R.spread.hnr, C.evenHnr[0], C.evenHnr[1])], ['level', _lin(R.spread.level, C.evenLevel[0], C.evenLevel[1])], ['steady', _lin(R.spread.steady, C.evenSteady[0], C.evenSteady[1])]].sort(function (a, b) { return b[1] - a[1]; })[0][0];
       tEven = worst === 'hnr' ? 'Your ' + lowest('hnr') + ' note was airier than the others.'
-        : worst === 'level' ? 'Your ' + lowest('level') + ' note was quieter than the others. Keep the same easy loudness on all three.'
+        : worst === 'level' ? (function () {
+          var odd = heardParts.slice().sort(function (a, b) { return Math.abs(R.levels[b]) - Math.abs(R.levels[a]); })[0];
+          return 'Your ' + TQ_LABEL[odd].toLowerCase() + ' note was ' + (R.levels[odd] < 0 ? 'quieter' : 'louder') + ' than the others. Keep the same easy loudness on all three.';
+        })()
         : 'Your ' + TQ_LABEL[heardParts.slice().sort(function (a, b) { return R.notes[a].steady - R.notes[b].steady; })[0]].toLowerCase() + ' note was less steady than the others.';
     }
     // steadiness: the weakest of its three sides decides the wording
     var sub = function (k) { return mean(R.notes.filter(Boolean).map(function (o) { return o[k]; })); };
     var weak = [['sPitch', sub('sPitch')], ['sLoud', sub('sLoud')], ['sRough', sub('sRough')]].sort(function (a, b) { return a[1] - b[1]; })[0][0];
     var tSteady = fs >= 0.9 ? 'A steady, smooth sound.'
-      : weak === 'sPitch' ? (fs >= 0.7 ? 'Steady, with a little movement in the pitch. Hear the note in your head and keep it there to the end.' : 'Your pitch moved while you held the notes. Hear the note in your head, and keep the air even to the end.')
-      : weak === 'sLoud' ? (fs >= 0.7 ? 'Steady, with small changes in loudness. Keep the air flowing evenly through the whole note.' : 'Your loudness wavered. Keep the air flowing evenly through the whole note.')
-      : (fs >= 0.7 ? 'Steady, with a slight grain in the sound. A relaxed throat and easy air smooth it out.' : 'Some roughness in the sound. A relaxed throat and steady air help. Stop if your voice feels strained.');
+      : weak === 'sPitch' ? (fs >= 0.6 ? 'Steady, with a little movement in the pitch. Hear the note in your head and keep it there to the end.' : 'Your pitch moved while you held the notes. Hear the note in your head, and keep the air even to the end.')
+      : weak === 'sLoud' ? (fs >= 0.6 ? 'Steady, with small changes in loudness. Keep the air flowing evenly through the whole note.' : 'Your loudness wavered. Keep the air flowing evenly through the whole note.')
+      : (fs >= 0.6 ? 'Steady, with a slight grain in the sound. A relaxed throat and easy air smooth it out.' : 'Some roughness in the sound. A relaxed throat and steady air help. Stop if your voice feels strained.');
     // vibrato (not scored): the notes that had one decide the wording
     var heardN = tq.raw.filter(Boolean), vibN = heardN.filter(function (N) { return N.vib && N.vib.p >= 0.5; }), tVib;
     if (vibN.length) {
