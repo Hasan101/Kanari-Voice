@@ -708,7 +708,7 @@ function scoreNote(samples, target, needFrac) {
 }
 function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
 
-// Maqam match: the piano plays a note every SCALE_BEAT ms, and the singer gets exactly the same time
+// Maqam match: the piano plays a note every SCALE_PLAY ms, and the singer then gets SCALE_BEAT ms
 // for each note, one straight after the other. samples: the pitch line from before t0 until after the
 // last note; t0: when the first note's time began. A singer who follows the lights comes in a little
 // after each one, and a microphone (Bluetooth above all) adds its own delay, so the phrase is first
@@ -716,9 +716,10 @@ function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
 // SCALE_LAG[1] ms, taken where the notes fit best (the latest shift wins a tie: it is the one that
 // sits on the singer's own note starts). Each note is then scored over its own beat with scoreNote.
 // Returns { res: [one per note], lag (ms) }.
-// The beat was 950 ms until the scales became maqamat; a quarter tone takes longer to find by ear,
-// so each note now gets 1250 ms, from the piano and for the singer alike.
-var SCALE_BEAT = 1250, SCALE_LAG = [-200, 500];
+// Both were 950 ms until the scales became maqamat. A quarter tone takes longer to find by ear, so
+// the singer now gets 1250 ms a note; the piano keeps its 950 ms (it was slowed too for a moment,
+// and the maqam was wanted at its own speed again).
+var SCALE_PLAY = 950, SCALE_BEAT = 1250, SCALE_LAG = [-200, 500];
 function scoreScale(samples, notes, t0, beat) {
   beat = beat || SCALE_BEAT;
   var best = null;
@@ -2193,7 +2194,7 @@ function toneWords(p) {
   return (colour ? [colour] : []).concat([body, texture]);
 }
 
-if (typeof module !== 'undefined' && module.exports) module.exports = { trClean: trClean, smoothFlicks: smoothFlicks, FLICK: FLICK, SCALE_BEAT: SCALE_BEAT, SCALE_LAG: SCALE_LAG, scoreScale: scoreScale, LONG_FULL: LONG_FULL, LONG_DRIFT: LONG_DRIFT, isHighVoice: isHighVoice, comfortZoneOf: comfortZoneOf, voiceTypeFromComfort: voiceTypeFromComfort, comfortNotes: comfortNotes, scoreJump: scoreJump, scoreSlide: scoreSlide, pickTransitions: pickTransitions, transOctave: transOctave, intervalName: intervalName, LONG_NOTES: LONG_NOTES, toneFrame: toneFrame, toneNote: toneNote, toneVibrato: toneVibrato, toneVibMark: toneVibMark, toneFormants: toneFormants, toneRef: toneRef, tonePart: tonePart, scoreTone: scoreTone, toneWords: toneWords, TONE_CAL: TONE_CAL, highPass: highPass, MAQAMAT: MAQAMAT, SCALE_SHAPES: SCALE_SHAPES, scaleOffsets: scaleOffsets, spellMaqam: spellMaqam, pickScale: pickScale, scoreLongTone: scoreLongTone, scoreSiren: scoreSiren, VoiceGate: VoiceGate, voiceBandLevel: voiceBandLevel, harmonicRichness: harmonicRichness, classifyRegister: classifyRegister, heldNoteInfo: heldNoteInfo, tessitura: tessitura, pyinCandidates: pyinCandidates, PitchTracker: PitchTracker, yinDiff: yinDiff, pyinBand: pyinBand, voiceTypeLikelihood: voiceTypeLikelihood, yin: yin, rms: rms, f2m: f2m, m2f: m2f, noteName: noteName, scoreNote: scoreNote, heldNote: heldNote, guessVoiceType: guessVoiceType, median: median };
+if (typeof module !== 'undefined' && module.exports) module.exports = { trClean: trClean, smoothFlicks: smoothFlicks, FLICK: FLICK, SCALE_PLAY: SCALE_PLAY, SCALE_BEAT: SCALE_BEAT, SCALE_LAG: SCALE_LAG, scoreScale: scoreScale, LONG_FULL: LONG_FULL, LONG_DRIFT: LONG_DRIFT, isHighVoice: isHighVoice, comfortZoneOf: comfortZoneOf, voiceTypeFromComfort: voiceTypeFromComfort, comfortNotes: comfortNotes, scoreJump: scoreJump, scoreSlide: scoreSlide, pickTransitions: pickTransitions, transOctave: transOctave, intervalName: intervalName, LONG_NOTES: LONG_NOTES, toneFrame: toneFrame, toneNote: toneNote, toneVibrato: toneVibrato, toneVibMark: toneVibMark, toneFormants: toneFormants, toneRef: toneRef, tonePart: tonePart, scoreTone: scoreTone, toneWords: toneWords, TONE_CAL: TONE_CAL, highPass: highPass, MAQAMAT: MAQAMAT, SCALE_SHAPES: SCALE_SHAPES, scaleOffsets: scaleOffsets, spellMaqam: spellMaqam, pickScale: pickScale, scoreLongTone: scoreLongTone, scoreSiren: scoreSiren, VoiceGate: VoiceGate, voiceBandLevel: voiceBandLevel, harmonicRichness: harmonicRichness, classifyRegister: classifyRegister, heldNoteInfo: heldNoteInfo, tessitura: tessitura, pyinCandidates: pyinCandidates, PitchTracker: PitchTracker, yinDiff: yinDiff, pyinBand: pyinBand, voiceTypeLikelihood: voiceTypeLikelihood, yin: yin, rms: rms, f2m: f2m, m2f: m2f, noteName: noteName, scoreNote: scoreNote, heldNote: heldNote, guessVoiceType: guessVoiceType, median: median };
 
 // ---- App (browser only) ----
 (function () {
@@ -3758,7 +3759,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
   // the tested range when there is one, otherwise a middle default (C3-C4).
   var EX = {
     long: { name: 'Long tone', desc: 'Breath control. Listen to the note, then hold one comfortable note as long as you can on a single breath. Your score out of 100 is how long you held it and how steady it stayed.' },
-    scale: { name: 'Maqam match', desc: 'Pitch accuracy. The piano plays 5 notes from an Arabic maqam, and the maqam changes every time: Rast, Bayati, Hijaz, Nahawand, Kurd, Ajam, Saba and Sikah, in different shapes and on different home notes, always on notes that fit your voice. Some of them use quarter tones, the notes that sit between two piano keys. Then sing them back at the same speed, one note after the other as each one lights up. Each note gets a score out of 100 and your result is the average, like Pitch match.' },
+    scale: { name: 'Maqam match', desc: 'Pitch accuracy. The piano plays 5 notes from an Arabic maqam, and the maqam changes every time: Rast, Bayati, Hijaz, Nahawand, Kurd, Ajam, Saba and Sikah, in different shapes and on different home notes, always on notes that fit your voice. Some of them use quarter tones, the notes that sit between two piano keys. Then sing them back a little slower, one note after the other as each one lights up. Each note gets a score out of 100 and your result is the average, like Pitch match.' },
     siren: { name: 'Siren', desc: 'An exercise for smooth gliding and for stretching your range. Slide slowly from a low note up as high as you can and back down, like a siren, on "oo" or "ng". Your score out of 100 is how smooth the glide was: no wobbles, no gaps, no sudden jumps. Cover at least an octave for full marks.' }
   };
   var ex = { kind: 'long', running: false, practice: false, segs: null, token: 0, phase: 'idle', ps: 0, plen: 1, target: null, ln: null, sir: null, scale: null, scaleSung: false };
@@ -3943,20 +3944,21 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     // the recordings must be there before the first note, or a slow download would stretch the beat
     await Promise.race([Promise.all(notes.map(function (n) { return loadPiano(pianoSample(n).name).catch(function () { }); })), sleep(3000)]);
     if (tok !== ex.token) return;
-    exPhase('listen', notes.length * SCALE_BEAT); $('exMsg').innerHTML = 'Listen to the 5 notes of ' + noteHTML(ex.scale.label) + '.';
+    exPhase('listen', notes.length * SCALE_PLAY); $('exMsg').innerHTML = 'Listen to the 5 notes of ' + noteHTML(ex.scale.label) + '.';
     for (i = 0; i < notes.length; i++) {
       if (tok !== ex.token) return;
       exScaleCards(notes, res, i); ex.target = notes[i]; $('exBig').innerHTML = noteHTML(names[i]);
-      await playPiano(notes[i], SCALE_BEAT / 1000 - 0.35);   // with the pause after it: one note every SCALE_BEAT
+      await playPiano(notes[i], SCALE_PLAY / 1000 - 0.35);   // with the pause after it: one note every SCALE_PLAY
     }
     if (tok !== ex.token) return;
-    // Get ready: a count-in of SCALE_COUNT beats at the piano's speed (3, 2, 1). Nothing on the page
-    // points at a note yet (no note name at the top, no lit card, no target line), because people took
-    // those for the sign to start singing. Then the singer's turn at the piano's speed: the same time
-    // for every note, one straight after the other. The scores come once the last note is over (see
+    // Get ready: a count-in of SCALE_COUNT beats at the singer's speed (3, 2, 1), so the count sets
+    // the pace of the turn that follows. Nothing on the page points at a note yet (no note name at the
+    // top, no lit card, no target line), because people took those for the sign to start singing. Then
+    // the singer's turn, a little slower than the piano: the same time for every note, one straight
+    // after the other. The scores come once the last note is over (see
     // scoreScale).
     exScaleCards(notes, res, -1); ex.target = null;
-    exPhase('ready', SCALE_COUNT * SCALE_BEAT, 'Get ready'); $('exMsg').textContent = 'Do not sing yet. Your turn starts after the countdown: the same 5 notes, at the same speed.';
+    exPhase('ready', SCALE_COUNT * SCALE_BEAT, 'Get ready'); $('exMsg').textContent = 'Do not sing yet. Your turn starts after the countdown: the same 5 notes, a little slower, at the speed of the countdown.';
     var R0 = performance.now();
     for (i = SCALE_COUNT; i >= 1; i--) {
       $('exBig').textContent = i;
