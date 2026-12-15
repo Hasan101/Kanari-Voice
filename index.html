@@ -4263,7 +4263,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
   // bar for them. The colours are the ones Hasan chose, all dark with white writing: Rast dark grey,
   // Bayati brown, Hijaz dark green, Nahawand maroon, Kurd dark blue, Ajam golden, Saba dark purple,
   // Sikah dark orange.
-  var MQ_COLOR = { rast: '#4a5361', bayati: '#7b4a2a', hijaz: '#1f6b45', nahawand: '#7e1f37', kurd: '#2146a6', ajam: '#9a6f08', saba: '#5b2a9e', sikah: '#b8500a' };
+  var MQ_COLOR = { rast: '#353c46', bayati: '#59351e', hijaz: '#164d32', nahawand: '#5b1628', kurd: '#183278', ajam: '#6f5006', saba: '#421e72', sikah: '#843a07' };
   function mqIcon(m) {
     var j = MAQAM_LEARN[m.id].ajnas[0], st = m.steps.slice(j[1], j[2] + 1), span = st[st.length - 1] - st[0];
     var pts = st.map(function (o, i) { return [f1(5 + i * 22 / (st.length - 1)), f1(26 - (o - st[0]) / span * 20)]; });
