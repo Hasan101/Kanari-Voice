@@ -2720,8 +2720,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
           var r = await fetch(PIANO_BASES[i] + name + '.mp3'); if (!r.ok) continue;
           var ab = await r.arrayBuffer();
           var buf = await new Promise(function (res, rej) { var p = c.decodeAudioData(ab, res, rej); if (p && p.catch) p.catch(rej); });
-          // level the samples (the high recordings are much quieter than the low ones)
-          var d = buf.getChannelData(0), pk = 0; for (var j = 0; j < d.length; j++) { var v = Math.abs(d[j]); if (v > pk) pk = v; }
+          // level the samples (the high recordings are much quieter than the low ones). The loudest
+          // point of either side counts: the recordings are stereo and in most of them the right side
+          // is the louder one. Measured on the left side alone (as it was until 2026-12-17) the right
+          // side came out up to twice as loud as a speaker can play, so the start of those notes was
+          // distorted.
+          var pk = 0;
+          for (var ch = 0; ch < buf.numberOfChannels; ch++) { var d = buf.getChannelData(ch); for (var j = 0; j < d.length; j++) { var v = Math.abs(d[j]); if (v > pk) pk = v; } }
           buf.levelGain = pk > 0 ? Math.min(8, 0.8 / pk) : 1;
           return buf;
         } catch (e) { }
@@ -2748,16 +2753,18 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     });
     eng.muteUntil = Math.min(eng.muteUntil || 0, performance.now() + 150);
   }
-  async function playPiano(midi, dur) {
-    dur = dur || 2;
+  // `rel`: how fast the note dies away once the key is released (a time constant in seconds; a note
+  // is down to a twentieth after three of them). `vol`: 1 is full volume.
+  async function playPiano(midi, dur, rel, vol) {
+    dur = dur || 2; rel = rel || 0.12; vol = vol || 1;
     var c = ctx(); c.resume();
     var smp = pianoSample(midi), buf, gen = soundGen;
     try { buf = await loadPiano(smp.name); } catch (e) { if (gen !== soundGen) return; return playSynthPiano(midi, dur); }
     if (gen !== soundGen) return;   // stopped while the recording was loading
     var t = c.currentTime + 0.02, src = c.createBufferSource(), g = c.createGain();
     src.buffer = buf; src.playbackRate.value = Math.pow(2, (midi - smp.midi) / 12);
-    var lv = buf.levelGain || 1;
-    g.gain.setValueAtTime(lv, t); g.gain.setValueAtTime(lv, t + dur); g.gain.setTargetAtTime(0, t + dur, 0.12);   // key released
+    var lv = (buf.levelGain || 1) * vol;
+    g.gain.setValueAtTime(lv, t); g.gain.setValueAtTime(lv, t + dur); g.gain.setTargetAtTime(0, t + dur, rel);   // key released
     src.connect(g); g.connect(c.destination); src.start(t); src.stop(t + dur + 0.8); soundOn(g, [src]);
     eng.muteUntil = performance.now() + dur * 1000 + 500;   // the mic must not hear it as singing
     return sleep(dur * 1000 + 350);
@@ -4507,8 +4514,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
   var ORDINAL = ['1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th'];
   function pairName(p) { return maqamById(p.a).name + ' and ' + maqamById(p.b).name; }
   function chipsHTML(list, on, attr) { return list.map(function (x) { return '<button class="chip" data-' + attr + '="' + x.id + '" aria-pressed="' + (x.id === on) + '">' + x.name + '</button>'; }).join(''); }
-  // Plays a row of notes on the piano, one every `beat` ms, each ringing until the next (null is a
-  // rest). onNote(i) is called as each one starts and onNote(-1) when the row is over or cut off.
+  // Plays a row of notes on the piano, one every `beat` ms (null is a rest), played smoothly as a
+  // pianist would: each key is let go as the next one goes down, and its note dies away while the
+  // next begins. (For a few hours on 2026-12-17 a preview stopped every note before the next one;
+  // Hasan found that weird and asked for a normal piano sound.) The notes are a little under full
+  // volume, so that two of them together stay within what a speaker can play. The last note rings
+  // longer. onNote(i) is called as each one starts and onNote(-1) when the row is over or cut off.
   // Starting a row stops whatever was sounding; stopSound (leaving the page) cuts a row off.
   var rowGen = 0, rowEnd = null;
   async function playRow(notes, beat, onNote) {
@@ -4519,8 +4530,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     await Promise.race([Promise.all(notes.filter(function (n) { return n != null; }).map(function (n) { return loadPiano(pianoSample(n).name).catch(function () { }); })), sleep(3000)]);
     var gen = soundGen;
     for (var i = 0; i < notes.length && my === rowGen && gen === soundGen; i++) {
-      if (notes[i] != null) { if (onNote) onNote(i); playPiano(notes[i], (i === notes.length - 1 ? 1.7 : 1) * beat / 1000); }
-      await sleep(i === notes.length - 1 ? beat * 1.7 : beat);
+      var lastOne = i === notes.length - 1;
+      if (notes[i] != null) { if (onNote) onNote(i); playPiano(notes[i], (lastOne ? 1.7 : 1) * beat / 1000, lastOne ? 0.14 : 0.1, 0.85); }
+      await sleep(lastOne ? beat * 1.7 + 200 : beat);
     }
     end(); if (rowEnd === end) rowEnd = null;
   }
