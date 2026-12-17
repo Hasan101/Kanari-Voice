@@ -197,8 +197,11 @@ ul.tips{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:
 .toneslider{position:relative;height:12px;border-radius:99px;margin:20px 9px 8px;background:linear-gradient(90deg,#27346e,#6b5fd0 32%,#ff9a3d 68%,#fff0a3)}
 .toneslider i{position:absolute;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:var(--fg);border:3px solid var(--bg);box-shadow:0 0 0 2px var(--fg)}
 .tonescale{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-bottom:6px}
-.toneslider.vib{background:linear-gradient(90deg,#34405f,#4a5fb0 45%,#8fa8ff 78%,#e3eaff);margin-top:22px}
-.toneslider.ring{background:linear-gradient(90deg,#34405f,#2f7a78 45%,#5fd0a8 78%,#d8ffe9);margin-top:22px}
+.tonehead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px;font:600 15px var(--display)}
+.tonehead + .toneslider{margin-top:10px}
+.pill.bonus{color:var(--sky);box-shadow:inset 0 0 0 1px var(--sky)}
+.toneslider.vib{background:linear-gradient(90deg,#34405f,#4a5fb0 45%,#8fa8ff 78%,#e3eaff)}
+.toneslider.ring{background:linear-gradient(90deg,#34405f,#2f7a78 45%,#5fd0a8 78%,#d8ffe9)}
 .profile .facts .wide{grid-column:1/-1}
 /* note transition */
 #ntPhase{scroll-margin-top:14px} #ntMsg{min-height:6em}
@@ -638,7 +641,7 @@ footer{color:var(--muted);font-size:12px;line-height:1.6}
       <h2>Tone quality</h2>
       <span class="muted" style="font-size:13px">3 notes · sing "ah" for 4 seconds each</span>
     </div>
-    <p class="muted" style="font-size:14px">This test listens to how your voice sounds, not which note you hit. Your score out of 100 adds up three parts: clarity and steadiness on each note, and consistency from low to high. Steadiness is even loudness, a smooth sound and a pitch that stays still. Full marks ask for the tone of a trained singer. You also get your tone colour, from dark to bright, your ring, the edge that makes a voice carry, and your vibrato. Those three are never scored.</p>
+    <p class="muted" style="font-size:14px">This test listens to how your voice sounds, not which note you hit. Your score out of 100 adds up three parts: clarity and steadiness on each note, and consistency from low to high. Steadiness is even loudness, a smooth sound and a pitch that stays still. Full marks ask for the tone of a trained singer. Your ring, the edge that makes a voice carry, and your vibrato can each add up to 3 bonus points. You also get your tone colour, from dark to bright, which is never scored.</p>
     <p class="muted" id="tqZone" style="font-size:13px;margin:0"></p>
     <div class="stage">
       <div>
@@ -690,7 +693,7 @@ footer{color:var(--muted);font-size:12px;line-height:1.6}
   </section>
 
   <footer>
-    Pitch detection: pYIN (probabilistic YIN) with HMM tracking on raw microphone audio (echo cancellation, noise suppression and auto gain all off), about 60 readings a second. Low notes use a ~100 ms window plus the loudness envelope, so very low sounds draw a continuous line down to about F0 (22 Hz). A voice gate ignores steady background sound such as a car engine, fan or hum: it learns the background level and only shows a pitch when sound in the voice range (250-4000 Hz) rises above it and repeats at that pitch, as a human voice does even on the lowest notes. On synthetic test voices it stays within 1 cent from C1 to C7 and 5 cents up to C8. Many phone mics barely pick up notes below about E1, and very rough, creaky sounds can still break up. Use headphones or a quiet room; the mic is muted while reference notes play. Tone quality: each reading of a held note is resampled so every vocal-fold cycle has the same length (so vibrato does not blur it), then measured. Clarity is the part of the sound that repeats from one vocal-fold cycle to the next against the part that does not (air noise), read both from the waveform and from the hiss between the overtones, taking the higher of the two; full marks from 30 dB. Steadiness is three things in equal parts: loudness shake (full marks under 0.25 dB; the loudness changes that follow a vibrato are left out), roughness from cycle to cycle (under 0.12 dB) and pitch movement (under 4 cents of drift and irregular movement, read from the pitch averaged over about an eighth of a second so the natural flutter between single cycles does not count; an even vibrato is left out). These three are judged on a ratio scale, so halving one is worth the same marks wherever you start. Consistency compares the three notes in clarity (full marks within 3 dB, counted only up to the 30 dB that earns full clarity), loudness (within 3 dB, after taking out the natural rise of up to 6 dB an octave as the voice goes up) and steadiness. Not scored: the ring (the strongest overtone in 2-4 kHz against the strongest below 2 kHz, with the hiss between overtones subtracted; it grows with loudness), vibrato (the regular wave in the pitch: how many waves a second, how far either side of the note, and how alike the waves are) and tone colour. Tone colour comes from the first two formants of your "ah", the overtone bands your mouth and throat strengthen: the overtones below about 2 kHz are matched against a model voice with two formant peaks, with the source's slope (which is what loudness changes) fitted separately, and the result is compared with the usual "ah" for your voice type (averages from Peterson and Barney 1952 and Hillenbrand and others 1995). Low notes count most, because the overtones of high notes are too far apart to place a formant well. Microphones colour the sound, so treat that score as a guide. Note transition: a jump is timed from the moment your voice moves 50 cents away from the first note until it comes within 25 cents of the second; the detector needs about 50 ms to follow even an instant jump, and full marks start well above that. Piano sound: Salamander Grand Piano by Alexander Holm (CC BY 3.0).
+    Pitch detection: pYIN (probabilistic YIN) with HMM tracking on raw microphone audio (echo cancellation, noise suppression and auto gain all off), about 60 readings a second. Low notes use a ~100 ms window plus the loudness envelope, so very low sounds draw a continuous line down to about F0 (22 Hz). A voice gate ignores steady background sound such as a car engine, fan or hum: it learns the background level and only shows a pitch when sound in the voice range (250-4000 Hz) rises above it and repeats at that pitch, as a human voice does even on the lowest notes. On synthetic test voices it stays within 1 cent from C1 to C7 and 5 cents up to C8. Many phone mics barely pick up notes below about E1, and very rough, creaky sounds can still break up. Use headphones or a quiet room; the mic is muted while reference notes play. Tone quality: each reading of a held note is resampled so every vocal-fold cycle has the same length (so vibrato does not blur it), then measured. Clarity is the part of the sound that repeats from one vocal-fold cycle to the next against the part that does not (air noise), read both from the waveform and from the hiss between the overtones, taking the higher of the two; full marks from 30 dB. Steadiness is three things in equal parts: loudness shake (full marks under 0.25 dB; the loudness changes that follow a vibrato are left out), roughness from cycle to cycle (under 0.12 dB) and pitch movement (under 4 cents of drift and irregular movement, read from the pitch averaged over about an eighth of a second so the natural flutter between single cycles does not count; an even vibrato is left out). These three are judged on a ratio scale, so halving one is worth the same marks wherever you start. Consistency compares the three notes in clarity (full marks within 3 dB, counted only up to the 30 dB that earns full clarity), loudness (within 3 dB, after taking out the natural rise of up to 6 dB an octave as the voice goes up) and steadiness. Bonus points, up to 3 each on top of the three parts, with the total stopping at 100: the ring (the strongest overtone in 2-4 kHz against the strongest below 2 kHz, with the hiss between overtones subtracted; it grows with loudness; the bonus follows where the ring line stands) and vibrato (the regular wave in the pitch: how many waves a second, how far either side of the note, and how alike the waves are; an even vibrato at the usual speed earns one point for each note it is sung on). Not scored: tone colour. Tone colour comes from the first two formants of your "ah", the overtone bands your mouth and throat strengthen: the overtones below about 2 kHz are matched against a model voice with two formant peaks, with the source's slope (which is what loudness changes) fitted separately, and the result is compared with the usual "ah" for your voice type (averages from Peterson and Barney 1952 and Hillenbrand and others 1995). Low notes count most, because the overtones of high notes are too far apart to place a formant well. Microphones colour the sound, so treat that score as a guide. Note transition: a jump is timed from the moment your voice moves 50 cents away from the first note until it comes within 25 cents of the second; the detector needs about 50 ms to follow even an instant jump, and full marks start well above that. Piano sound: Salamander Grand Piano by Alexander Holm (CC BY 3.0).
   </footer>
 </div>
 
@@ -1892,7 +1895,8 @@ function pickTransitions(zone, last, rnd) {
 //          cycle to the next against the part that does not (air noise, roughness). See toneNote().
 //  level   loudness in dB; wobble: how much it shakes; shim: loudness change from one vocal-fold
 //          cycle to the next in dB (near 0.2-0.4 dB for a smooth voice, over 1 dB when rough or gravelly)
-// Shown, never scored (they describe a style, not how good a voice is):
+// Shown as lines (they describe a style, not how good a voice is). The ring and the vibrato can add
+// a few bonus points on top of the score, tone colour is never scored:
 //  spr     "singing power ratio" in dB: the strongest overtone in 2-4 kHz (the singer's ring, which
 //          makes a voice carry) relative to the strongest one below 2 kHz. It grows with loudness:
 //          the same singer has little ring when soft and a lot when strong.
@@ -2179,17 +2183,20 @@ function _lsqRest(rows, y) {
 // cycle-to-cycle flutter of any voice, which the pitch measurement was still counting. These sit between.
 // Shake, roughness and pitch wander are judged on a ratio scale (_log): halving one of them is worth
 // the same number of marks wherever you start, so there is still something to gain near the top.
-// Not scored since December 2026: the ring (it follows loudness, so it describes a style and how far
-// a voice carries, not how good it is), tone colour and vibrato. Each is shown as a line from one end to the other.
+// Not part of the 100 since December 2026: the ring (it follows loudness, so it describes a style and
+// how far a voice carries, not how good it is), tone colour and vibrato. Each is shown as a line from
+// one end to the other. Since 2026-12-17 (Hasan) the ring and the vibrato are bonuses: each can add
+// up to `bonus` points on top of the three parts, and the total stops at 100.
 var TONE_CAL = {
   periods: 1.5,        // length of the window used for the harmonics-to-noise ratio, in vocal-fold cycles
   w: { clarity: 50, steadiness: 35, consistency: 15 },   // points per part: they add up to the score
+  bonus: { ring: 3, vibrato: 3 },                         // extra points on top: a strong ring on every note, an even vibrato on every note
   hnr: [10, 30],       // clarity: dB, breathy/noisy to clear
   wobble: [0.25, 3.5],   // steadiness: dB of loudness shake (full marks below the first number, none above the second)
   shim: [0.12, 2],     // steadiness: dB of cycle-to-cycle roughness
   pitch: [4, 60],      // steadiness: cents of pitch wander (drift and irregular movement; an even vibrato is left out)
   hold: 3.3,           // seconds of voice a note needs for full credit (of the 4 s it is sung)
-  // ---- shown, not scored ----
+  // ---- shown as lines: vibrato and ring (bonus points only), tone colour (never scored) ----
   vib: {
     depth: [8, 18],      // cents above and below the note: under the first no vibrato, from the second on a clear one
     present: [0.3, 0.55],// how well each wave must repeat the one before to count as a vibrato
@@ -2230,7 +2237,8 @@ function _lin(v, a, b) { return clamp01((v - a) / (b - a)); }
 function _log(v, a, b) { return v <= a ? 0 : v >= b ? 1 : Math.log(v / a) / Math.log(b / a); }   // like _lin, on a ratio scale
 // How a note's vibrato compares with the usual one, each 0..1, from toneNote().vib: its speed (rate),
 // its width (depth) and how alike the waves are (even); q is the three multiplied. Only used to
-// describe the vibrato in words. Vibrato is never scored (Hasan, 2026-12-14).
+// describe the vibrato in words and for the vibrato bonus (Hasan, 2026-12-14: vibrato is not part
+// of the score; 2026-12-17: it can add bonus points).
 function toneVibMark(V) {
   var C = TONE_CAL.vib;
   if (!V) return { q: null, rate: 1, depth: 1, even: 1 };
@@ -2260,6 +2268,11 @@ function tonePart(N, high) {
 // loudness and steadiness. The three parts add up to the score exactly.
 // (Hasan, 2026-12-13: the ring is no longer scored and consistency counts again. 2026-12-14: vibrato
 // is an extra that is shown, not scored.)
+// Bonus (Hasan, 2026-12-17): the ring and the vibrato can each add up to TONE_CAL.bonus points.
+//  ring     where the ring line stands, from little ring (0) to a strong ring on every note (full bonus)
+//  vibrato  a share for each note of the test sung with a vibrato, by how even and how near the usual
+//           speed and width it is (toneVibMark), so an even vibrato on every note earns the full bonus
+// score = the three parts + the bonus, never more than 100; base = the three parts alone.
 // opt.high: a high voice type (true/false). Left out, the middle of the sung notes decides.
 // opt.voice: the voice type's name, for the usual "ah" that tone colour is measured against.
 function scoreTone(notes, opt) {
@@ -2305,7 +2318,11 @@ function scoreTone(notes, opt) {
   prof.vib = vs.length ? { n: vs.length, rate: mean(vs.map(function (N) { return N.vib.rate; })), ext: mean(vs.map(function (N) { return N.vib.ext; })) } : null;
   prof.vibPos = mean(heard.map(function (N) { return N.vib ? N.vib.p * clamp01(N.vib.ext / C.vib.wide[0]) : 0; }));
   prof.words = toneWords(prof);
-  return { score: parts.clarity + parts.steadiness + parts.consistency, parts: parts, notes: per, heard: heard.length, span: span, high: high,
+  var vq = 0;
+  heard.forEach(function (N) { if (N.vib && N.vib.p >= 0.5) vq += N.vib.p * toneVibMark(N.vib).q; });
+  var bonus = { ring: Math.round(C.bonus.ring * (prof.ring || 0)), vibrato: Math.round(C.bonus.vibrato * clamp01(vq / n)) };
+  var base = parts.clarity + parts.steadiness + parts.consistency;
+  return { score: Math.min(100, base + bonus.ring + bonus.vibrato), base: base, bonus: bonus, parts: parts, notes: per, heard: heard.length, span: span, high: high,
     spread: { hnr: sHnr, level: sLev, steady: sSte }, levels: levels, profile: prof };
 }
 // Plain words for a tone profile: its colour (left out when it could not be measured), its body and its texture.
@@ -4456,7 +4473,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
       : weak === 'sPitch' ? (fs >= 0.6 ? 'Steady, with a little movement in the pitch. Hear the note in your head and keep it there to the end.' : 'Your pitch moved while you held the notes. Hear the note in your head, and keep the air even to the end.')
       : weak === 'sLoud' ? (fs >= 0.6 ? 'Steady, with small changes in loudness. Keep the air flowing evenly through the whole note.' : 'Your loudness wavered. Keep the air flowing evenly through the whole note.')
       : (fs >= 0.6 ? 'Steady, with a slight grain in the sound. A relaxed throat and easy air smooth it out.' : 'Some roughness in the sound. A relaxed throat and steady air help. Stop if your voice feels strained.');
-    // vibrato (not scored): the notes that had one decide the wording
+    // vibrato (bonus points only): the notes that had one decide the wording
     var heardN = tq.raw.filter(Boolean), vibN = heardN.filter(function (N) { return N.vib && N.vib.p >= 0.5; }), tVib;
     if (vibN.length) {
       var vr = mean(vibN.map(function (N) { return N.vib.rate; })), ve = mean(vibN.map(function (N) { return N.vib.ext; })), vm = vibN.map(function (N) { return toneVibMark(N.vib); });
@@ -4474,9 +4491,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     var tips = P.words.map(function (w) { return '<li><b>' + capital(w) + ':</b> ' + about[w] + '.</li>'; });
     tips.push('<li><b>Vibrato:</b> ' + tVib + '.</li>');
     if (P.clip > 0.1) tips.push('<li>The microphone was overloading, which changes the reading. Sing a little further from it next time.</li>');
-    var line = function (cls, pos, label, ends) {
-      return '<div class="toneslider' + cls + '" role="img" aria-label="' + label + '"><i style="left:' + Math.round(pos * 100) + '%"></i></div><div class="tonescale">' + ends.map(function (e) { return '<span>' + e + '</span>'; }).join('') + '</div>';
+    var line = function (cls, pos, label, ends, name, tag) {
+      return '<div class="tonehead"><span>' + name + '</span><span class="pill' + (/^\+[1-9]/.test(tag) ? ' bonus' : '') + '">' + tag + '</span></div>'
+        + '<div class="toneslider' + cls + '" role="img" aria-label="' + label + '"><i style="left:' + Math.round(pos * 100) + '%"></i></div><div class="tonescale">' + ends.map(function (e) { return '<span>' + e + '</span>'; }).join('') + '</div>';
     };
+    var B = R.bonus, MB = C.bonus;
     var measured = 'voice-to-noise ' + P.hnr.toFixed(1) + ' dB, loudness shake ' + P.wobble.toFixed(2) + ' dB, roughness ' + P.shim.toFixed(2) + ' dB, pitch movement ' + (P.pitch == null ? 'not available' : P.pitch.toFixed(1) + ' cents')
       + ', between the notes ' + R.spread.hnr.toFixed(1) + ' dB in clarity and ' + R.spread.level.toFixed(1) + ' dB in loudness, '
       + (P.vib ? 'vibrato ' + P.vib.rate.toFixed(1) + ' a second, ' + Math.round(P.vib.ext) + ' cents either side' : 'no vibrato')
@@ -4485,10 +4504,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
       + '<div><h3>' + (R.score >= 90 ? 'A polished tone' : R.score >= 75 ? 'A strong, clear tone' : R.score >= 55 ? 'A good base to build on' : 'Room to grow') + '</h3><div class="parts">'
       + part('Clarity', p.clarity, W.clarity, tClar) + part('Steadiness', p.steadiness, W.steadiness, tSteady) + part('Consistency', p.consistency, W.consistency, tEven) + '</div>'
       + '<p class="muted" style="font-size:12px;margin-top:12px">Measured: ' + measured + '. Microphones colour the sound, so compare runs made on the same device.</p></div>'
-      + '<div><div class="row between"><h3>Your tone colour, ring and vibrato</h3><span class="pill">not scored</span></div><div class="tonewords">' + capital(P.words.join(', ')) + '</div>'
-      + (P.pos == null ? '' : line('', P.pos, 'Tone colour: ' + Math.round(P.pos * 100) + ' percent of the way from dark to bright', ['Dark', 'Balanced', 'Bright']))
-      + (P.ring == null ? '' : line(' ring', P.ring, 'Ring: ' + Math.round(P.ring * 100) + ' percent of the way from little ring to strong ring', ['Little ring', 'Some ring', 'Strong ring']))
-      + line(' vib', P.vibPos, 'Vibrato: ' + Math.round(P.vibPos * 100) + ' percent of the way from no vibrato to a wide vibrato', ['No vibrato', 'Some vibrato', 'Wide vibrato'])
+      + '<div><h3>Your tone colour, ring and vibrato</h3><div class="tonewords">' + capital(P.words.join(', ')) + '</div>'
+      + (P.pos == null ? '' : line('', P.pos, 'Tone colour: ' + Math.round(P.pos * 100) + ' percent of the way from dark to bright', ['Dark', 'Balanced', 'Bright'], 'Tone colour', 'not scored'))
+      + (P.ring == null ? '' : line(' ring', P.ring, 'Ring: ' + Math.round(P.ring * 100) + ' percent of the way from little ring to strong ring, ' + B.ring + ' of ' + MB.ring + ' bonus points', ['Little ring', 'Some ring', 'Strong ring'], 'Ring', '+' + B.ring + ' of ' + MB.ring + ' bonus'))
+      + line(' vib', P.vibPos, 'Vibrato: ' + Math.round(P.vibPos * 100) + ' percent of the way from no vibrato to a wide vibrato, ' + B.vibrato + ' of ' + MB.vibrato + ' bonus points', ['No vibrato', 'Some vibrato', 'Wide vibrato'], 'Vibrato', '+' + B.vibrato + ' of ' + MB.vibrato + ' bonus')
       + '<ul class="tips">' + tips.join('') + '</ul></div></div>';
     $('tqFinal').hidden = false; celebrate('tone', R.score, pbr, $('tqFinal'));
     $('tqFinal').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
