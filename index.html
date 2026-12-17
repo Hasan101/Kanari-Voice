@@ -187,6 +187,53 @@ ul.tips{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:
 .mqstep .bs small{font:600 9px/1.4 var(--body);text-transform:uppercase;letter-spacing:.1em}
 .mqstep:disabled{cursor:default;opacity:.55} .mqstep[aria-pressed="true"]:disabled{opacity:1}
 .mqnext{margin-top:12px}
+/* Maqam ear training. "Name the maqam": a bar for each question of the round, and the maqamat to
+   choose from in their own colours. "Hear the difference": two maqamat on two lines, the notes
+   that differ in the line's colour and joined by a dashed line */
+.mqsub{font-size:14px;margin-top:-4px}
+.target.mename{font-size:clamp(34px,10.5vw,56px)}
+.medots{display:flex;gap:5px}
+.medots i{flex:1;height:8px;border-radius:99px;background:var(--panel2)}
+.medots i.g{background:var(--good)} .medots i.b{background:var(--bad)} .medots i.now{background:var(--sky)}
+.mechoices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (min-width:700px){.mechoices.n4,.mechoices.n8{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.mech{appearance:none;border:3px solid transparent;border-radius:14px;min-height:64px;padding:10px;font:700 19px var(--display);color:#fff;background:var(--mc);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:filter .15s,opacity .15s}
+.mech:hover{filter:brightness(1.1)}
+.mech:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.mech.dim{opacity:.5}
+.mech.right{border-color:var(--good)} .mech.wrong{border-color:var(--bad)}
+.mech.now{opacity:1;box-shadow:0 0 0 3px color-mix(in srgb,var(--sky) 70%,transparent)}
+.mech i{font:700 13px var(--body);font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;flex:none}
+.mech.right i{background:var(--good);color:#06281a} .mech.wrong i{background:var(--bad);color:#3a0810}
+.memiss{display:grid;gap:8px;margin-top:10px}
+.memiss>div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:14px}
+.memiss .btn,#meAfter .btn{padding:8px 16px;font-size:14px}
+.mpbox{background:var(--panel2);border-radius:14px;padding:14px;display:grid;gap:6px}
+.mpbox .btn{padding:9px 18px}
+.btn.mpa{background:var(--s2);color:#2a1503} .btn.mpb{background:var(--s5);color:#06263a}
+.mpnow{font-size:13px;text-align:right}
+.mplanes{position:relative;height:172px}
+.mplanes>*{position:absolute}
+.mplanes>svg{inset:0;width:100%;height:100%;fill:none;stroke:var(--muted);stroke-width:1.5;stroke-dasharray:3 4;pointer-events:none}
+.mplanes .ln{left:3%;width:94%;height:1px;background:var(--line)}
+.mplanes .ln.a{top:50px} .mplanes .ln.b{top:122px}
+.mplanes .nm{transform:translateX(-50%);font:600 14px/18px var(--display);white-space:nowrap}
+.mplanes .nm.a{top:12px} .mplanes .nm.b{top:142px}
+.mplanes .nm.df.a{color:var(--s2)} .mplanes .nm.df.b{color:var(--s5)}
+.mplanes .gp{transform:translateX(-50%);font:600 11px/17px var(--body);color:var(--muted);background:var(--panel2);padding:0 2px}
+.mplanes .gp.a{top:42px} .mplanes .gp.b{top:114px}
+.mplanes .dl{top:77px;transform:translateX(-50%);font:700 11px/18px var(--body);background:var(--panel2);padding:0 5px;border-radius:99px;white-space:nowrap;letter-spacing:.04em}
+.mplanes .d{appearance:none;border:0;background:none;padding:0;width:34px;height:34px;margin:-17px 0 0 -17px;cursor:pointer;display:grid;place-items:center;z-index:1}
+.mplanes .d.a{top:50px} .mplanes .d.b{top:122px}
+.mplanes .d::before{content:"";width:13px;height:13px;border-radius:50%;background:var(--fg)}
+.mplanes .d.df.a::before{background:var(--s2);width:16px;height:16px} .mplanes .d.df.b::before{background:var(--s5);width:16px;height:16px}
+.mplanes .d.now::before{box-shadow:0 0 0 6px color-mix(in srgb,var(--fg) 26%,transparent)}
+.mplanes .d:focus-visible{outline:2px solid var(--sky);border-radius:50%}
+@media (max-width:560px){.mplanes.n8 .gp{font-size:10px;padding:0} .mplanes.n8 .d.df::before{width:14px!important;height:14px!important} .mplanes.n8 .nm{font-size:13px}}
+.mptext{display:grid;gap:8px;font-size:14px}
+.mptext ul.tips{margin-top:0}
+.mptext b.a{color:var(--s2)} .mptext b.b{color:var(--s5)}
+.mpquiz{border-top:1px solid var(--line);padding-top:14px}
 .parts{display:flex;flex-direction:column;gap:14px;margin-top:12px}
 .part .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font:600 15px var(--display)}
 .part .top b{font:500 14px var(--mono)}
@@ -465,7 +512,7 @@ footer{color:var(--muted);font-size:12px;line-height:1.6}
     <div class="pbreset homereset" id="resetAll" hidden></div>
     <h2 class="eyebrow">Exercises</h2>
     <div class="xlist">
-      <button class="tile xt" data-go="maqam-training"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 21h26" opacity=".4"/><circle cx="5" cy="21" r="2.6" fill="currentColor"/><circle cx="13" cy="21" r="2.6" fill="currentColor"/><circle cx="19" cy="21" r="2.6" fill="currentColor"/><circle cx="27" cy="21" r="2.6" fill="currentColor"/><path d="M5 14v-3h14v3"/></svg></span><div><h3>Maqamat training</h3><p>Learn each maqam piece by piece, then by ear.</p></div><span class="pb"><small>Learned</small><b>–</b></span></button>
+      <button class="tile xt" data-go="maqam-training"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 21h26" opacity=".4"/><circle cx="5" cy="21" r="2.6" fill="currentColor"/><circle cx="13" cy="21" r="2.6" fill="currentColor"/><circle cx="19" cy="21" r="2.6" fill="currentColor"/><circle cx="27" cy="21" r="2.6" fill="currentColor"/><path d="M5 14v-3h14v3"/></svg></span><div><h3>Maqamat training</h3><p>Train your ear on the maqamat, then learn to sing each one.</p></div><span class="pb"><small>Learned</small><b>–</b></span></button>
       <button class="tile xt" data-go="siren"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 24C8 24 9 8 16 8s8 16 13 16"/></svg></span><div><h3>Siren</h3><p>Glide smoothly from low to high and back.</p></div><span class="pb"><small>Best</small><b>–</b></span></button>
     </div>
     <h2 class="eyebrow">Tools</h2>
@@ -480,14 +527,61 @@ footer{color:var(--muted);font-size:12px;line-height:1.6}
     <p class="ranks-note" id="rankNote"></p>
   </section>
 
-  <!-- LIVE PITCH -->
   <!-- MAQAMAT TRAINING: the list of maqamat; each card opens that maqam's page (the EXERCISES view) -->
   <section class="home" id="v-maqs" hidden>
-    <div class="mqlead"><h2>Maqamat training</h2><p class="muted">Pick a maqam. You learn each one in four steps: its two small groups of notes (the ajnas), then the whole maqam with your pitch line, then the whole maqam by ear.</p></div>
+    <div class="mqlead"><h2>Maqamat training</h2><p class="muted">Train your ear to tell the maqamat apart, and learn to sing each one.</p></div>
+    <h2 class="eyebrow">Train your ear</h2>
+    <div class="xlist">
+      <button class="tile xt" data-go="name-the-maqam" id="meTile"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 12v8"/><path d="M9 8v16"/><path d="M14 13v6" opacity=".5"/><path d="M21 13.5a3.6 3.6 0 1 1 5 3.3c-1.3.6-1.5 1.5-1.5 2.9"/><circle cx="24.5" cy="24.5" r="1.4" fill="currentColor" stroke="none"/></svg></span><div><h3>Name the maqam</h3><p>Hear a short phrase and pick the maqam. 2 choices, then 4, then all 8.</p></div><span class="pb"><small>Levels</small><b>–</b></span></button>
+      <button class="tile xt" data-go="hear-the-difference"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 10h26" opacity=".4"/><path d="M3 22h26" opacity=".4"/><circle cx="7" cy="10" r="2.6" fill="currentColor" stroke="none"/><circle cx="25" cy="10" r="2.6" fill="currentColor" stroke="none"/><circle cx="7" cy="22" r="2.6" fill="currentColor" stroke="none"/><circle cx="25" cy="22" r="2.6" fill="currentColor" stroke="none"/><circle cx="14" cy="10" r="2.6"/><circle cx="18" cy="22" r="2.6"/><path d="M14.8 13l2.4 6" stroke-dasharray="1 3"/></svg></span><div><h3>Hear the difference</h3><p>Two maqamat that are easy to mix up, side by side, with the note that differs marked.</p></div><span class="pb"><small>Pairs</small><b id="mpCount"></b></span></button>
+    </div>
+    <h2 class="eyebrow">Sing each maqam</h2>
+    <p class="muted mqsub">Pick a maqam. You learn each one in four steps: its two small groups of notes (the ajnas), then the whole maqam with your pitch line, then the whole maqam by ear.</p>
     <div class="tlist" id="mqList"></div>
     <div class="pbreset homereset" id="mqResetAll" hidden></div>
   </section>
 
+  <!-- NAME THE MAQAM: listen to a phrase, pick its maqam (no microphone) -->
+  <section class="card" id="v-mear" hidden>
+    <div class="row between">
+      <h2>Name the maqam</h2>
+      <span class="muted" style="font-size:13px" id="meBest"></span>
+    </div>
+    <p class="muted" style="font-size:14px" id="meIntro">The piano plays a short phrase. Pick the maqam it is from. A round is 10 questions, and you need no microphone.</p>
+    <div class="modes"><div class="row" id="meLevels"></div><p class="muted" id="meLevelNote"></p></div>
+    <div class="modes" id="mePairBox" hidden><div class="row" id="mePairs"></div></div>
+    <div class="modes"><div class="row" id="meKinds"></div></div>
+    <div class="stage">
+      <div>
+        <div class="phase" id="mePhase">Ready</div>
+        <div class="target mename" id="meBig">–</div>
+        <p class="muted" id="meMsg">Press start.</p>
+      </div>
+      <div class="row"><button class="btn ghost" id="meReplay" hidden>Hear it again</button><button class="btn" id="meStart">Start</button></div>
+    </div>
+    <div class="medots" id="meDots" role="img"></div>
+    <div class="mechoices" id="meChoices" hidden></div>
+    <div class="row" id="meAfter" hidden></div>
+    <div id="meResult" hidden></div>
+  </section>
+
+  <!-- HEAR THE DIFFERENCE: two maqamat that are easily mixed up, side by side (no microphone) -->
+  <section class="card" id="v-mpair" hidden>
+    <h2>Hear the difference</h2>
+    <p class="muted" style="font-size:14px">Two maqamat that are easy to mix up, on the same home note. The notes that differ are in colour. Play each one, or tap any note to hear it.</p>
+    <div class="row" id="mpPairs"></div>
+    <div class="row" id="mpKinds"></div>
+    <div class="mpbox">
+      <div class="row between"><button class="btn mpa" id="mpPlayA"></button><span class="muted mpnow" id="mpNow" aria-live="polite"></span></div>
+      <div class="mplanes" id="mpLanes"></div>
+      <div class="row"><button class="btn mpb" id="mpPlayB"></button></div>
+    </div>
+    <div class="mptext" id="mpText"></div>
+    <div class="row"><button class="btn ghost" id="mpBoth">Play one after the other</button><button class="btn ghost" id="mpDiff"></button></div>
+    <div class="row mpquiz"><button class="btn sky" id="mpQuiz">Test yourself on this pair</button></div>
+  </section>
+
+  <!-- LIVE PITCH -->
   <section class="card" id="v-tuner" hidden>
     <div class="tuner">
       <div class="bignote" id="tNote">A<small>3</small></div>
@@ -1007,6 +1101,94 @@ function maqamLesson(id, zone) {
     return part('j' + k, 'Jins ' + j.label, deg, true, 'jins ' + j.label);
   }).concat([part('full', 'Whole maqam', all, true, 'maqam ' + L.label), part('ear', 'Whole maqam by ear', all, false, 'maqam ' + L.label)]);
   return L;
+}
+
+// ---- Maqam ear training: telling the maqamat apart by listening ----
+// Two pages, neither of which uses the microphone:
+//   "Name the maqam": the piano plays a short phrase and the listener picks the maqam it is from. A
+//     round is EAR_ROUND questions; EAR_PASS right answers pass a level. The levels (EAR_LEVELS):
+//     a choice of 2 (the other one is never a maqam that is easily mixed up with the answer), a
+//     choice of 4, all 8, and "similar pairs": one of two maqamat that are easily mixed up.
+//   "Hear the difference": such a pair side by side on the same home note, the notes that differ
+//     marked.
+// MAQAM_PAIRS are those pairs, with a line on what to listen for. Every maqam is played from the
+// same home note, so only the steps between the notes tell them apart.
+var MAQAM_PAIRS = [
+  { a: 'rast', b: 'ajam', tip: 'Ajam is the major scale: bright and settled. Rast sets its 3rd note a little lower, between major and minor.' },
+  { a: 'bayati', b: 'kurd', tip: 'Kurd\'s 2nd note sits right on top of the home note, a half step away. Bayati\'s is a little higher, a step that no piano has.' },
+  { a: 'bayati', b: 'saba', tip: 'They start the same way. Saba then pulls its 4th note down, so its notes crowd together: that is its tight, sad sound.' },
+  { a: 'hijaz', b: 'kurd', tip: 'Both start with a half step. Hijaz then leaps a tone and a half to its 3rd note, where Kurd takes one plain tone.' },
+  { a: 'nahawand', b: 'kurd', tip: 'Both sound minor. Nahawand starts with a whole tone, Kurd with a half step.' },
+  { a: 'rast', b: 'nahawand', tip: 'Nahawand has the plain minor 3rd. Rast\'s 3rd note is a quarter tone higher, between minor and major.' },
+  { a: 'nahawand', b: 'ajam', tip: 'Minor and major: the 3rd note is a half step lower in Nahawand.' },
+  { a: 'rast', b: 'bayati', tip: 'The same sizes of step in a different order. Rast starts with a whole tone and then takes two steps of three quarters. Bayati starts with the two steps of three quarters.' }];
+var EAR_LEVELS = [
+  { id: 'two', name: '2 choices', n: 2, note: 'Two maqamat that sound far apart.' },
+  { id: 'four', name: '4 choices', n: 4, note: 'Four maqamat to choose from.' },
+  { id: 'all', name: 'All 8', n: 8, note: 'Any of the eight maqamat.' },
+  { id: 'pairs', name: 'Similar pairs', n: 2, note: 'Two maqamat that are easy to mix up.' }];
+var EAR_ROUND = 10, EAR_PASS = 8;
+function maqamById(id) { return MAQAMAT.filter(function (m) { return m.id === id; })[0]; }
+function maqamPair(a, b) { return MAQAM_PAIRS.filter(function (p) { return (p.a === a && p.b === b) || (p.a === b && p.b === a); })[0] || null; }
+// The notes (MIDI) the piano plays for a question. kind 'five': the first five notes of the maqam,
+// up and back down to the home note (the same length for every maqam, so the length gives nothing
+// away). kind 'full': its eight notes, climbing.
+function earPhrase(id, root, kind) {
+  var st = maqamById(id).steps, off = kind === 'full' ? st : st.slice(0, 5).concat(st.slice(0, 4).reverse());
+  return off.map(function (o) { return root + o; });
+}
+// The questions of a round: EAR_ROUND of { answer, choices } (maqam ids, the choices in the order of
+// MAQAMAT). Every maqam comes up about as often as the others and never twice in a row (except in a
+// round on one pair). level 'pairs' takes every pair of MAQAM_PAIRS in turn, or only `pair` (one of
+// them) when it is given: then each of its two maqamat is the answer half the time.
+function earRound(level, pair, rnd) {
+  rnd = rnd || Math.random;
+  function shuffle(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  var ids = MAQAMAT.map(function (m) { return m.id; }), order = function (c) { return ids.filter(function (id) { return c.indexOf(id) >= 0; }); };
+  var qs = [], bag = [], last = null, i;
+  if (level === 'pairs' && pair) {
+    for (i = 0; i < EAR_ROUND; i++) bag.push(i % 2 ? pair.a : pair.b);
+    return shuffle(bag).map(function (id) { return { answer: id, choices: order([pair.a, pair.b]) }; });
+  }
+  while (qs.length < EAR_ROUND) {
+    if (!bag.length) bag = shuffle(level === 'pairs' ? MAQAM_PAIRS : ids);
+    var pick = bag.pop(), ans = level === 'pairs' ? (rnd() < 0.5 ? pick.a : pick.b) : pick;
+    // not the same maqam twice in a row
+    if (ans === last && level === 'pairs') ans = ans === pick.a ? pick.b : pick.a;
+    else if (ans === last && bag.length) { bag.unshift(pick); continue; }
+    var others = ids.filter(function (id) { return id !== ans; }), ch;
+    if (level === 'pairs') ch = [pick.a, pick.b];
+    else if (level === 'two') ch = [ans, shuffle(others.filter(function (id) { return !maqamPair(ans, id); }))[0]];
+    else if (level === 'four') ch = [ans].concat(shuffle(others).slice(0, 3));
+    else ch = ids;
+    qs.push({ answer: ans, choices: order(ch) }); last = ans;
+  }
+  return qs;
+}
+// Two maqamat on the same home note, for "Hear the difference". n: how many of their notes are
+// compared (5 or 8). The home note (MIDI, between G3 and D4) is the first maqam's traditional one
+// when both can be written plainly on it. Returns { root, n, span (semitones from the home note to
+// the highest note shown), a, b: { id, name, off, notes, bare (note names without octave), gaps
+// (the step sizes, as text) }, diff: the degrees (from 0) among the first n where the two differ,
+// more: the degrees above them where they differ }.
+function maqamCompare(aId, bId, n) {
+  var A = maqamById(aId), B = maqamById(bId), roots = [], r;
+  for (r = 55; r <= 62; r++) roots.push(r);
+  function prefer(a, f) { var b = a.filter(f); return b.length ? b : a; }
+  function sp(m, x) { return spellMaqam(x, m.steps); }
+  roots = prefer(roots, function (x) { return sp(A, x).root === sp(B, x).root; });
+  roots = prefer(roots, function (x) { return sp(A, x).clean && sp(B, x).clean; });
+  roots = prefer(roots, function (x) { return (sp(A, x).names.join('') + sp(B, x).names.join('')).indexOf('𝄲') < 0; });
+  roots = prefer(roots, function (x) { return ((x - MAQAM_LEARN[aId].home) % 12 + 12) % 12 === 0; });
+  var root = roots.slice().sort(function (x, y) { return sp(A, x).cost + sp(B, x).cost - sp(A, y).cost - sp(B, y).cost || Math.abs(x - 60) - Math.abs(y - 60); })[0];
+  function side(m) {
+    var s = sp(m, root), off = m.steps.slice(0, n);
+    return { id: m.id, name: m.name, off: off, notes: off.map(function (o) { return root + o; }), bare: s.names.slice(0, n).map(function (x) { return x.replace(/-?\d+$/, ''); }),
+      gaps: off.slice(1).map(function (o, i) { return STEP_SIZE[o - off[i]] || ''; }) };
+  }
+  var diff = [], more = [];
+  A.steps.forEach(function (o, i) { if (o !== B.steps[i]) (i < n ? diff : more).push(i); });
+  return { root: root, n: n, span: Math.max(A.steps[n - 1], B.steps[n - 1]), a: side(A), b: side(B), diff: diff, more: more };
 }
 
 
@@ -2335,7 +2517,7 @@ function toneWords(p) {
   return (colour ? [colour] : []).concat([body, texture]);
 }
 
-if (typeof module !== 'undefined' && module.exports) module.exports = { trClean: trClean, smoothFlicks: smoothFlicks, FLICK: FLICK, SCALE_PLAY: SCALE_PLAY, SCALE_BEAT: SCALE_BEAT, SCALE_LAG: SCALE_LAG, scoreScale: scoreScale, LONG_FULL: LONG_FULL, LONG_DRIFT: LONG_DRIFT, isHighVoice: isHighVoice, comfortZoneOf: comfortZoneOf, voiceTypeFromComfort: voiceTypeFromComfort, comfortNotes: comfortNotes, scoreJump: scoreJump, scoreSlide: scoreSlide, pickTransitions: pickTransitions, transOctave: transOctave, intervalName: intervalName, LONG_NOTES: LONG_NOTES, toneFrame: toneFrame, toneNote: toneNote, toneVibrato: toneVibrato, toneVibMark: toneVibMark, toneFormants: toneFormants, toneRef: toneRef, tonePart: tonePart, scoreTone: scoreTone, toneWords: toneWords, TONE_CAL: TONE_CAL, highPass: highPass, MAQAM_LEARN: MAQAM_LEARN, MAQAM_PASS: MAQAM_PASS, maqamPassed: maqamPassed, maqamHome: maqamHome, maqamLesson: maqamLesson, MAQAMAT: MAQAMAT, SCALE_SHAPES: SCALE_SHAPES, scaleOffsets: scaleOffsets, spellMaqam: spellMaqam, pickScale: pickScale, scoreLongTone: scoreLongTone, scoreSiren: scoreSiren, VoiceGate: VoiceGate, voiceBandLevel: voiceBandLevel, harmonicRichness: harmonicRichness, classifyRegister: classifyRegister, heldNoteInfo: heldNoteInfo, tessitura: tessitura, pyinCandidates: pyinCandidates, PitchTracker: PitchTracker, yinDiff: yinDiff, pyinBand: pyinBand, voiceTypeLikelihood: voiceTypeLikelihood, yin: yin, rms: rms, f2m: f2m, m2f: m2f, noteName: noteName, scoreNote: scoreNote, heldNote: heldNote, guessVoiceType: guessVoiceType, median: median };
+if (typeof module !== 'undefined' && module.exports) module.exports = { trClean: trClean, smoothFlicks: smoothFlicks, FLICK: FLICK, SCALE_PLAY: SCALE_PLAY, SCALE_BEAT: SCALE_BEAT, SCALE_LAG: SCALE_LAG, scoreScale: scoreScale, LONG_FULL: LONG_FULL, LONG_DRIFT: LONG_DRIFT, isHighVoice: isHighVoice, comfortZoneOf: comfortZoneOf, voiceTypeFromComfort: voiceTypeFromComfort, comfortNotes: comfortNotes, scoreJump: scoreJump, scoreSlide: scoreSlide, pickTransitions: pickTransitions, transOctave: transOctave, intervalName: intervalName, LONG_NOTES: LONG_NOTES, toneFrame: toneFrame, toneNote: toneNote, toneVibrato: toneVibrato, toneVibMark: toneVibMark, toneFormants: toneFormants, toneRef: toneRef, tonePart: tonePart, scoreTone: scoreTone, toneWords: toneWords, TONE_CAL: TONE_CAL, highPass: highPass, MAQAM_LEARN: MAQAM_LEARN, MAQAM_PASS: MAQAM_PASS, maqamPassed: maqamPassed, maqamHome: maqamHome, maqamLesson: maqamLesson, MAQAM_PAIRS: MAQAM_PAIRS, EAR_LEVELS: EAR_LEVELS, EAR_ROUND: EAR_ROUND, EAR_PASS: EAR_PASS, maqamPair: maqamPair, earPhrase: earPhrase, earRound: earRound, maqamCompare: maqamCompare, MAQAMAT: MAQAMAT, SCALE_SHAPES: SCALE_SHAPES, scaleOffsets: scaleOffsets, spellMaqam: spellMaqam, pickScale: pickScale, scoreLongTone: scoreLongTone, scoreSiren: scoreSiren, VoiceGate: VoiceGate, voiceBandLevel: voiceBandLevel, harmonicRichness: harmonicRichness, classifyRegister: classifyRegister, heldNoteInfo: heldNoteInfo, tessitura: tessitura, pyinCandidates: pyinCandidates, PitchTracker: PitchTracker, yinDiff: yinDiff, pyinBand: pyinBand, voiceTypeLikelihood: voiceTypeLikelihood, yin: yin, rms: rms, f2m: f2m, m2f: m2f, noteName: noteName, scoreNote: scoreNote, heldNote: heldNote, guessVoiceType: guessVoiceType, median: median };
 
 // ---- App (browser only) ----
 (function () {
@@ -2727,7 +2909,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
   // Each card on the home page opens a view; the address (#pitch-match etc.) follows it so the
   // phone's back button returns home.
   var ROUTES = { 'live-pitch': ['tuner'], 'pitch-match': ['game'], 'range-finder': ['range'], 'long-tone': ['ex', 'long'],
-    'scale-match': ['ex', 'scale'], 'siren': ['ex', 'siren'], 'maqam-training': ['maqs'], 'note-transition': ['trans'], 'tone-quality': ['tone'], 'voice-type': ['vtype'], 'analyze-clip': ['file'] };
+    'scale-match': ['ex', 'scale'], 'siren': ['ex', 'siren'], 'maqam-training': ['maqs'], 'name-the-maqam': ['mear'], 'hear-the-difference': ['mpair'], 'note-transition': ['trans'], 'tone-quality': ['tone'], 'voice-type': ['vtype'], 'analyze-clip': ['file'] };
   MAQAMAT.forEach(function (m) { ROUTES['maqam-' + m.id] = ['ex', 'maqam', m.id]; });   // a page for each maqam of the training
   var tab = 'home';
   // ---------- personal bests (shown on the home page cards) ----------
@@ -3335,10 +3517,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     if (r[1]) ex.kind = r[1];
     if (r[2]) ex.mqId = r[2];
     eng.keep = tab === 'ex' && ex.kind === 'maqam' ? 14000 : 0;
-    ['home', 'maqs', 'tuner', 'game', 'range', 'vtype', 'ex', 'tone', 'trans', 'file'].forEach(function (t) { $('v-' + t).hidden = t !== tab; });
-    $('backHome').hidden = tab === 'home'; $('micBar').hidden = tab === 'home' || tab === 'file' || tab === 'maqs';
-    $('backHome').textContent = tab === 'ex' && ex.kind === 'maqam' ? '← Maqamat' : '← Home';   // a maqam's page goes back to the list of maqamat
+    ['home', 'maqs', 'mear', 'mpair', 'tuner', 'game', 'range', 'vtype', 'ex', 'tone', 'trans', 'file'].forEach(function (t) { $('v-' + t).hidden = t !== tab; });
+    var ear = tab === 'mear' || tab === 'mpair';   // the two ear training pages: the piano only, no microphone
+    $('backHome').hidden = tab === 'home'; $('micBar').hidden = tab === 'home' || tab === 'file' || tab === 'maqs' || ear;
+    $('backHome').textContent = ear || (tab === 'ex' && ex.kind === 'maqam') ? '← Maqamat' : '← Home';   // the pages under Maqamat training go back to its list
     if (tab === 'maqs') mqListDraw();
+    if (tab === 'mear') meShow();
+    if (tab === 'mpair') mpShow();
     if (tab === 'ex') exShow();
     if (tab === 'tone') { toneShow(); if (!eng.on) drawSpectrum(); }
     if (tab === 'trans') transShow();
@@ -3351,9 +3536,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
   document.querySelectorAll('[data-go]').forEach(function (b) {
     b.onclick = function () { location.hash = b.dataset.go; window.scrollTo(0, 0); };
   });
-  // Back goes one level up: from a maqam's page to the list of maqamat, from every other page home.
+  // Back goes one level up: from a maqam's page and the ear training pages to the list of maqamat,
+  // from every other page home.
   $('backHome').onclick = function () {
-    var r = ROUTES[routeFromHash()], up = r && r[1] === 'maqam' ? 'maqam-training' : '';
+    var r = ROUTES[routeFromHash()], up = r && (r[1] === 'maqam' || r[0] === 'mear' || r[0] === 'mpair') ? 'maqam-training' : '';
     if (r && history.length > 1 && cameFrom === up) history.back(); else location.hash = up;
   };
   var cameFrom = null;   // the page before this one ('' is the home page), null when the site was opened on this page
@@ -4287,19 +4473,242 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
       return '<button class="tile tt" data-mq="' + m.id + '" style="--mc:' + MQ_COLOR[m.id] + '" aria-label="Maqam ' + m.name + ', ' + (n === 4 ? 'learned, best score ' + pr[3].b + ' out of 100' : n + ' of 4 steps learned') + '"><span class="ico">' + mqIcon(m) + '</span><div><h3>' + m.name + '</h3><p>' + MAQAM_LEARN[m.id].short + '</p></div><span class="pbw"><span class="pb"><small>' + (n === 4 ? 'Best' : 'Steps') + '</small><b>' + (n === 4 ? pr[3].b : any ? n + '/4' : '–') + '</b></span></span><span class="prog"><span class="bar"' + (any ? '' : ' hidden') + '><i style="width:' + n * 25 + '%"></i></span><small>' + note + '</small></span></button>';
     }).join('');
     // "Reset all training progress" under the list, as "Reset all test scores" on the home page
-    var el = $('mqResetAll'), some = mqAny();
+    // the two ear training cards above the list: levels passed, and how many pairs there are
+    var np = earPassed(); $('meTile').querySelector('.pb b').textContent = earAny() ? np + '/' + EAR_LEVELS.length : '–';
+    if (earAny()) $('meTile').setAttribute('aria-label', 'Name the maqam, ' + np + ' of ' + EAR_LEVELS.length + ' levels passed'); else $('meTile').removeAttribute('aria-label');
+    $('mpCount').textContent = MAQAM_PAIRS.length;
+    var el = $('mqResetAll'), some = mqAny() || earAny();
     el.hidden = !some && !mqResetDone;
     if (!some) { el.innerHTML = mqResetDone ? '<p class="muted">All training progress was reset.</p>' : ''; mqResetDone = false; return; }
     el.innerHTML = '<button class="btn ghost">Reset all training progress</button>';
     el.querySelector('button').onclick = function () {
-      el.innerHTML = '<p>Reset your progress in every maqam? This can\'t be undone.</p><button class="btn danger">Yes, reset all</button><button class="btn ghost">Cancel</button>';
+      el.innerHTML = '<p>Reset your progress in every maqam and your ear training bests? This can\'t be undone.</p><button class="btn danger">Yes, reset all</button><button class="btn ghost">Cancel</button>';
       var b = el.querySelectorAll('button');
-      b[0].onclick = function () { store.set('pitchlab.maqam', null); mqResetDone = true; mqListDraw(); };
+      b[0].onclick = function () { store.set('pitchlab.maqam', null); store.set('pitchlab.maqamEar', null); me.loaded = mp.loaded = false; me.state = 'idle'; mqResetDone = true; mqListDraw(); };
       b[1].onclick = function () { mqListDraw(); };
       b[1].focus();
     };
   }
   $('mqList').onclick = function (e) { var b = e.target.closest('button[data-mq]'); if (!b) return; location.hash = 'maqam-' + b.dataset.mq; window.scrollTo(0, 0); };
+
+  // --- Maqam ear training: "Name the maqam" and "Hear the difference" ---
+  // Two pages under Maqamat training that only play the piano: the microphone is not used. The
+  // questions, the pairs and the comparison come from the core (earRound, MAQAM_PAIRS,
+  // maqamCompare). Kept in pitchlab.maqamEar: { best: { two, four, all, pairs: the most right
+  // answers in a round of that level }, level, kind, pair, pkind: the choices last made on the two
+  // pages }. A level is passed with EAR_PASS right answers out of EAR_ROUND. No rank.
+  function earData() { var d = store.get('pitchlab.maqamEar'); return d && d.best ? d : { best: {} }; }
+  function earSave(k, v) { var d = earData(); d[k] = v; store.set('pitchlab.maqamEar', d); }
+  function earPassed() { var b = earData().best; return EAR_LEVELS.filter(function (l) { return b[l.id] >= EAR_PASS; }).length; }
+  function earAny() { return Object.keys(earData().best).length > 0; }
+  // the recordings for every note these pages can play (G3 to D5), fetched when a page opens so the first phrase starts at once
+  function earPreload() { preloadPiano([55, 58, 61, 64, 67, 70, 73]); }
+  var EAR_KINDS = [{ id: 'five', name: 'First 5 notes' }, { id: 'full', name: 'Whole maqam' }];
+  var ORDINAL = ['1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th'];
+  function pairName(p) { return maqamById(p.a).name + ' and ' + maqamById(p.b).name; }
+  function chipsHTML(list, on, attr) { return list.map(function (x) { return '<button class="chip" data-' + attr + '="' + x.id + '" aria-pressed="' + (x.id === on) + '">' + x.name + '</button>'; }).join(''); }
+  // Plays a row of notes on the piano, one every `beat` ms, each ringing until the next (null is a
+  // rest). onNote(i) is called as each one starts and onNote(-1) when the row is over or cut off.
+  // Starting a row stops whatever was sounding; stopSound (leaving the page) cuts a row off.
+  var rowGen = 0, rowEnd = null;
+  async function playRow(notes, beat, onNote) {
+    stopSound(); if (rowEnd) rowEnd();
+    var my = ++rowGen, c = ctx(), done = false; c.resume();
+    rowEnd = function () { if (!done) { done = true; if (onNote) onNote(-1); } };
+    var end = rowEnd;
+    await Promise.race([Promise.all(notes.filter(function (n) { return n != null; }).map(function (n) { return loadPiano(pianoSample(n).name).catch(function () { }); })), sleep(3000)]);
+    var gen = soundGen;
+    for (var i = 0; i < notes.length && my === rowGen && gen === soundGen; i++) {
+      if (notes[i] != null) { if (onNote) onNote(i); playPiano(notes[i], (i === notes.length - 1 ? 1.7 : 1) * beat / 1000); }
+      await sleep(i === notes.length - 1 ? beat * 1.7 : beat);
+    }
+    end(); if (rowEnd === end) rowEnd = null;
+  }
+
+  // "Name the maqam". state: idle (before a round), ask (a phrase is the question), answered (the
+  // answer is shown, any choice can be tapped to hear it), done (the round's result).
+  var ME_BEAT = 450;
+  var me = { level: 'two', kind: 'five', pair: null, state: 'idle', qs: null, i: 0, marks: [], miss: [], root: 60, picked: null, loaded: false };
+  function meLevel() { return EAR_LEVELS.filter(function (l) { return l.id === me.level; })[0]; }
+  function meShow() {
+    if (!me.loaded) {
+      var d = earData(); me.loaded = true;
+      if (EAR_LEVELS.some(function (l) { return l.id === d.level; })) me.level = d.level;
+      if (d.kind === 'full') me.kind = 'full';
+      me.pair = MAQAM_PAIRS.filter(function (p) { return p.a + '-' + p.b === d.pair; })[0] || null;
+    }
+    earPreload();
+    if (me.state === 'idle' || me.state === 'done') meIdle(); else meDraw();   // a round that was left for "Hear the difference" goes on
+  }
+  function meIdle() {
+    stopSound(); me.state = 'idle'; me.qs = null; me.marks = []; me.miss = []; me.picked = null;
+    meDraw();
+  }
+  function meDraw() {
+    var L = meLevel(), best = earData().best[me.level], q = me.qs && me.qs[me.i], ans = q && maqamById(q.answer);
+    $('meLevels').innerHTML = chipsHTML(EAR_LEVELS, me.level, 'lv');
+    $('meLevelNote').textContent = L.note + ' Get ' + EAR_PASS + ' of ' + EAR_ROUND + ' right to pass the level.';
+    // one pair only: chosen on "Hear the difference" ("Test yourself on this pair"); "All pairs" leaves it
+    $('mePairBox').hidden = me.level !== 'pairs' || !me.pair;
+    if (me.pair) $('mePairs').innerHTML = chipsHTML([{ id: me.pair.a + '-' + me.pair.b, name: 'Only ' + pairName(me.pair) }, { id: '', name: 'All pairs' }], me.pair.a + '-' + me.pair.b, 'pr');
+    var busy = me.state === 'ask' || me.state === 'answered';   // during a round the page is kept short, so the choices are in view on a phone
+    $('meIntro').hidden = busy; $('meLevelNote').hidden = busy;
+    $('meKinds').innerHTML = chipsHTML(EAR_KINDS, me.kind, 'kd');
+    $('meBest').textContent = best != null && !(me.level === 'pairs' && me.pair) ? 'Best: ' + best + '/' + EAR_ROUND + (best >= EAR_PASS ? ' · passed' : '') : '';
+    $('meDots').innerHTML = Array.apply(null, Array(EAR_ROUND)).map(function (x, k) { return '<i class="' + (me.marks[k] === true ? 'g' : me.marks[k] === false ? 'b' : me.state === 'ask' && k === me.i ? 'now' : '') + '"></i>'; }).join('');
+    $('meDots').setAttribute('aria-label', me.qs ? me.marks.filter(Boolean).length + ' right out of ' + me.marks.length + ' so far' : 'No question answered yet');
+    var ph = $('mePhase'), big = $('meBig'), msg = $('meMsg'), start = $('meStart'), ch = $('meChoices'), after = $('meAfter');
+    $('meReplay').hidden = me.state !== 'ask'; start.hidden = me.state === 'ask'; ch.hidden = !q || me.state === 'done'; after.hidden = true; $('meResult').hidden = me.state !== 'done';
+    if (me.state === 'idle') {
+      ph.textContent = 'Ready'; big.textContent = '–'; start.textContent = 'Start';
+      msg.textContent = 'Press start. You hear ' + (me.kind === 'full' ? 'the eight notes of a maqam, climbing' : 'the first five notes of a maqam, up and back down') + '. Every maqam starts on the same note.';
+      return;
+    }
+    if (me.state === 'done') { ph.textContent = 'Done'; start.textContent = 'New round'; return; }
+    ph.textContent = 'Question ' + (me.i + 1) + ' of ' + EAR_ROUND;
+    var shown = me.state === 'answered', right = me.picked === q.answer;
+    ch.className = 'mechoices n' + q.choices.length;
+    ch.innerHTML = q.choices.map(function (id) {
+      var cls = 'mech', mark = '';
+      if (shown) { if (id === q.answer) { cls += ' right'; mark = '<i>✓</i>'; } else if (id === me.picked) { cls += ' wrong'; mark = '<i>✕</i>'; } else cls += ' dim'; }
+      return '<button class="' + cls + '" data-id="' + id + '" style="--mc:' + MQ_COLOR[id] + '"' + (shown ? ' aria-label="' + maqamById(id).name + (id === q.answer ? ', the right answer' : id === me.picked ? ', your answer' : '') + '. Tap to hear it"' : '') + '>' + mark + maqamById(id).name + '</button>';
+    }).join('');
+    if (!shown) { big.textContent = '?'; msg.textContent = 'Which maqam is this? Pick one below.'; return; }
+    big.textContent = ans.name; start.textContent = me.i + 1 < EAR_ROUND ? 'Next question' : 'See your result';
+    var pk = maqamById(me.picked), pair = right ? null : maqamPair(q.answer, me.picked);
+    msg.textContent = right ? 'Right. Tap any maqam below to hear it again.' : 'You picked ' + pk.name + '. Tap each one below to hear how they differ.';
+    if (pair) {
+      after.hidden = false; after.innerHTML = '<button class="btn ghost">Hear the difference: ' + pairName(pair) + '</button><span class="muted" style="font-size:13px">Your round waits for you.</span>';
+      after.querySelector('button').onclick = function () { mpGo(pair); };
+    }
+  }
+  function mePlay(id) {
+    var mark = function (on) { $('meChoices').querySelectorAll('.mech').forEach(function (b) { b.classList.toggle('now', on && me.state === 'answered' && b.dataset.id === id); }); };
+    playRow(earPhrase(id, me.root, me.kind), ME_BEAT, function (i) { if (i < 0) mark(false); else if (i === 0) mark(true); });
+  }
+  function meAsk() { me.state = 'ask'; me.picked = null; meDraw(); mePlay(me.qs[me.i].answer); }
+  function meBegin() {
+    me.qs = earRound(me.level, me.level === 'pairs' ? me.pair : null); me.i = 0; me.marks = []; me.miss = [];
+    me.root = 55 + Math.floor(Math.random() * 8);   // G3 to D4: a new home note for every round
+    meAsk();
+  }
+  function meDone() {
+    var n = me.marks.filter(Boolean).length, L = meLevel(), counts = me.level !== 'pairs' || !me.pair, d = earData(), was = d.best[me.level], pass = n >= EAR_PASS;
+    if (counts && (was == null || n > was)) { d.best[me.level] = n; store.set('pitchlab.maqamEar', d); }
+    me.state = 'done'; meDraw();
+    $('meBig').textContent = n + '/' + EAR_ROUND; $('meMsg').textContent = n + ' of ' + EAR_ROUND + ' right.';
+    var tips = [], li = EAR_LEVELS.indexOf(L), nextL = pass && counts ? EAR_LEVELS[li + 1] : null;
+    if (!counts) tips.push('This round was on one pair only, so it is not kept as a best. Choose "All pairs" for the level itself.');
+    else if (pass) tips.push(was >= EAR_PASS ? 'You passed this level again.' : 'That passes this level: ' + EAR_PASS + ' or more right.');
+    else tips.push('To pass this level, get ' + EAR_PASS + ' of ' + EAR_ROUND + ' right.');
+    if (counts && was != null) tips.push(n > was ? 'A new best for this level. It was ' + was + '/' + EAR_ROUND + '.' : 'Your best for this level: ' + was + '/' + EAR_ROUND + '.');
+    if (n === EAR_ROUND && me.kind === 'full') tips.push('Try "First 5 notes" next: a shorter phrase gives the ear less to go on.');
+    // which maqamat were taken for each other, the most often first
+    var mix = {}; me.miss.forEach(function (m) { var k = [m.answer, m.picked].sort().join('-'); mix[k] = (mix[k] || 0) + 1; });
+    var rows = Object.keys(mix).sort(function (x, y) { return mix[y] - mix[x]; }).map(function (k) {
+      var ab = k.split('-'), p = maqamPair(ab[0], ab[1]);
+      return '<div><span>' + maqamById(ab[0]).name + ' and ' + maqamById(ab[1]).name + (mix[k] > 1 ? ', ' + mix[k] + ' times' : '') + '</span>' + (p ? '<button class="btn ghost" data-pair="' + p.a + '-' + p.b + '">Hear the difference</button>' : '') + '</div>';
+    });
+    var head = n === EAR_ROUND ? 'All right' : pass ? 'Level passed' : n >= EAR_PASS - 2 ? 'Nearly there' : 'Keep listening';
+    $('meResult').innerHTML = '<div class="final"><div><div class="big">' + n + '<span style="font-size:24px">/' + EAR_ROUND + '</span></div><div class="muted" style="font-size:13px">' + L.name + (me.level === 'pairs' && me.pair ? ': ' + pairName(me.pair) : '') + ' · ' + (me.kind === 'full' ? 'whole maqam' : 'first 5 notes') + '</div></div><div><h3>' + head + '</h3><ul class="tips"><li>' + tips.join('</li><li>') + '</li></ul>' +
+      (rows.length ? '<h3 style="margin-top:14px">You mixed up</h3><div class="memiss">' + rows.join('') + '</div>' : '') +
+      (nextL ? '<div class="row mqnext"><button class="btn sky" data-lv="' + nextL.id + '">Next level: ' + nextL.name + '</button></div>' : '') + '</div></div>';
+    $('meResult').querySelectorAll('[data-pair]').forEach(function (b) { b.onclick = function () { mpGo(maqamPair.apply(null, b.dataset.pair.split('-'))); }; });
+    var nb = $('meResult').querySelector('[data-lv]'); if (nb) nb.onclick = function () { me.level = nb.dataset.lv; earSave('level', me.level); meBegin(); };
+  }
+  $('meStart').onclick = function () {
+    if (me.state === 'idle' || me.state === 'done') meBegin();
+    else if (me.state === 'answered') { me.i++; if (me.i >= EAR_ROUND) { stopSound(); meDone(); } else meAsk(); }
+  };
+  $('meReplay').onclick = function () { if (me.state === 'ask') mePlay(me.qs[me.i].answer); };
+  $('meChoices').onclick = function (e) {
+    var b = e.target.closest('button[data-id]'); if (!b) return;
+    var q = me.qs[me.i], id = b.dataset.id;
+    if (me.state === 'answered') { mePlay(id); return; }
+    if (me.state !== 'ask') return;
+    stopSound(); me.picked = id; me.marks[me.i] = id === q.answer; if (id !== q.answer) me.miss.push({ answer: q.answer, picked: id });
+    me.state = 'answered'; meDraw(); $('meStart').focus({ preventScroll: true });
+  };
+  $('meLevels').onclick = function (e) { var b = e.target.closest('[data-lv]'); if (!b) return; me.level = b.dataset.lv; earSave('level', me.level); meIdle(); };
+  $('meKinds').onclick = function (e) { var b = e.target.closest('[data-kd]'); if (!b) return; me.kind = b.dataset.kd; earSave('kind', me.kind); meIdle(); };
+  $('mePairs').onclick = function (e) {
+    var b = e.target.closest('[data-pr]'); if (!b) return;
+    me.pair = MAQAM_PAIRS.filter(function (p) { return p.a + '-' + p.b === b.dataset.pr; })[0] || null; earSave('pair', b.dataset.pr); meIdle();
+  };
+
+  // "Hear the difference": the pair on two lines, one above the other, the notes placed by their
+  // real distance from the home note. Where the two differ the notes are in the line's colour and a
+  // dashed line joins them, so the size of the difference can be seen as well as heard.
+  var MP_BEAT = 560, STEP_WORD = { '0.5': 'a quarter tone', '1': 'a half step', '1.5': 'three quarters of a tone', '2': 'a whole tone' };
+  var mp = { pair: 0, kind: 'five', C: null, loaded: false };
+  function mpGo(pair) { mp.loaded = true; mp.pair = Math.max(0, MAQAM_PAIRS.indexOf(pair)); earSave('ppair', pair.a + '-' + pair.b); location.hash = 'hear-the-difference'; window.scrollTo(0, 0); }
+  function mpShow() {
+    earPreload();
+    if (!mp.loaded) {
+      var d = earData(); mp.loaded = true;
+      mp.pair = Math.max(0, MAQAM_PAIRS.findIndex(function (p) { return p.a + '-' + p.b === d.ppair; }));
+      if (d.pkind === 'full') mp.kind = 'full';
+    }
+    mpDraw();
+  }
+  function mpDraw() {
+    var P = MAQAM_PAIRS[mp.pair], C = mp.C = maqamCompare(P.a, P.b, mp.kind === 'full' ? 8 : 5), A = C.a, B = C.b;
+    $('mpPairs').innerHTML = chipsHTML(MAQAM_PAIRS.map(function (p, i) { return { id: i, name: maqamById(p.a).name + ' · ' + maqamById(p.b).name }; }), mp.pair, 'pi');
+    $('mpKinds').innerHTML = chipsHTML(EAR_KINDS, mp.kind, 'kd');
+    $('mpPlayA').textContent = '▶ ' + A.name; $('mpPlayB').textContent = '▶ ' + B.name; $('mpNow').textContent = '';
+    $('mpDiff').textContent = C.diff.length === 1 ? 'Only the note that differs' : 'Only the notes that differ';
+    $('mpQuiz').textContent = me.state === 'ask' || me.state === 'answered' ? 'Back to your round' : 'Test yourself on this pair';
+    var x = function (o) { return f1(4.5 + o / C.span * 91); }, h = '', svg = '';
+    [A, B].forEach(function (S, k) {
+      var c = k ? 'b' : 'a';
+      h += '<span class="ln ' + c + '"></span>';
+      S.off.forEach(function (o, i) {
+        var df = C.diff.indexOf(i) >= 0 ? ' df' : '', word = S.bare[i].replace(/♭|♯|𝄳|𝄲/g, function (g) { return SIGN_WORD[g]; });
+        if (i) h += '<span class="gp ' + c + '" style="left:' + x((o + S.off[i - 1]) / 2) + '%">' + S.gaps[i - 1] + '</span>';
+        h += '<button class="d ' + c + df + '" data-s="' + c + '" data-i="' + i + '" style="left:' + x(o) + '%" aria-label="' + S.name + ', ' + ORDINAL[i] + ' note, ' + word + '. Tap to hear it"></button><span class="nm ' + c + df + '" style="left:' + x(o) + '%">' + noteHTML(S.bare[i]) + '</span>';
+      });
+    });
+    C.diff.forEach(function (i) {
+      svg += '<line x1="' + x(A.off[i]) + '%" y1="60" x2="' + x(B.off[i]) + '%" y2="112"/>';
+      h += '<span class="dl" style="left:' + x((A.off[i] + B.off[i]) / 2) + '%">' + ORDINAL[i] + '</span>';
+    });
+    $('mpLanes').className = 'mplanes n' + C.n; $('mpLanes').innerHTML = '<svg aria-hidden="true">' + svg + '</svg>' + h;
+    var lines = C.diff.map(function (i) {
+      var dlt = B.off[i] - A.off[i];
+      return '<b>' + ORDINAL[i] + ' note.</b> ' + A.name + ' has <b class="a">' + noteHTML(A.bare[i]) + '</b>, ' + B.name + ' has <b class="b">' + noteHTML(B.bare[i]) + '</b>: ' + (STEP_WORD[Math.abs(dlt)] || Math.abs(dlt) + ' semitones') + (dlt > 0 ? ' higher.' : ' lower.');
+    });
+    var rest = mp.kind === 'full' ? '' : C.more.length ? 'Higher up they differ again, on the ' + C.more.map(function (i) { return ORDINAL[i]; }).join(' and ') + ' note' + (C.more.length > 1 ? 's' : '') + '. Choose "Whole maqam" to hear it.' : 'Above these five notes the two maqamat are the same.';
+    var legend = qLegend(A.bare.concat(B.bare)).slice(0, -1).concat(['The numbers on the lines are the steps between the notes, counted in tones.']);
+    $('mpText').innerHTML = '<p>' + P.tip + '</p><ul class="tips"><li>' + lines.join('</li><li>') + '</li></ul>' + (rest ? '<p class="muted">' + rest + '</p>' : '') + '<p class="muted" style="font-size:13px">' + legend.join(' ') + '</p>';
+  }
+  // light the note that is sounding (side 'a' or 'b', degree i; nothing when side is null)
+  function mpLight(side, i) {
+    $('mpLanes').querySelectorAll('.d').forEach(function (b) { b.classList.toggle('now', b.dataset.s === side && +b.dataset.i === i); });
+    var S = side && mp.C[side];
+    $('mpNow').innerHTML = S ? S.name + ': ' + noteHTML(S.bare[i]) : '';
+  }
+  // seq: [side, degree] for every note in turn, null for a rest
+  function mpPlay(seq, beat) {
+    playRow(seq.map(function (q) { return q ? mp.C[q[0]].notes[q[1]] : null; }), beat || MP_BEAT, function (k) { if (k < 0) mpLight(null); else mpLight(seq[k][0], seq[k][1]); });
+  }
+  function mpSide(s) { return mp.C[s].notes.map(function (n, i) { return [s, i]; }); }
+  $('mpPlayA').onclick = function () { mpPlay(mpSide('a')); };
+  $('mpPlayB').onclick = function () { mpPlay(mpSide('b')); };
+  $('mpBoth').onclick = function () { mpPlay(mpSide('a').concat([null], mpSide('b'))); };
+  $('mpDiff').onclick = function () {
+    var seq = []; mp.C.diff.forEach(function (i, k) { if (k) seq.push(null); seq.push(['a', i], ['b', i], ['a', i], ['b', i]); });
+    mpPlay(seq, 900);
+  };
+  $('mpLanes').onclick = function (e) { var b = e.target.closest('button.d'); if (b) mpPlay([[b.dataset.s, +b.dataset.i]], 800); };
+  $('mpPairs').onclick = function (e) { var b = e.target.closest('[data-pi]'); if (!b) return; stopSound(); mp.pair = +b.dataset.pi; earSave('ppair', MAQAM_PAIRS[mp.pair].a + '-' + MAQAM_PAIRS[mp.pair].b); mpDraw(); };
+  $('mpKinds').onclick = function (e) { var b = e.target.closest('[data-kd]'); if (!b) return; stopSound(); mp.kind = b.dataset.kd; earSave('pkind', mp.kind); mpDraw(); };
+  $('mpQuiz').onclick = function () {
+    var P = MAQAM_PAIRS[mp.pair];
+    if (me.state === 'ask' || me.state === 'answered') { location.hash = 'name-the-maqam'; window.scrollTo(0, 0); return; }   // a round was left open: go on with it
+    me.loaded = true; me.level = 'pairs'; me.pair = P; me.kind = mp.kind; me.state = 'idle';
+    var d = earData(); d.level = 'pairs'; d.pair = P.a + '-' + P.b; d.kind = me.kind; store.set('pitchlab.maqamEar', d);
+    location.hash = 'name-the-maqam'; window.scrollTo(0, 0);
+  };
 
   // --- Siren: record a slide, measure how low and high it went ---
   async function exSiren(tok) {
