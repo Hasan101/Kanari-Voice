@@ -509,7 +509,7 @@ footer{color:var(--muted);font-size:12px;line-height:1.6}
     <div class="pbreset homereset" id="resetAll" hidden></div>
     <h2 class="eyebrow">Exercises</h2>
     <div class="xlist">
-      <button class="tile xt" data-go="maqam-training"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 21h26" opacity=".4"/><circle cx="5" cy="21" r="2.6" fill="currentColor"/><circle cx="13" cy="21" r="2.6" fill="currentColor"/><circle cx="19" cy="21" r="2.6" fill="currentColor"/><circle cx="27" cy="21" r="2.6" fill="currentColor"/><path d="M5 14v-3h14v3"/></svg></span><div><h3>Maqamat training</h3><p>Train your ear on the maqamat, then sing each one.</p></div><span class="pb"><small>Scored</small><b>–</b></span></button>
+      <button class="tile xt" data-go="maqam-training"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 21h26" opacity=".4"/><circle cx="5" cy="21" r="2.6" fill="currentColor"/><circle cx="13" cy="21" r="2.6" fill="currentColor"/><circle cx="19" cy="21" r="2.6" fill="currentColor"/><circle cx="27" cy="21" r="2.6" fill="currentColor"/><path d="M5 14v-3h14v3"/></svg></span><div><h3>Maqamat training</h3><p>Train your ear on the maqamat, then sing each one.</p></div><span class="pb" hidden><small>Average</small><b></b></span></button>
       <button class="tile xt" data-go="siren"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 24C8 24 9 8 16 8s8 16 13 16"/></svg></span><div><h3>Siren</h3><p>Glide smoothly from low to high and back.</p></div><span class="pb"><small>Best</small><b>–</b></span></button>
     </div>
     <h2 class="eyebrow">Tools</h2>
@@ -3189,9 +3189,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     });
     // exercises: best score only, no rank
     document.querySelectorAll('.xt[data-go]').forEach(function (b) {
-      if (b.dataset.go === 'maqam-training') {   // how many of the maqamat have a best score
-        var n = mqScored(); b.querySelector('.pb b').textContent = n ? n + '/' + MAQAMAT.length : '–';
-        if (n) b.setAttribute('aria-label', 'Maqamat training, ' + n + ' of ' + MAQAMAT.length + ' maqamat have a best score'); else b.removeAttribute('aria-label');
+      if (b.dataset.go === 'maqam-training') {
+        // Nothing on the right of this card until all the maqamat have a best score; then the
+        // average of those bests (Hasan, 18 Dec 2026).
+        var avg = mqAverage(), pb = b.querySelector('.pb');
+        pb.hidden = avg == null; pb.querySelector('b').textContent = avg == null ? '' : avg;
+        if (avg == null) b.removeAttribute('aria-label'); else b.setAttribute('aria-label', 'Maqamat training, average of your best scores in the ' + MAQAMAT.length + ' maqamat: ' + avg + ' out of 100');
         return;
       }
       var v = pbGet(b.dataset.go);
@@ -4367,6 +4370,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
   }
   function mqBest(id) { var b = mqData().best[id]; return b == null ? null : b; }
   function mqScored() { return MAQAMAT.filter(function (m) { return mqBest(m.id) != null; }).length; }
+  // the average of the maqamat's best scores, once every maqam has one (else null)
+  function mqAverage() { return mqScored() < MAQAMAT.length ? null : Math.round(mean(MAQAMAT.map(function (m) { return mqBest(m.id); }))); }
   function mqMode() { return mq.L.modes.filter(function (m) { return m.key === mq.mode; })[0] || mq.L.modes[0]; }
   // Open a maqam in Maqam practice or Maqam by ear (without one: the one last picked) and clear the stage.
   function mqOpen(id, mode) {
