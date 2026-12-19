@@ -1,5 +1,5 @@
 rules_version = '2';
-// Voice Pro: accounts and leaderboard. Paste this into Firebase console > Firestore Database > Rules.
+// Accounts and leaderboard. Paste this into Firebase console > Firestore Database > Rules.
 //   users/{uid}  private: the signed-in person's saved scores and settings
 //   names/{key}  public:  who owns a display name (one person per name)
 //   board/{uid}  public:  the leaderboard row of a person (display name and best scores)
