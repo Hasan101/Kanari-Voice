@@ -5344,9 +5344,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
 
   // --- what is saved in the account ---
   // One object: { pb: { pitch: 92, ... }, voice, comfort, range, abs, tone, exLong, exSiren, plan,
-  // breath, deep, rsiren (the exercises' own keys, as they keep them),
+  // breath, deep, rsiren, bridge (the exercises' own keys, as they keep them),
   // maqam: { best: { rast: 86 }, mode }, maqamEar: { best, ppair, pkind } }. Nothing empty is kept.
-  var SYNC_STORE = { voice: 'pitchlab.voice', comfort: 'pitchlab.comfort', range: 'pitchlab.range', abs: 'pitchlab.abs', tone: 'pitchlab.tone', exLong: 'pitchlab.ex.long', exSiren: 'pitchlab.ex.siren', plan: 'pitchlab.plan', breath: 'pitchlab.breath', deep: 'pitchlab.deep', rsiren: 'pitchlab.rsiren' };
+  var SYNC_STORE = { voice: 'pitchlab.voice', comfort: 'pitchlab.comfort', range: 'pitchlab.range', abs: 'pitchlab.abs', tone: 'pitchlab.tone', exLong: 'pitchlab.ex.long', exSiren: 'pitchlab.ex.siren', plan: 'pitchlab.plan', breath: 'pitchlab.breath', deep: 'pitchlab.deep', rsiren: 'pitchlab.rsiren', bridge: 'pitchlab.bridge' };
   var SYNC_WATCH = { 'pitchlab.pb': 1, 'pitchlab.maqam': 1, 'pitchlab.maqamEar': 1 }; Object.keys(SYNC_STORE).forEach(function (k) { SYNC_WATCH[SYNC_STORE[k]] = 1; });
   var PB_ALL = ['pitch', 'range', 'long', 'scale', 'trans', 'tone', 'siren'];
   function isObj(v) { return !!v && typeof v === 'object' && !Array.isArray(v); }
@@ -5360,7 +5360,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
   function sameJ(a, b) { return canon(a) === canon(b); }
   function localState() {
     var s = {}, pb = pbAll(), p = {}, m = mqData(), e = earData(), ear = {};
-    PB_ALL.forEach(function (k) { if (typeof pb[k] === 'number') p[k] = pb[k]; });
+    Object.keys(pb).forEach(function (k) { if (typeof pb[k] === 'number') p[k] = pb[k]; });   // every best, also of an exercise added later
     if (Object.keys(p).length) s.pb = p;
     Object.keys(SYNC_STORE).forEach(function (k) { var v = store.get(SYNC_STORE[k]); if (v != null) s[k] = v; });
     s.maqam = { mode: m.mode }; if (Object.keys(m.best).length) s.maqam.best = m.best;
@@ -5371,7 +5371,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
   // writes a joined state back to this device; true when something changed
   function applyState(M) {
     var L = localState(), changed = false;
-    if (!sameJ(L.pb, M.pb)) { var pb = {}; PB_ALL.forEach(function (k) { pb[k] = M.pb && typeof M.pb[k] === 'number' ? M.pb[k] : null; }); rawSet('pitchlab.pb', pb); rawSet('pitchlab.best', null); changed = true; }
+    if (!sameJ(L.pb, M.pb)) { var pb = {}; PB_ALL.concat(Object.keys(L.pb || {}), Object.keys(M.pb || {})).forEach(function (k) { pb[k] = M.pb && typeof M.pb[k] === 'number' ? M.pb[k] : null; }); rawSet('pitchlab.pb', pb); rawSet('pitchlab.best', null); changed = true; }
     Object.keys(SYNC_STORE).forEach(function (k) { if (!sameJ(L[k], M[k])) { rawSet(SYNC_STORE[k], M[k] == null ? null : M[k]); changed = true; } });
     if (!sameJ(L.maqam, M.maqam || { mode: 'practice' })) { rawSet('pitchlab.maqam', { best: (M.maqam && M.maqam.best) || {}, mode: (M.maqam && M.maqam.mode) || 'practice' }); changed = true; }
     if (!sameJ(L.maqamEar, M.maqamEar)) { rawSet('pitchlab.maqamEar', M.maqamEar || null); changed = true; }
