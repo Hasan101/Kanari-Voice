@@ -272,6 +272,24 @@ ul.tips{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:
 .ntitem p{font-size:13px;color:var(--muted)}
 .ntkey{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin-top:8px}
 .ntkey i{display:inline-block;width:14px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+/* deepening routine */
+.dphow{background:var(--panel2);border-radius:14px;padding:14px 16px}
+.dphow h3{font-size:15px}
+.dprow{display:flex;gap:12px;align-items:center;justify-content:space-between;min-height:36px}
+.dprow .btn{padding:8px 16px;font-size:14px;flex:none}
+.dpdots{display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-width:0}
+.dpdots i{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line)}
+.dpdots i.on{background:var(--good);box-shadow:none}
+.dpdots b{font:500 13px var(--mono);background:var(--panel2);border-radius:999px;padding:2px 9px;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--good) 55%,transparent)}
+.dpdots span{font-size:13px;color:var(--muted)}
+.dphist{display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.dpfacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.dpfacts div{background:var(--panel2);border-radius:12px;padding:10px 12px;min-width:0}
+.dpfacts span{display:block;font:600 10px var(--body);text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.dpfacts b{display:block;font:700 22px var(--display);white-space:nowrap;margin-top:2px}
+.dpfacts small{display:block;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dpchart{width:100%;height:170px;display:block;border-radius:12px;background:var(--bg)}
+.dpkick{font:600 11px var(--body);letter-spacing:.14em;text-transform:uppercase}
 /* exercises on the home page (practice, not ranked) */
 .xlist{display:grid;gap:8px}
 .xt{display:grid;grid-template-columns:46px minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 14px 12px 12px;border-radius:16px;background:var(--panel);border:1px solid var(--line);color:var(--fg)}
@@ -511,6 +529,7 @@ footer{color:var(--muted);font-size:12px;line-height:1.6}
     <div class="xlist">
       <button class="tile xt" data-go="maqam-training"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 21h26" opacity=".4"/><circle cx="5" cy="21" r="2.6" fill="currentColor"/><circle cx="13" cy="21" r="2.6" fill="currentColor"/><circle cx="19" cy="21" r="2.6" fill="currentColor"/><circle cx="27" cy="21" r="2.6" fill="currentColor"/><path d="M5 14v-3h14v3"/></svg></span><div><h3>Maqamat training</h3><p>Train your ear on the maqamat, then sing each one.</p></div><span class="pb" hidden><small>Average</small><b></b></span></button>
       <button class="tile xt" data-go="siren"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 24C8 24 9 8 16 8s8 16 13 16"/></svg></span><div><h3>Siren</h3><p>Glide smoothly from low to high and back.</p></div><span class="pb"><small>Best</small><b>–</b></span></button>
+      <button class="tile xt" data-go="deepening"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4v13"/><path d="M10.5 11.5l5.5 5.5 5.5-5.5"/><path d="M4 25c3-3.5 5-3.5 8 0s5 3.5 8 0 5-3.5 8 0"/></svg></span><div><h3>Deepening routine</h3><p>A warm-up for a fuller low voice, then your lowest note of the day.</p></div><span class="pb"><small>Lowest</small><b>–</b></span></button>
     </div>
     <h2 class="eyebrow">Tools</h2>
     <div class="tools">
@@ -721,6 +740,36 @@ footer{color:var(--muted);font-size:12px;line-height:1.6}
     <p class="muted qnote" id="exQNote" hidden></p>
     <div id="exResult" hidden></div>
     <div class="pbreset" data-pb="ex"></div>
+  </section>
+
+  <!-- DEEPENING ROUTINE: a guided warm-up for the low voice, then the day's lowest note -->
+  <section class="card" id="v-deep" hidden>
+    <div class="row between">
+      <h2>Deepening routine</h2>
+      <span class="muted" style="font-size:13px">About 3 minutes · not scored</span>
+    </div>
+    <p class="muted" id="dpDesc" style="font-size:14px">A daily warm-up for a deeper, fuller low voice. It ends with your lowest clear note, which is saved each day so you can watch it move over the weeks. The routine trains a relaxed throat and chest resonance, which makes low notes fuller and easier to reach; it does not change your vocal folds. Never push for a lower note, and stop if your throat feels sore.</p>
+    <ol class="rsteps" id="dpSteps"><li>Yawn-sigh</li><li>Open throat</li><li>Low hums</li><li>Walk down</li></ol>
+    <div class="dphow" id="dpHow"></div>
+    <div class="stage" id="dpStage">
+      <div>
+        <div class="phase" id="dpPhase">Ready</div>
+        <div class="target" id="dpBig">–</div>
+        <p class="muted" id="dpMsg">Press start.</p>
+      </div>
+      <div class="row"><button class="btn" id="dpStart">Start</button></div>
+    </div>
+    <div class="dprow"><div class="dpdots" id="dpDots" aria-live="polite"></div><button class="btn ghost" id="dpSkip" hidden>Skip step</button></div>
+    <div class="timer"><i id="dpTimer"></i></div>
+    <canvas class="trail" id="cDeep"></canvas>
+    <div id="dpResult" hidden></div>
+    <div class="dphist" id="dpHist" hidden>
+      <h3>Your lowest note, day by day</h3>
+      <div class="dpfacts" id="dpFacts"></div>
+      <canvas class="dpchart" id="cDeepHist" role="img"></canvas>
+      <p class="muted" id="dpHistCap" style="font-size:13px"></p>
+    </div>
+    <div class="pbreset" id="dpClear" hidden></div>
   </section>
 
   <!-- TONE QUALITY -->
@@ -2884,6 +2933,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
   var ROUTES = { 'live-pitch': ['tuner'], 'pitch-match': ['game'], 'range-finder': ['range'], 'long-tone': ['ex', 'long'],
     'scale-match': ['ex', 'scale'], 'siren': ['ex', 'siren'], 'maqam-training': ['maqs'], 'name-the-maqam': ['mear'], 'hear-the-difference': ['mpair'], 'note-transition': ['trans'], 'tone-quality': ['tone'], 'voice-type': ['vtype'], 'analyze-clip': ['file'] };
   MAQAMAT.forEach(function (m) { ROUTES['maqam-' + m.id] = ['ex', 'maqam', m.id]; });   // a page for each maqam of the training
+  ROUTES['deepening'] = ['deep'];   // the Deepening routine exercise
   var tab = 'home';
   // ---------- personal bests (shown on the home page cards) ----------
   // pitch, long, scale, trans, tone: score out of 100. range: widest range in semitones (shown as octaves).
@@ -3172,6 +3222,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
         if (avg == null) b.removeAttribute('aria-label'); else b.setAttribute('aria-label', 'Maqamat training, average of your best scores in the ' + MAQAMAT.length + ' maqamat: ' + avg + ' out of 100');
         return;
       }
+      if (b.dataset.go === 'deepening') { deepTile(b); return; }   // its lowest note, not a score
       var v = pbGet(b.dataset.go);
       b.querySelector('.pb b').textContent = v == null ? '–' : String(v);
       if (v == null) b.removeAttribute('aria-label'); else b.setAttribute('aria-label', b.querySelector('h3').textContent + ' exercise, best score ' + v + ' out of 100');
@@ -3490,10 +3541,12 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     if (tq.running && tab !== 'tone') tqStop();
     if (nt.running && tab !== 'trans') ntStop();
     if (vtest.step !== 'idle' && tab !== 'vtype') vtReset();
+    if (dp.running && tab !== 'deep') dpStop();
     if (r[1]) ex.kind = r[1];
     if (r[2]) ex.mqId = r[2];
     eng.keep = tab === 'ex' && ex.kind === 'maqam' ? 14000 : 0;
     ['home', 'maqs', 'mear', 'mpair', 'tuner', 'game', 'range', 'vtype', 'ex', 'tone', 'trans', 'file'].forEach(function (t) { $('v-' + t).hidden = t !== tab; });
+    $('v-deep').hidden = tab !== 'deep';
     var ear = tab === 'mear' || tab === 'mpair';   // the two ear training pages: the piano only, no microphone
     $('backHome').hidden = tab === 'home'; $('micBar').hidden = tab === 'home' || tab === 'file' || tab === 'maqs' || ear;
     $('backHome').textContent = ear || (tab === 'ex' && ex.kind === 'maqam') ? '← Maqamat' : '← Home';   // the pages under Maqamat training go back to its list
@@ -3506,6 +3559,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     if (tab === 'file') drawFile(); else if (!eng.on) renderIdle();
     if (tab === 'range') showResults();
     if (tab === 'vtype') vtShow();
+    if (tab === 'deep') deepShow();
     if (tab === 'home') { drawProfile(); drawVtTile(); drawHomeBests(); drawRankList(); drawResetAll(); } else { resetAllDone = false; drawResets(); }
   }
   function routeFromHash() { return location.hash.replace(/^#/, ''); }
@@ -3532,6 +3586,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     else if (tab === 'tone') renderTone(now);
     else if (tab === 'trans') renderTrans(now);
     else if (tab === 'vtype') renderVt(now);
+    else if (tab === 'deep') renderDeep(now);
   }
 
   // ---------- live pitch ----------
@@ -4730,6 +4785,387 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     $('exTimer').style.width = (p * 100) + '%';
     $('exTimer').style.background = ex.phase === 'sing' ? C.coral : ex.phase === 'ready' ? C.ready : C.sky;
   }
+  // ---------- deepening routine (exercise) ----------
+  // A guided warm-up for the low voice in four steps, then the day's lowest note:
+  //  1. yawn-sigh: three sighs that fall at least DEEP.fall semitones, on any notes;
+  //  2. open throat: an open "aw" held on an easy low note, twice;
+  //  3. low hums: three hums, each a semitone lower;
+  //  4. walk down: "ah" on each note the piano plays, a semitone lower every time, until a note is
+  //     no longer held clear and steady. The lowest one held is the day's note.
+  // Steps 1 to 3 only ask for the right kind of sound (a fall, a steady hold), not for an exact note,
+  // so nobody gets stuck in the warm-up. Step 4 uses the Range finder's rule for a held note (steady
+  // within half a semitone) and does not count a creaky note (vocal fry).
+  // Nothing is scored. Kept in pitchlab.deep: { days: { 'YYYY-MM-DD': lowest note of that day (MIDI) } },
+  // with the singer's own calendar days. When a day's note is saved the page fires the event
+  // 'voicepro:done' with detail.route 'deepening' (the daily practice plan listens for it).
+  // sighMin: a sigh lasts at least this long (ms). walkWait: how long the walk waits for a note (ms).
+  // tries: extra tries when a note of the walk is sung too high. keep: days of history that are kept.
+  var DEEP = { sighs: 3, fall: 3, sighMin: 700, holds: 2, holdMs: 4000, hums: 3, humMs: 3000, walkMs: 2000, walkWait: 9000, tries: 2, floor: 24, days: 14, keep: 400 };
+  var DEEP_STEPS = [
+    { name: 'Yawn-sigh', short: 'Three falling sighs that open your throat.', how: [
+      'Breathe in as if a yawn is starting: mouth open, the back of your throat wide and cool.',
+      'Sigh out on a soft "haa" and let your voice fall from a middle note to the bottom, like a tired sigh.',
+      'Let the last notes fade away. Do not push them down.'] },
+    { name: 'Open throat', short: 'An open "aw" on an easy low note, held twice.', how: [
+      'Keep the yawn feeling: jaw loose and dropped, tongue resting behind your lower teeth.',
+      'Sing a round "aw", as in "law", on the low note and hold it for ' + (DEEP.holdMs / 1000) + ' seconds.',
+      'It should feel wide and easy at a medium volume. If it feels tight, yawn again first.'] },
+    { name: 'Low hums', short: 'Three soft hums, each a step lower.', how: [
+      'Close your lips, keep your teeth apart and hum "mmm".',
+      'Put a hand on your chest and aim for a buzz there and in your lips.',
+      'Three hums of ' + (DEEP.humMs / 1000) + ' seconds, each one a step lower. Keep them soft.'] },
+    { name: 'Walk down', short: 'Note by note down to your lowest clear note. It is saved for the day.', how: [
+      'Sing "ah" on each note the piano plays and hold it for ' + (DEEP.walkMs / 1000) + ' seconds. Every note is one step lower.',
+      'Keep the open throat and steady air. The note must stay clear: a creaky note does not count.',
+      'When a note feels forced, press "That was my lowest". Never push for a lower one.'] }
+  ];
+  var dp = { running: false, token: 0, step: -1, phase: 'idle', ps: 0, plen: 1, p: null, target: null, check: null, res: null, skipped: false, reps: [], walk: [], anchor: null, last: null };
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function dayKey(d) { d = d || new Date(); var p = function (n) { return (n < 10 ? '0' : '') + n; }; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); }
+  function dayOf(key) { var a = key.split('-'); return new Date(+a[0], +a[1] - 1, +a[2]); }
+  function dayBack(n) { var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate() - n); }
+  // 'today', 'yesterday' or '12 Dec'
+  function dayWord(key) { var d = dayOf(key); return key === dayKey() ? 'today' : key === dayKey(dayBack(1)) ? 'yesterday' : d.getDate() + ' ' + MONTHS[d.getMonth()]; }
+  function semis(n) { return n + (n === 1 ? ' semitone' : ' semitones'); }
+  function deepData() { var d = store.get('pitchlab.deep'); return d && d.days ? d : { days: {} }; }
+  // every day that has a note, oldest first: [{ day, low }]
+  function deepDays() {
+    var D = deepData().days;
+    return Object.keys(D).filter(function (k) { return typeof D[k] === 'number'; }).sort().map(function (k) { return { day: k, low: D[k] }; });
+  }
+  function deepLowest(days) { var b = null; days.forEach(function (e) { if (!b || e.low < b.low) b = e; }); return b; }
+  // days in a row up to today (up to yesterday while today is not done yet)
+  function deepStreak() {
+    var D = deepData().days, i = typeof D[dayKey()] === 'number' ? 0 : 1, n = 0;
+    while (typeof D[dayKey(dayBack(i))] === 'number') { n++; i++; }
+    return n;
+  }
+  // Where the low notes start (dp.anchor: the note of step 2 and of the first hum; the walk starts
+  // two semitones under it): a little above the lowest note of the last session, else above the
+  // lowest comfortable note from the Voice Type test, else from the chosen voice type or the Range
+  // finder. With none of these the singer picks the first note (anchor null).
+  function deepPlan() {
+    var days = deepDays(), last = days.length ? days[days.length - 1] : null, c = comfortRange(), pick = chosenVoice(), u = saved.use, a = null, from = 'free';
+    if (last) { a = last.low + 5; from = 'last'; }
+    else if (c) { a = c.lo + 5; from = 'comfort'; }
+    else if (pick) { a = comfortZoneOf(pick).lo + 5; from = 'voice'; }
+    else if (u && u.lo != null) { a = u.lo + 7; from = 'range'; }
+    return { anchor: a == null ? null : Math.max(DEEP.floor + 4, a), from: from, last: last, vt: pick };
+  }
+  // the card on the home page: the lowest note so far
+  function deepTile(b) {
+    var best = deepLowest(deepDays());
+    b.querySelector('.pb b').textContent = best ? noteName(best.low) : '–';
+    if (best) b.setAttribute('aria-label', 'Deepening routine exercise, lowest note so far ' + noteName(best.low)); else b.removeAttribute('aria-label');
+  }
+  function dpPhase(p, len, label) {
+    dp.phase = p; dp.ps = performance.now(); dp.plen = len || 1; dp.p = p === 'sing' ? 0 : null;
+    var el = $('dpPhase'); el.className = 'phase' + (p === 'sing' ? ' sing' : ''); el.textContent = label;
+  }
+  // i: the step that is running (0 to 3), -1 before a run, 4 after one
+  function dpStepUI(i) {
+    dp.step = i; dp.skipped = false;
+    document.querySelectorAll('#dpSteps li').forEach(function (li, k) { li.className = k === i ? 'on' : k < i ? 'done' : ''; });
+    var S = DEEP_STEPS[i];
+    $('dpHow').innerHTML = S ? '<h3>Step ' + (i + 1) + ': ' + S.name + '</h3><ul class="tips"><li>' + S.how.join('</li><li>') + '</li></ul>'
+      : '<h3>The four steps</h3><ul class="tips">' + DEEP_STEPS.map(function (s) { return '<li><b>' + s.name + '.</b> ' + s.short + '</li>'; }).join('') + '</ul>';
+    $('dpSkip').hidden = !S; $('dpSkip').textContent = i === 3 ? 'That was my lowest' : 'Skip step';
+  }
+  function dpDots(total) {
+    var s = ''; for (var i = 0; i < total; i++) s += '<i' + (i < dp.reps.length ? ' class="on"' : '') + '></i>';
+    $('dpDots').innerHTML = s + '<span>' + dp.reps.length + ' of ' + total + '</span>';
+  }
+  function dpWalkDots() { $('dpDots').innerHTML = dp.walk.length ? '<span>Held:</span>' + dp.walk.map(function (n) { return '<b>' + noteName(n) + '</b>'; }).join('') : '<span>No note held yet</span>'; }
+  // Each step waits for the singer: `check` runs on every microphone reading until it returns
+  // something (a sigh, a held note, 'timeout'). Skip answers 'skip', Stop answers null.
+  function dpWait(check) {
+    if (dp.skipped) { dp.skipped = false; return Promise.resolve('skip'); }
+    return new Promise(function (res) { dp.check = check; dp.res = res; });
+  }
+  function dpResolve(v) { var r = dp.res; dp.check = dp.res = null; if (r) r(v); }
+  eng.subs.push(function (m, now) {
+    if (tab !== 'deep' || !dp.running || !dp.check) return;
+    var r = dp.check(m, now); if (r !== undefined) dpResolve(r);
+  });
+  function dpSince() { return Math.max(performance.now(), eng.muteUntil || 0); }   // the piano's note is over
+  // One sigh: a stretch of voice that ends lower than it began. Read from the corrected line once
+  // the voice has stopped. { hi, lo } when it fell far enough.
+  function dpSighCheck() {
+    var since = dpSince(), run = null;
+    return function (m, now) {
+      if (m != null && now >= since) { if (!run) run = { t0: now }; run.last = now; return; }
+      if (!run || now - run.last < 350) return;
+      var v = eng.trail.filter(function (s) { return s.m != null && s.t >= run.t0 - 60 && s.t <= run.last; }); run = null;
+      if (v.length < 12 || v[v.length - 1].t - v[0].t < DEEP.sighMin) return;   // a cough, a word, a breath
+      var ms = v.map(function (s) { return s.m; }).sort(function (a, b) { return a - b; }), top = ms[Math.floor(ms.length * 0.9)], bot = ms[Math.floor(ms.length * 0.1)];
+      var tTop = mean(v.filter(function (s) { return s.m >= top; }).map(function (s) { return s.t; })), tBot = mean(v.filter(function (s) { return s.m <= bot; }).map(function (s) { return s.t; }));
+      if (top - bot >= DEEP.fall && tBot > tTop) return { hi: top, lo: bot };
+      $('dpMsg').textContent = top - bot < DEEP.fall ? 'That one stayed close to one note. Start a little higher and let your voice fall as you sigh.' : 'That one went up. Start on a middle note and let it fall to the bottom.';
+    };
+  }
+  // the note of a loose hold: voiced for three quarters of the last `ms`, four fifths of it within `tol` semitones
+  function dpHeld(now, ms, tol) {
+    var w = eng.trail.filter(function (s) { return s.t >= now - ms; });
+    if (w.length < 8 || w[0].t > now - ms + 80) return null;
+    var v = w.filter(function (s) { return s.m != null; }).map(function (s) { return s.m; });
+    if (v.length < 0.75 * w.length) return null;
+    var md = median(v), near = v.filter(function (x) { return Math.abs(x - md) <= tol; });
+    return near.length >= 0.8 * v.length ? median(near) : null;
+  }
+  // The open "aw" and the hums: any steady note held for `ms` counts (within a semitone either
+  // side). The bar fills while it is held, and a break starts it again. { m }
+  function dpHoldCheck(ms) {
+    var since = dpSince(), cur = null;
+    return function (m, now) {
+      var h = now - since >= 500 ? heldNoteInfo(eng.trail, now, 500) : null;
+      if (!h) { cur = null; dp.p = 0; return; }
+      var n = Math.round(h.m);
+      if (!cur || Math.abs(cur.n - n) > 1) cur = { n: n, t0: Math.max(now - 500, since) };
+      dp.p = Math.min(0.99, (now - cur.t0) / ms);
+      if (now - cur.t0 < ms) return;
+      var md = dpHeld(now, ms, 1);
+      if (md != null) { dp.p = 1; return { m: md }; }
+    };
+  }
+  // A note of the walk: held steady for DEEP.walkMs by the Range finder's rule, clear (not creaky),
+  // and on the note or under it. { n, m }, 'high' (held, but above the note) or 'timeout'.
+  function dpWalkCheck(target) {
+    var since = dpSince(), cur = null;
+    return function (m, now) {
+      var late = now - since - DEEP.walkWait;
+      if (late > 6000 || (late > 0 && !(cur && now - cur.t0 > 600))) return 'timeout';   // a hold that is counting may finish
+      var h = now - since >= 500 ? heldNoteInfo(eng.trail, now, 500) : null;
+      if (!h) { cur = null; dp.p = 0; return; }
+      var n = Math.round(h.m);
+      if (!cur || cur.n !== n) cur = { n: n, t0: Math.max(now - 500, since) };
+      dp.p = Math.min(0.99, (now - cur.t0) / DEEP.walkMs);
+      if (now - cur.t0 < DEEP.walkMs) return;
+      var full = heldNoteInfo(eng.trail, now, DEEP.walkMs);
+      if (!full || Math.round(full.m) !== n) return;
+      if (full.register === 'fry') { cur = { n: n, t0: now }; $('dpMsg').textContent = 'That sounded creaky (vocal fry), so it does not count. Give ' + noteName(target) + ' a little more air and volume, or press "That was my lowest".'; return; }
+      if (n > target) return 'high';
+      dp.p = 1; return { n: n, m: full.m };
+    };
+  }
+  function dpStop(msg) {
+    dp.token++; dp.running = false; dpResolve(null); stopSound();
+    dp.target = null; dpStepUI(-1); dpPhase('idle', 1, 'Ready');
+    $('dpBig').textContent = '–'; $('dpDots').innerHTML = ''; $('dpStart').textContent = 'Start'; $('dpDesc').hidden = false;
+    $('dpMsg').textContent = msg || 'Press start.';
+  }
+  async function dpRun() {
+    if (!(await ensureMic()) || dp.running) return;
+    var tok = ++dp.token, plan = deepPlan(), alive = function () { return tok === dp.token; }, r, i;
+    dp.running = true; dp.anchor = plan.anchor; dp.last = plan.last ? plan.last.low : null; dp.walk = []; dp.reps = [];
+    $('dpStart').textContent = 'Stop'; $('dpResult').hidden = true; $('dpDesc').hidden = true;
+    // the page is long above the Start button on a phone: bring the steps, the note and the picture into view
+    if ($('cDeep').getBoundingClientRect().bottom > window.innerHeight) $('dpSteps').scrollIntoView({ block: 'start', behavior: 'smooth' });
+
+    // 1. yawn-sigh
+    dpStepUI(0); dp.target = null; dpDots(DEEP.sighs); $('dpBig').textContent = '↘';
+    dpPhase('sing', 1, 'Sigh now'); $('dpMsg').textContent = 'Breathe in like a yawn, then sigh out on "haa" from a middle note down to the bottom.';
+    while (dp.reps.length < DEEP.sighs) {
+      r = await dpWait(dpSighCheck()); if (!alive()) return;
+      if (r === 'skip') break;
+      dp.reps.push(r); dpDots(DEEP.sighs);
+      $('dpMsg').textContent = 'That sigh fell from ' + noteName(r.hi) + ' to ' + noteName(r.lo) + '. ' + (dp.reps.length < DEEP.sighs ? 'Breathe in like a yawn and sigh again.' : 'Your throat is open now.');
+    }
+    if (r !== 'skip') { dpPhase('rest', 1500, 'Breathe'); await sleep(1500); if (!alive()) return; }
+
+    // 2. open throat
+    dpStepUI(1); dp.reps = []; dpDots(DEEP.holds);
+    for (i = 0; i < DEEP.holds; i++) {
+      $('dpSkip').hidden = dp.anchor == null;   // without any note to go by, the first hold sets where the low notes start
+      dp.target = dp.anchor; $('dpBig').textContent = dp.anchor == null ? '–' : noteName(dp.anchor);
+      if (dp.anchor != null) {
+        dpPhase('listen', 1300, 'Listen'); $('dpMsg').textContent = 'Listen to the note.';
+        await playPiano(dp.anchor, 1.3); if (!alive()) return;
+      }
+      dpPhase('sing', DEEP.holdMs, 'Sing now');
+      $('dpMsg').textContent = (dp.anchor == null ? 'Sing "aw" on a low note that feels easy, with an open throat.' : 'Sing "aw" on this note with an open throat.') + ' Hold it for ' + (DEEP.holdMs / 1000) + ' seconds.';
+      r = await dpWait(dpHoldCheck(DEEP.holdMs)); if (!alive()) return;
+      if (r === 'skip') break;
+      dp.reps.push(r.m); dpDots(DEEP.holds);
+      if (dp.anchor == null) dp.anchor = Math.max(DEEP.floor + 4, Math.round(r.m));
+      dpPhase('rest', 1500, 'Breathe'); $('dpMsg').textContent = 'You held ' + noteName(r.m) + '. ' + (i < DEEP.holds - 1 ? 'Breathe in like a yawn. Once more.' : 'Good.');
+      await sleep(1500); if (!alive()) return;
+    }
+    // the hums and the walk follow the note that was really held when it is not the one played
+    if (dp.reps.length) { var held = Math.round(median(dp.reps)); if (Math.abs(held - dp.anchor) > 2) dp.anchor = Math.max(DEEP.floor + 4, held); }
+    if (dp.anchor == null) dp.anchor = 48;
+
+    // 3. low hums
+    dpStepUI(2); dp.reps = []; dpDots(DEEP.hums);
+    for (i = 0; i < DEEP.hums; i++) {
+      var hn = dp.anchor - i;
+      dp.target = hn; $('dpBig').textContent = noteName(hn);
+      dpPhase('listen', 1200, 'Listen'); $('dpMsg').textContent = i ? 'One step lower. Listen to the note.' : 'Listen to the note.';
+      await playPiano(hn, 1.2); if (!alive()) return;
+      dpPhase('sing', DEEP.humMs, 'Hum now'); $('dpMsg').textContent = 'Hum "mmm" on this note with your lips closed. Hold it for ' + (DEEP.humMs / 1000) + ' seconds.';
+      r = await dpWait(dpHoldCheck(DEEP.humMs)); if (!alive()) return;
+      if (r === 'skip') break;
+      dp.reps.push(r.m); dpDots(DEEP.hums);
+      dpPhase('rest', 1200, 'Breathe');
+      $('dpMsg').textContent = (Math.abs(r.m - hn) > 1.5 ? 'A steady hum, on ' + noteName(r.m) + '. The piano gives the note to aim for.' : 'A steady hum on ' + noteName(r.m) + '.') + (i < DEEP.hums - 1 ? ' Breathe in.' : '');
+      await sleep(1200); if (!alive()) return;
+    }
+
+    // 4. walk down
+    dpStepUI(3); dpWalkDots();
+    var target = Math.max(DEEP.floor, dp.anchor - 2), tries = 0, low = null, why = 'time';
+    for (;;) {
+      dp.target = target; $('dpBig').textContent = noteName(target);
+      dpPhase('listen', 1200, 'Listen'); $('dpMsg').textContent = tries ? 'Listen again. The note is ' + noteName(target) + '.' : low == null ? 'Listen to the note.' : 'One step lower. Listen.';
+      await playPiano(target, 1.2); if (!alive()) return;
+      dpPhase('sing', DEEP.walkMs, 'Sing now'); $('dpMsg').textContent = 'Sing "ah" on ' + noteName(target) + ' and hold it for ' + (DEEP.walkMs / 1000) + ' seconds.';
+      r = await dpWait(dpWalkCheck(target)); if (!alive()) return;
+      if (r === 'skip') { why = 'stop'; break; }
+      if (r === 'timeout') { why = 'time'; break; }
+      if (r === 'high') { if (++tries > DEEP.tries) { why = 'high'; break; } continue; }
+      tries = 0; low = r.n; dp.walk.push(r.n); dpWalkDots();
+      if (r.n <= DEEP.floor) { why = 'floor'; break; }
+      target = r.n - 1;
+      dpPhase('rest', 900, 'Good'); $('dpMsg').textContent = 'You held ' + noteName(r.n) + '.';
+      await sleep(900); if (!alive()) return;
+    }
+    dpFinish(low, why, target);
+  }
+  // low: the lowest note held in the walk (null: none). why: how the walk ended. next: the note it ended on.
+  function dpFinish(low, why, next) {
+    var held = dp.walk.slice();
+    dp.token++; dp.running = false; dp.check = dp.res = null; dp.target = null;
+    dpStepUI(low == null ? -1 : 4); $('dpStart').textContent = 'Start'; $('dpDesc').hidden = false; $('dpDots').innerHTML = '';
+    if (low == null) {
+      dpPhase('idle', 1, 'Ready'); $('dpBig').textContent = '–';
+      $('dpMsg').textContent = why === 'high' ? 'Your notes came out above ' + noteName(next) + ', so nothing was saved today. Press start to go again and listen for the piano\'s note first.'
+        : 'No note was held in the walk down, so nothing was saved today. ' + (why === 'stop' ? 'Press start to go again.' : 'Press start to go again, and hold each note steady for ' + (DEEP.walkMs / 1000) + ' seconds, a little louder.');
+      return;
+    }
+    var key = dayKey(), D = deepData(), before = deepDays(), was = typeof D.days[key] === 'number' ? D.days[key] : null;
+    var earlier = before.filter(function (e) { return e.day !== key; }), prev = earlier.length ? earlier[earlier.length - 1] : null, first = earlier.length ? earlier[0] : null, oldBest = deepLowest(before);
+    var day = was == null ? low : Math.min(was, low);   // the day keeps its lowest note
+    D.days[key] = day;
+    var keys = Object.keys(D.days).sort(); while (keys.length > DEEP.keep) delete D.days[keys.shift()];
+    store.set('pitchlab.deep', D);
+    var isBest = !!oldBest && day < oldBest.low, streak = deepStreak(), c = comfortRange(), tips = [];
+    var head = !prev ? 'Your first day is saved' : day < prev.low ? capital(semis(prev.low - day)) + ' lower than ' + (dayWord(prev.day) === 'yesterday' ? 'yesterday' : 'on ' + dayWord(prev.day))
+      : day === prev.low ? 'The same note as ' + (dayWord(prev.day) === 'yesterday' ? 'yesterday' : 'on ' + dayWord(prev.day)) : capital(semis(day - prev.low)) + ' higher than ' + (dayWord(prev.day) === 'yesterday' ? 'yesterday' : 'on ' + dayWord(prev.day));
+    tips.push('Your walk down: ' + held.map(noteName).join(', ') + '. ' + (why === 'stop' ? 'You stopped there.' : why === 'floor' ? 'That is as low as this exercise goes.' : why === 'high' ? 'Your tries at the next note, ' + noteName(next) + ', came out higher.' : 'The next note, ' + noteName(next) + ', was not held clear and steady for ' + (DEEP.walkMs / 1000) + ' seconds.'));
+    if (low > day) tips.push('Earlier today you reached ' + noteName(day) + ', so that stays as today\'s note.');
+    if (isBest) tips.push('That is your lowest note so far, ' + semis(oldBest.low - day) + ' under your old one (' + noteName(oldBest.low) + ', ' + dayWord(oldBest.day) + ').');
+    else if (oldBest && oldBest.day !== key && oldBest.low < day) tips.push('Your lowest so far is ' + noteName(oldBest.low) + ' (' + dayWord(oldBest.day) + ').');
+    if (first && first !== prev) tips.push('Compared with your first day (' + noteName(first.low) + ', ' + dayWord(first.day) + '): ' + (day < first.low ? semis(first.low - day) + ' lower.' : day === first.low ? 'the same note.' : semis(day - first.low) + ' higher.'));
+    if (c && day < c.lo) tips.push('That is ' + semis(c.lo - day) + ' under the lowest comfortable note from your Voice Type test (' + noteName(c.lo) + ').');
+    tips.push(streak >= 2 ? streak + ' days in a row. Come back tomorrow to keep it going.' : 'Come back tomorrow: this works when it is done most days.');
+    dpPhase('done', 1, 'Done'); $('dpBig').textContent = noteName(day);
+    $('dpMsg').textContent = 'Your lowest clear note today is ' + noteName(day) + '.';
+    $('dpResult').innerHTML = '<div class="final"><div><div class="muted dpkick">Today\'s lowest note</div><div class="big">' + noteName(day) + '</div><div class="muted' + (isBest ? ' pbnew' : '') + '" style="font-size:13px">' + (isBest ? 'New lowest note! ' : '') + Math.round(m2f(day)) + ' Hz</div></div>'
+      + '<div><h3>' + head + '</h3><ul class="tips"><li>' + tips.join('</li><li>') + '</li></ul></div></div>';
+    $('dpResult').hidden = false;
+    deepHist();
+    if ($('dpResult').getBoundingClientRect().bottom > window.innerHeight) $('dpStage').scrollIntoView({ block: 'start', behavior: 'smooth' });
+    document.dispatchEvent(new CustomEvent('voicepro:done', { detail: { route: 'deepening' } }));
+  }
+  $('dpStart').onclick = function () { if (dp.running) dpStop('Stopped. Nothing was saved.'); else dpRun(); };
+  $('dpSkip').onclick = function () { if (!dp.running) return; dp.skipped = true; dpResolve('skip'); };
+  // the page as it looks when it is opened
+  function deepShow() {
+    if (dp.running) return;
+    var plan = deepPlan(), a = plan.anchor;
+    dp.target = null; dpStepUI(-1); dpPhase('idle', 1, 'Ready');
+    $('dpDesc').hidden = false; $('dpResult').hidden = true; $('dpBig').textContent = '–'; $('dpDots').innerHTML = ''; $('dpStart').textContent = 'Start';
+    $('dpMsg').textContent = 'Press start. ' + (plan.from === 'last' ? 'The low notes start at ' + noteName(a) + ', a little above your lowest note from ' + dayWord(plan.last.day) + ' (' + noteName(plan.last.low) + ').'
+      : plan.from === 'comfort' ? 'The low notes start at ' + noteName(a) + ', taken from your Voice Type test.'
+        : plan.from === 'voice' ? 'The low notes start at ' + noteName(a) + ', for the voice type you chose (' + plan.vt.name + ').'
+          : plan.from === 'range' ? 'The low notes start at ' + noteName(a) + ', taken from your Range finder result.'
+            : 'You choose the first low note yourself. Take the Voice Type test on the home page to get notes that fit your voice.');
+    if (a != null) { preloadPiano([a, a - 3, a - 6, a - 9]); view.c = a - 1; }
+    deepHist();
+    if (!eng.on) drawTrail($('cDeep'), [], { t0: 0, t1: 6000, lo: (a == null ? 48 : a - 1) - 7, hi: (a == null ? 48 : a - 1) + 7 });
+  }
+  // the history under the routine: three facts, the last DEEP.days days as a line, and Clear
+  function deepHist() {
+    var days = deepDays(), D = deepData().days, key = dayKey(), today = typeof D[key] === 'number' ? D[key] : null;
+    $('dpHist').hidden = !days.length; deepClearDraw();
+    if (!days.length) return;
+    var best = deepLowest(days), last = days[days.length - 1], streak = deepStreak();
+    $('dpFacts').innerHTML = '<div><span>' + (today != null ? 'Today' : 'Last time') + '</span><b>' + noteName(today != null ? today : last.low) + '</b><small>' + (today != null ? Math.round(m2f(today)) + ' Hz' : capital(dayWord(last.day))) + '</small></div>'
+      + '<div><span>Lowest ever</span><b>' + noteName(best.low) + '</b><small>' + capital(dayWord(best.day)) + '</small></div>'
+      + '<div><span>Days in a row</span><b>' + streak + '</b><small>' + days.length + (days.length === 1 ? ' day' : ' days') + ' total</small></div>';
+    $('dpHistCap').textContent = 'The last ' + DEEP.days + ' days: a lower dot is a deeper note. ' + (today == null ? 'Today is not done yet. ' : '') + 'A voice sits lowest in the morning and when it is rested, so one day can be a note higher or lower than the next. Watch the line over weeks.';
+    deepChart();
+  }
+  function deepChart() {
+    var cv = $('cDeepHist'); if (!cv.clientWidth) return;
+    var F = fit(cv), g = F.g, w = F.w, h = F.h, mono = css.getPropertyValue('--mono'), D = deepData().days, pts = [], i, k;
+    for (i = DEEP.days - 1; i >= 0; i--) { k = dayKey(dayBack(i)); pts.push({ key: k, low: typeof D[k] === 'number' ? D[k] : null }); }
+    var have = pts.filter(function (p) { return p.low != null; });
+    cv.setAttribute('aria-label', have.length ? 'Your lowest note of each day: ' + have.map(function (p) { return dayWord(p.key) + ' ' + noteName(p.low); }).join(', ') : 'No practice in the last ' + DEEP.days + ' days');
+    g.clearRect(0, 0, w, h); g.textBaseline = 'middle'; g.textAlign = 'left';
+    if (!have.length) { g.font = '13px ' + css.getPropertyValue('--body'); g.fillStyle = C.muted; g.textAlign = 'center'; g.fillText('No practice in the last ' + DEEP.days + ' days', w / 2, h / 2); g.textAlign = 'left'; return; }
+    var lows = have.map(function (p) { return p.low; }), mn = Math.min.apply(null, lows), mx = Math.max.apply(null, lows);
+    var lo = mn - 2, hi = Math.max(mx + 2, lo + 6), padL = 40, padT = 16, padB = 26;
+    var y = function (m) { return padT + (hi - m) / (hi - lo) * (h - padT - padB); }, x = function (j) { return padL + 12 + j / (pts.length - 1) * (w - padL - 28); };
+    g.font = '11px ' + mono;
+    for (var n = lo; n <= hi; n++) {
+      if ([0, 2, 4, 5, 7, 9, 11].indexOf(((n % 12) + 12) % 12) < 0) continue;
+      g.strokeStyle = C.line; g.lineWidth = 1; g.setLineDash(n % 12 === 0 ? [] : [3, 4]);
+      g.beginPath(); g.moveTo(padL, y(n)); g.lineTo(w - 4, y(n)); g.stroke();
+      g.fillStyle = n % 12 === 0 ? C.fg : C.muted; g.fillText(noteName(n), 4, y(n));
+    }
+    g.setLineDash([]);
+    // the days along the bottom: a tick for each, the date under the first, the middle and today
+    g.textAlign = 'center'; g.fillStyle = C.muted;
+    pts.forEach(function (p, j) {
+      g.fillRect(x(j) - 0.5, h - padB + 4, 1, 4);
+      if (j === 0 || j === pts.length - 1 || j === Math.floor(pts.length / 2)) g.fillText(j === pts.length - 1 ? 'today' : dayWord(p.key), Math.min(w - 20, Math.max(padL + 16, x(j))), h - 9);
+    });
+    // the line joins the days that have a note (a missed day leaves no dot)
+    g.strokeStyle = C.sky; g.lineWidth = 2.5; g.lineJoin = 'round'; g.beginPath();
+    var started = false;
+    pts.forEach(function (p, j) { if (p.low == null) return; if (started) g.lineTo(x(j), y(p.low)); else { g.moveTo(x(j), y(p.low)); started = true; } });
+    g.stroke();
+    var lowest = Math.min.apply(null, lows), labelled = false;
+    pts.forEach(function (p, j) {
+      if (p.low == null) return;
+      var isToday = j === pts.length - 1;
+      g.fillStyle = isToday ? C.coral : C.sky; g.beginPath(); g.arc(x(j), y(p.low), isToday ? 5.5 : 4, 0, 2 * Math.PI); g.fill();
+      // the name of the note on today's dot and on the lowest one
+      if (isToday || (p.low === lowest && !labelled)) {
+        if (p.low === lowest) labelled = true;
+        g.fillStyle = C.fg; g.font = '600 11px ' + mono; g.fillText(noteName(p.low), Math.min(w - 16, x(j)), y(p.low) - 13); g.font = '11px ' + mono;
+      }
+    });
+    g.textAlign = 'left';
+  }
+  // "Clear deepening history" at the bottom of the page, with an are-you-sure step
+  function deepClearDraw() {
+    var el = $('dpClear'); el.hidden = !deepDays().length;
+    el.innerHTML = '<button class="btn ghost">Clear deepening history</button><span class="muted" style="font-size:13px">Removes the saved note of every day.</span>';
+    el.querySelector('button').onclick = function () {
+      el.innerHTML = '<p>Clear the lowest note of every day? This can\'t be undone.</p><button class="btn danger">Yes, clear</button><button class="btn ghost">Cancel</button>';
+      var b = el.querySelectorAll('button');
+      b[0].onclick = function () { if (dp.running) dpStop(); store.set('pitchlab.deep', null); deepShow(); el.hidden = false; el.innerHTML = '<p class="muted">Your deepening history was cleared.</p>'; };
+      b[1].onclick = deepClearDraw; b[1].focus();
+    };
+  }
+  function renderDeep(now) {
+    var w, marks = [];
+    // steps 2 to 4: the picture follows the note that is asked for (a little above it in the walk,
+    // so the notes already sung stay in view); otherwise it follows the voice
+    if (dp.target != null) { view.c += (dp.target + (dp.step === 3 ? 2 : 0) - view.c) * 0.15; w = { t0: now - 6000, t1: now, lo: view.c - 7, hi: view.c + 7 }; }
+    else w = liveWindow(now, dp.step === 0 ? 12 : 8);
+    if (dp.running && dp.step === 3) {
+      if (dp.last != null) marks.push({ m: dp.last, color: C.sky, label: 'last time ' + noteName(dp.last) });
+      if (dp.walk.length) marks.push({ m: dp.walk[dp.walk.length - 1], color: C.coral, label: 'held ' + noteName(dp.walk[dp.walk.length - 1]) });
+    }
+    drawTrail($('cDeep'), eng.trail, Object.assign(w, { target: dp.target, band: dp.step === 3 ? 0.5 : 1, marks: marks }));
+    var p = dp.p != null ? dp.p : dp.phase === 'listen' || dp.phase === 'rest' ? Math.min(1, (now - dp.ps) / dp.plen) : 0;
+    $('dpTimer').style.width = (p * 100) + '%';
+    $('dpTimer').style.background = dp.phase === 'sing' ? (p >= 1 ? C.good : C.coral) : C.sky;
+  }
+  window.addEventListener('resize', function () { if (tab === 'deep') deepChart(); });
+
   // ---------- tone quality ----------
   // Sing "ah" on three comfortable notes (low, middle, high) for 4 seconds each. Which note you hit
   // is not scored here, only how it sounds: see toneFrame / toneNote / scoreTone in the core above.
