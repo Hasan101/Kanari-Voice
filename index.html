@@ -394,6 +394,66 @@ footer{color:var(--muted);font-size:12px;line-height:1.6}
 .vtile .go svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .vtbig{font-family:var(--display);font-weight:800;font-size:clamp(34px,10vw,58px);line-height:1.05;text-transform:capitalize}
 .vtype a{color:var(--sky)}
+/* Daily practice: the card on the home page, the plan's own page (streak, today's steps, goals) and
+   the two strips shown on an exercise that is one of today's steps */
+.ptile{--fl:var(--s2);display:grid;grid-template-columns:46px minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 14px 12px 12px;border-radius:16px;color:var(--fg);background:var(--panel);border:1px solid var(--line)}
+.ptile .ico{width:46px;height:46px;border-radius:12px;padding:9px;background:color-mix(in srgb,var(--fl) 16%,transparent);color:var(--fl)}
+.ptile h3{font-size:17px;font-weight:700;line-height:1.1}
+.ptile p{margin:2px 0 0;font:500 13px/1.3 var(--body);color:var(--muted)}
+.ptile .go{width:36px;height:36px;border-radius:50%;background:var(--coral);color:#2a1208;display:grid;place-items:center}
+.ptile .go svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.pstk{display:flex;flex-direction:column;align-items:flex-end;line-height:1;text-align:right;color:var(--muted)}
+.pstk b{display:flex;align-items:center;gap:4px;font:700 24px var(--display);color:var(--fg);white-space:nowrap}
+.pstk b svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;color:var(--muted)}
+.pstk.lit b svg{color:var(--s2);fill:color-mix(in srgb,var(--s2) 30%,transparent)}
+.pstk small{font:600 10px var(--body);text-transform:uppercase;letter-spacing:.12em;margin-top:3px}
+.ppips{grid-column:1/-1;display:flex;gap:6px}
+.ppips i{flex:1;height:8px;border-radius:99px;background:var(--panel2);box-shadow:inset 0 0 0 1px var(--line)}
+.ppips i.on{background:var(--s2);box-shadow:none}
+.pbox{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 16px;align-items:center}
+.pbox .pfl{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--panel2);color:var(--muted)}
+.pbox .pfl svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pbox.lit .pfl{background:color-mix(in srgb,var(--s2) 18%,var(--panel2));color:var(--s2)}
+.pbox.lit .pfl svg{fill:color-mix(in srgb,var(--s2) 30%,transparent)}
+.pbox .pn small{font:600 11px var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.pbox .pn b{display:block;font:700 28px var(--display);line-height:1.15}
+.pbox .pn p{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.pweek{grid-column:1/-1;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.pweek span{display:flex;flex-direction:column;align-items:center;gap:5px;background:var(--panel2);border-radius:12px;padding:9px 0 7px;border:1px solid transparent}
+.pweek span.today{border-color:var(--sky)}
+.pweek i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 2px var(--line)}
+.pweek i svg{width:13px;height:13px;fill:none;stroke:#2a1208;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;display:none}
+.pweek .full i{background:var(--s2);box-shadow:none} .pweek .full i svg{display:block}
+.pweek small{font:600 11px var(--body);color:var(--muted)}
+.pstep .ico{display:grid;place-items:center;padding:0;font:700 19px var(--display);background:var(--panel2);color:var(--fg)}
+.pstep .ico svg{width:24px;height:24px}
+.pstep.done .ico{background:color-mix(in srgb,var(--good) 18%,transparent);color:var(--good)}
+.pstep.done h3{color:var(--muted)}
+.pstep .pgo{font:600 14px var(--body);border-radius:999px;padding:8px 16px;color:var(--fg);box-shadow:inset 0 0 0 1.5px var(--line);white-space:nowrap}
+.pstep.next .pgo{background:var(--coral);color:#2a1208;box-shadow:none}
+.pstep.done .pgo{box-shadow:none;color:var(--good);padding-inline:4px}
+.pgoals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (min-width:760px){.pgoals{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:480px){.pgoals{grid-template-columns:minmax(0,1fr)}}
+.pgoal{appearance:none;font:inherit;color:var(--fg);text-align:left;cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px 12px 12px;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;min-height:68px}
+.pgoal .ico{width:40px;height:40px;border-radius:11px;padding:9px;background:var(--panel2);color:var(--sky)}
+.pgoal b{display:block;font:700 16px var(--display);line-height:1.15}
+.pgoal span span{display:block;font:500 13px/1.3 var(--body);color:var(--muted);margin-top:2px}
+.pgoal:hover{border-color:var(--sky)}
+.pgoal:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+.pnote{font-size:13px}
+.ptip{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;background:color-mix(in srgb,var(--s2) 9%,var(--panel));border:1px solid color-mix(in srgb,var(--s2) 34%,var(--line));border-radius:14px;padding:10px 14px 10px 12px}
+.ptip>svg{width:22px;height:22px;fill:color-mix(in srgb,var(--s2) 30%,transparent);stroke:var(--s2);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ptip small{font:600 11px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--s2)}
+.ptip p{font-size:14px;margin-top:1px}
+.pnext{position:sticky;bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:5;display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;background:var(--panel2);border:1px solid color-mix(in srgb,var(--s2) 55%,var(--line));border-radius:18px;padding:12px 46px 12px 16px;box-shadow:0 10px 30px -8px rgba(0,0,0,.7)}
+.pnext p{flex:1 1 180px;font-size:14px;color:var(--muted)} .pnext p b{color:var(--fg);font-family:var(--display);font-size:16px;display:block}
+.pnext .btn{padding:10px 18px}
+.pnext .x{appearance:none;border:0;background:transparent;color:var(--muted);position:absolute;top:5px;right:5px;width:36px;height:36px;border-radius:50%;cursor:pointer;display:grid;place-items:center}
+.pnext .x svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
+.pnext .x:hover{color:var(--fg)} .pnext .x:focus-visible{outline:2px solid var(--sky)}
+.pnext.pop{animation:celShake .5s ease-out both}
+@media (prefers-reduced-motion:reduce){.pnext.pop{animation:none}}
 .tools{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .tw{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:8px;min-height:170px;min-width:0}
 .tw h3{font-size:17px;font-weight:700}
@@ -492,11 +552,13 @@ footer{color:var(--muted);font-size:12px;line-height:1.6}
   <div class="notice" id="micErr" hidden></div>
 
   <button class="back" id="backHome" hidden>← Home</button>
+  <div class="ptip" id="planTip" hidden></div>
 
   <!-- HOME -->
   <section class="home" id="v-home">
     <div class="profile rankline" id="profile"></div>
     <button class="tile vtile rankline" data-go="voice-type" id="vtTile"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="12" cy="10.5" r="4.5"/><path d="M3.5 27c0-5.5 3.8-9 8.5-9s8.5 3.5 8.5 9"/><path d="M22.5 6.5a6.5 6.5 0 0 1 0 8"/><path d="M26 3.5a11.5 11.5 0 0 1 0 14" opacity=".5"/></svg></span><div><h3>Voice Type</h3><p id="vtTileP"></p></div><span id="vtTileR"></span></button>
+    <button class="tile ptile" data-go="daily-practice" id="planTile"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c.9 5.3 8 8.6 8 16.4a8 8 0 0 1-16 0c0-3.3 1.6-5.6 3.5-7.4.1 2.3 1 4 2.6 4.5C13.5 11.6 13.7 7 16 3z"/></svg></span><div><h3>Daily practice</h3><p id="planTileP"></p></div><span id="planTileR"></span><span class="ppips" id="planTilePips" hidden></span></button>
     <h2 class="eyebrow">Tests</h2>
     <div class="tlist">
       <button class="tile tt" data-go="range-finder"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4v24"/><path d="M10 6h12"/><path d="M10 26h12"/><circle cx="16" cy="13" r="2.5" fill="currentColor"/><circle cx="16" cy="19" r="2.5" fill="currentColor"/></svg></span><div><h3>Range finder</h3><p>The lowest and highest note you can reach.</p></div><span class="pbw"><span class="pbr"></span><span class="pb"><small>Best</small><b>–</b></span></span><span class="prog"><span class="bar"><i></i></span><small></small></span></button>
@@ -522,6 +584,12 @@ footer{color:var(--muted);font-size:12px;line-height:1.6}
     <h2 class="eyebrow">Ranks</h2>
     <div class="ranks" id="rankList"></div>
     <p class="ranks-note" id="rankNote"></p>
+  </section>
+
+  <!-- DAILY PRACTICE: the streak, today's steps and the goal (all drawn by planDraw) -->
+  <section class="home" id="v-plan" hidden>
+    <div class="mqlead"><h2>Daily practice</h2><p class="muted" id="planLead"></p></div>
+    <div class="home" id="planBody"></div>
   </section>
 
   <!-- MAQAMAT TRAINING: the list of maqamat; each card opens that maqam's page (the EXERCISES view) -->
@@ -783,6 +851,7 @@ footer{color:var(--muted);font-size:12px;line-height:1.6}
   <footer>
     Pitch detection: pYIN (probabilistic YIN) with HMM tracking on raw microphone audio (echo cancellation, noise suppression and auto gain all off), about 60 readings a second. Low notes use a ~100 ms window plus the loudness envelope, so very low sounds draw a continuous line down to about F0 (22 Hz). A voice gate ignores steady background sound such as a car engine, fan or hum: it learns the background level and only shows a pitch when sound in the voice range (250-4000 Hz) rises above it and repeats at that pitch, as a human voice does even on the lowest notes. On synthetic test voices it stays within 1 cent from C1 to C7 and 5 cents up to C8. Many phone mics barely pick up notes below about E1, and very rough, creaky sounds can still break up. Use headphones or a quiet room; the mic is muted while reference notes play. Tone quality: each reading of a held note is resampled so every vocal-fold cycle has the same length (so vibrato does not blur it), then measured. Clarity is the part of the sound that repeats from one vocal-fold cycle to the next against the part that does not (air noise), read both from the waveform and from the hiss between the overtones, taking the higher of the two; full marks from 30 dB. Steadiness is three things in equal parts: loudness shake (full marks under 0.25 dB; the loudness changes that follow a vibrato are left out), roughness from cycle to cycle (under 0.12 dB) and pitch movement (under 4 cents of drift and irregular movement, read from the pitch averaged over about an eighth of a second so the natural flutter between single cycles does not count; an even vibrato is left out). These three are judged on a ratio scale, so halving one is worth the same marks wherever you start. Consistency compares the three notes in clarity (full marks within 3 dB, counted only up to the 30 dB that earns full clarity), loudness (within 3 dB, after taking out the natural rise of up to 6 dB an octave as the voice goes up) and steadiness. Bonus points, up to 3 each on top of the three parts, with the total stopping at 100: the ring (the strongest overtone in 2-4 kHz against the strongest below 2 kHz, with the hiss between overtones subtracted; it grows with loudness; the bonus follows where the ring line stands) and vibrato (the regular wave in the pitch: how many waves a second, how far either side of the note, and how alike the waves are; an even vibrato at the usual speed earns one point for each note it is sung on). Not scored: tone colour. Tone colour comes from the first two formants of your "ah", the overtone bands your mouth and throat strengthen: the overtones below about 2 kHz are matched against a model voice with two formant peaks, with the source's slope (which is what loudness changes) fitted separately, and the result is compared with the usual "ah" for your voice type (averages from Peterson and Barney 1952 and Hillenbrand and others 1995). Low notes count most, because the overtones of high notes are too far apart to place a formant well. Microphones colour the sound, so treat that score as a guide. Note transition: a jump is timed from the moment your voice moves 50 cents away from the first note until it comes within 25 cents of the second; the detector needs about 50 ms to follow even an instant jump, and full marks start well above that. Piano sound: Salamander Grand Piano by Alexander Holm (CC BY 3.0).
   </footer>
+  <div class="pnext" id="planNext" role="status" hidden></div>
 </div>
 
 <script>
@@ -2882,7 +2951,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
   // Each card on the home page opens a view; the address (#pitch-match etc.) follows it so the
   // phone's back button returns home.
   var ROUTES = { 'live-pitch': ['tuner'], 'pitch-match': ['game'], 'range-finder': ['range'], 'long-tone': ['ex', 'long'],
-    'scale-match': ['ex', 'scale'], 'siren': ['ex', 'siren'], 'maqam-training': ['maqs'], 'name-the-maqam': ['mear'], 'hear-the-difference': ['mpair'], 'note-transition': ['trans'], 'tone-quality': ['tone'], 'voice-type': ['vtype'], 'analyze-clip': ['file'] };
+    'scale-match': ['ex', 'scale'], 'siren': ['ex', 'siren'], 'maqam-training': ['maqs'], 'name-the-maqam': ['mear'], 'hear-the-difference': ['mpair'], 'note-transition': ['trans'], 'tone-quality': ['tone'], 'voice-type': ['vtype'], 'analyze-clip': ['file'], 'daily-practice': ['plan'] };
   MAQAMAT.forEach(function (m) { ROUTES['maqam-' + m.id] = ['ex', 'maqam', m.id]; });   // a page for each maqam of the training
   var tab = 'home';
   // ---------- personal bests (shown on the home page cards) ----------
@@ -3507,6 +3576,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     if (tab === 'range') showResults();
     if (tab === 'vtype') vtShow();
     if (tab === 'home') { drawProfile(); drawVtTile(); drawHomeBests(); drawRankList(); drawResetAll(); } else { resetAllDone = false; drawResets(); }
+    planShow();
   }
   function routeFromHash() { return location.hash.replace(/^#/, ''); }
   document.querySelectorAll('[data-go]').forEach(function (b) {
@@ -3532,6 +3602,249 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     else if (tab === 'tone') renderTone(now);
     else if (tab === 'trans') renderTrans(now);
     else if (tab === 'vtype') renderVt(now);
+  }
+
+  // ---------- daily practice ----------
+  // The singer picks a goal and gets three short steps a day, built from the tests and exercises of
+  // the site (#daily-practice; a card on the home page opens it). A step is done when a run of its
+  // page ends with a result, in test or practice mode, wherever the singer opened the page from. A
+  // day with all three steps done is a full day, and the streak is the number of full days in a row.
+  //
+  // Kept in pitchlab.plan: { goal, days: { 'YYYY-MM-DD' (local date): { goal, set: today's steps,
+  // done: everything finished that day, full } }, best: the longest streak }. Days older than three
+  // weeks keep only what the streak needs: 1 for a full day, nothing for the others.
+  //
+  // PLAN_ACTS lists every page a step can be, by its address. A page that is not on the site (not in
+  // ROUTES) is left out, so an exercise joins the plans the moment its page exists. A page built
+  // elsewhere in this file reports a finished run with
+  //   document.dispatchEvent(new CustomEvent('voicepro:done', { detail: { route: 'its-address' } }))
+  // min: about how many minutes the step takes; tip: what to do, when the goal has no words of its own.
+  var PLAN_ACTS = {
+    'siren': { name: 'Siren', min: 1, tip: 'Glide from low to high and back on one breath, lightly.' },
+    'long-tone': { name: 'Long tone', min: 1, tip: 'Hold one easy note as long and as steady as you can.' },
+    'pitch-match': { name: 'Pitch match', min: 2, tip: 'Hear each note and sing it back. Choose Practice to watch your pitch line.' },
+    'scale-match': { name: 'Maqam match', min: 2, tip: 'Sing the five notes in time. Choose Practice to watch your pitch line.' },
+    'note-transition': { name: 'Note transition', min: 2, tip: 'Two jumps and two slides. Land on the second note without going past it.' },
+    'tone-quality': { name: 'Tone quality', min: 2, tip: 'Three held notes. Keep the sound clear and the air even.' },
+    'maqam-training': { name: 'Sing a maqam', min: 2, tip: 'Sing its eight notes. Maqam practice shows your pitch line, Maqam by ear hides it.' },
+    'name-the-maqam': { name: 'Name the maqam', min: 3, tip: 'Train your ear: hear a maqam and pick which one it is.' },
+    'range-finder': { name: 'Range finder', min: 3, tip: 'Measure your lowest and highest note again and see what has moved.' },
+    'breath-control': { name: 'Breath control', min: 2, tip: 'A long, even hiss, then one steady note on a single breath.' },
+    'range-sirens': { name: 'Range sirens', min: 2, tip: 'Slides that reach one small step past your last best note. Stay light, never push.' },
+    'register-bridge': { name: 'Register bridge', min: 2, tip: 'Slides and arpeggios across your break. Stay light where the voice wants to flip.' },
+    'deepening': { name: 'Deepening routine', min: 3, tip: 'Yawn-sigh, open throat and low hums, down to your lowest easy note.' }
+  };
+  // A goal's day is one step from each of its three slots. one: the first page of the list that is on
+  // the site (the exercise made for the goal, then what stands in for it). any: a different page of
+  // the list each day. An entry is an address, or [address, the tip for this goal].
+  var PLAN_GOALS = [
+    { id: 'deeper', name: 'Deeper voice', about: 'Relax the throat and settle into your low notes.', icon: '<path d="M16 4v15"/><path d="M10 13l6 6 6-6"/><path d="M4 26c3-3 5-3 8 0s5 3 8 0 5-3 8 0"/>', slots: [
+      { one: ['deepening', ['siren', 'Start with a yawn, then glide. Let the bottom of the slide sink low and loose.']] },
+      { one: [['long-tone', 'Hold the note softly with an open throat, as at the start of a yawn. Do not press the voice down.']] },
+      { any: [['breath-control', 'Deep notes need slow, steady air. Breathe low into the belly.'], ['tone-quality', 'Aim for a warm, full sound: open throat, loose jaw.'], ['pitch-match', 'Keep the same relaxed, open throat on every note.']] }] },
+    { id: 'range', name: 'Wider range', about: 'Stretch gently past your highest and lowest notes.', icon: '<path d="M16 4v24"/><path d="M10 10l6-6 6 6"/><path d="M10 22l6 6 6-6"/>', slots: [
+      { one: [['siren', 'Warm up: glide low to high and back, lightly. Never push the top.']] },
+      { one: ['range-sirens', ['note-transition', 'Let the voice travel: reach the far note lightly instead of pushing for it.']] },
+      { any: ['register-bridge', ['long-tone', 'Steady air is what carries the high and the low notes. Hold it soft and even.'], 'range-finder', ['note-transition', 'Let the voice travel: reach the far note lightly instead of pushing for it.'], ['tone-quality', 'Keep the high note as easy and clear as the low one.']] }] },
+    { id: 'pitch', name: 'Steadier pitch', about: 'Land on the note and stay on it.', icon: '<circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="5.5"/><circle cx="16" cy="16" r="1.4" fill="currentColor"/>', slots: [
+      { any: [['long-tone', 'Warm up: lock onto the note and keep it from drifting.'], ['siren', 'Warm up with one slow, even glide.']] },
+      { one: ['pitch-match'] },
+      { any: ['scale-match', 'maqam-training', ['note-transition', 'Arrive on the second note and hold it still.'], 'name-the-maqam'] }] },
+    { id: 'registers', name: 'Smoother registers', about: 'Cross between chest and head voice without a crack.', icon: '<path d="M3 24h7c7 0 5-16 12-16h7"/><circle cx="16" cy="16" r="1.6" fill="currentColor"/>', slots: [
+      { one: [['siren', 'Slide slowly and lightly through the spot where your voice flips.']] },
+      { one: ['register-bridge', ['note-transition', 'On the slides, keep the sound light as you cross from chest to head voice.']] },
+      { any: [['note-transition', 'On the slides, keep the sound light as you cross from chest to head voice.'], 'range-sirens', ['tone-quality', 'Keep the same clear sound on the low, the middle and the high note.'], ['long-tone', 'Hold it softly: an easy, steady sound is what makes the crossing smooth.']] }] },
+    { id: 'breath', name: 'Stronger breath', about: 'Longer, steadier air for long phrases.', icon: '<path d="M4 11h13a4 4 0 1 0-4-4"/><path d="M4 16.5h19a4 4 0 1 1-4 4"/><path d="M4 22h8"/>', slots: [
+      { one: ['breath-control', ['long-tone', 'Breathe low into the belly and let the air out slowly. Try to add a second to yesterday.']] },
+      { any: [['long-tone', 'Breathe low into the belly and let the air out slowly. Try to add a second to yesterday.'], ['siren', 'The whole glide on one slow, even breath.']] },
+      { any: [['tone-quality', 'Three held notes: keep the air even from the start of each note to its end.'], ['pitch-match', 'One calm, low breath before each note.'], ['scale-match', 'Take one low breath and sing the five notes on it.']] }] },
+    { id: 'all', name: 'All-round voice', about: 'A bit of everything, different each day.', icon: '<path d="M16 4l3.4 8.6L28 16l-8.6 3.4L16 28l-3.4-8.6L4 16l8.6-3.4z"/>', slots: [
+      { any: ['siren', 'breath-control', 'deepening', 'long-tone'] },
+      { any: ['pitch-match', 'scale-match', 'maqam-training', 'range-sirens'] },
+      { any: ['note-transition', 'tone-quality', 'register-bridge', 'name-the-maqam'] }] }
+  ];
+  var FLAME = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c.9 5.3 8 8.6 8 16.4a8 8 0 0 1-16 0c0-3.3 1.6-5.6 3.5-7.4.1 2.3 1 4 2.6 4.5C13.5 11.6 13.7 7 16 3z"/></svg>', TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  var plan = { live: false, shut: false, resetDone: false };   // live: the strips show on the pages of today's steps; shut: the "step done" strip was closed
+  function planEsc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function planHas(a) { return !!PLAN_ACTS[a] && !!ROUTES[a]; }
+  function planGoal(id) { return PLAN_GOALS.filter(function (g) { return g.id === id; })[0] || null; }
+  function dayKey(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function dayNum(d) { return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); }
+  function dayBack(n) { var d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - n); return d; }   // noon, n days ago
+  function planData() {
+    var d = store.get('pitchlab.plan') || {};
+    return { goal: planGoal(d.goal) ? d.goal : null, days: d.days && typeof d.days === 'object' ? d.days : {}, best: +d.best || 0 };
+  }
+  function planFull(d, key) { var v = d.days[key]; return v === 1 || !!(v && v.full); }
+  // full days in a row up to today; a day still open does not break the streak before it has ended
+  function planStreak(d) {
+    var n = 0, i = planFull(d, dayKey(dayBack(0))) ? 0 : 1;
+    while (planFull(d, dayKey(dayBack(i)))) { n++; i++; }
+    return n;
+  }
+  function planDays(n) { return n + (n === 1 ? ' day' : ' days'); }
+  // the day's three steps for a goal: `day` (a day number) turns the "any" slots, so the set changes daily
+  function planPick(goalId, day) {
+    var set = [];
+    planGoal(goalId).slots.forEach(function (slot, k) {
+      var free = (slot.one || slot.any).map(function (e) { return typeof e === 'string' ? e : e[0]; }).filter(function (a) { return planHas(a) && set.indexOf(a) < 0; });
+      if (free.length) set.push(slot.one ? free[0] : free[(day + k) % free.length]);
+    });
+    return set;
+  }
+  function planTip(goalId, act) {
+    var own = null, g = planGoal(goalId);
+    if (g) g.slots.forEach(function (slot) { (slot.one || slot.any).forEach(function (e) { if (!own && typeof e !== 'string' && e[0] === act) own = e[1]; }); });
+    return own || PLAN_ACTS[act].tip;
+  }
+  // "Sing a maqam" is a different maqam each day
+  function planMaqam() { return MAQAMAT[dayNum(new Date()) % MAQAMAT.length]; }
+  function planName(act) {
+    if (act === 'maqam-training') return 'Sing maqam ' + planMaqam().name;
+    var h = document.querySelector('#v-home [data-go="' + act + '"] h3');   // the name on the page's own home card
+    return h ? h.textContent : PLAN_ACTS[act].name;
+  }
+  function planOpen(act) { plan.live = true; plan.shut = false; location.hash = act === 'maqam-training' ? 'maqam-' + planMaqam().id : act; window.scrollTo(0, 0); }
+  // which step a page is: every maqam's page (and their list) is the step "Sing a maqam"
+  function planActOf(route) { var r = ROUTES[route]; return !r ? null : r[1] === 'maqam' ? 'maqam-training' : PLAN_ACTS[route] ? route : null; }
+  // Today's record, or null while no goal is picked. Its steps are drawn once a day; they are drawn
+  // again when the goal changed or a page left the site, and whatever was finished today still counts.
+  function planToday() {
+    var d = planData(); if (!d.goal) return null;
+    var key = dayKey(new Date()), rec = d.days[key], isRec = !!rec && rec !== 1 && Array.isArray(rec.set) && Array.isArray(rec.done);
+    if (!isRec || rec.goal !== d.goal || !rec.set.length || !rec.set.every(planHas)) {
+      rec = d.days[key] = { goal: d.goal, set: planPick(d.goal, dayNum(new Date())), done: isRec ? rec.done : [], full: planFull(d, key) };
+      var keep = dayKey(dayBack(21));
+      Object.keys(d.days).forEach(function (k) { if (k < keep) { if (planFull(d, k)) d.days[k] = 1; else delete d.days[k]; } });
+      planMark(d, rec); store.set('pitchlab.plan', d);
+    }
+    return { d: d, key: key, rec: rec };
+  }
+  // a day becomes full once all its steps are done, and stays full
+  function planMark(d, rec) {
+    if (rec.full || !rec.set.length || !rec.set.every(function (a) { return rec.done.indexOf(a) >= 0; })) return false;
+    rec.full = true; d.best = Math.max(d.best, planStreak(d)); return true;
+  }
+  // a run of the page at `route` ended with a result
+  function planDone(route) {
+    var act = planActOf(route), T = act ? planToday() : null;
+    if (!T || T.rec.done.indexOf(act) >= 0) return;
+    T.rec.done.push(act);
+    var full = planMark(T.d, T.rec); store.set('pitchlab.plan', T.d);
+    if (T.rec.set.indexOf(act) < 0) return;
+    plan.live = true; plan.shut = false; planBars();
+    var el = $('planNext'); el.classList.remove('pop');
+    if (full) {   // the day is complete: the strip lands with a few sparks, after the test's own result
+      void el.offsetWidth; el.classList.add('pop');
+      setTimeout(function () { if (el.hidden) return; var b = el.getBoundingClientRect(); fxBurst(b.left + b.width / 2, b.top, 70, ['#ff9a3d', '#ffd23f', '#ff5d73', '#ffffff'], 520); }, 500);
+    }
+  }
+  document.addEventListener('voicepro:done', function (e) { if (e.detail && e.detail.route) planDone(String(e.detail.route)); });
+
+  // The two strips on a page that is one of today's steps: what to do (under Back), and once the
+  // step is done, what comes next (it stays at the bottom of the screen until closed).
+  function planBars() {
+    var tipEl = $('planTip'), nextEl = $('planNext'), act = planActOf(routeFromHash()), T = plan.live && act ? planToday() : null;
+    var set = T ? T.rec.set : [], i = set.indexOf(act);
+    tipEl.hidden = i < 0; nextEl.hidden = true;
+    if (i < 0) return;
+    var isDone = function (a) { return T.rec.done.indexOf(a) >= 0; }, left = set.filter(function (a) { return !isDone(a); });
+    tipEl.innerHTML = FLAME + '<div><small>Daily practice · step ' + (i + 1) + ' of ' + set.length + '</small><p>' + planEsc(planTip(T.rec.goal, act)) + '</p></div>';
+    if (!isDone(act) || plan.shut) return;
+    var streak = planStreak(T.d), close = '<button class="x" aria-label="Close">' + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+    nextEl.hidden = false;
+    nextEl.innerHTML = left.length
+      ? '<p><b>Step ' + (i + 1) + ' of ' + set.length + ' done</b>' + left.length + (left.length === 1 ? ' step' : ' steps') + ' to go today.</p><button class="btn" data-step="' + left[0] + '">Next: ' + planEsc(planName(left[0])) + '</button>' + close
+      : '<p><b>Today\'s practice is done</b>' + (streak > 1 ? planDays(streak) + ' in a row.' : 'Your streak has started: 1 day.') + '</p><button class="btn" data-plan="1">See your streak</button>' + close;
+  }
+  $('planNext').onclick = function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.step) planOpen(b.dataset.step);
+    else if (b.dataset.plan) { location.hash = 'daily-practice'; window.scrollTo(0, 0); }
+    else { plan.shut = true; planBars(); }
+  };
+
+  // the card on the home page
+  function planTile() {
+    var T = planToday(), g = T && planGoal(T.rec.goal), pips = $('planTilePips'), b = $('planTile');
+    pips.hidden = !T;
+    if (!T) {
+      $('planTileP').textContent = 'Pick a goal and get three short exercises a day.';
+      $('planTileR').innerHTML = '<span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>';
+      b.removeAttribute('aria-label'); return;
+    }
+    var n = T.rec.set.length, done = T.rec.set.filter(function (a) { return T.rec.done.indexOf(a) >= 0; }).length, streak = planStreak(T.d), full = T.rec.full;
+    var mins = T.rec.set.reduce(function (s, a) { return s + PLAN_ACTS[a].min; }, 0);
+    var line = full ? 'done for today' : done ? done + ' of ' + n + ' done today' : n + ' steps, about ' + mins + ' minutes';
+    $('planTileP').textContent = g.name + ' · ' + line;
+    $('planTileR').innerHTML = '<span class="pstk' + (full ? ' lit' : '') + '"><b>' + FLAME + streak + '</b><small>day streak</small></span>';
+    pips.innerHTML = T.rec.set.map(function (a) { return '<i' + (full || T.rec.done.indexOf(a) >= 0 ? ' class="on"' : '') + '></i>'; }).join('');
+    b.setAttribute('aria-label', 'Daily practice, ' + g.name + ', ' + line + ', streak of ' + planDays(streak));
+  }
+
+  // the plan's page: the six goals as cards before one is picked, as a row of chips afterwards
+  function planGoalsHTML() {
+    return '<div class="pgoals">' + PLAN_GOALS.map(function (g) {
+      return '<button class="pgoal" data-goal="' + g.id + '"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true">' + g.icon + '</svg></span><span><b>' + g.name + '</b><span>' + g.about + '</span></span></button>';
+    }).join('') + '</div>';
+  }
+  function planDraw() {
+    var T = planToday(), body = $('planBody');
+    if (!T) {
+      $('planLead').textContent = 'Three short exercises a day, chosen for what you want to improve. Each day you finish them adds to your streak.';
+      body.innerHTML = '<h2 class="eyebrow">What do you want to work on?</h2>' + planGoalsHTML()
+        + '<p class="muted pnote">You can change your goal at any time.</p>' + (plan.resetDone ? '<p class="muted pnote">Your daily practice was reset.</p>' : '');
+      return;
+    }
+    plan.resetDone = false;
+    var d = T.d, rec = T.rec, g = planGoal(rec.goal), streak = planStreak(d), n = rec.set.length;
+    var isDone = function (a) { return rec.done.indexOf(a) >= 0; }, left = rec.set.filter(function (a) { return !isDone(a); });
+    var mins = rec.set.reduce(function (s, a) { return s + PLAN_ACTS[a].min; }, 0);
+    $('planLead').textContent = 'Three short exercises a day for your goal. Each day you finish them adds to your streak.';
+    var msg = rec.full ? 'Done for today. Come back tomorrow to make it ' + planDays(streak + 1) + '.'
+      : streak ? 'Finish today\'s steps to make it ' + planDays(streak + 1) + '.'
+      : d.best ? 'A new streak starts with today\'s steps.' : 'Finish today\'s ' + n + ' steps to start your streak.';
+    var names = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], week = [], said = [];
+    for (var k = 6; k >= 0; k--) {
+      var day = dayBack(k), f = planFull(d, dayKey(day)), nm = names[day.getDay()];
+      week.push('<span class="' + (f ? 'full' : '') + (k ? '' : ' today') + '"><i>' + TICK + '</i><small>' + (k ? nm.slice(0, 2) : 'Today') + '</small></span>');
+      said.push((k ? nm : 'today') + (f ? ' done' : ' not done'));
+    }
+    var html = '<div class="pbox' + (rec.full ? ' lit' : '') + '"><span class="pfl">' + FLAME + '</span><div class="pn"><small>Your streak</small><b>' + planDays(streak) + '</b><p>' + msg + (d.best > streak ? ' Longest streak: ' + planDays(d.best) + '.' : '') + '</p></div>'
+      + '<div class="pweek" role="img" aria-label="The last 7 days: ' + said.join(', ') + '">' + week.join('') + '</div></div>';
+    html += '<h2 class="eyebrow">Today · about ' + mins + ' minutes</h2><div class="xlist">' + rec.set.map(function (a, i) {
+      var dn = isDone(a), next = !dn && a === left[0];
+      return '<button class="tile xt pstep' + (dn ? ' done' : next ? ' next' : '') + '" data-step="' + a + '" aria-label="Step ' + (i + 1) + ', ' + planEsc(planName(a)) + (dn ? ', done' : '') + '"><span class="ico">' + (dn ? TICK : i + 1) + '</span><div><h3>' + planEsc(planName(a)) + '</h3><p>' + planEsc(planTip(rec.goal, a)) + '</p></div><span class="pgo">' + (dn ? 'Done' : 'Start') + '</span></button>';
+    }).join('') + '</div>';
+    html += '<h2 class="eyebrow">Your goal</h2><div class="row">' + PLAN_GOALS.map(function (x) { return '<button class="chip" data-goal="' + x.id + '" aria-pressed="' + (x === g) + '">' + x.name + '</button>'; }).join('') + '</div>'
+      + '<p class="muted pnote">' + g.about + ' A new goal changes today\'s steps. What you already finished today still counts, and your streak stays.</p>'
+      + '<div class="pbreset homereset" id="planReset"><button class="btn ghost">Reset daily practice</button></div>';
+    body.innerHTML = html;
+  }
+  $('planBody').onclick = function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.step) { planOpen(b.dataset.step); return; }
+    if (b.dataset.goal) {
+      var d = planData(), first = !d.goal;
+      d.goal = b.dataset.goal; store.set('pitchlab.plan', d); planDraw();
+      if (first) window.scrollTo(0, 0);
+      var again = $('planBody').querySelector('[data-goal="' + d.goal + '"]'); if (again) again.focus({ preventScroll: true });
+      return;
+    }
+    var box = b.closest('#planReset'); if (!box) return;
+    if (b.classList.contains('danger')) { store.set('pitchlab.plan', null); plan.resetDone = true; plan.live = false; planDraw(); window.scrollTo(0, 0); }
+    else if (box.querySelector('.danger')) planDraw();   // Cancel
+    else {
+      box.innerHTML = '<p>Reset your daily practice? Your goal, your streak and your practice days are cleared. This can\'t be undone.</p><button class="btn danger">Yes, reset</button><button class="btn ghost">Cancel</button>';
+      box.querySelectorAll('button')[1].focus();
+    }
+  };
+  // called at the end of showView
+  function planShow() {
+    $('v-plan').hidden = tab !== 'plan';
+    if (tab === 'plan') { $('micBar').hidden = true; planDraw(); } else plan.resetDone = false;
+    if (tab === 'home') { plan.live = false; planTile(); }
+    planBars();
   }
 
   // ---------- live pitch ----------
@@ -3662,6 +3975,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     var pbr = game.practice ? null : pbSet('pitch', total);
     $('gFinal').innerHTML = '<div class="final"><div><div class="big">' + total + '<span style="font-size:24px">/100</span></div><div class="muted" style="font-size:13px">' + (pbr ? bestLine(pbr) : practiceLine()) + '</div>' + rankHTML(rankFor(total)) + '</div><div><h3>' + (total >= 90 ? 'Perfect pitch territory' : total >= 75 ? 'Great ear' : total >= 55 ? 'Getting there' : 'Warm-up round') + '</h3><ul class="tips"><li>' + tips.join('</li><li>') + '</li></ul></div></div>';
     $('gFinal').hidden = false; celebrate('pitch', total, pbr, $('gFinal'));
+    if (heard.length) planDone('pitch-match');
   }
   function gameStop() {
     game.token++; game.running = false; game.idx = -1; game.target = null; setPhase('idle', 1); stopSound(); drawModes();
@@ -3830,6 +4144,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     rng.step = 'done'; setRangeUI(); $('rNext').hidden = true;
     $('rMsg').textContent = 'Done. Your range is ' + noteName(lo) + ' to ' + noteName(hi) + ' (' + spanText(lo, hi) + '). ' + rangeBand(hi - lo).text;
     showResults(); celebrate('range', hi - lo, pbr, $('rOct'));
+    planDone('range-finder');
     $('rResult').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
   }
 
@@ -4206,6 +4521,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     var best = exBest('long');
     if ((!best || sec > best.sec) && sec > 0.5) store.set('pitchlab.ex.long', { sec: sec, note: Math.round(L.lock) }); // longest hold (kept; the bar no longer uses it)
     var sc = scoreLongTone(sec, wob, full), pbr = pbSet('long', sc.score);
+    planDone('long-tone');
     exStop(); exPhase('done'); $('exBig').textContent = sc.score;
     $('exMsg').textContent = 'You held ' + noteName(L.lock) + ' for ' + sec.toFixed(1) + ' seconds. Score: ' + sc.score + ' out of 100.';
     var tip = sec < 10 ? 'Most adults manage 10–20 seconds at first. Breathe low into your belly, not your shoulders, and let the air out slowly.' : sec < 20 ? 'A good, solid breath. Practising this daily usually adds a few seconds every week.' : sec < full ? 'A strong breath: most adults stop between 15 and 25 seconds. Full marks for length need ' + full + ' seconds.' : 'Excellent breath control. ' + full + ' seconds or more is the level of a trained singer.';
@@ -4314,6 +4630,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     if (M) { mqFinish(res, Math.round(mean(res.map(function (r) { return r.score; })))); return; }
     var total = Math.round(mean(res.map(function (r) { return r.score; }))), pbr = ex.practice ? null : pbSet('scale', total);
     ex.scaleSung = true; // the next start draws a different maqam
+    if (res.some(function (r) { return !r.none; })) planDone('scale-match');
     exStop(); exPhase('done'); ex.target = null; $('exBig').textContent = total;
     $('exMsg').textContent = 'Score: ' + total + ' out of 100, the average of the 5 notes.';
     var heard = res.filter(function (r) { return !r.none; }), bias = heard.length ? mean(heard.map(function (r) { return r.bias; })) : 0;
@@ -4412,6 +4729,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     var nb = $('exResult').querySelector('[data-next]');
     if (nb) nb.onclick = function () { celQuiet(); location.hash = 'maqam-' + nb.dataset.next; window.scrollTo(0, 0); };
     drawResets();
+    if (heard.length) planDone('maqam-training');
   }
   // "Reset this maqam" at the bottom of a maqam's page, with the same are-you-sure step as the tests
   function mqResetDraw(el) {
@@ -4563,6 +4881,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     var n = me.marks.filter(Boolean).length, d = earData(), was = d.best;
     if (was == null || n > was) { d.best = n; store.set('pitchlab.maqamEar', d); }
     me.state = 'done'; meDraw();
+    planDone('name-the-maqam');
     $('meBig').textContent = n + '/' + EAR_ROUND; $('meMsg').textContent = n + ' of ' + EAR_ROUND + ' right.';
     var line = was == null ? 'Your first score' : n > was ? 'New best score! It was ' + was + '/' + EAR_ROUND + '.' : 'Best score: ' + was + '/' + EAR_ROUND;
     // which maqamat were taken for each other, the most often first
@@ -4681,6 +5000,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     var best = exBest('siren'), newTop = !best || hi > best.hi, newLow = !best || lo < best.lo;
     var nb = { lo: best ? Math.min(best.lo, lo) : lo, hi: best ? Math.max(best.hi, hi) : hi };
     store.set('pitchlab.ex.siren', nb);
+    planDone('siren');
     $('exBig').textContent = R.score;
     $('exMsg').textContent = 'Smoothness score: ' + R.score + ' out of 100. You slid from ' + noteName(lo) + ' to ' + noteName(hi) + ' (' + spanText(lo, hi) + ').';
     var tips = [];
@@ -4801,7 +5121,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
   function tqFinish() {
     var R = scoreTone(tq.raw, { high: tq.high, voice: tq.voice });
     if (!R) { $('tqMsg').textContent = 'Not enough singing was heard to score your tone. Check that the mic level bar moves when you sing, then try again.'; return; }
-    tq.done = true;
+    tq.done = true; planDone('tone-quality');
     var pbr = pbSet('tone', R.score), P = R.profile, p = R.parts, C = TONE_CAL, W = C.w;
     store.set('pitchlab.tone', { pos: P.pos, ring: P.ring, vib: P.vibPos, words: P.words, score: R.score });
     $('tqMsg').textContent = 'Score: ' + R.score + ' out of 100. Your tone: ' + P.words.join(', ') + '.';
@@ -5126,7 +5446,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     var idx = function (kind) { return nt.items.map(function (it, i) { return it.kind === kind ? i : -1; }).filter(function (i) { return i >= 0; }); };
     var ji = idx('jump'), si = idx('slide'), main = ji.concat(si);
     if (main.every(function (i) { return nt.res[i].none; })) { $('ntMsg').textContent = 'No singing was heard. Check that the mic level bar moves when you sing, then try again.'; return; }
-    nt.done = true;
+    nt.done = true; planDone('note-transition');
     var avg = function (list) { return Math.round(mean(list.map(function (i) { return nt.res[i].score; }))); };
     var jAvg = avg(ji), sAvg = avg(si), total = avg(main), pbr = nt.practice ? null : pbSet('trans', total);
     $('ntMsg').textContent = 'Score: ' + total + ' out of 100, the average of the ' + main.length + ' moves.';
