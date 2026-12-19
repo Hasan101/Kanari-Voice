@@ -344,6 +344,9 @@ footer{color:var(--muted);font-size:12px;line-height:1.6}
 .pbreset .btn.danger{background:var(--bad);color:#fff}
 .pbreset p{margin:0;font-size:14px;flex-basis:100%}
 .homereset{border-top:0;padding-top:0;margin-top:-2px}
+/* Breath control: the clock in the big display */
+#brBig small{font-size:.4em;font-weight:600;color:var(--muted);margin-left:.18em}
+#brBig.clock{font-variant-numeric:tabular-nums}
 .tt .prog{grid-column:1/-1;display:flex;flex-direction:column;gap:6px}
 .tt .prog .bar{height:8px;border-radius:99px;background:rgba(11,19,34,.18);overflow:hidden}
 .tt .prog .bar i{display:block;height:100%;width:0;border-radius:99px;background:#0b1322;transition:width .4s}
@@ -509,6 +512,7 @@ footer{color:var(--muted);font-size:12px;line-height:1.6}
     <div class="pbreset homereset" id="resetAll" hidden></div>
     <h2 class="eyebrow">Exercises</h2>
     <div class="xlist">
+      <button class="tile xt" data-go="breath-control"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 12h14a4 4 0 1 0-4-4"/><path d="M3 20h20a4 4 0 1 1-4 4"/><path d="M3 16h9" opacity=".45"/></svg></span><div><h3>Breath control</h3><p>Hiss as long as you can, then hold one even note.</p></div><span class="pb"><small>Best hiss</small><b>–</b></span></button>
       <button class="tile xt" data-go="maqam-training"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 21h26" opacity=".4"/><circle cx="5" cy="21" r="2.6" fill="currentColor"/><circle cx="13" cy="21" r="2.6" fill="currentColor"/><circle cx="19" cy="21" r="2.6" fill="currentColor"/><circle cx="27" cy="21" r="2.6" fill="currentColor"/><path d="M5 14v-3h14v3"/></svg></span><div><h3>Maqamat training</h3><p>Train your ear on the maqamat, then sing each one.</p></div><span class="pb" hidden><small>Average</small><b></b></span></button>
       <button class="tile xt" data-go="siren"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 24C8 24 9 8 16 8s8 16 13 16"/></svg></span><div><h3>Siren</h3><p>Glide smoothly from low to high and back.</p></div><span class="pb"><small>Best</small><b>–</b></span></button>
     </div>
@@ -744,6 +748,29 @@ footer{color:var(--muted);font-size:12px;line-height:1.6}
     <div class="cards three" id="tqCards"></div>
     <div id="tqFinal" hidden></div>
     <div class="pbreset" data-pb="tone"></div>
+  </section>
+
+  <!-- BREATH CONTROL (exercise): a long hiss timed on its loudness, and one note held at an even loudness -->
+  <section class="card" id="v-breath" hidden>
+    <div class="row between">
+      <h2>Breath control</h2>
+      <span class="muted" style="font-size:13px" id="brZone"></span>
+    </div>
+    <div class="modes" id="brModes"><div class="row"><button class="chip" data-part="hiss" aria-pressed="true">Long hiss</button><button class="chip" data-part="steady" aria-pressed="false">Steady note</button></div></div>
+    <p class="muted" id="brDesc" style="font-size:14px"></p>
+    <div class="stage">
+      <div>
+        <div class="phase" id="brPhase">Ready</div>
+        <div class="target" id="brBig">–</div>
+        <p class="muted" id="brMsg">Press start.</p>
+      </div>
+      <div class="row"><button class="btn" id="brStart">Start</button></div>
+    </div>
+    <div class="timer"><i id="brTimer"></i></div>
+    <canvas class="trail" id="cBr" role="img" aria-label="Your loudness over time"></canvas>
+    <div class="ntkey" id="brKey"><span><i style="background:var(--good)"></i>even</span><span><i style="background:var(--warn)"></i>moving</span><span><i style="background:var(--coral)"></i>too loud or too soft</span></div>
+    <div id="brResult" hidden></div>
+    <div class="pbreset" id="brReset" hidden></div>
   </section>
 
   <!-- NOTE TRANSITION -->
@@ -1731,6 +1758,78 @@ function scoreLongTone(sec, wobble, full) {
   var dur = Math.pow(clamp01(sec / full), 0.7), steady = clamp01((30 - wobble) / 25);
   return { score: Math.round(100 * dur * (0.5 + 0.5 * steady)), duration: Math.round(100 * dur), steadiness: Math.round(100 * steady), full: full };
 }
+// ---- Breath control (exercise): a long hiss on "sss", and one steady note ----
+// Both parts are measured on loudness. Level of x in dB (0 dB = full scale).
+function levelDb(x) { return 20 * Math.log10(rms(x) + 1e-9); }
+// A hiss has no pitch, so the pitch detector cannot hear it. It is heard as loudness in the hiss band:
+// "sss" and "shh" sit above 2.5 kHz, where a room is usually quiet (traffic, fans and hum are lower).
+//  band: the high-pass in Hz. on: dB above the room that starts the clock, held for openMs.
+//  stay: dB above the room that keeps it running. drop: the hiss may also fade this many dB below
+//  the level it started at, not more (so a room that got louder cannot keep the clock running).
+//  gapMs: this long without a hiss ends it. min: a shorter hiss (s) is a false start.
+//  floorMin: the quietest room that is believed (a microphone that sends pure silence reads far lower).
+var HISS = { band: 2500, on: 10, stay: 6, drop: 15, openMs: 250, gapMs: 600, min: 2, max: 120, floorMin: -85 };
+// Loudness (dB) of the hiss band over the newest 100 ms of buf.
+function hissLevel(buf, sr) {
+  var n = Math.min(buf.length, Math.round(sr * 0.15)), y = highPass(buf.subarray(buf.length - n), sr, Math.min(HISS.band, sr * 0.25));
+  return levelDb(y.subarray(Math.max(0, y.length - Math.round(sr * 0.1))));
+}
+// Times one hiss. learn(db) while the singer breathes in: the room's level is the quietest fifth of
+// those readings (the breath itself is louder). Then push(db, t) every frame, t in ms; it returns
+// { started, sec, over, rise }. The level line of the hiss is kept in .levels ([{ t, db }]).
+function HissMeter() { this.pre = []; this.floor = HISS.floorMin; this.started = false; this.passT = null; this.t0 = 0; this.lastOn = 0; this.ref = null; this.levels = []; }
+HissMeter.prototype.learn = function (db) {
+  if (db > -110) this.pre.push(db);
+  if (this.pre.length) { var a = this.pre.slice().sort(function (p, q) { return p - q; }); this.floor = Math.max(HISS.floorMin, a[Math.floor(a.length * 0.2)]); }
+};
+HissMeter.prototype.push = function (db, t) {
+  var rise = db - this.floor;
+  if (!this.started) {
+    if (rise >= HISS.on) {
+      if (this.passT == null) { this.passT = t; this.levels = []; }
+      this.levels.push({ t: t, db: db });
+      if (t - this.passT >= HISS.openMs) { this.started = true; this.t0 = this.passT; this.lastOn = t; }
+    } else {
+      this.passT = null; this.levels = [];
+      if (db > -110 && db < this.floor) this.floor = Math.max(HISS.floorMin, this.floor + 0.2 * (db - this.floor));   // the room got quieter
+    }
+    return { started: this.started, sec: 0, over: false, rise: rise };
+  }
+  this.levels.push({ t: t, db: db });
+  // the level the hiss settled at: its first second
+  if (t - this.t0 <= 1000 || this.ref == null) this.ref = median(this.levels.filter(function (q) { return q.db - this.floor >= HISS.stay; }, this).map(function (q) { return q.db; }));
+  if (rise >= HISS.stay && db >= this.ref - HISS.drop) this.lastOn = t;
+  var sec = (this.lastOn - this.t0) / 1000;
+  return { started: true, sec: sec, over: t - this.lastOn > HISS.gapMs || sec >= HISS.max, rise: rise };
+};
+// Start again after a false start (the room's level is kept).
+HissMeter.prototype.again = function () { this.started = false; this.passT = null; this.ref = null; this.levels = []; };
+// How much a loudness line moved between t0 and t1 (ms): each reading is first averaged over
+// `smooth` ms, so that vibrato and the grain of a hiss do not count, only the slower swell and fade
+// that comes from the breath. Returns { sd, mean } in dB (sd null when there is too little to judge).
+function levelSpread(levels, t0, t1, smooth) {
+  smooth = smooth || 300;
+  var v = levels.filter(function (q) { return q.t >= t0 - smooth / 2 && q.t <= t1 + smooth / 2 && isFinite(q.db); }), out = [], a = 0, b = 0, sum = 0;
+  for (var i = 0; i < v.length; i++) {
+    if (v[i].t < t0 || v[i].t > t1) continue;
+    while (b < v.length && v[b].t <= v[i].t + smooth / 2) sum += v[b++].db;
+    while (v[a].t < v[i].t - smooth / 2) sum -= v[a++].db;
+    out.push(sum / (b - a));
+  }
+  return out.length >= 20 && t1 - t0 >= 1000 ? { sd: stdev(out), mean: mean(out) } : { sd: null, mean: out.length ? mean(out) : null };
+}
+// How even a hiss was, as a word. sd: its spread in dB (levelSpread without its first and last moments).
+var HISS_EVEN = [1, 2, 3.5];
+function hissWord(sd) { return sd == null ? '' : sd < HISS_EVEN[0] ? 'very even' : sd < HISS_EVEN[1] ? 'even' : sd < HISS_EVEN[2] ? 'a little uneven' : 'uneven'; }
+// Steady note: one note held for STEADY.full seconds at the same loudness. The score is how much of
+// that time was sung, times how even it stayed: 70% the loudness (full marks when it moved under
+// STEADY.loud[0] dB, nothing at STEADY.loud[1]) and 30% the pitch (cents, the limits of Long tone).
+// First limits, set on a synthetic voice: to be checked against real runs.
+var STEADY = { full: 15, min: 2, loud: [0.5, 4], pitch: [5, 30], band: 1.5 };
+function scoreSteady(sec, loudSd, pitchSd) {
+  var hold = clamp01(sec / STEADY.full), loud = loudSd == null ? 0 : clamp01((STEADY.loud[1] - loudSd) / (STEADY.loud[1] - STEADY.loud[0])), pitch = clamp01((STEADY.pitch[1] - pitchSd) / (STEADY.pitch[1] - STEADY.pitch[0]));
+  return { score: Math.round(100 * hold * (0.7 * loud + 0.3 * pitch)), hold: Math.round(100 * hold), loudness: Math.round(100 * loud), pitch: Math.round(100 * pitch) };
+}
 // Siren: how smoothly the voice glides. pts: [{t, m}] from the start of the siren.
 //  - roughness: how far each reading sits from a smoothed line (shaky, stepped gliding), in cents
 //  - gaps: how much of the glide (first to last voiced reading) had no voice
@@ -2645,7 +2744,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     // so the newest part of the line can be corrected once more evidence has arrived.
     var muted = now <= eng.muteUntil, cands = level > 0.003 && !muted ? pyinCandidates(win, sr) : [];
     // keep only what sounds like a voice: steady background (car engine, fan, hum) is learned and ignored
-    eng.gate.keep = longHolding();   // a held note in Long tone is the singer, however long it lasts
+    eng.gate.keep = longHolding() || brHolding();   // a held note in Long tone (or Breath control's Steady note) is the singer, however long it lasts
     cands = eng.gate.filter(win, cands, eng.lastT ? Math.min(100, now - eng.lastT) : 16.7, muted); eng.lastT = now;
     var path = eng.tracker.push(cands);
     eng.trail.push({ t: now, m: null });
@@ -3164,6 +3263,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     });
     // exercises: best score only, no rank
     document.querySelectorAll('.xt[data-go]').forEach(function (b) {
+      if (b.dataset.go === 'breath-control') {   // Breath control: the best time of the long hiss, in seconds
+        var bh = brBestHiss(); b.querySelector('.pb b').textContent = bh == null ? '–' : bh.toFixed(1) + ' s';
+        if (bh == null) b.removeAttribute('aria-label'); else b.setAttribute('aria-label', 'Breath control exercise, longest hiss ' + bh.toFixed(1) + ' seconds');
+        return;
+      }
       if (b.dataset.go === 'maqam-training') {
         // Nothing on the right of this card until all the maqamat have a best score; then the
         // average of those bests (Hasan, 18 Dec 2026).
@@ -3492,6 +3596,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     if (vtest.step !== 'idle' && tab !== 'vtype') vtReset();
     if (r[1]) ex.kind = r[1];
     if (r[2]) ex.mqId = r[2];
+    // Breath control: its own page (v-breath); a run stops when the page is left
+    if (br.running && tab !== 'breath') brStop();
+    $('v-breath').hidden = tab !== 'breath'; if (tab === 'breath') brShow();
     eng.keep = tab === 'ex' && ex.kind === 'maqam' ? 14000 : 0;
     ['home', 'maqs', 'mear', 'mpair', 'tuner', 'game', 'range', 'vtype', 'ex', 'tone', 'trans', 'file'].forEach(function (t) { $('v-' + t).hidden = t !== tab; });
     var ear = tab === 'mear' || tab === 'mpair';   // the two ear training pages: the piano only, no microphone
@@ -4908,6 +5015,285 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     var p = tq.phase === 'idle' ? 0 : Math.min(1, (now - tq.ps) / tq.plen);
     $('tqTimer').style.width = (p * 100) + '%';
     $('tqTimer').style.background = tq.phase === 'sing' ? C.coral : C.sky;
+  }
+
+  // ---------- breath control (exercise) ----------
+  // One page (#breath-control) with two parts. Long hiss: breathe in, then hiss on "sss" for as long
+  // as the air lasts; the clock runs while the hiss is heard (HissMeter) and the best time is kept.
+  // Steady note: hold one easy note for STEADY.full seconds at the same loudness, scored out of 100
+  // (scoreSteady). Both draw the loudness as a line: a flat line is even air. Nothing here has a rank
+  // or counts toward the overall rank. Saved in localStorage 'pitchlab.breath':
+  // { part, hiss: { sec, even }, steady: { score, sec } }. A run that ends with a result tells the
+  // rest of the page with a 'voicepro:done' event (detail: { route: 'breath-control', part }).
+  ROUTES['breath-control'] = ['breath'];
+  // ready: the count before the start, while the singer breathes in (ms). wait: how long the page
+  // waits for the first sound (ms). hissGoal: the bar's full length (s) until there is a best time.
+  // hissBand: the green band around the hiss's own level (dB). span: dB above and below in the picture.
+  var BR = { ready: 3000, wait: 20000, hissGoal: 20, hissBand: 2, span: 9 };
+  var br = { part: brData().part === 'steady' ? 'steady' : 'hiss', running: false, token: 0, phase: 'idle', ps: 0, plen: 1, meter: null, st: null, pic: null, reset: null };
+  function brData() { var d = store.get('pitchlab.breath'); return d && typeof d === 'object' ? d : {}; }
+  function brSave(fn) { var d = brData(); fn(d); store.set('pitchlab.breath', d); }
+  function brBestHiss() { var x = brData().hiss; return x && typeof x.sec === 'number' ? x.sec : null; }
+  function brBestSteady() { var x = brData().steady; return x && typeof x.score === 'number' ? x.score : null; }
+  function brClock(sec) { var el = $('brBig'), t = sec.toFixed(1); if (el.dataset.t !== t) { el.dataset.t = t; el.className = 'target clock'; el.innerHTML = t + '<small>s</small>'; } }
+  function brBig(text) { var el = $('brBig'); el.dataset.t = ''; el.className = 'target'; el.textContent = text; }
+  function brPhase(p, len, label) {
+    br.phase = p; br.ps = performance.now(); br.plen = len || 1;
+    var el = $('brPhase'); el.className = 'phase' + (p === 'go' ? ' sing' : p === 'ready' ? ' ready' : ''); el.textContent = label || { listen: 'Listen', idle: 'Ready', done: 'Done' }[p];
+  }
+  // Is Steady note counting a hold right now? Like Long tone, the voice gate must not learn the note as background.
+  function brHolding() { return br.running && br.part === 'steady' && br.phase === 'go' && !!br.st && br.st.started; }
+  function brChips() { [].forEach.call($('brModes').querySelectorAll('.chip'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.part === br.part)); b.disabled = br.running; }); }
+  function brShow() {
+    var hiss = br.part === 'hiss', ln = longNote();
+    brChips();
+    $('brDesc').textContent = hiss ? 'Lung capacity and slow, even air. Breathe in deeply, then let the air out on a long, quiet "sss" for as long as you can. The clock runs while it hears your hiss, and your best time is kept. The line shows how loud the hiss is: keep it flat, because an even hiss means the air leaves at an even rate.'
+      : 'Even air on a sung note. The piano plays an easy note. Sing it on "ah" and hold it for ' + STEADY.full + ' seconds at the same loudness, without getting louder or softer. The line shows your loudness: keep it inside the green band. Your score out of 100 is how even your loudness and your pitch stayed, for the full ' + STEADY.full + ' seconds.';
+    $('brZone').textContent = hiss ? 'No singing, only air' : ln.from === 'comfort' ? 'An easy note from your comfortable range (' + noteName(ln.note) + ')' : ln.from === 'voice' ? 'Note for the voice type you chose: ' + capital(ln.vt.name) + ' (' + noteName(ln.note) + ')' : ln.from === 'range' ? 'Using the middle of your range, ' + noteName(ln.lo) + '–' + noteName(ln.hi) : 'Take the Voice Type test on the home page to get a note that fits your voice';
+    $('brKey').lastElementChild.lastChild.textContent = hiss ? 'much louder or softer' : 'too loud or too soft';
+    if (!br.running) {
+      var bh = brBestHiss(), bs = brBestSteady();
+      brBig('–'); $('brStart').textContent = 'Start'; brPhase('idle'); $('brResult').hidden = true; br.pic = null; $('brTimer').style.width = '0%';
+      $('brMsg').textContent = hiss ? (bh != null ? 'Your best time: ' + bh.toFixed(1) + ' seconds. Press start to try to beat it.' : 'Press start.') : (bs != null ? 'Your best score: ' + bs + ' out of 100. Press start to try to beat it.' : 'Press start.');
+    }
+    br.reset = null; brResetDraw(); brDraw(performance.now());
+  }
+  [].forEach.call($('brModes').querySelectorAll('.chip'), function (b) {
+    b.onclick = function () { if (br.running || br.part === b.dataset.part) return; br.part = b.dataset.part; brSave(function (d) { d.part = br.part; }); brShow(); };
+  });
+  function brStop(msg) {
+    br.token++; br.running = false; br.meter = null; br.st = null; brPhase('idle'); $('brStart').textContent = 'Start'; brChips();
+    if (msg) { $('brMsg').textContent = msg; brBig('–'); $('brTimer').style.width = '0%'; }
+  }
+  $('brStart').onclick = async function () {
+    celQuiet();
+    if (br.running) { stopSound(); brStop('Stopped.'); return; }
+    if (!(await ensureMic())) return;
+    if (tab !== 'breath' || br.running) return;   // the page was left, or Start was tapped twice, while the microphone opened
+    br.running = true; br.pic = null; br.meter = null; br.st = null; br.reset = null; brResetDraw();
+    $('brResult').hidden = true; $('brStart').textContent = 'Stop'; $('brTimer').style.width = '0%'; brChips();
+    var tok = ++br.token;
+    if (br.part === 'hiss') brHiss(tok); else brSteady(tok);
+  };
+  // The count before the start, in the big display: 3, 2, 1 over `ms`. False when the run was stopped meanwhile.
+  async function brCount(tok, ms) {
+    var R0 = performance.now();
+    for (var k = 3; k >= 1; k--) {
+      brBig(k);
+      await sleep(Math.max(0, R0 + (4 - k) * ms / 3 - performance.now()));
+      if (tok !== br.token) return false;
+    }
+    return true;
+  }
+  function brDone(part) { try { document.dispatchEvent(new CustomEvent('voicepro:done', { detail: { route: 'breath-control', part: part } })); } catch (e) { } }
+  // Did the loudness fade or swell over the run? The first third against the last third (dB; positive: it got softer).
+  function brFade(levels, t0, t1) {
+    var third = (t1 - t0) / 3, a = levelSpread(levels, t0, t0 + third, 300).mean, b = levelSpread(levels, t1 - third, t1, 300).mean;
+    return a == null || b == null ? 0 : a - b;
+  }
+
+  // --- Long hiss ---
+  async function brHiss(tok) {
+    br.meter = new HissMeter();
+    // The room's level in the hiss band is measured during the count, while the singer breathes in.
+    brPhase('ready', BR.ready, 'Get ready'); $('brMsg').textContent = 'Breathe in slowly and deeply, low into your belly. Start to hiss after the countdown.';
+    if (!(await brCount(tok, BR.ready))) return;
+    br.meter.since = performance.now(); brClock(0); $('brTimer').style.width = '0%';
+    brPhase('go', BR.wait, 'Hiss now'); $('brMsg').textContent = 'Hiss on "sss", quietly and evenly, for as long as your air lasts.';
+  }
+  function brHissFrame(now) {
+    var M = br.meter, db = hissLevel(eng.buf, eng.ctx.sampleRate);
+    if (br.phase === 'ready') { M.learn(db); return; }
+    if (br.phase !== 'go') return;
+    var r = M.push(db, now), best = brBestHiss();
+    if (!r.started) {
+      if (now - M.since > BR.wait) brStop('No hiss heard. Move closer to the microphone and hiss a clear "sss".');
+      return;
+    }
+    brClock(r.sec);
+    $('brTimer').style.width = Math.min(100, r.sec / (best || BR.hissGoal) * 100) + '%'; $('brTimer').style.background = C.coral;
+    var msg = best == null ? 'Keep going, quietly and evenly…' : r.sec > best ? 'Past your best time of ' + best.toFixed(1) + ' seconds. Keep going…' : 'Keep going… your best time is ' + best.toFixed(1) + ' seconds.';
+    if ($('brMsg').textContent !== msg) $('brMsg').textContent = msg;
+    if (!r.over) return;
+    if (r.sec >= HISS.min) { brHissFinish(); return; }
+    // too short to be a real try (a breath, a click): forget it and wait for the hiss again
+    M.again(); M.since = now; brClock(0); $('brTimer').style.width = '0%';
+    $('brMsg').textContent = 'That was too short to count. Take a breath and hiss again when you are ready.';
+  }
+  function brHissFinish() {
+    var M = br.meter, sec = Math.round((M.lastOn - M.t0) / 100) / 10, best = brBestHiss(), isNew = best == null || sec > best;
+    // how even: without the first half second (the start) and the last three quarters (the air running out)
+    var sp = sec >= 3 ? levelSpread(M.levels, M.t0 + 500, M.lastOn - 750) : { sd: null, mean: null }, fade = sp.sd == null ? 0 : brFade(M.levels, M.t0 + 500, M.lastOn - 750);
+    if (isNew) brSave(function (d) { d.hiss = { sec: sec, even: sp.sd == null ? null : Math.round(sp.sd * 10) / 10 }; });
+    br.pic = { part: 'hiss', pts: M.levels.filter(function (q) { return q.t <= M.lastOn; }).map(function (q) { return { t: q.t - M.t0, db: q.db }; }), ref: sp.mean != null ? sp.mean : M.ref, dur: sec, best: best };
+    brStop(); brPhase('done'); brClock(sec);
+    $('brTimer').style.width = Math.min(100, sec / (best || BR.hissGoal) * 100) + '%';
+    $('brMsg').textContent = 'You hissed for ' + sec.toFixed(1) + ' seconds.';
+    var word = hissWord(sp.sd), tips = [];
+    tips.push(sec < 10 ? 'Most of the air left in the first seconds. Hiss more quietly, through a smaller gap between your teeth, and the same breath lasts much longer.'
+      : sec < 20 ? 'A good start. Breathe in low, so your belly moves out and your shoulders stay still, and let the air out as thinly as you can.'
+      : sec < 30 ? 'A solid breath. A thinner, quieter hiss and a deeper breath in will take you toward 30 seconds.'
+      : sec < 45 ? 'A strong breath. A goal often set in singing lessons is 45 seconds.'
+      : 'Excellent breath control. 45 seconds is a goal often set in singing lessons, and you passed it.');
+    if (sp.sd != null) tips.push(fade > 3 ? 'Your hiss started loud and faded, so much of the air was spent early. Start at the quiet level you can keep to the end.'
+      : fade < -3 ? 'Your hiss got louder as it went on. Keep the same quiet level from the start to the end.'
+      : sp.sd < HISS_EVEN[1] ? 'Your hiss stayed at one level, so the air left at an even rate. That control is what long sung phrases need.'
+      : 'Your hiss went up and down in loudness. Aim for a flat line: the same quiet hiss from the start to the end.');
+    if (sp.sd != null) tips.push('<span class="muted">Measured: loudness moved about ±' + sp.sd.toFixed(1) + ' dB.</span>');
+    brResult('<div class="final"><div><div class="big">' + sec.toFixed(1) + '<span style="font-size:24px"> s</span></div><div class="muted' + (isNew ? ' pbnew' : '') + '" style="font-size:13px">' + (isNew ? (best == null ? 'Your first best time!' : 'New best time! It was ' + best.toFixed(1) + ' s.') : 'Best time: ' + best.toFixed(1) + ' s') + '</div></div><div><h3>' + sec.toFixed(1) + ' seconds' + (word ? ', ' + word : '') + '</h3><ul class="tips"><li>' + tips.join('</li><li>') + '</li></ul></div></div>');
+    brDone('hiss');
+  }
+  function brResult(html) { $('brResult').innerHTML = html; $('brResult').hidden = false; brResetDraw(); brDraw(performance.now()); }
+
+  // --- Steady note ---
+  async function brSteady(tok) {
+    var ref = longNote().note;
+    brBig(noteName(ref));
+    brPhase('listen', 1500); $('brMsg').textContent = 'Listen to the note, then take a deep breath.';
+    await playPiano(ref, 1.5);
+    if (tok !== br.token) return;
+    // as in Long tone: the piano must be gone before the microphone is believed
+    var gap = BR.ready + Math.min(600, ((eng.ctx && eng.ctx.outputLatency) || 0) * 1000);
+    brPhase('ready', gap, 'Get ready'); $('brMsg').textContent = 'Take a deep breath. Start singing after the countdown.';
+    eng.muteUntil = Math.max(eng.muteUntil, performance.now() + gap);
+    if (!(await brCount(tok, gap))) return;
+    brBig(noteName(ref)); $('brTimer').style.width = '0%';
+    br.st = { ref: ref, started: false, lock: null, t0: 0, lastOn: 0, cents: [], levels: [], refDb: null, since: performance.now() };
+    brPhase('go', BR.wait, 'Sing now'); $('brMsg').textContent = 'Sing this note (or any comfortable note) on "ah" and hold it at the same loudness.';
+  }
+  function brSteadyFrame(m, now) {
+    var S = br.st; if (br.phase !== 'go') return;
+    var sr = eng.ctx.sampleRate;
+    S.levels.push({ t: now, db: levelDb(eng.buf.subarray(eng.buf.length - Math.round(sr * 0.1))) });
+    if (!S.started) {
+      while (S.levels.length && S.levels[0].t < now - 1000) S.levels.shift();
+      // the same start as Long tone: 0.33 s of readings that stay within a semitone
+      var w = eng.trail.filter(function (s) { return s.t >= now - 400 && s.t >= S.since; });
+      var v = w.filter(function (s) { return s.m != null; }).map(function (s) { return s.m; });
+      if (w.length >= 8 && w[0].t <= now - 330 && v.length >= 0.8 * w.length) {
+        var md = median(v);
+        if (v.every(function (x) { return Math.abs(x - md) <= 1; })) { S.started = true; S.lock = md; S.t0 = w[0].t; S.lastOn = now; brPhase('go', STEADY.full * 1000, 'Sing now'); }
+      }
+      if (!S.started && now - S.since > BR.wait) brStop('No held note heard. Sing a bit louder and hold one note.');
+      return;
+    }
+    if (m != null && Math.abs(m - S.lock) <= LONG_DRIFT) { S.lastOn = now; S.cents.push((m - S.lock) * 100); }
+    // the level the note settled at, for the green band: from 0.3 s to 1.5 s after its start
+    if (S.refDb == null || now - S.t0 <= 1500) S.refDb = median(S.levels.filter(function (q) { return q.t >= S.t0 + 300; }).map(function (q) { return q.db; }));
+    var sec = Math.min(STEADY.full, (S.lastOn - S.t0) / 1000);
+    brClock(sec);
+    $('brTimer').style.width = (sec / STEADY.full * 100) + '%'; $('brTimer').style.background = C.coral;
+    var msg = 'Holding ' + noteName(S.lock) + '. Keep the line flat…';
+    if ($('brMsg').textContent !== msg) $('brMsg').textContent = msg;
+    if (sec >= STEADY.full) { brSteadyFinish(); return; }
+    if (now - S.lastOn > 400) {
+      if (sec >= STEADY.min) { brSteadyFinish(); return; }
+      S.started = false; S.lock = null; S.cents = []; S.refDb = null; S.since = now;
+      brBig(noteName(S.ref)); brPhase('go', BR.wait, 'Sing now'); $('brTimer').style.width = '0%';
+      $('brMsg').textContent = 'That was too short to count. Take a breath and try again when you are ready.';
+    }
+  }
+  function brSteadyFinish() {
+    var S = br.st, end = Math.min(S.lastOn, S.t0 + STEADY.full * 1000), sec = Math.min(STEADY.full, Math.round((end - S.t0) / 100) / 10);
+    // without the first 0.4 s (the start of the note) and the last 0.2 s
+    var sp = levelSpread(S.levels, S.t0 + 400, end - 200), wob = S.cents.length > 10 ? stdev(S.cents) : 0, fade = sp.sd == null ? 0 : brFade(S.levels, S.t0 + 400, end - 200);
+    var sc = scoreSteady(sec, sp.sd, wob), best = brBestSteady(), isNew = best == null || sc.score > best, lock = S.lock;
+    if (isNew) brSave(function (d) { d.steady = { score: sc.score, sec: sec }; });
+    br.pic = { part: 'steady', pts: S.levels.filter(function (q) { return q.t >= S.t0 && q.t <= end; }).map(function (q) { return { t: q.t - S.t0, db: q.db }; }), ref: sp.mean != null ? sp.mean : S.refDb, dur: sec, best: null };
+    brStop(); brPhase('done'); brBig(sc.score);
+    $('brTimer').style.width = (sec / STEADY.full * 100) + '%';
+    $('brMsg').textContent = 'You held ' + noteName(lock) + ' for ' + sec.toFixed(1) + ' seconds. Score: ' + sc.score + ' out of 100.';
+    var sd = sp.sd, word = sd == null ? 'too short to judge' : sd < 0.75 ? 'very even' : sd < 1.5 ? 'even' : sd < 3 ? 'a little uneven' : 'uneven', tips = [];
+    tips.push('Time: ' + sc.hold + '/100. Even loudness: ' + sc.loudness + '/100. Steady pitch: ' + sc.pitch + '/100.');
+    if (sec < STEADY.full) tips.push('The note stopped after ' + sec.toFixed(1) + ' seconds, and the full ' + STEADY.full + ' seconds count. Sing a little softer so the air lasts.');
+    if (sd != null) tips.push(fade > 2 ? 'Your note got softer toward the end. Use less air at the start and keep your belly gently firm as the breath runs low.'
+      : fade < -2 ? 'Your note got louder as it went on. Start at the loudness you can keep.'
+      : sd < 1.5 ? 'Your loudness stayed even. Next, try the same note more softly: a quiet, even note takes more control.'
+      : 'Your loudness went up and down. Let the air flow at one speed, as if you were blowing gently on a candle without putting it out.');
+    if (wob >= 12) tips.push('Your pitch moved a bit while holding. A relaxed, softer sound keeps it still.');
+    if (sd != null) tips.push('<span class="muted">Measured: loudness moved about ±' + sd.toFixed(1) + ' dB, pitch about ±' + Math.round(wob) + ' cents.</span>');
+    brResult('<div class="final"><div><div class="big">' + sc.score + '<span style="font-size:24px">/100</span></div><div class="muted' + (isNew ? ' pbnew' : '') + '" style="font-size:13px">' + (isNew ? (best == null ? 'Your first best score!' : 'New best score! It was ' + best + '.') : 'Best score: ' + best) + '</div></div><div><h3>' + sec.toFixed(1) + ' seconds, ' + word + '</h3><ul class="tips"><li>' + tips.join('</li><li>') + '</li></ul></div></div>');
+    brDone('steady');
+  }
+
+  // --- the picture: loudness against time, around the level the sound settled at ---
+  // What to draw: the run that is being sung, else the last result, else an empty picture.
+  function brPicture() {
+    var hiss = br.part === 'hiss', best = hiss ? brBestHiss() : null, M = br.meter, S = br.st, P = null;
+    if (br.running && hiss && M && M.started) P = { pts: M.levels.map(function (q) { return { t: q.t - M.t0, db: q.db }; }), ref: M.ref, dur: (M.lastOn - M.t0) / 1000 };
+    else if (br.running && !hiss && S && S.started) P = { pts: S.levels.filter(function (q) { return q.t >= S.t0; }).map(function (q) { return { t: q.t - S.t0, db: q.db }; }), ref: S.refDb, dur: (S.lastOn - S.t0) / 1000 };
+    else if (br.pic && br.pic.part === br.part) P = { pts: br.pic.pts, ref: br.pic.ref, dur: br.pic.dur, best: br.pic.best };
+    else P = { pts: [], ref: 0, dur: 0 };
+    if (P.best === undefined) P.best = best;
+    P.band = hiss ? BR.hissBand : STEADY.band;
+    // seconds across: Steady note is always its full time; a hiss gets room past the best time and past now
+    P.secs = hiss ? Math.ceil(Math.max(BR.hissGoal, (P.best || 0) * 1.15, P.dur * 1.15) / 5) * 5 : STEADY.full;
+    return P;
+  }
+  function brDraw(now) {
+    var cv = $('cBr'); if (!cv.clientWidth) return;
+    if (br.running && br.phase === 'ready') { $('brTimer').style.width = Math.min(100, (now - br.ps) / br.plen * 100) + '%'; $('brTimer').style.background = C.ready; }
+    else if (br.running && br.phase === 'listen') { $('brTimer').style.width = Math.min(100, (now - br.ps) / br.plen * 100) + '%'; $('brTimer').style.background = C.sky; }
+    var P = brPicture(), F = fit(cv), g = F.g, w = F.w, h = F.h, padL = 50, padR = 8, top = 12, bot = h - 22, R = BR.span;
+    var x = function (ms) { return padL + ms / (P.secs * 1000) * (w - padL - padR); };
+    var y = function (d) { return top + (1 - (Math.max(-R, Math.min(R, d)) + R) / (2 * R)) * (bot - top); };
+    g.clearRect(0, 0, w, h);
+    g.font = '11px ' + css.getPropertyValue('--mono'); g.textBaseline = 'middle'; g.textAlign = 'left';
+    // the green band around the level, and where louder and softer are
+    g.fillStyle = hexA(C.good, 0.2); g.fillRect(padL, y(P.band), w - padL - padR, y(-P.band) - y(P.band));
+    g.strokeStyle = C.good; g.lineWidth = 1.5; g.setLineDash([]); g.beginPath(); g.moveTo(padL, y(0)); g.lineTo(w - padR, y(0)); g.stroke();
+    g.strokeStyle = C.line; g.lineWidth = 1; g.setLineDash([3, 4]);
+    [-6, 6].forEach(function (d) { g.beginPath(); g.moveTo(padL, y(d)); g.lineTo(w - padR, y(d)); g.stroke(); });
+    g.fillStyle = C.muted; g.fillText('louder', 4, y(6)); g.fillText('softer', 4, y(-6)); g.fillStyle = C.fg; g.fillText('even', 4, y(0));
+    // seconds along the bottom
+    var step = P.secs > 60 ? 20 : P.secs > 30 ? 10 : 5;
+    g.textAlign = 'center'; g.fillStyle = C.muted;
+    for (var s = 0; s <= P.secs; s += step) {
+      if (s > 0 && s < P.secs) { g.beginPath(); g.moveTo(x(s * 1000), top); g.lineTo(x(s * 1000), bot); g.stroke(); }
+      g.textAlign = s === 0 ? 'left' : s === P.secs ? 'right' : 'center'; g.fillText(s + ' s', x(s * 1000), h - 9);
+    }
+    g.setLineDash([]); g.textAlign = 'left';
+    // the best time so far (Long hiss)
+    if (P.best != null) {
+      var xb = x(P.best * 1000), right = xb > w - 110;
+      g.strokeStyle = C.sky; g.lineWidth = 2; g.setLineDash([6, 4]); g.beginPath(); g.moveTo(xb, top); g.lineTo(xb, bot); g.stroke(); g.setLineDash([]);
+      g.fillStyle = C.sky; g.textAlign = right ? 'right' : 'left'; g.fillText('Best ' + P.best.toFixed(1) + ' s', xb + (right ? -6 : 6), top + 7); g.textAlign = 'left';
+    }
+    // the loudness line, coloured by how far it is from the level
+    g.lineWidth = 3; g.lineCap = 'round'; g.lineJoin = 'round';
+    var prev = null;
+    for (var i = 0; i < P.pts.length; i++) {
+      var p = P.pts[i], d = p.db - P.ref;
+      if (P.ref == null || !isFinite(d) || p.t < 0) { prev = null; continue; }
+      if (prev && p.t - prev.t < 250) {
+        var a = Math.abs(d); g.strokeStyle = a <= P.band ? C.good : a <= 2 * P.band ? C.warn : C.coral;
+        g.beginPath(); g.moveTo(x(prev.t), y(prev.d)); g.lineTo(x(p.t), y(d)); g.stroke();
+      }
+      prev = { t: p.t, d: d };
+    }
+  }
+  eng.subs.push(function (m, now) {
+    if (tab !== 'breath') return;
+    if (br.running && br.part === 'hiss' && br.meter) brHissFrame(now);
+    else if (br.running && br.part === 'steady' && br.st) brSteadyFrame(m, now);
+    brDraw(now);
+  });
+  window.addEventListener('resize', function () { if (tab === 'breath') brDraw(performance.now()); });
+  // "Reset best time" / "Reset best score" for the part that is open, with an are-you-sure step
+  function brResetDraw() {
+    var el = $('brReset'), hiss = br.part === 'hiss', v = hiss ? brBestHiss() : brBestSteady(), what = hiss ? 'best time' : 'best score', name = hiss ? 'Long hiss' : 'Steady note';
+    if (br.reset === 'done') { el.hidden = false; el.innerHTML = '<p class="muted">Your ' + name + ' ' + what + ' was reset.</p>'; return; }
+    el.hidden = v == null || br.running;
+    if (v == null) { el.innerHTML = ''; return; }
+    if (br.reset === 'ask') {
+      el.innerHTML = '<p>Reset your ' + name + ' ' + what + '? This can\'t be undone.</p><button class="btn danger">Yes, reset</button><button class="btn ghost">Cancel</button>';
+      var b = el.querySelectorAll('button');
+      b[0].onclick = function () { brSave(function (d) { delete d[br.part]; }); brShow(); br.reset = 'done'; brResetDraw(); };
+      b[1].onclick = function () { br.reset = null; brResetDraw(); };
+      return;
+    }
+    el.innerHTML = '<button class="btn ghost">Reset ' + what + '</button><span class="muted" style="font-size:13px">Current best: ' + (hiss ? v.toFixed(1) + ' seconds' : v) + '</span>';
+    el.querySelector('button').onclick = function () { br.reset = 'ask'; brResetDraw(); };
   }
 
   // ---------- note transition ----------
