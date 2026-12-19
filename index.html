@@ -467,6 +467,73 @@ footer{color:var(--muted);font-size:12px;line-height:1.6}
 @keyframes celPop{0%{opacity:0;transform:scale(.3)}60%{opacity:1;transform:scale(1.12)}100%{transform:none}}
 @keyframes celSlam{0%{opacity:0;transform:scale(1.9)}100%{transform:none}}
 @keyframes celCharge{0%{transform:none;filter:none}20%{transform:translateX(-3px) rotate(-1deg)}35%{transform:translateX(4px) rotate(1.5deg)}50%{transform:translateX(-5px) rotate(-2deg)}65%{transform:translateX(6px) rotate(2deg) scale(1.03)}80%{transform:translateX(-6px) rotate(-2.5deg) scale(1.06);filter:brightness(1.7)}100%{transform:scale(1.14);filter:brightness(3);opacity:0}}
+/* accounts and leaderboard */
+.hbtns{display:flex;gap:10px;align-items:center;flex:none}
+.acctbtn{appearance:none;border:0;width:48px;height:48px;flex:none;border-radius:50%;background:var(--panel2);color:var(--fg);box-shadow:inset 0 0 0 1.5px var(--line);display:grid;place-items:center;cursor:pointer;font:700 19px var(--display);text-transform:uppercase;transition:transform .15s,filter .15s}
+.acctbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.acctbtn.in{background:color-mix(in srgb,var(--sky) 18%,var(--panel2));box-shadow:inset 0 0 0 2px var(--sky);color:var(--sky)}
+.acctbtn:hover{filter:brightness(1.15)} .acctbtn:active{transform:scale(.95)}
+.acctbtn:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+.lbtile{display:grid;grid-template-columns:46px minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 14px 12px 12px;border-radius:16px;background:var(--panel);border:1px solid var(--line);color:var(--fg)}
+.lbtile .ico{width:46px;height:46px;border-radius:12px;padding:10px;background:color-mix(in srgb,var(--s3) 16%,transparent);color:var(--s3)}
+.lbtile .ico svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.lbtile h3{font-size:17px;font-weight:700;line-height:1.1}
+.lbtile p{margin:2px 0 0;font:500 13px/1.3 var(--body);color:var(--muted)}
+.lbtile .pb{display:flex;flex-direction:column;align-items:flex-end;line-height:1;text-align:right}
+.lbtile .pb small{font:600 10px var(--body);text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+.lbtile .pb b{font:700 15px var(--display);margin-top:4px;white-space:nowrap;max-width:9ch;overflow:hidden;text-overflow:ellipsis}
+.lbtabs{display:flex;gap:6px;overflow-x:auto;margin:0 -18px;padding:2px 18px 6px;scrollbar-width:none}
+.lbtabs::-webkit-scrollbar{display:none}
+.lbtabs .chip{flex:none;padding:9px 14px;font-size:14px}
+.lblist{display:flex;flex-direction:column;gap:6px;list-style:none;margin:0;padding:0}
+.lbrow{display:grid;grid-template-columns:34px 34px minmax(0,1fr) auto;align-items:center;gap:10px;background:var(--panel2);border-radius:14px;padding:8px 14px 8px 8px;min-height:54px}
+.lbrow .pl{font:700 16px var(--display);text-align:center;color:var(--muted);font-variant-numeric:tabular-nums}
+.lbrow.p1 .pl,.lbrow.p2 .pl,.lbrow.p3 .pl{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;margin:0 auto;color:#0b1322;font-size:15px}
+.lbrow.p1 .pl{background:#f2b72a} .lbrow.p2 .pl{background:#c3ccd9} .lbrow.p3 .pl{background:#c47b42}
+.lbrow .bd{width:34px;height:34px;display:block}
+.lbrow .bd svg{width:100%;height:100%;display:block}
+.lbrow .nm{min-width:0;display:flex;flex-direction:column;line-height:1.2}
+.lbrow .nm b{font:600 16px var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lbrow .nm small{font:600 11px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.lbrow .sc{font:700 22px var(--display);font-variant-numeric:tabular-nums;white-space:nowrap}
+.lbrow .sc i{font-style:normal;font-size:12px;font-weight:600;color:var(--muted);margin-left:3px}
+.lbrow.you{box-shadow:inset 0 0 0 2px var(--sky);background:color-mix(in srgb,var(--sky) 10%,var(--panel2))}
+.lbrow.you .nm b::after{content:"You";font:700 10px var(--body);letter-spacing:.1em;text-transform:uppercase;color:#06263a;background:var(--sky);border-radius:99px;padding:2px 7px;margin-left:8px;vertical-align:2px}
+.lbgap{text-align:center;color:var(--muted);line-height:.6;font-size:18px;letter-spacing:.3em;list-style:none}
+.lbfoot{display:flex;flex-wrap:wrap;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:14px;font-size:14px}
+.lbfoot p{flex:1 1 220px;margin:0}
+.lbempty{color:var(--muted);text-align:center;padding:26px 10px;font-size:14px}
+#acBody,#acPanel{display:flex;flex-direction:column;gap:16px}
+.acform{display:flex;flex-direction:column;gap:12px;max-width:420px}
+.acform label{display:flex;flex-direction:column;gap:5px;font:600 13px var(--body);color:var(--muted)}
+.acform label small{font-weight:500}
+.acform input[type=text],.acform input[type=email],.acform input[type=password]{appearance:none;width:100%;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--fg);font:500 16px var(--body);padding:12px 14px}
+.acform input:focus-visible{outline:2px solid var(--sky);outline-offset:1px;border-color:transparent}
+.acform .btn{align-self:flex-start}
+.acshow{flex-direction:row!important;align-items:center;gap:8px!important;font-weight:500!important;cursor:pointer}
+.acshow input{width:18px;height:18px;accent-color:var(--sky)}
+.aclink{appearance:none;border:0;background:none;padding:0;color:var(--sky);font:600 14px var(--body);cursor:pointer;text-align:left;align-self:flex-start}
+.aclink:hover{text-decoration:underline}
+.aclink:focus-visible{outline:2px solid var(--sky);outline-offset:2px;border-radius:4px}
+.acor{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px;max-width:420px}
+.acor::before,.acor::after{content:"";flex:1;height:1px;background:var(--line)}
+.btn.google{background:#fff;color:#1f2430;display:inline-flex;align-items:center;gap:10px;align-self:flex-start}
+.btn.google svg{width:18px;height:18px}
+.btn.danger{background:var(--bad);color:#fff}
+.acmsg{border-radius:12px;padding:10px 14px;font-size:14px;max-width:420px}
+.acmsg.err{background:color-mix(in srgb,var(--bad) 14%,var(--panel));border:1px solid color-mix(in srgb,var(--bad) 45%,var(--line))}
+.acmsg.ok{background:color-mix(in srgb,var(--good) 12%,var(--panel));border:1px solid color-mix(in srgb,var(--good) 40%,var(--line))}
+.acwho{display:flex;align-items:center;gap:14px}
+.acwho .av{width:56px;height:56px;border-radius:50%;flex:none;display:grid;place-items:center;font:700 24px var(--display);text-transform:uppercase;background:color-mix(in srgb,var(--sky) 18%,var(--panel2));box-shadow:inset 0 0 0 2px var(--sky);color:var(--sky)}
+.acwho b{display:block;font:700 22px var(--display);line-height:1.15;overflow-wrap:anywhere}
+.acwho span{color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+.acsync{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.acsync .dot.bad{background:var(--bad)} .acsync .dot.busy{background:var(--warn)}
+.acbtns{display:flex;flex-wrap:wrap;gap:10px}
+.acbtns .btn{padding:9px 16px;font-size:14px}
+.aczone{border-top:1px solid var(--line);padding-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:14px}
+.aczone p{flex-basis:100%;margin:0}
+.aczone .btn{padding:8px 16px;font-size:14px}
 @keyframes celSpin{to{transform:rotate(360deg)}}
 @keyframes celRing{0%{opacity:.75;transform:scale(.7)}100%{opacity:0;transform:scale(3.6)}}
 @keyframes celFlash{0%{opacity:.85;transform:scale(.2)}100%{opacity:0;transform:scale(1)}}
@@ -481,7 +548,10 @@ footer{color:var(--muted);font-size:12px;line-height:1.6}
       <h1>Voice<span> Pro</span></h1>
       <p class="sub">Test your voice, then train it.</p>
     </div>
-    <button class="micround" id="micBtn" aria-label="Turn on microphone" title="Turn on microphone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg></button>
+    <div class="hbtns">
+      <button class="acctbtn" id="acctBtn" aria-label="Sign in" title="Sign in" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4 20.5c0-4.2 3.6-7 8-7s8 2.8 8 7"/></svg></button>
+      <button class="micround" id="micBtn" aria-label="Turn on microphone" title="Turn on microphone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><path d="M12 18v3"/></svg></button>
+    </div>
   </header>
 
   <div class="micbar" id="micBar" hidden>
@@ -497,6 +567,7 @@ footer{color:var(--muted);font-size:12px;line-height:1.6}
   <section class="home" id="v-home">
     <div class="profile rankline" id="profile"></div>
     <button class="tile vtile rankline" data-go="voice-type" id="vtTile"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="12" cy="10.5" r="4.5"/><path d="M3.5 27c0-5.5 3.8-9 8.5-9s8.5 3.5 8.5 9"/><path d="M22.5 6.5a6.5 6.5 0 0 1 0 8"/><path d="M26 3.5a11.5 11.5 0 0 1 0 14" opacity=".5"/></svg></span><div><h3>Voice Type</h3><p id="vtTileP"></p></div><span id="vtTileR"></span></button>
+    <button class="tile lbtile" data-go="leaderboard" id="lbTile" hidden><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 27h26"/><path d="M5 27v-8h6v8"/><path d="M13 27V11h6v16"/><path d="M21 27v-11h6v11"/><path d="M16 3.5l1.2 2.3 2.5.4-1.8 1.8.4 2.5-2.3-1.2-2.3 1.2.4-2.5-1.8-1.8 2.5-.4z" fill="currentColor" stroke="none"/></svg></span><div><h3>Leaderboard</h3><p id="lbTileP">The best voices in every test and overall.</p></div><span class="pb" id="lbTileR"></span></button>
     <h2 class="eyebrow">Tests</h2>
     <div class="tlist">
       <button class="tile tt" data-go="range-finder"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4v24"/><path d="M10 6h12"/><path d="M10 26h12"/><circle cx="16" cy="13" r="2.5" fill="currentColor"/><circle cx="16" cy="19" r="2.5" fill="currentColor"/></svg></span><div><h3>Range finder</h3><p>The lowest and highest note you can reach.</p></div><span class="pbw"><span class="pbr"></span><span class="pb"><small>Best</small><b>–</b></span></span><span class="prog"><span class="bar"><i></i></span><small></small></span></button>
@@ -522,6 +593,23 @@ footer{color:var(--muted);font-size:12px;line-height:1.6}
     <h2 class="eyebrow">Ranks</h2>
     <div class="ranks" id="rankList"></div>
     <p class="ranks-note" id="rankNote"></p>
+  </section>
+
+  <!-- LEADERBOARD: the best players overall and in each test (needs the cloud settings, see CLOUD) -->
+  <section class="card" id="v-board" hidden>
+    <div class="row between">
+      <h2>Leaderboard</h2>
+      <span class="muted" style="font-size:13px" id="lbCount"></span>
+    </div>
+    <div class="lbtabs" id="lbTabs" role="group" aria-label="Choose a board"></div>
+    <p class="muted" style="font-size:13px" id="lbLead"></p>
+    <ol class="lblist" id="lbList" aria-live="polite"></ol>
+    <div class="lbfoot" id="lbFoot"></div>
+  </section>
+
+  <!-- ACCOUNT: sign in, create an account, or manage the one signed in -->
+  <section class="card" id="v-acct" hidden>
+    <div id="acBody"></div>
   </section>
 
   <!-- MAQAMAT TRAINING: the list of maqamat; each card opens that maqam's page (the EXERCISES view) -->
@@ -3493,11 +3581,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     if (r[1]) ex.kind = r[1];
     if (r[2]) ex.mqId = r[2];
     eng.keep = tab === 'ex' && ex.kind === 'maqam' ? 14000 : 0;
-    ['home', 'maqs', 'mear', 'mpair', 'tuner', 'game', 'range', 'vtype', 'ex', 'tone', 'trans', 'file'].forEach(function (t) { $('v-' + t).hidden = t !== tab; });
+    ['home', 'board', 'acct', 'maqs', 'mear', 'mpair', 'tuner', 'game', 'range', 'vtype', 'ex', 'tone', 'trans', 'file'].forEach(function (t) { $('v-' + t).hidden = t !== tab; });
     var ear = tab === 'mear' || tab === 'mpair';   // the two ear training pages: the piano only, no microphone
-    $('backHome').hidden = tab === 'home'; $('micBar').hidden = tab === 'home' || tab === 'file' || tab === 'maqs' || ear;
+    $('backHome').hidden = tab === 'home'; $('micBar').hidden = tab === 'home' || tab === 'file' || tab === 'maqs' || tab === 'board' || tab === 'acct' || ear;
     $('backHome').textContent = ear || (tab === 'ex' && ex.kind === 'maqam') ? '← Maqamat' : '← Home';   // the pages under Maqamat training go back to its list
     if (tab === 'maqs') mqListDraw();
+    if (tab === 'board') lbShow();
+    if (tab === 'acct') acShow();
     if (tab === 'mear') meShow();
     if (tab === 'mpair') mpShow();
     if (tab === 'ex') exShow();
@@ -3507,6 +3597,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     if (tab === 'range') showResults();
     if (tab === 'vtype') vtShow();
     if (tab === 'home') { drawProfile(); drawVtTile(); drawHomeBests(); drawRankList(); drawResetAll(); } else { resetAllDone = false; drawResets(); }
+    acctDraw();
   }
   function routeFromHash() { return location.hash.replace(/^#/, ''); }
   document.querySelectorAll('[data-go]').forEach(function (b) {
@@ -5168,6 +5259,562 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
       + '<div><h3>Your pitch lines</h3><div class="ntkey">' + key(C.sky, 'on the first note') + key(C.coral, 'on the way') + key(C.warn, 'settling or off the note') + key(C.good, 'on the note') + '</div><div class="ntlist">' + items + '</div></div></div>';
     $('ntFinal').hidden = false; ntPlots(); celebrate('trans', total, pbr, $('ntFinal'));
     $('ntFinal').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+  }
+
+  // ---------- accounts and leaderboard ----------
+  // The site stays one page on GitHub Pages. Accounts live in a Firebase project (free plan) and
+  // are reached with plain fetch calls: Identity Toolkit for signing in, Firestore for the data.
+  //   users/{uid}   private: { state: the saved scores and settings as JSON, pbv, name, key }
+  //   names/{key}   public:  { uid, name }: who owns a display name (key is the name in lower case)
+  //   board/{uid}   public:  the leaderboard row: { name, key, overall, tone, pitch, scale, trans, long, range }
+  // The rules that guard them are in firestore.rules. The tests keep reading and writing
+  // localStorage as before; while someone is signed in, that copy is joined with the account's copy
+  // (acctSync) after every change, when the page opens and when it comes back into view.
+  // CLOUD holds the Firebase web app settings (they are public by design). Empty: no account
+  // button, no Leaderboard card, and the site works as it did before.
+  var CLOUD = { apiKey: '', projectId: '', authDomain: '', google: true };
+  var cloudOn = !!(CLOUD.apiKey && CLOUD.projectId);
+  var AUTH_URL = 'https://identitytoolkit.googleapis.com/v1/accounts:', TOKEN_URL = 'https://securetoken.googleapis.com/v1/token', FS_URL = 'https://firestore.googleapis.com/v1/';
+  var FB_SDK = 'https://www.gstatic.com/firebasejs/13.5.1/';   // only loaded for the Google button (its pop-up)
+  var ACCT_KEY = 'pitchlab.acct', SYNC_KEY = 'pitchlab.sync';
+  // the signed-in person: { uid, email, name, key, refresh, token, exp }; name is null until a display name is chosen
+  var acct = cloudOn ? store.get(ACCT_KEY) : null;
+  if (acct && !(acct.uid && acct.refresh)) acct = null;
+  function acctSave() { rawSet(ACCT_KEY, acct); }
+  function escH(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+  // --- talking to the service ---
+  // Every call resolves with the parsed answer or rejects with { code }: NETWORK when the server
+  // could not be reached, else the service's own word (EMAIL_EXISTS, NOT_FOUND, PERMISSION_DENIED...).
+  function cloudCall(url, opt, auth) {
+    return fetch(url, opt).then(function (r) {
+      return r.text().then(function (t) {
+        var j = null; try { j = t ? JSON.parse(t) : null; } catch (e) { }
+        if (r.ok) return j;
+        var er = ((Array.isArray(j) ? j[0] : j) || {}).error || {};
+        throw { code: String((auth ? er.message : er.status) || er.status || er.message || 'HTTP_' + r.status).split(/[ :]/)[0], http: r.status };
+      });
+    }, function () { throw { code: 'NETWORK' }; });
+  }
+  function authCall(what, body) { return cloudCall(AUTH_URL + what + '?key=' + CLOUD.apiKey, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }, true); }
+  // a fresh ID token (they last an hour; the refresh token gets the next one)
+  var tokenWait = null;
+  function idToken() {
+    if (!acct) return Promise.reject({ code: 'SIGNED_OUT' });
+    if (acct.token && Date.now() < acct.exp - 60000) return Promise.resolve(acct.token);
+    if (tokenWait) return tokenWait;
+    var uid = acct.uid;
+    tokenWait = cloudCall(TOKEN_URL + '?key=' + CLOUD.apiKey, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'grant_type=refresh_token&refresh_token=' + encodeURIComponent(acct.refresh) }, true).then(function (r) {
+      tokenWait = null;
+      if (!acct || acct.uid !== uid) throw { code: 'SIGNED_OUT' };
+      acct.token = r.id_token; acct.refresh = r.refresh_token || acct.refresh; acct.exp = Date.now() + (Number(r.expires_in) || 3600) * 1000; acctSave();
+      return acct.token;
+    }, function (e) {
+      tokenWait = null;
+      // the account was deleted, switched off, or its password changed on another device: this device is signed out (its scores stay)
+      if (/^(TOKEN_EXPIRED|USER_DISABLED|USER_NOT_FOUND|INVALID_REFRESH_TOKEN|INVALID_GRANT_TYPE|MISSING_REFRESH_TOKEN)$/.test(e.code) && acct && acct.uid === uid) { acct = null; acctSave(); rawSet(SYNC_KEY, null); e = { code: 'SESSION_ENDED' }; }
+      throw e;
+    });
+    return tokenWait;
+  }
+  function fsRoot() { return 'projects/' + CLOUD.projectId + '/databases/(default)/documents'; }
+  function docName(path) { return fsRoot() + '/' + path; }
+  function docUrl(path) { return FS_URL + fsRoot() + '/' + path.split('/').map(encodeURIComponent).join('/'); }
+  function fsHead(token) { var h = { 'Content-Type': 'application/json' }; if (token) h.Authorization = 'Bearer ' + token; return h; }
+  function fsFields(o) {
+    var f = {};
+    Object.keys(o).forEach(function (k) { var v = o[k]; if (v == null) return; f[k] = typeof v === 'string' ? { stringValue: v } : Number.isInteger(v) ? { integerValue: String(v) } : { doubleValue: v }; });
+    return f;
+  }
+  function fsPlain(doc) {
+    var o = {}, f = (doc && doc.fields) || {};
+    Object.keys(f).forEach(function (k) { var v = f[k]; o[k] = 'stringValue' in v ? v.stringValue : 'integerValue' in v ? Number(v.integerValue) : 'doubleValue' in v ? v.doubleValue : null; });
+    return o;
+  }
+  // one document, or null when there is none
+  function fsGet(path, token) { return cloudCall(docUrl(path), { headers: fsHead(token) }).catch(function (e) { if (e.code === 'NOT_FOUND') return null; throw e; }); }
+  // several writes that succeed or fail together
+  function fsCommit(writes, token) { return cloudCall(FS_URL + fsRoot() + ':commit', { method: 'POST', headers: fsHead(token), body: JSON.stringify({ writes: writes }) }); }
+  function fsWrite(path, data, pre, mask) {
+    var w = { update: { name: docName(path), fields: fsFields(data) }, updateTransforms: [{ fieldPath: 'updated', setToServerValue: 'REQUEST_TIME' }] };
+    if (pre) w.currentDocument = pre;
+    if (mask) w.updateMask = { fieldPaths: mask };
+    return w;
+  }
+
+  // --- what is saved in the account ---
+  // One object: { pb: { pitch: 92, ... }, voice, comfort, range, abs, tone, exLong, exSiren, plan,
+  // maqam: { best: { rast: 86 }, mode }, maqamEar: { best, ppair, pkind } }. Nothing empty is kept.
+  var SYNC_STORE = { voice: 'pitchlab.voice', comfort: 'pitchlab.comfort', range: 'pitchlab.range', abs: 'pitchlab.abs', tone: 'pitchlab.tone', exLong: 'pitchlab.ex.long', exSiren: 'pitchlab.ex.siren', plan: 'pitchlab.plan' };
+  var SYNC_WATCH = { 'pitchlab.pb': 1, 'pitchlab.maqam': 1, 'pitchlab.maqamEar': 1 }; Object.keys(SYNC_STORE).forEach(function (k) { SYNC_WATCH[SYNC_STORE[k]] = 1; });
+  var PB_ALL = ['pitch', 'range', 'long', 'scale', 'trans', 'tone', 'siren'];
+  function isObj(v) { return !!v && typeof v === 'object' && !Array.isArray(v); }
+  // the same value, whatever the order of an object's keys
+  function canon(v) {
+    if (v == null) return 'null';
+    if (Array.isArray(v)) return '[' + v.map(canon).join(',') + ']';
+    if (typeof v === 'object') return '{' + Object.keys(v).filter(function (k) { return v[k] != null; }).sort().map(function (k) { return JSON.stringify(k) + ':' + canon(v[k]); }).join(',') + '}';
+    return JSON.stringify(v);
+  }
+  function sameJ(a, b) { return canon(a) === canon(b); }
+  function localState() {
+    var s = {}, pb = pbAll(), p = {}, m = mqData(), e = earData(), ear = {};
+    PB_ALL.forEach(function (k) { if (typeof pb[k] === 'number') p[k] = pb[k]; });
+    if (Object.keys(p).length) s.pb = p;
+    Object.keys(SYNC_STORE).forEach(function (k) { var v = store.get(SYNC_STORE[k]); if (v != null) s[k] = v; });
+    s.maqam = { mode: m.mode }; if (Object.keys(m.best).length) s.maqam.best = m.best;
+    ['best', 'ppair', 'pkind'].forEach(function (k) { if (e[k] != null) ear[k] = e[k]; });
+    if (Object.keys(ear).length) s.maqamEar = ear;
+    return s;
+  }
+  // writes a joined state back to this device; true when something changed
+  function applyState(M) {
+    var L = localState(), changed = false;
+    if (!sameJ(L.pb, M.pb)) { var pb = {}; PB_ALL.forEach(function (k) { pb[k] = M.pb && typeof M.pb[k] === 'number' ? M.pb[k] : null; }); rawSet('pitchlab.pb', pb); rawSet('pitchlab.best', null); changed = true; }
+    Object.keys(SYNC_STORE).forEach(function (k) { if (!sameJ(L[k], M[k])) { rawSet(SYNC_STORE[k], M[k] == null ? null : M[k]); changed = true; } });
+    if (!sameJ(L.maqam, M.maqam || { mode: 'practice' })) { rawSet('pitchlab.maqam', { best: (M.maqam && M.maqam.best) || {}, mode: (M.maqam && M.maqam.mode) || 'practice' }); changed = true; }
+    if (!sameJ(L.maqamEar, M.maqamEar)) { rawSet('pitchlab.maqamEar', M.maqamEar || null); changed = true; }
+    return changed;
+  }
+  // after applyState: the values the page keeps in memory, and the page in view
+  function afterApply() {
+    saved.abs = store.get('pitchlab.abs'); saved.use = store.get('pitchlab.range');
+    if (!saved.abs && saved.use && saved.use.alo != null) saved.abs = { lo: { n: saved.use.alo, reg: 'normal' }, hi: { n: saved.use.ahi, reg: 'normal' } };
+    REG_CTX.useTop = saved.use ? saved.use.hi : null;
+    mp.loaded = false; rebuildPresets();
+    if (tab === 'home') { drawProfile(); drawVtTile(); drawHomeBests(); drawRankList(); drawResetAll(); }
+    if (tab === 'maqs') mqListDraw();
+  }
+  // Joining this device (L) with the account (C). B is what both held after the last join on this
+  // device, so a side that still equals B did not change and the other side wins: a new best and a
+  // reset both travel. When both changed, or on the first join (no B), nothing is lost: of two
+  // scores the higher stays, the widest glide and the longest hold stay, a practice day keeps what
+  // either device did (pitchlab.plan: { goal, days: { 'YYYY-MM-DD': { goal, set, done, full } or 1
+  // for an old full day }, best: the longest streak }), and for a setting this device wins.
+  var SYNC_OBJ = { '': 1, pb: 1, maqam: 1, 'maqam.best': 1, maqamEar: 1, plan: 1, 'plan.days': 1 };
+  function clash(L, C, path) {
+    if (/^(pb\.|maqam\.best\.|maqamEar\.best$|plan\.best$)/.test(path) && typeof L === 'number' && typeof C === 'number') return Math.max(L, C);
+    if (path === 'exLong' && isObj(L) && isObj(C)) return (C.sec || 0) > (L.sec || 0) ? C : L;
+    if (path === 'exSiren' && isObj(L) && isObj(C) && typeof L.lo === 'number' && typeof C.lo === 'number') return { lo: Math.min(L.lo, C.lo), hi: Math.max(L.hi, C.hi) };
+    if (/^plan\.days\.[^.]+\.done$/.test(path) && Array.isArray(L) && Array.isArray(C)) return L.concat(C.filter(function (x) { return L.indexOf(x) < 0; }));
+    if (/^plan\.days\.[^.]+\.full$/.test(path)) return !!(L || C);
+    if (/^plan\.days\.[^.]+$/.test(path)) return L === 1 || C === 1 ? 1 : L;   // an old day is kept as 1, a full day
+    return L;
+  }
+  function merge3(L, B, C, path, first) {
+    // a day of the practice plan is joined part by part, unless one side keeps it as the number 1
+    if (SYNC_OBJ[path] || (/^plan\.days\.[^.]+$/.test(path) && (L == null || isObj(L)) && (C == null || isObj(C)))) {
+      var l = isObj(L) ? L : {}, b = isObj(B) ? B : {}, c = isObj(C) ? C : {}, out = {}, seen = {};
+      Object.keys(l).concat(Object.keys(b), Object.keys(c)).forEach(function (k) {
+        if (seen[k]) return; seen[k] = 1;
+        var v = merge3(l[k], b[k], c[k], path ? path + '.' + k : k, first);
+        if (v != null) out[k] = v;
+      });
+      return Object.keys(out).length ? out : undefined;
+    }
+    if (L == null && C == null) return undefined;
+    if (sameJ(L, C)) return L;
+    if (first) return L == null ? C : C == null ? L : clash(L, C, path);
+    if (sameJ(L, B)) return C;
+    if (sameJ(C, B)) return L;
+    return L == null ? C : C == null ? L : clash(L, C, path);   // both changed: a new value beats a reset
+  }
+  // bests reached with an easier scoring are not carried over (see PB_RESCORED)
+  function stripRescored(S, from) {
+    for (var v = from + 1; v <= PB_VERSION; v++) (PB_RESCORED[v] || []).forEach(function (k) { if (S && S.pb) delete S.pb[k]; });
+  }
+  // this person's row on the leaderboard
+  function boardRow(name, key) {
+    var d = { name: name, key: key }, o = overallScore(), r = pbGet('range');
+    SCORED.forEach(function (k) { var v = pbGet(k); if (v != null) d[k] = Math.max(0, Math.min(100, Math.round(v))); });
+    if (r != null) d.range = Math.max(0, Math.min(96, r));
+    if (o != null) d.overall = Math.max(0, Math.min(100, o));
+    return d;
+  }
+
+  // --- joining with the account ---
+  var sync = { busy: null, again: false, timer: 0, err: null, at: 0 };
+  function syncMeta() { var m = store.get(SYNC_KEY); return m && acct && m.uid === acct.uid ? m : null; }
+  function syncSoon() { if (!acct) return; clearTimeout(sync.timer); sync.timer = setTimeout(acctSync, 1500); }
+  function acctSync() {
+    if (!acct) return Promise.resolve();
+    if (sync.busy) { sync.again = true; return sync.busy; }
+    clearTimeout(sync.timer);
+    sync.busy = syncOnce(0).then(function () { sync.err = null; sync.at = Date.now(); }, function (e) {
+      sync.err = (e && e.code) || 'ERROR';
+      if (!/^(NEED_NAME|OLD_PAGE|SIGNED_OUT|SESSION_ENDED)$/.test(sync.err)) sync.timer = setTimeout(acctSync, 45000);   // try again later
+    }).then(function () {
+      sync.busy = null;
+      if (sync.again && acct) { sync.again = false; return acctSync(); }
+      sync.again = false; acctDraw();
+      if (tab === 'board') lbLoad();   // a new score or a new name shows at once
+    });
+    acctDraw();
+    return sync.busy;
+  }
+  function syncOnce(tries) {
+    var uid = acct.uid, tok;
+    return idToken().then(function (t) { tok = t; return fsGet('users/' + uid, tok); }).then(function (doc) {
+      if (!acct || acct.uid !== uid) throw { code: 'SIGNED_OUT' };
+      var d = fsPlain(doc);
+      if (acct.name !== (d.name || null) || acct.key !== (d.key || null)) { acct.name = d.name || null; acct.key = d.key || null; acctSave(); }
+      if (!acct.name || !acct.key) throw { code: 'NEED_NAME' };
+      var pbv = d.pbv || PB_VERSION; if (pbv > PB_VERSION) throw { code: 'OLD_PAGE' };   // a newer page changed the scoring: this one must be reloaded first
+      var C = {}, C0; try { C = JSON.parse(d.state || '{}') || {}; } catch (e) { }
+      C0 = canon(C);
+      var meta = syncMeta(), B = meta ? meta.base || {} : {};
+      if (pbv < PB_VERSION) { stripRescored(C, pbv); stripRescored(B, pbv); }
+      var L = localState(), M = merge3(L, B, C, '', !meta) || {};
+      var changed = !sameJ(M, L) && applyState(M);
+      var row = boardRow(acct.name, acct.key), writes = [];
+      var done = function () { rawSet(SYNC_KEY, { uid: uid, base: M, row: row, at: Date.now() }); if (writes.length > 0) lb.cache = {}; if (changed) afterApply(); };
+      if (canon(M) !== C0 || d.pbv !== PB_VERSION) writes.push(fsWrite('users/' + uid, { state: JSON.stringify(M), pbv: PB_VERSION, name: acct.name, key: acct.key }, { updateTime: doc.updateTime }));
+      if (!meta || !sameJ(meta.row, row)) writes.push(fsWrite('board/' + uid, row));
+      if (!writes.length) { done(); return; }
+      return fsCommit(writes, tok).then(done, function (e) {
+        if (changed) afterApply();
+        if (/^(FAILED_PRECONDITION|ABORTED)$/.test(e.code) && tries < 2) return syncOnce(tries + 1);   // another device saved in between: join again
+        throw e;
+      });
+    });
+  }
+  // every change to a saved score or setting is sent to the account a moment later
+  var rawSet = store.set;
+  store.set = function (k, v) { rawSet(k, v); if (acct && SYNC_WATCH[k]) syncSoon(); };
+
+  // --- display names ---
+  function nameTidy(n) { return String(n || '').replace(/\s+/g, ' ').trim(); }
+  function nameKey(n) { return nameTidy(n).toLowerCase(); }
+  function nameProblem(n) {
+    n = nameTidy(n);
+    if (n.length < 3) return 'Use at least 3 letters or numbers for your display name.';
+    if (n.length > 20) return 'Keep your display name to 20 characters or fewer.';
+    var ok; try { ok = new RegExp('^[\\p{L}\\p{N}][\\p{L}\\p{M}\\p{N} ._-]*$', 'u').test(n); } catch (e) { ok = /^[^\/\s._-][^\/]*$/.test(n); }
+    return ok ? '' : 'Use letters, numbers, spaces, dots, dashes or underscores, starting with a letter or number.';
+  }
+  function nameFree(n) { return fsGet('names/' + nameKey(n)).then(function (doc) { return !doc || (!!acct && fsPlain(doc).uid === acct.uid); }); }
+  // takes the display name for the signed-in person (rejects with ALREADY_EXISTS when someone has it)
+  function claimName(name) {
+    name = nameTidy(name); var key = nameKey(name), uid = acct.uid, tok;
+    return idToken().then(function (t) { tok = t; return Promise.all([fsGet('users/' + uid, tok), fsGet('names/' + key)]); }).then(function (got) {
+      var doc = got[0], mine = got[1] && fsPlain(got[1]).uid === uid, old = doc ? fsPlain(doc).key : null, writes = [];
+      if (got[1] && !mine) throw { code: 'ALREADY_EXISTS' };
+      writes.push({ update: { name: docName('names/' + key), fields: fsFields({ uid: uid, name: name }) }, currentDocument: { exists: !!mine } });
+      if (old && old !== key) writes.push({ delete: docName('names/' + old) });
+      writes.push(doc ? fsWrite('users/' + uid, { name: name, key: key }, { exists: true }, ['name', 'key']) : fsWrite('users/' + uid, { state: '{}', pbv: PB_VERSION, name: name, key: key }, { exists: false }));
+      writes.push(fsWrite('board/' + uid, boardRow(name, key)));
+      return fsCommit(writes, tok);
+    }).then(function () {
+      if (!acct || acct.uid !== uid) return;
+      acct.name = name; acct.key = key; acctSave(); lb.cache = {};
+      var m = syncMeta(); if (m) { m.row = boardRow(name, key); rawSet(SYNC_KEY, m); }
+    });
+  }
+
+  // --- signing in and out ---
+  // r is the service's answer to a sign in: { localId, email, idToken, refreshToken, expiresIn }
+  function acctBegin(r, wantName) {
+    acct = { uid: r.localId, email: r.email || '', name: null, key: null, refresh: r.refreshToken, token: r.idToken, exp: Date.now() + (Number(r.expiresIn) || 3600) * 1000 };
+    acctSave(); ac.suggest = ''; ac.note = ''; ac.mode = 'in';   // after a sign out the page offers Sign in, not Create account
+    var first = wantName ? claimName(wantName).catch(function (e) { ac.suggest = wantName; if (e.code === 'ALREADY_EXISTS') ac.note = 'Someone took the name ' + nameTidy(wantName) + ' a moment ago. Pick another one.'; }) : Promise.resolve();
+    return first.then(acctSync);
+  }
+  // Signing out saves first; the scores then leave this device (they stay in the account), so the
+  // next person to use it, signed in or not, starts clean.
+  function acctSignOut() {
+    return acctSync().then(function () {
+      if (!acct) return;
+      var m = syncMeta(), safe = !sync.err || sync.err === 'NEED_NAME' || (m && sameJ(m.base, localState()));
+      if (!safe) throw { code: sync.err };
+      clearTimeout(sync.timer);
+      if (acct.name) applyState({});
+      acct = null; acctSave(); rawSet(SYNC_KEY, null); sync.err = null; lb.cache = {};
+      afterApply();
+    });
+  }
+  // Deleting the account removes the row, the name and the saved copy, then the sign-in itself.
+  // The scores on this device stay.
+  function acctDelete() {
+    var uid = acct.uid, tok;
+    return idToken().then(function (t) { tok = t; return fsGet('users/' + uid, tok); }).then(function (doc) {
+      var key = (doc && fsPlain(doc).key) || acct.key, writes = [{ delete: docName('board/' + uid) }, { delete: docName('users/' + uid) }];
+      if (key) writes.push({ delete: docName('names/' + key) });
+      return fsCommit(writes, tok);
+    }).then(function () { return authCall('delete', { idToken: tok }).catch(function (e) { if (e.code !== 'CREDENTIAL_TOO_OLD_LOGIN_AGAIN') throw e; return 'again'; }); }).then(function (again) {
+      clearTimeout(sync.timer); acct = null; acctSave(); rawSet(SYNC_KEY, null); sync.err = null; lb.cache = {};
+      return again === 'again';
+    });
+  }
+  // The Google button: the only part that needs Firebase's own script, for its sign-in pop-up.
+  var gsdk = null;
+  function googleLoad() {
+    return gsdk || (gsdk = Promise.all([import(FB_SDK + 'firebase-app.js'), import(FB_SDK + 'firebase-auth.js')]).then(function (m) {
+      var app = m[0].initializeApp({ apiKey: CLOUD.apiKey, authDomain: CLOUD.authDomain, projectId: CLOUD.projectId });
+      return { A: m[1], auth: m[1].initializeAuth(app, { persistence: m[1].inMemoryPersistence, popupRedirectResolver: m[1].browserPopupRedirectResolver }) };
+    }).catch(function () { gsdk = null; throw { code: 'NETWORK' }; }));
+  }
+  function googleSignIn() {
+    return googleLoad().then(function (g) {
+      return g.A.signInWithPopup(g.auth, new g.A.GoogleAuthProvider()).catch(function (e) { throw { code: (e && e.code) || 'ERROR' }; });
+    }).then(function (res) {
+      var u = res.user;
+      return u.getIdToken().then(function (t) {
+        return acctBegin({ localId: u.uid, email: u.email, idToken: t, refreshToken: u.refreshToken, expiresIn: 3000 }).then(function () { if (acct && !acct.name && !ac.suggest) ac.suggest = nameTidy(u.displayName).slice(0, 20); });
+      });
+    });
+  }
+  var AC_ERR = {
+    EMAIL_EXISTS: 'There is already an account with this email. Sign in instead.',
+    INVALID_LOGIN_CREDENTIALS: 'The email or password is not right.', INVALID_PASSWORD: 'The email or password is not right.', EMAIL_NOT_FOUND: 'The email or password is not right.',
+    WEAK_PASSWORD: 'Use a password of at least 6 characters.', MISSING_PASSWORD: 'Enter your password.',
+    INVALID_EMAIL: 'Enter a valid email address.', MISSING_EMAIL: 'Enter your email address.',
+    TOO_MANY_ATTEMPTS_TRY_LATER: 'Too many tries. Wait a few minutes and try again.', USER_DISABLED: 'This account was switched off.',
+    OPERATION_NOT_ALLOWED: 'This way of signing in is not switched on yet.', CONFIGURATION_NOT_FOUND: 'Signing in is not switched on yet.',
+    NETWORK: 'Could not reach the server. Check your connection and try again.',
+    ALREADY_EXISTS: 'That display name is taken. Try another one.',
+    'auth/popup-blocked': 'The Google window was blocked. Allow pop-ups for this site and try again.',
+    'auth/popup-closed-by-user': '', 'auth/cancelled-popup-request': '', 'auth/user-cancelled': '',
+    'auth/unauthorized-domain': 'Google sign in is not allowed for this address yet.',
+    'auth/operation-not-allowed': 'Google sign in is not switched on yet.',
+    'auth/network-request-failed': 'Could not reach the server. Check your connection and try again.'
+  };
+  function acErrText(e) { var c = (e && e.code) || ''; return c in AC_ERR ? AC_ERR[c] : 'Something went wrong. Try again.'; }
+
+  // --- the account page ---
+  var ac = { mode: 'in', screen: '', busy: false, suggest: '', note: '' };
+  var G_LOGO = '<svg viewBox="0 0 18 18" aria-hidden="true"><path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.92c1.7-1.57 2.68-3.88 2.68-6.62z"/><path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.84.86-3.04.86-2.34 0-4.33-1.58-5.04-3.71H.96v2.33A9 9 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.96 10.71a5.41 5.41 0 0 1 0-3.42V4.96H.96a9 9 0 0 0 0 8.08l3-2.33z"/><path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.59C13.46.89 11.43 0 9 0A9 9 0 0 0 .96 4.96l3 2.33C4.67 5.16 6.66 3.58 9 3.58z"/></svg>';
+  function acMsg(text, ok) { var el = $('acErr'); if (!el) return; el.className = 'acmsg ' + (ok ? 'ok' : 'err'); el.textContent = text || ''; el.hidden = !text; }
+  function acBusy(on, label) {
+    ac.busy = on;
+    [].forEach.call($('acBody').querySelectorAll('button, input'), function (b) { b.disabled = on; });
+    var s = $('acBody').querySelector('[type=submit]'); if (s) { if (on) { s.dataset.t = s.textContent; s.textContent = label || 'One moment…'; } else if (s.dataset.t) s.textContent = s.dataset.t; }
+  }
+  function acScreen() { return !acct ? 'out' : acct.name ? 'in' : sync.busy ? 'wait' : sync.err && sync.err !== 'NEED_NAME' ? 'fail' : 'name'; }
+  function acShow(keep) {
+    var body = $('acBody'), scr = acScreen();
+    if (keep && scr === ac.screen) { acSyncLine(); return; }   // a redraw would wipe what is being typed
+    ac.screen = scr; ac.busy = false;
+    if (scr === 'out') acDrawOut();
+    else if (scr === 'wait') body.innerHTML = '<h2>Your account</h2><p class="muted">Loading your account…</p>';
+    else if (scr === 'name') acDrawName();
+    else if (scr === 'fail') {   // signed in, but the account could not be read (offline, most often)
+      body.innerHTML = '<h2>Your account</h2><p class="muted">' + (sync.err === 'OLD_PAGE' ? 'This page is out of date. Reload it to open your account.' : 'Your account could not be loaded. Check your connection.') + '</p><div class="acbtns"><button class="btn sky">Try again</button><button class="btn ghost">Sign out</button></div>';
+      var fb = body.querySelectorAll('button');
+      fb[0].onclick = function () { acctSync(); };
+      fb[1].onclick = function () { acct = null; acctSave(); rawSet(SYNC_KEY, null); clearTimeout(sync.timer); sync.err = null; acctDraw(); acShow(); };
+    }
+    else acDrawIn();
+  }
+  function acDrawOut() {
+    var up = ac.mode === 'up', email = $('acEmail') ? $('acEmail').value : '';
+    $('acBody').innerHTML = '<h2>' + (up ? 'Create your account' : 'Sign in') + '</h2>'
+      + '<p class="muted">An account keeps your scores on every device you sign in on, and puts you on the leaderboard.</p>'
+      + '<div class="row" role="group" aria-label="Sign in or create an account"><button class="chip" data-m="in" aria-pressed="' + !up + '">Sign in</button><button class="chip" data-m="up" aria-pressed="' + up + '">Create account</button></div>'
+      + '<form class="acform" id="acForm" novalidate>'
+      + (up ? '<label>Display name <small>Shown on the leaderboard. 3 to 20 characters.</small><input type="text" id="acName" autocomplete="nickname" maxlength="20" autocapitalize="words" spellcheck="false"></label>' : '')
+      + '<label>Email<input type="email" id="acEmail" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false"></label>'
+      + '<label>Password' + (up ? ' <small>At least 6 characters.</small>' : '') + '<input type="password" id="acPass" autocomplete="' + (up ? 'new-password' : 'current-password') + '"></label>'
+      + '<label class="acshow"><input type="checkbox" id="acShowPw"> Show password</label>'
+      + '<div class="acmsg err" id="acErr" role="alert" hidden></div>'
+      + '<button class="btn sky" type="submit">' + (up ? 'Create account' : 'Sign in') + '</button>'
+      + (up ? '' : '<button type="button" class="aclink" id="acForgot">Forgot your password?</button>')
+      + '</form>'
+      + (CLOUD.google && CLOUD.authDomain ? '<div class="acor">or</div><button class="btn google" id="acGoogle">' + G_LOGO + 'Continue with Google</button>' : '')
+      + (up ? '<p class="muted" style="font-size:12px;max-width:420px">Others see only your display name and your best scores. Your email is never shown.</p>' : '');
+    $('acEmail').value = email;
+    [].forEach.call($('acBody').querySelectorAll('.chip'), function (b) { b.onclick = function () { if (ac.mode !== b.dataset.m) { ac.mode = b.dataset.m; acDrawOut(); } }; });
+    $('acShowPw').onchange = function () { $('acPass').type = this.checked ? 'text' : 'password'; };
+    $('acForm').onsubmit = function (ev) {
+      ev.preventDefault(); if (ac.busy) return;
+      var em = $('acEmail').value.trim(), pw = $('acPass').value, nm = up ? nameTidy($('acName').value) : '';
+      var bad = (up && nameProblem(nm)) || (!/^\S+@\S+\.\S+$/.test(em) && AC_ERR.INVALID_EMAIL) || (!pw && AC_ERR.MISSING_PASSWORD) || (up && pw.length < 6 && AC_ERR.WEAK_PASSWORD);
+      if (bad) { acMsg(bad); return; }
+      acMsg(''); acBusy(true, up ? 'Creating your account…' : 'Signing in…');
+      var go = up ? nameFree(nm).then(function (free) { if (!free) throw { code: 'ALREADY_EXISTS' }; return authCall('signUp', { email: em, password: pw, returnSecureToken: true }); }).then(function (r) { return acctBegin(r, nm); })
+        : authCall('signInWithPassword', { email: em, password: pw, returnSecureToken: true }).then(function (r) { return acctBegin(r); });
+      go.then(function () { acAfterSignIn(); }, function (e) { acBusy(false); acMsg(acErrText(e)); });
+    };
+    if ($('acForgot')) $('acForgot').onclick = function () {
+      var em = $('acEmail').value.trim();
+      if (!/^\S+@\S+\.\S+$/.test(em)) { acMsg('Type your email above, then press Forgot your password.'); $('acEmail').focus(); return; }
+      acBusy(true);
+      authCall('sendOobCode', { requestType: 'PASSWORD_RESET', email: em }).then(function () { acBusy(false); acMsg('If there is an account for ' + em + ', an email with a link to set a new password is on its way. Look in your spam folder too.', true); },
+        function (e) { acBusy(false); if (e.code === 'EMAIL_NOT_FOUND') acMsg('If there is an account for ' + em + ', an email with a link to set a new password is on its way. Look in your spam folder too.', true); else acMsg(acErrText(e)); });
+    };
+    if ($('acGoogle')) {
+      googleLoad().catch(function () { });   // fetched ahead, so the pop-up opens straight from the press
+      $('acGoogle').onclick = function () {
+        if (ac.busy) return; acMsg(''); acBusy(true);
+        googleSignIn().then(function () { acAfterSignIn(); }, function (e) { acBusy(false); acMsg(acErrText(e)); });
+      };
+    }
+  }
+  function acAfterSignIn() {
+    acctDraw();
+    if (tab === 'acct') { acShow(); window.scrollTo(0, 0); }
+  }
+  function acDrawName() {
+    $('acBody').innerHTML = '<h2>Choose a display name</h2><p class="muted">This is the name others see on the leaderboard. You can change it later.</p>'
+      + '<form class="acform" id="acForm" novalidate><label>Display name <small>3 to 20 characters.</small><input type="text" id="acName" autocomplete="nickname" maxlength="20" autocapitalize="words" spellcheck="false"></label>'
+      + '<div class="acmsg err" id="acErr" role="alert" hidden></div><button class="btn sky" type="submit">Save name</button><button type="button" class="aclink" id="acOut">Sign out instead</button></form>';
+    $('acName').value = ac.suggest || ''; if (ac.note) { acMsg(ac.note); ac.note = ''; }
+    $('acForm').onsubmit = function (ev) {
+      ev.preventDefault(); if (ac.busy) return;
+      var nm = nameTidy($('acName').value), bad = nameProblem(nm);
+      if (bad) { acMsg(bad); return; }
+      acMsg(''); acBusy(true, 'Saving…');
+      claimName(nm).then(acctSync).then(function () { acAfterSignIn(); }, function (e) { acBusy(false); acMsg(acErrText(e)); });
+    };
+    $('acOut').onclick = function () { acBusy(true); acctSignOut().then(function () { acctDraw(); acShow(); }, function () { acBusy(false); }); };
+  }
+  function acSyncLine() {
+    var el = $('acSync'); if (!el) return;
+    var e = sync.err, cls = sync.busy ? 'busy' : e ? 'bad' : 'on';
+    var text = sync.busy ? 'Saving your scores…' : !e ? 'Your scores are saved to your account.'
+      : e === 'NETWORK' ? 'You are offline. Your scores are kept on this device and saved when you are back online.'
+      : e === 'OLD_PAGE' ? 'This page is out of date. Reload it to save your scores.'
+      : 'Your scores could not be saved just now. It will try again shortly.';
+    el.innerHTML = '<span class="dot ' + cls + '"></span><span>' + text + '</span>';
+  }
+  function acDrawIn() {
+    var body = $('acBody');
+    body.innerHTML = '<h2>Your account</h2>'
+      + '<div class="acwho"><span class="av" aria-hidden="true">' + escH(acct.name.charAt(0)) + '</span><div><b>' + escH(acct.name) + '</b><span>' + escH(acct.email) + '</span></div></div>'
+      + '<div class="acsync" id="acSync" role="status"></div>'
+      + '<div class="acbtns"><button class="btn sky" id="acBoard">Leaderboard</button><button class="btn ghost" id="acRename">Change display name</button><button class="btn ghost" id="acOut">Sign out</button></div>'
+      + '<div id="acPanel" hidden></div>'
+      + '<div class="aczone" id="acDel"><button class="btn ghost">Delete account</button></div>';
+    acSyncLine();
+    var panel = $('acPanel'), shut = function () { panel.hidden = true; panel.innerHTML = ''; };
+    $('acBoard').onclick = function () { location.hash = 'leaderboard'; window.scrollTo(0, 0); };
+    $('acRename').onclick = function () {
+      panel.hidden = false;
+      panel.innerHTML = '<form class="acform" id="acForm" novalidate><label>New display name <small>3 to 20 characters.</small><input type="text" id="acName" autocomplete="nickname" maxlength="20" autocapitalize="words" spellcheck="false"></label>'
+        + '<div class="acmsg err" id="acErr" role="alert" hidden></div><div class="acbtns"><button class="btn sky" type="submit">Save name</button><button type="button" class="btn ghost" id="acNo">Cancel</button></div></form>';
+      $('acName').value = acct.name; $('acName').focus(); $('acNo').onclick = shut;
+      $('acForm').onsubmit = function (ev) {
+        ev.preventDefault(); if (ac.busy) return;
+        var nm = nameTidy($('acName').value), bad = nameProblem(nm);
+        if (bad) { acMsg(bad); return; }
+        if (nm === acct.name) { shut(); return; }
+        acMsg(''); acBusy(true, 'Saving…');
+        claimName(nm).then(function () { acctDraw(); acShow(); }, function (e) { acBusy(false); acMsg(acErrText(e)); });
+      };
+    };
+    $('acOut').onclick = function () {
+      panel.hidden = false;
+      panel.innerHTML = '<div class="aczone" style="border-top:0;padding-top:0"><p>Sign out? Your scores stay safe in your account and are taken off this device.</p><div class="acmsg err" id="acErr" role="alert" hidden></div><button class="btn sky" id="acYes">Sign out</button><button class="btn ghost" id="acNo">Cancel</button></div>';
+      $('acNo').onclick = shut; $('acNo').focus();
+      $('acYes').onclick = function () {
+        acBusy(true);
+        acctSignOut().then(function () { acctDraw(); acShow(); window.scrollTo(0, 0); }, function () { acBusy(false); acMsg('Your latest scores could not be saved, so you are still signed in. Check your connection and try again.'); });
+      };
+    };
+    var del = $('acDel'), delDraw = function () {
+      del.innerHTML = '<button class="btn ghost">Delete account</button>';
+      del.querySelector('button').onclick = function () {
+        del.innerHTML = '<p>Delete your account? Your name and scores leave the leaderboard and your saved copy is erased. The scores on this device stay. This can\'t be undone.</p><div class="acmsg err" id="acErr" role="alert" hidden></div><button class="btn danger">Yes, delete my account</button><button class="btn ghost">Cancel</button>';
+        var b = del.querySelectorAll('button');
+        b[1].onclick = delDraw; b[1].focus();
+        b[0].onclick = function () {
+          acBusy(true);
+          acctDelete().then(function (again) {
+            acctDraw(); acShow();
+            acMsg(again ? 'Your name and scores were removed. To finish closing the account, sign in once more and press Delete account again.' : 'Your account was deleted.', true);
+          }, function (e) { acBusy(false); if (!acct) { acctDraw(); acShow(); } else acMsg(acErrText(e)); });
+        };
+      };
+    };
+    delDraw();
+  }
+
+  // --- the leaderboard page ---
+  var LB = [['overall', 'Overall'], ['range', 'Range finder'], ['tone', 'Tone quality'], ['pitch', 'Pitch match'], ['scale', 'Maqam match'], ['trans', 'Note transition'], ['long', 'Long tone']];
+  var LB_TOP = 50, lb = { k: 'overall', cache: {}, gen: 0 };
+  function lbName(k) { return LB.filter(function (x) { return x[0] === k; })[0][1]; }
+  function lbMine(k) { return k === 'overall' ? overallScore() : pbGet(k); }
+  function lbQuery(k) {
+    return cloudCall(FS_URL + fsRoot() + ':runQuery', { method: 'POST', headers: fsHead(), body: JSON.stringify({ structuredQuery: { from: [{ collectionId: 'board' }], orderBy: [{ field: { fieldPath: k }, direction: 'DESCENDING' }], limit: LB_TOP } }) }).then(function (res) {
+      return (res || []).filter(function (x) { return x.document; }).map(function (x) { var d = fsPlain(x.document); return { uid: x.document.name.split('/').pop(), name: String(d.name || ''), v: d[k] }; }).filter(function (r) { return typeof r.v === 'number'; });
+    });
+  }
+  // how many rows have this score: more than v, or (v null) any at all; counted up to 1000
+  function lbCount(k, v) {
+    var val = v == null ? { integerValue: '0' } : Number.isInteger(v) ? { integerValue: String(v) } : { doubleValue: v };
+    return cloudCall(FS_URL + fsRoot() + ':runAggregationQuery', { method: 'POST', headers: fsHead(), body: JSON.stringify({ structuredAggregationQuery: { structuredQuery: { from: [{ collectionId: 'board' }], where: { fieldFilter: { field: { fieldPath: k }, op: v == null ? 'GREATER_THAN_OR_EQUAL' : 'GREATER_THAN', value: val } }, limit: 1000 }, aggregations: [{ alias: 'n', count: {} }] } }) }).then(function (res) {
+      return Number((((res || [])[0] || {}).result || { aggregateFields: { n: {} } }).aggregateFields.n.integerValue) || 0;
+    });
+  }
+  function lbShow() {
+    $('lbTabs').innerHTML = LB.map(function (x) { return '<button class="chip" data-k="' + x[0] + '" aria-pressed="' + (x[0] === lb.k) + '">' + x[1] + '</button>'; }).join('');
+    [].forEach.call($('lbTabs').children, function (b) { b.onclick = function () { if (lb.k === b.dataset.k) return; lb.k = b.dataset.k; lbShow(); }; });
+    $('lbLead').textContent = lb.k === 'overall' ? 'The average of the best scores in all six tests. A place here needs a result in every test.'
+      : lb.k === 'range' ? 'The widest range, in octaves.' : 'The best score out of 100 in ' + lbName(lb.k) + '.';
+    lbLoad();
+  }
+  function lbLoad(fresh) {
+    var k = lb.k, c = lb.cache[k], gen = ++lb.gen;
+    if (c && !fresh && Date.now() - c.at < 60000) { lbDraw(c); return; }
+    $('lbList').innerHTML = '<li class="lbempty">Loading…</li>'; $('lbFoot').innerHTML = ''; $('lbCount').textContent = '';
+    lbQuery(k).then(function (rows) {
+      var mine = acct && acct.name ? lbMine(k) : null, inTop = acct && rows.some(function (r) { return r.uid === acct.uid; });
+      return Promise.all([rows.length < LB_TOP ? rows.length : lbCount(k, null), mine != null && !inTop && rows.length >= LB_TOP ? lbCount(k, mine) : null]).then(function (n) {
+        return { k: k, rows: rows, total: n[0], above: n[1], at: Date.now() };
+      });
+    }).then(function (c) { lb.cache[k] = c; if (gen === lb.gen && tab === 'board') lbDraw(c); }, function () {
+      if (gen !== lb.gen || tab !== 'board') return;
+      $('lbList').innerHTML = '<li class="lbempty">The leaderboard could not be loaded. Check your connection.</li>';
+      $('lbFoot').innerHTML = '<button class="btn ghost">Try again</button>'; $('lbFoot').firstChild.onclick = function () { lbLoad(true); };
+    });
+  }
+  function lbRowHtml(r, place, k, you) {
+    var rk = k === 'range' ? rankForRange(r.v) : rankFor(r.v), val = k === 'range' ? octaves(r.v) + '<i>oct</i>' : String(Math.round(r.v));
+    return '<li class="lbrow' + (place <= 3 ? ' p' + place : '') + (you ? ' you' : '') + '"><span class="pl">' + place + '</span><span class="bd" aria-hidden="true">' + rankBadge(rk) + '</span>'
+      + '<span class="nm"><b>' + escH(r.name) + '</b><small>' + rk.name + '</small></span><span class="sc">' + val + '</span></li>';
+  }
+  function lbDraw(c) {
+    var k = c.k, uid = acct && acct.name ? acct.uid : null, mine = uid ? lbMine(k) : null, place = 0, myPlace = null, html = '';
+    c.rows.forEach(function (r, i) {
+      if (!i || r.v !== c.rows[i - 1].v) place = i + 1;   // equal scores share a place
+      if (r.uid === uid) myPlace = place;
+      html += lbRowHtml(r, place, k, r.uid === uid);
+    });
+    if (uid && myPlace == null && mine != null && c.rows.length) {   // signed in with a score, below the rows shown
+      myPlace = c.above != null ? c.above + 1 : null;
+      if (myPlace) html += '<li class="lbgap" aria-hidden="true">···</li>' + lbRowHtml({ name: acct.name, v: mine }, myPlace, k, true);
+    }
+    $('lbList').innerHTML = html || '<li class="lbempty">No one is on this board yet. Be the first.</li>';
+    $('lbCount').textContent = c.total ? (c.total >= 1000 ? '1000+' : c.total) + (c.total === 1 ? ' player' : ' players') : '';
+    var foot = $('lbFoot'), go = function (label, route, cls) { return '<button class="btn ' + cls + '" data-r="' + route + '">' + label + '</button>'; };
+    if (!acct) foot.innerHTML = '<p>Sign in to put your name and your best scores on the leaderboard.</p>' + go('Sign in or create account', 'account', 'sky');
+    else if (!acct.name) foot.innerHTML = '<p>Choose a display name to join the leaderboard.</p>' + go('Choose a name', 'account', 'sky');
+    else if (mine == null) foot.innerHTML = k === 'overall' ? '<p>Finish all six tests to get your overall rank and a place on this board.</p>' + go('Go to the tests', '', 'ghost')
+      : '<p>Take the ' + lbName(k) + ' test to get on this board.</p>' + go('Open ' + lbName(k), PB_ROUTE[k], 'ghost');
+    else foot.innerHTML = '<p>' + (myPlace ? 'Your place: <strong>' + myPlace + '</strong>' + (c.total ? ' of ' + (c.total >= 1000 ? '1000+' : c.total) : '') + '.' : 'Your score is being added to the board.') + '</p>';
+    [].forEach.call(foot.querySelectorAll('[data-r]'), function (b) { b.onclick = function () { location.hash = b.dataset.r; window.scrollTo(0, 0); }; });
+  }
+
+  // --- the account button in the header and the Leaderboard card on the home page ---
+  function acctDraw() {
+    if (!cloudOn) return;
+    var b = $('acctBtn'), inn = !!(acct && acct.name);
+    b.hidden = false; $('lbTile').hidden = false;
+    b.classList.toggle('in', inn);
+    if (inn) { b.textContent = acct.name.charAt(0); b.setAttribute('aria-label', 'Your account, signed in as ' + acct.name); b.title = 'Your account'; }
+    else if (!b.querySelector('svg')) b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4 20.5c0-4.2 3.6-7 8-7s8 2.8 8 7"/></svg>';
+    if (!inn) { b.setAttribute('aria-label', acct ? 'Finish setting up your account' : 'Sign in'); b.title = acct ? 'Your account' : 'Sign in'; }
+    $('lbTileP').textContent = inn ? 'See where you stand in every test and overall.' : 'The best voices in every test and overall. Sign in to join.';
+    $('lbTileR').innerHTML = inn ? '<small>Signed in</small><b>' + escH(acct.name) + '</b>' : '';
+    if (tab === 'acct') acShow(true);
+  }
+  if (cloudOn) {
+    ROUTES.leaderboard = ['board']; ROUTES.account = ['acct'];
+    $('acctBtn').onclick = function () { location.hash = 'account'; window.scrollTo(0, 0); };
+    if (acct) setTimeout(acctSync, 300);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden && acct && Date.now() - sync.at > 60000) acctSync(); });
+    window.addEventListener('online', function () { if (acct) acctSync(); });
+    // signing in or out in another tab of this browser
+    window.addEventListener('storage', function (e) { if (e.key === ACCT_KEY) { acct = store.get(ACCT_KEY); if (acct && !(acct.uid && acct.refresh)) acct = null; afterApply(); acctDraw(); } });
   }
 
   exShow();
