@@ -1,2 +1,2 @@
-# Voice Pro
-Prototype voice pitch tester: live pitch, pitch-matching game, range finder, clip analysis. Live at https://hasan101.github.io/pitch-lab/
+# Voice Master
+Prototype voice pitch tester: live pitch, pitch-matching game, range finder, clip analysis. Live at https://hasan101.github.io/voice-master/
