@@ -5344,8 +5344,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
 
   // --- what is saved in the account ---
   // One object: { pb: { pitch: 92, ... }, voice, comfort, range, abs, tone, exLong, exSiren, plan,
+  // breath, deep, rsiren (the exercises' own keys, as they keep them),
   // maqam: { best: { rast: 86 }, mode }, maqamEar: { best, ppair, pkind } }. Nothing empty is kept.
-  var SYNC_STORE = { voice: 'pitchlab.voice', comfort: 'pitchlab.comfort', range: 'pitchlab.range', abs: 'pitchlab.abs', tone: 'pitchlab.tone', exLong: 'pitchlab.ex.long', exSiren: 'pitchlab.ex.siren', plan: 'pitchlab.plan' };
+  var SYNC_STORE = { voice: 'pitchlab.voice', comfort: 'pitchlab.comfort', range: 'pitchlab.range', abs: 'pitchlab.abs', tone: 'pitchlab.tone', exLong: 'pitchlab.ex.long', exSiren: 'pitchlab.ex.siren', plan: 'pitchlab.plan', breath: 'pitchlab.breath', deep: 'pitchlab.deep', rsiren: 'pitchlab.rsiren' };
   var SYNC_WATCH = { 'pitchlab.pb': 1, 'pitchlab.maqam': 1, 'pitchlab.maqamEar': 1 }; Object.keys(SYNC_STORE).forEach(function (k) { SYNC_WATCH[SYNC_STORE[k]] = 1; });
   var PB_ALL = ['pitch', 'range', 'long', 'scale', 'trans', 'tone', 'siren'];
   function isObj(v) { return !!v && typeof v === 'object' && !Array.isArray(v); }
@@ -5391,11 +5392,19 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
   // scores the higher stays, the widest glide and the longest hold stay, a practice day keeps what
   // either device did (pitchlab.plan: { goal, days: { 'YYYY-MM-DD': { goal, set, done, full } or 1
   // for an old full day }, best: the longest streak }), and for a setting this device wins.
-  var SYNC_OBJ = { '': 1, pb: 1, maqam: 1, 'maqam.best': 1, maqamEar: 1, plan: 1, 'plan.days': 1 };
+  var SYNC_OBJ = { '': 1, pb: 1, maqam: 1, 'maqam.best': 1, maqamEar: 1, plan: 1, 'plan.days': 1, breath: 1, deep: 1, 'deep.days': 1, rsiren: 1, 'rsiren.found': 1 };
   function clash(L, C, path) {
     if (/^(pb\.|maqam\.best\.|maqamEar\.best$|plan\.best$)/.test(path) && typeof L === 'number' && typeof C === 'number') return Math.max(L, C);
     if (path === 'exLong' && isObj(L) && isObj(C)) return (C.sec || 0) > (L.sec || 0) ? C : L;
     if (path === 'exSiren' && isObj(L) && isObj(C) && typeof L.lo === 'number' && typeof C.lo === 'number') return { lo: Math.min(L.lo, C.lo), hi: Math.max(L.hi, C.hi) };
+    // the exercises: the longest hiss, the best steady note, the lowest note of a day, the furthest ends of the sirens
+    if (path === 'breath.hiss' && isObj(L) && isObj(C)) return (C.sec || 0) > (L.sec || 0) ? C : L;
+    if (path === 'breath.steady' && isObj(L) && isObj(C)) return (C.score || 0) > (L.score || 0) ? C : L;
+    if ((/^deep\.days\.[^.]+$/.test(path) || path === 'rsiren.lo') && typeof L === 'number' && typeof C === 'number') return Math.min(L, C);
+    if (path === 'rsiren.hi' && typeof L === 'number' && typeof C === 'number') return Math.max(L, C);
+    if (/^rsiren\.found\./.test(path)) return !!(L || C);
+    if (path === 'rsiren.first' && isObj(L) && isObj(C)) return String(C.d) < String(L.d) ? C : L;
+    if (path === 'rsiren.day' && typeof L === 'string' && typeof C === 'string') return C > L ? C : L;
     if (/^plan\.days\.[^.]+\.done$/.test(path) && Array.isArray(L) && Array.isArray(C)) return L.concat(C.filter(function (x) { return L.indexOf(x) < 0; }));
     if (/^plan\.days\.[^.]+\.full$/.test(path)) return !!(L || C);
     if (/^plan\.days\.[^.]+$/.test(path)) return L === 1 || C === 1 ? 1 : L;   // an old day is kept as 1, a full day
