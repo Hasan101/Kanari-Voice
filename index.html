@@ -272,6 +272,14 @@ ul.tips{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:
 .ntitem p{font-size:13px;color:var(--muted)}
 .ntkey{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted);margin-top:8px}
 .ntkey i{display:inline-block;width:14px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+/* register bridge (exercise): the break and the buttons that move it */
+.rbbreak{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;background:var(--panel2);border-radius:14px;padding:12px 14px}
+.rbbreak small{display:block;font:600 11px var(--body);text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+.rbbreak b{font:700 26px/1.15 var(--display);color:var(--warn)}
+.rbbreak b span{font:500 13px var(--body);color:var(--muted);margin-left:10px}
+.rbbreak p{flex-basis:100%;font-size:13px;color:var(--muted)}
+.rbbreak .chip:disabled{opacity:.45;cursor:default}
+#rbTarget{font-size:clamp(26px,7.4vw,52px)}
 /* exercises on the home page (practice, not ranked) */
 .xlist{display:grid;gap:8px}
 .xt{display:grid;grid-template-columns:46px minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 14px 12px 12px;border-radius:16px;background:var(--panel);border:1px solid var(--line);color:var(--fg)}
@@ -511,6 +519,7 @@ footer{color:var(--muted);font-size:12px;line-height:1.6}
     <div class="xlist">
       <button class="tile xt" data-go="maqam-training"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 21h26" opacity=".4"/><circle cx="5" cy="21" r="2.6" fill="currentColor"/><circle cx="13" cy="21" r="2.6" fill="currentColor"/><circle cx="19" cy="21" r="2.6" fill="currentColor"/><circle cx="27" cy="21" r="2.6" fill="currentColor"/><path d="M5 14v-3h14v3"/></svg></span><div><h3>Maqamat training</h3><p>Train your ear on the maqamat, then sing each one.</p></div><span class="pb" hidden><small>Average</small><b></b></span></button>
       <button class="tile xt" data-go="siren"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 24C8 24 9 8 16 8s8 16 13 16"/></svg></span><div><h3>Siren</h3><p>Glide smoothly from low to high and back.</p></div><span class="pb"><small>Best</small><b>–</b></span></button>
+      <button class="tile xt" data-go="register-bridge"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h26" stroke-dasharray="2 4" opacity=".55"/><path d="M4 26c7 0 6-7 12-10s5-10 12-10"/><circle cx="16" cy="16" r="2.6" fill="currentColor" stroke="none"/></svg></span><div><h3>Register bridge</h3><p>Cross from chest voice to head voice without a flip.</p></div><span class="pb"><small>Best</small><b>–</b></span></button>
     </div>
     <h2 class="eyebrow">Tools</h2>
     <div class="tools">
@@ -744,6 +753,29 @@ footer{color:var(--muted);font-size:12px;line-height:1.6}
     <div class="cards three" id="tqCards"></div>
     <div id="tqFinal" hidden></div>
     <div class="pbreset" data-pb="tone"></div>
+  </section>
+
+  <!-- REGISTER BRIDGE (exercise): slides and an arpeggio across the break between chest voice and head voice -->
+  <section class="card" id="v-bridge" hidden>
+    <div class="row between">
+      <h2>Register bridge</h2>
+      <span class="muted" style="font-size:13px">3 slides · 1 arpeggio</span>
+    </div>
+    <p class="muted" style="font-size:14px">Low notes are sung in chest voice, high notes in head voice. In between is your break: the spot where an untrained voice cracks, cuts out or flips to a thin sound. These four moves cross it again and again. Sing them on "oo", lightly, and let the sound thin out as you go up instead of pushing. The aim is one unbroken line, with no flip and no gap.</p>
+    <div class="rbbreak" id="rbBreak"></div>
+    <div class="stage">
+      <div>
+        <div class="phase" id="rbPhase">Ready</div>
+        <div class="target two" id="rbTarget">–</div>
+        <p class="muted" id="rbMsg">Press start.</p>
+      </div>
+      <div class="row"><button class="btn" id="rbStart">Start</button></div>
+    </div>
+    <div class="timer"><i id="rbTimer"></i></div>
+    <canvas class="trail" id="cBridge"></canvas>
+    <div class="cards four" id="rbCards"></div>
+    <div id="rbFinal" hidden></div>
+    <div class="pbreset" id="rbReset" hidden></div>
   </section>
 
   <!-- NOTE TRANSITION -->
@@ -1865,7 +1897,7 @@ function scoreJump(samples, a, b, opt) {
   opt = opt || {};
   var s = _trSeries(samples);
   if (s.length < 12) return { kind: 'jump', none: true, score: 0, verdict: 'not heard' };
-  var k = transOctave(samples, a, b), A = a + k, B = b + k, dir = B > A ? 1 : -1, iv = Math.abs(B - A), i, j;
+  var k = opt.octave != null ? opt.octave : transOctave(samples, a, b), A = a + k, B = b + k, dir = B > A ? 1 : -1, iv = Math.abs(B - A), i, j;
   var u = s.map(function (p) { return dir * (p.m - B); });   // semitones past the second note (negative: not there yet)
   var out = { kind: 'jump', a: a, b: b, A: A, B: B, octave: k, dir: dir, score: 0 };
   // the first note must be there first: about 0.1 s of readings on its side of the jump
@@ -2032,6 +2064,181 @@ function pickTransitions(zone, last, rnd) {
   var slideUp = rnd() < 0.5, bigFirst = rnd() < 0.5;
   place('slide', bigFirst ? 12 : 7, slideUp); place('slide', bigFirst ? 7 : 12, !slideUp);
   return items;
+}
+
+// ======================= Register bridge (chest voice to head voice) =======================
+// An exercise, not a test. Low notes are sung in chest voice and high notes in head voice. Around
+// the break between the two an untrained voice cracks, cuts out for a moment or flips to a thin
+// sound. One run crosses the break four times: three slides and one arpeggio, each scored on how
+// unbroken the pitch line is on the way across. The slides are measured with scoreSlide and the
+// notes of the arpeggio with scoreJump (the Note transition detector).
+// The usual break of each voice type (MIDI). For men it is the upper passaggio, where chest voice
+// ends (bass D4, baritone E4, tenor F#4); for women the lower one, where chest voice hands over to
+// head voice (about E4 to F4). Voices differ by a few semitones, so the singer can move it.
+var BRIDGE_BREAK = { bass: 62, baritone: 64, tenor: 66, countertenor: 66, contralto: 65, 'mezzo-soprano': 65, soprano: 64 };
+function bridgeBreak(voice) { return BRIDGE_BREAK[voice] || 64; }
+// Times in ms. hold: the first note of a slide; ramp: the glide over a fifth; ramp8: the glide over
+// an octave; tail: the last note of a slide; beat: one note of the arpeggio; step: how long the
+// guide takes from one note of the arpeggio to the next; last: how much longer the last note of the
+// arpeggio lasts, so a voice that arrives late still has time to settle on it.
+var BRIDGE_T = { hold: 1200, ramp: 2000, ramp8: 2600, tail: 1200, beat: 900, step: 70, last: 500 };
+// The four moves of one run, all across the break `brk` (MIDI):
+//  up      a slide up a fifth, from 4 semitones under the break to 3 above it
+//  down    the same fifth, back down
+//  octave  a slide up an octave, from 7 semitones under the break to 5 above it
+//  arp     an arpeggio over that octave, up and down in one breath: 1 3 5 8 5 3 1
+// top: the highest note the singer has reached (Range finder), when known. The moves are lowered
+// to stay at or under it, but they always end at least 2 semitones above the break.
+// Each move: { key, kind ('slide' | 'arp'), name, a, b (its lowest and highest note, in the order
+// sung), notes, total (ms), pts: [[ms, MIDI]] the guide, as a line through these points }.
+function bridgeMoves(brk, top) {
+  var T = BRIDGE_T, cap = top == null ? Infinity : Math.max(Math.round(top), brk + 2);
+  var fitTo = function (lo, hi) { var d = Math.max(0, hi - cap); return [lo - d, hi - d]; };
+  var f = fitTo(brk - 4, brk + 3), o = fitTo(brk - 7, brk + 5);
+  var slide = function (key, name, a, b, ramp) {
+    return { key: key, kind: 'slide', name: name, a: a, b: b, notes: [a, b], total: T.hold + ramp + T.tail,
+      pts: [[0, a], [T.hold, a], [T.hold + ramp, b], [T.hold + ramp + T.tail, b]] };
+  };
+  var ar = [0, 4, 7, 12, 7, 4, 0].map(function (s) { return o[0] + s; }), pts = [];
+  ar.forEach(function (n, i) { pts.push([i * T.beat + (i ? T.step : 0), n], [(i + 1) * T.beat + (i === ar.length - 1 ? T.last : 0), n]); });
+  return [slide('up', 'Slide up', f[0], f[1], T.ramp), slide('down', 'Slide down', f[1], f[0], T.ramp), slide('octave', 'Octave slide', o[0], o[1], T.ramp8),
+    { key: 'arp', kind: 'arp', name: 'Arpeggio', a: o[0], b: o[1], notes: ar, total: ar.length * T.beat + T.last, pts: pts }];
+}
+// Where the guide of a move is at time t (ms from its start), in MIDI.
+function bridgeGuide(mv, t) {
+  var p = mv.pts;
+  if (t <= p[0][0]) return p[0][1];
+  for (var i = 1; i < p.length; i++) if (t <= p[i][0]) return p[i - 1][1] + (p[i][1] - p[i - 1][1]) * (t - p[i - 1][0]) / ((p[i][0] - p[i - 1][0]) || 1);
+  return p[p.length - 1][1];
+}
+// What broke the line while the voice travelled from t0 to t1 (ms). samples: [{t, m}], every
+// reading of the move, voiced or not. rate: how fast the slide moved on average (semitones a second).
+//  flip  the pitch leaps: within 80 ms it moves 1.5 semitones more than the glide itself would
+//  gap   no voice for 110 ms or more
+// Returns [{ kind, t, m (the pitch where it happened: the lower side), leap (semitones between the
+// two sides), ms (how long a gap lasted, 0 for a flip) }]. A flip right beside a gap is one event.
+var BRIDGE_CUT = { gap: 110, leap: 1.5, over: 80 };
+function bridgeEvents(samples, t0, t1, rate) {
+  var inT = function (s) { return s.m != null && s.t >= t0 && s.t <= t1; };
+  var v = samples.filter(inT), w = trClean(samples).filter(inT), ev = [], i, j;
+  for (i = 1; i < v.length; i++) {
+    var d = v[i].t - v[i - 1].t;
+    if (d >= BRIDGE_CUT.gap) ev.push({ kind: 'gap', t: v[i - 1].t, m: Math.min(v[i - 1].m, v[i].m), leap: Math.abs(v[i].m - v[i - 1].m), ms: Math.round(d) });
+  }
+  for (i = 1; i < w.length; i++) {
+    var best = 0, from = -1;
+    for (j = i - 1; j >= 0 && w[i].t - w[j].t <= BRIDGE_CUT.over && w[j + 1].t - w[j].t < 60; j--) {
+      var extra = Math.abs(w[i].m - w[j].m) - rate * (w[i].t - w[j].t) / 1000;
+      if (extra > best) { best = extra; from = j; }
+    }
+    if (best > BRIDGE_CUT.leap) ev.push({ kind: 'flip', t: w[i].t, m: Math.min(w[i].m, w[from].m), leap: Math.abs(w[i].m - w[from].m), ms: 0 });
+  }
+  ev.sort(function (p, q) { return p.t - q.t; });
+  var out = [];
+  ev.forEach(function (e) {   // what happens within 0.25 s is one event: a gap wins over a flip, the larger leap is kept
+    var l = out[out.length - 1];
+    if (!l || e.t - l.t > 250) { out.push(e); return; }
+    if (e.kind === 'gap' && l.kind !== 'gap') { l.kind = 'gap'; l.t = e.t; l.m = e.m; }
+    l.ms = Math.max(l.ms, e.ms); l.leap = Math.max(l.leap, e.leap);
+  });
+  return out;
+}
+// The biggest sudden change in loudness while the voice travelled from t0 to t1: the level of the
+// 0.3 s after a moment against the 0.3 s before it. samples: [{t, m, db}]. Returns { db (+ louder,
+// - quieter), t, m } or null when there are no levels. A voice that flips to a lighter register
+// drops in loudness all at once; a blended voice changes little from one moment to the next.
+function bridgeVolume(samples, t0, t1) {
+  var v = samples.filter(function (s) { return s.m != null && s.db != null && s.t >= t0 - 300 && s.t <= t1 + 300; }), best = null;
+  for (var i = 0; i < v.length; i++) {
+    if (v[i].t < t0 || v[i].t > t1) continue;
+    var before = [], after = [], j;
+    for (j = i - 1; j >= 0 && v[j].t >= v[i].t - 300; j--) before.push(v[j].db);
+    for (j = i + 1; j < v.length && v[j].t <= v[i].t + 300; j++) after.push(v[j].db);
+    if (before.length < 6 || after.length < 6) continue;
+    var d = median(after) - median(before);
+    if (!best || Math.abs(d) > Math.abs(best.db)) best = { db: d, t: v[i].t, m: v[i].m };
+  }
+  return best;
+}
+// One slide across the break. samples: [{t (ms), m, db (optional)}] for the whole move.
+//  glide     scoreSlide: an even, smooth, unbroken line that starts and ends on the notes
+//  crossing  1 when nothing broke the line on the way; a flip takes 0.3 to 0.5 off (more for a
+//            bigger leap), a gap 0.25 to 0.55 (more for a longer one)
+// Score = glide x (50% + 50% crossing), so one flip in an otherwise perfect slide costs about a
+// quarter. The loudness step (vol) is measured and shown but not scored: the vowel and the
+// microphone change the level too.
+function scoreBridgeSlide(samples, a, b) {
+  var R = scoreSlide(samples, a, b);
+  var out = { kind: 'slide', a: a, b: b, slide: R, octave: R.octave || 0, score: R.score, events: [], cross: 1, vol: null, verdict: R.verdict };
+  if (R.none || R.noStart || R.short || R.verdict === 'jumped') return out;   // a jump is not a slide with a flip in it: scoreSlide gives it next to nothing
+  var rate = Math.abs(b - a) / (R.durMs / 1000), pen = 0;
+  out.events = bridgeEvents(samples, R.tLeave - 100, R.tLand + 100, rate);
+  out.events.forEach(function (e) {
+    pen += e.kind === 'flip' ? 0.3 + 0.2 * clamp01((e.leap - BRIDGE_CUT.leap) / 2) : 0.25 + 0.3 * clamp01((e.ms - BRIDGE_CUT.gap) / 300);
+  });
+  out.cross = clamp01(1 - pen);
+  out.vol = bridgeVolume(samples, R.tLeave, R.tLand);
+  out.score = Math.round(R.score * (0.5 + 0.5 * out.cross));
+  out.verdict = out.events.some(function (e) { return e.kind === 'flip'; }) || R.verdict === 'sudden jump' ? 'flipped' : out.events.length ? 'cut out' : R.verdict;
+  return out;
+}
+// The arpeggio. notes: the notes in the order sung (MIDI); beat: the guide's time for each (ms).
+// The voice may run a little ahead of the guide or behind it, so each change of note is looked for
+// where the line passes the middle between the two notes and stays past it (from 150 ms after the
+// change before it until 0.6 of a beat after the guide's own change). Each of the changes is then
+// scored as a jump from one note to the next (scoreJump: landing, overshoot, settling), on the
+// readings from 0.1 s after the change before it until the voice leaves the second note for the
+// next one (50 cents on the way), so setting off for the next note is not an overshoot. A change
+// during which the voice stopped for 110 ms or more keeps 70% of its marks: an arpeggio across the
+// break is sung in one unbroken sound. Score = the average of the changes.
+function scoreBridgeArp(samples, notes, beat) {
+  var s = _trSeries(samples), n = notes.length, out = { kind: 'arp', notes: notes, octave: 0, score: 0, legs: [], hit: 0, gaps: 0, landMs: null, verdict: 'not heard' };
+  if (s.length < 20) { out.none = true; return out; }
+  var k = transOctave(samples, Math.min.apply(null, notes), Math.max.apply(null, notes)), cx = [], i, q, r;
+  out.octave = k;
+  for (i = 0; i < n - 1; i++) {
+    var T = (i + 1) * beat, mid = (notes[i] + notes[i + 1]) / 2 + k, dir = notes[i + 1] > notes[i] ? 1 : -1;
+    var from = i === 0 ? 0 : cx[i - 1] != null ? cx[i - 1] + 150 : T - 0.5 * beat, to = T + 0.6 * beat, on = 0, at = null;
+    for (q = 0; q < s.length && at == null && s[q].t <= to; q++) {
+      if (s[q].t < from) continue;
+      if (dir * (s[q].m - mid) < 0) { on++; continue; }
+      if (on < 3) continue;   // the note before the change has to be there first
+      var cnt = 0, ok = 0;
+      for (r = q; r < s.length && s[r].t <= s[q].t + 120; r++) { cnt++; if (dir * (s[r].m - mid) >= 0) ok++; }
+      if (ok >= cnt / 2) at = s[q].t;
+    }
+    cx.push(at);
+  }
+  out.cross = cx;
+  var sum = 0, lands = [];
+  for (i = 0; i < n - 1; i++) {
+    var t0 = i === 0 ? 0 : (cx[i - 1] != null ? cx[i - 1] : i * beat) + 100;
+    var t1 = i === n - 2 ? Infinity : (cx[i + 1] != null ? cx[i + 1] : (i + 2) * beat) - 80;
+    if (i < n - 2 && cx[i + 1] != null) {
+      var nb = notes[i + 1] + k, dn = notes[i + 2] > notes[i + 1] ? 1 : -1, off = null;
+      for (q = s.length - 1; q >= 0 && off == null; q--) if (s[q].t < cx[i + 1] && dn * (s[q].m - nb) <= 0.5) off = s[q].t;
+      if (off != null && off > t0 + 300) t1 = Math.min(t1, off);
+    }
+    var leg = scoreJump(samples.filter(function (p) { return p.t >= t0 && p.t <= t1; }).map(function (p) { return { t: p.t - t0, m: p.m }; }), notes[i], notes[i + 1], { octave: k });
+    leg.t0 = t0; leg.cut = !!leg.gap;
+    if (cx[i] != null && !leg.cut) {   // the longest stretch without a voice around the change
+      var lastV = null, hole = 0;
+      samples.forEach(function (p) { if (p.m == null || p.t < cx[i] - 300 || p.t > cx[i] + 300) return; if (lastV != null && p.t - lastV > hole) hole = p.t - lastV; lastV = p.t; });
+      leg.cut = hole >= BRIDGE_CUT.gap;
+    }
+    if (leg.cut) leg.score = Math.round(leg.score * 0.7);
+    if (!leg.none && !leg.noStart && !leg.missed) { out.hit++; lands.push(leg.landMs); }
+    if (leg.cut) out.gaps++;
+    sum += leg.score; out.legs.push(leg);
+  }
+  out.score = Math.round(sum / (n - 1));
+  out.landMs = lands.length ? Math.round(mean(lands)) : null;
+  var got = out.legs.filter(function (l) { return l.L != null; }), avg = function (key) { return got.length ? mean(got.map(function (l) { return l[key]; })) : 0; };
+  var mL = avg('L'), mO = avg('O'), mS = avg('S'), worst = Math.min(mL, mO, mS);
+  out.L = mL; out.O = mO; out.S = mS;
+  out.verdict = out.hit === 0 ? 'notes missed' : out.hit < n - 1 ? (n - 1 - out.hit === 1 ? 'a note missed' : 'notes missed') : out.gaps ? 'cut out'
+    : worst >= 0.75 ? 'clean' : worst === mL ? 'slow landings' : worst === mO ? 'overshot' : 'wobbled';
+  return out;
 }
 
 // ======================= Tone quality (timbre) =======================
@@ -2485,6 +2692,7 @@ function toneWords(p) {
 
 if (typeof module !== 'undefined' && module.exports) module.exports = { trClean: trClean, smoothFlicks: smoothFlicks, FLICK: FLICK, SCALE_PLAY: SCALE_PLAY, SCALE_BEAT: SCALE_BEAT, SCALE_LAG: SCALE_LAG, scoreScale: scoreScale, LONG_FULL: LONG_FULL, LONG_DRIFT: LONG_DRIFT, isHighVoice: isHighVoice, comfortZoneOf: comfortZoneOf, voiceTypeFromComfort: voiceTypeFromComfort, comfortNotes: comfortNotes, scoreJump: scoreJump, scoreSlide: scoreSlide, pickTransitions: pickTransitions, transOctave: transOctave, intervalName: intervalName, LONG_NOTES: LONG_NOTES, toneFrame: toneFrame, toneNote: toneNote, toneVibrato: toneVibrato, toneVibMark: toneVibMark, toneFormants: toneFormants, toneRef: toneRef, tonePart: tonePart, scoreTone: scoreTone, toneWords: toneWords, TONE_CAL: TONE_CAL, highPass: highPass, MAQAM_LEARN: MAQAM_LEARN, maqamHome: maqamHome, maqamLesson: maqamLesson, MAQAM_PAIRS: MAQAM_PAIRS, EAR_ROUND: EAR_ROUND, maqamPair: maqamPair, earPhrase: earPhrase, earRound: earRound, maqamCompare: maqamCompare, MAQAMAT: MAQAMAT, SCALE_SHAPES: SCALE_SHAPES, scaleOffsets: scaleOffsets, spellMaqam: spellMaqam, pickScale: pickScale, scoreLongTone: scoreLongTone, scoreSiren: scoreSiren, VoiceGate: VoiceGate, voiceBandLevel: voiceBandLevel, harmonicRichness: harmonicRichness, classifyRegister: classifyRegister, heldNoteInfo: heldNoteInfo, tessitura: tessitura, pyinCandidates: pyinCandidates, PitchTracker: PitchTracker, yinDiff: yinDiff, pyinBand: pyinBand, voiceTypeLikelihood: voiceTypeLikelihood, yin: yin, rms: rms, f2m: f2m, m2f: m2f, noteName: noteName, scoreNote: scoreNote, heldNote: heldNote, guessVoiceType: guessVoiceType, median: median };
 
+if (typeof module !== 'undefined' && module.exports) Object.assign(module.exports, { BRIDGE_BREAK: BRIDGE_BREAK, BRIDGE_T: BRIDGE_T, BRIDGE_CUT: BRIDGE_CUT, bridgeBreak: bridgeBreak, bridgeMoves: bridgeMoves, bridgeGuide: bridgeGuide, bridgeEvents: bridgeEvents, bridgeVolume: bridgeVolume, scoreBridgeSlide: scoreBridgeSlide, scoreBridgeArp: scoreBridgeArp });
 // ---- App (browser only) ----
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -2884,6 +3092,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
   var ROUTES = { 'live-pitch': ['tuner'], 'pitch-match': ['game'], 'range-finder': ['range'], 'long-tone': ['ex', 'long'],
     'scale-match': ['ex', 'scale'], 'siren': ['ex', 'siren'], 'maqam-training': ['maqs'], 'name-the-maqam': ['mear'], 'hear-the-difference': ['mpair'], 'note-transition': ['trans'], 'tone-quality': ['tone'], 'voice-type': ['vtype'], 'analyze-clip': ['file'] };
   MAQAMAT.forEach(function (m) { ROUTES['maqam-' + m.id] = ['ex', 'maqam', m.id]; });   // a page for each maqam of the training
+  ROUTES['register-bridge'] = ['bridge'];   // the Register bridge exercise has a page of its own
   var tab = 'home';
   // ---------- personal bests (shown on the home page cards) ----------
   // pitch, long, scale, trans, tone: score out of 100. range: widest range in semitones (shown as octaves).
@@ -3486,6 +3695,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     if (tab !== was || (tab === 'ex' && !sameEx)) stopSound(); // leaving a page silences its notes at once
     celClose();   // a celebration never follows to another page
     if (game.running && tab !== 'game') gameStop(); // leaving a running test stops it
+    if (rb.running && tab !== 'bridge') rbStop();
     if (ex.running && !sameEx) exStop();
     if (tq.running && tab !== 'tone') tqStop();
     if (nt.running && tab !== 'trans') ntStop();
@@ -3500,6 +3710,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     if (tab === 'maqs') mqListDraw();
     if (tab === 'mear') meShow();
     if (tab === 'mpair') mpShow();
+    $('v-bridge').hidden = tab !== 'bridge'; if (tab === 'bridge') rbShow();
     if (tab === 'ex') exShow();
     if (tab === 'tone') { toneShow(); if (!eng.on) drawSpectrum(); }
     if (tab === 'trans') transShow();
@@ -3526,6 +3737,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
 
   function render(now) {
     if (tab === 'tuner') renderTuner(now);
+    else if (tab === 'bridge') renderBridge(now);
     else if (tab === 'game') renderGame(now);
     else if (tab === 'range') renderRange(now);
     else if (tab === 'ex') renderEx(now);
@@ -4730,6 +4942,332 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     $('exTimer').style.width = (p * 100) + '%';
     $('exTimer').style.background = ex.phase === 'sing' ? C.coral : ex.phase === 'ready' ? C.ready : C.sky;
   }
+  // ---------- register bridge ----------
+  // An exercise across the break between chest voice and head voice: three slides and an arpeggio
+  // (bridgeMoves in the core). Each move is first played as one unbroken tone that follows the
+  // guide, then sung over the guide. This is training, so the pitch line always shows. The picture
+  // marks the break, and after a move where the line broke (scoreBridgeSlide, scoreBridgeArp).
+  // The best score is kept like Siren's: in pitchlab.pb, on the home card, without a rank.
+  // The break comes from the voice type; the singer can move it (pitchlab.bridge = { brk }, MIDI).
+  var RB_KEY = 'register-bridge', RB_HEAD = css.getPropertyValue('--s6').trim(), RB_MIN = 52, RB_MAX = 76;
+  var rb = { running: false, done: false, token: 0, brk: 64, moves: [], res: [], rec: [], idx: -1, phase: 'idle', ps: 0, plen: 1, trial: null, demo: null, lv: [] };
+  function rbUsual() { var vt = voiceTypeFor(); return bridgeBreak(vt && vt.name); }
+  function rbBreak() { var d = store.get('pitchlab.bridge'); return d && typeof d.brk === 'number' ? d.brk : rbUsual(); }
+  function rbSetBreak(m) { store.set('pitchlab.bridge', m == null || m === rbUsual() ? null : { brk: m }); rb.done = false; rbShow(); }
+  function rbNew() {
+    rb.brk = rbBreak(); rb.moves = bridgeMoves(rb.brk, saved.use ? saved.use.hi : null);
+    rb.res = []; rb.rec = []; rb.idx = -1; rb.trial = null; rb.demo = null;
+  }
+  function rbPhase(p, len, label) {
+    rb.phase = p; rb.ps = performance.now(); rb.plen = len || 1;
+    var el = $('rbPhase'); el.className = 'phase' + (p === 'sing' ? ' sing' : ''); el.textContent = label || { listen: 'Listen', rest: 'Result', idle: 'Ready' }[p];
+  }
+  function rbArrow(mv) { return mv.b > mv.a ? '↗' : '↘'; }
+  // the notes of a move, short: C4 ↗ G4, and for the arpeggio A3 ↗ A4 ↘ A3
+  function rbNotes(mv) { return noteName(mv.a) + ' ' + rbArrow(mv) + ' ' + noteName(mv.b) + (mv.kind === 'arp' ? ' ↘ ' + noteName(mv.a) : ''); }
+  // the big display; `on` (0 or 1) is the note of a slide to sing now
+  function rbTarget(mv, on) {
+    $('rbTarget').innerHTML = !mv ? '–' : '<span' + (on !== 1 ? ' class="on"' : '') + '>' + noteName(mv.a) + '</span><i>' + rbArrow(mv) + '</i><span' + (on !== 0 ? ' class="on"' : '') + '>' + noteName(mv.b) + '</span>'
+      + (mv.kind === 'arp' ? '<i>↘</i><span class="on">' + noteName(mv.a) + '</span>' : '');
+  }
+  function rbClass(r) { return r.score >= 75 ? 'g' : r.score >= 50 ? 'w' : 'b'; }
+  function rbCards() {
+    $('rbCards').innerHTML = rb.moves.map(function (mv, i) {
+      var r = rb.res[i], cls = 'nc', s = '·', l = mv.kind === 'arp' ? 'seven notes' : intervalName(mv.b - mv.a);
+      if (r) { cls += ' ' + rbClass(r); s = r.score; l = r.verdict; }
+      if (i === rb.idx && !r) cls += ' now';
+      return '<div class="' + cls + '"><div class="k">' + mv.name + '</div><div class="n">' + rbNotes(mv) + '</div><div class="s">' + s + '</div><div class="l">' + l + '</div></div>';
+    }).join('');
+  }
+  // the break and the buttons that move it
+  function rbBreakDraw() {
+    var brk = rbBreak(), mine = brk !== rbUsual(), vt = voiceTypeFor(), off = rb.running ? ' disabled' : '';
+    $('rbBreak').innerHTML = '<div><small>Your break</small><b>' + noteName(brk) + '<span>' + (mine ? 'set by you' : vt ? 'the usual spot for a ' + vt.name : 'a usual spot') + '</span></b></div>'
+      + '<div class="row"><button class="chip" data-d="-1"' + (brk <= RB_MIN ? ' disabled' : off) + ' aria-label="Move the break one note lower">Lower</button><button class="chip" data-d="1"' + (brk >= RB_MAX ? ' disabled' : off) + ' aria-label="Move the break one note higher">Higher</button>'
+      + (mine ? '<button class="chip" data-d="0"' + off + '>Usual spot</button>' : '') + '</div>'
+      + '<p>The break is the note where your voice wants to flip from chest voice to head voice. The four moves are built around it. If yours sits lower or higher, move it. After a run you see where your voice really broke.'
+      + (vt ? '' : ' Take the Voice Type test on the home page to start from the usual spot for your voice.') + '</p>';
+  }
+  $('rbBreak').onclick = function (e) {
+    var b = e.target.closest('[data-d]'); if (!b || b.disabled || rb.running) return;
+    var d = +b.dataset.d; rbSetBreak(d ? Math.max(RB_MIN, Math.min(RB_MAX, rbBreak() + d)) : null);
+    var again = $('rbBreak').querySelector('[data-d="' + d + '"]:not([disabled])') || $('rbBreak').querySelector('[data-d]:not([disabled])'); if (again) again.focus();
+  };
+  // "Reset personal best" at the bottom of the page, with an are-you-sure step
+  function rbResetDraw(done) {
+    var el = $('rbReset'), v = pbGet(RB_KEY);
+    el.hidden = v == null && !done;
+    if (v == null) { el.innerHTML = done ? '<p class="muted">Your Register bridge personal best was reset.</p>' : ''; return; }
+    el.innerHTML = '<button class="btn ghost">Reset personal best</button><span class="muted" style="font-size:13px">Current best: ' + v + '</span>';
+    el.querySelector('button').onclick = function () {
+      el.innerHTML = '<p>Reset your Register bridge personal best? This can\'t be undone.</p><button class="btn danger">Yes, reset</button><button class="btn ghost">Cancel</button>';
+      var b = el.querySelectorAll('button');
+      b[0].onclick = function () { pbReset(RB_KEY); if (!rb.running) { rb.done = false; rbShow(); } rbResetDraw(true); };
+      b[1].onclick = function () { rbResetDraw(); };
+      b[1].focus();
+    };
+  }
+  function rbShow() {
+    rbBreakDraw(); rbResetDraw();
+    if (rb.running) return;
+    if (rb.done) { rbPlots(); return; }
+    var best = pbGet(RB_KEY);
+    rbNew(); rbCards(); rbPhase('idle'); rbTarget(rb.moves[0]);
+    $('rbStart').textContent = 'Start'; $('rbFinal').hidden = true;
+    $('rbMsg').textContent = (best != null ? 'Your personal best: ' + best + ' out of 100. ' : '') + 'Press start. You hear each move first, then you sing it the same way over the guide, on "oo".';
+    if (!eng.on) renderBridge(performance.now());
+  }
+  function rbStop(msg) {
+    rb.token++; rb.running = false; rb.idx = -1; rb.trial = null; rb.demo = null; rbPhase('idle'); $('rbStart').textContent = 'Start'; rbCards(); rbTarget(rb.moves[0]); rbBreakDraw();
+    if (msg) $('rbMsg').textContent = msg;
+  }
+  // The demonstration: one unbroken tone that follows the guide of a move for `len` ms.
+  function rbTone(mv, len) {
+    var c = ctx(); c.resume();
+    var t = c.currentTime + 0.03, dur = len / 1000, g = c.createGain(), oscs = [], pts = mv.pts.filter(function (p) { return p[0] < len; });
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.28, t + 0.05);
+    g.gain.setValueAtTime(0.28, t + dur - 0.15); g.gain.linearRampToValueAtTime(0, t + dur);
+    g.connect(c.destination);
+    [[1, 'triangle', 1], [2, 'sine', 0.3], [3, 'sine', 0.12], [4, 'sine', 0.05]].forEach(function (h) {
+      var o = c.createOscillator(), og = c.createGain(); o.type = h[1]; og.gain.value = h[2];
+      pts.forEach(function (p, i) {   // even in pitch between the points of the guide, like a voice gliding
+        var f = h[0] * m2f(p[1]), at = t + p[0] / 1000;
+        if (i === 0 || p[1] === pts[i - 1][1]) o.frequency.setValueAtTime(f, at); else o.frequency.exponentialRampToValueAtTime(f, at);
+      });
+      o.connect(og); og.connect(g); o.start(t); o.stop(t + dur + 0.05); oscs.push(o);
+    });
+    soundOn(g, oscs);
+    eng.muteUntil = performance.now() + len + 250;   // the mic must not hear it as singing
+    return sleep(len + 250);
+  }
+  // the loudness of every reading of a move (the engine's own readings carry the pitch only)
+  eng.subs.push(function (m, now) {
+    if (!rb.running || !rb.trial || rb.trial.res) return;
+    var n = Math.round(eng.ctx.sampleRate * 0.05), lv = rms(eng.buf.subarray(eng.buf.length - n));
+    rb.lv.push({ t: now, db: 20 * Math.log10(Math.max(lv, 1e-6)) });
+  });
+  function rbWhere(list) {   // "E4", "E4 and G4": the notes where the line broke, each named once
+    var names = []; list.forEach(function (e) { var nm = noteName(e.m); if (names.indexOf(nm) < 0) names.push(nm); });
+    return names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : names[0];
+  }
+  // one or two sentences on what happened in a move; `full` adds the loudness (the result list)
+  function rbLine(mv, r, full) {
+    if (r.none || (r.slide && r.slide.none)) return 'No voice was heard on this one.';
+    if (mv.kind === 'arp') {
+      var legs = r.legs.length, miss = [];
+      r.legs.forEach(function (l, i) { if (l.none || l.missed) { var nm = noteName(mv.notes[i + 1]); if (miss.indexOf(nm) < 0) miss.push(nm); } });
+      var t = 'You landed ' + r.hit + ' of the ' + legs + ' changes of note' + (r.landMs != null ? ', in ' + ntSec(r.landMs) + ' on average' : '') + '.';
+      if (miss.length) t += ' Not reached: ' + miss.join(', ') + '.' + (miss.indexOf(noteName(mv.b)) >= 0 ? ' The top note sits above your break: sing it lighter, not louder.' : '');
+      else if (r.hit < legs) t += ' A note was not held long enough to be heard. Give each one its full beat.';
+      if (r.gaps) t += ' The sound stopped at ' + (r.gaps === 1 ? 'one change' : r.gaps + ' changes') + '. Sing all seven notes as one unbroken "oo".';
+      if (r.hit === legs && !r.gaps) t += { 'clean': ' Every note joined to the next with no break.', 'slow landings': ' You slid into the notes. Step onto each one.', 'overshot': ' You went past the notes and came back. Aim at each note itself.', 'wobbled': ' The notes took a while to hold still. Keep the air steady as you land.' }[r.verdict] || '';
+      return t;
+    }
+    var S = r.slide, down = mv.b < mv.a, it = { kind: 'slide', a: mv.a, b: mv.b }, flips = r.events.filter(function (e) { return e.kind === 'flip'; }), gaps = r.events.filter(function (e) { return e.kind === 'gap'; }), s;
+    if (S.noStart || S.short || r.verdict === 'jumped') s = r.verdict === 'jumped' ? 'That was a jump, not a slide. Take about 2 seconds and pass through every pitch in between: the point is to sing through the break, not over it.' : ntLine(it, S);
+    else if (r.events.length) {
+      s = (flips.length ? 'Your voice flipped at about ' + rbWhere(flips) + ': the pitch leapt ' + (Math.round(Math.max.apply(null, flips.map(function (e) { return e.leap; })) * 10) / 10) + ' semitones in one go.' : '')
+        + (gaps.length ? (flips.length ? ' ' : '') + 'The sound cut out for ' + ntSec(Math.max.apply(null, gaps.map(function (e) { return e.ms; }))) + ' at about ' + rbWhere(gaps) + '.' : '')
+        + (down ? ' Stay light a little longer on the way down, and let the sound fill out slowly instead of dropping into chest voice all at once.' : ' Go into that spot more softly, and let the sound get lighter before you reach it. Do not push.');
+    } else s = (r.verdict === 'smooth' ? 'No flip and no gap on the way across. ' : 'No flip and no gap, but: ') + ntLine(it, S);
+    if (full && r.vol && Math.abs(r.vol.db) >= 6) s += ' Your volume ' + (r.vol.db < 0 ? 'fell' : 'rose') + ' by about ' + Math.round(Math.abs(r.vol.db)) + ' dB all at once near ' + noteName(r.vol.m) + '.';
+    return s;
+  }
+  async function rbRun() {
+    if (!(await ensureMic())) return;
+    var tok = ++rb.token, until = function (at) { return sleep(Math.max(0, at - performance.now())); };
+    rbNew();
+    rb.running = true; rb.done = false; rbBreakDraw();
+    $('rbFinal').hidden = true; $('rbStart').textContent = 'Stop';
+    $('rbPhase').scrollIntoView({ block: 'start', behavior: 'smooth' });   // keep the guide on screen on a phone
+    for (var i = 0; i < rb.moves.length; i++) {
+      var mv = rb.moves[i], slide = mv.kind === 'slide', T = BRIDGE_T, a = noteName(mv.a), b = noteName(mv.b), brk = noteName(rb.brk);
+      rb.idx = i; rb.trial = null; rbCards(); rbTarget(mv);
+      // the demonstration: one tone that does the move, at the same times and speed as the guide
+      // (the last note of a slide is cut shorter than in the singer's turn)
+      var demoLen = mv.total - (slide ? 500 : 0);
+      rbPhase('listen', demoLen + 250);
+      $('rbMsg').textContent = mv.key === 'up' ? 'Listen: the sound holds ' + a + ', then glides slowly up to ' + b + ', across your break at ' + brk + '.'
+        : mv.key === 'down' ? 'Listen: now from the top. The sound holds ' + a + ', then glides slowly down to ' + b + '.'
+          : mv.key === 'octave' ? 'Listen: a whole octave this time, from ' + a + ' up to ' + b + ', at the same even speed.'
+            : 'Listen: seven notes in one breath, up to ' + b + ' and back down to ' + a + '.';
+      rb.demo = { t0: performance.now() + 30, mv: mv, len: demoLen };
+      await rbTone(mv, demoLen); if (tok !== rb.token) return;
+      rb.demo = null;
+      var t0 = performance.now() + 150;   // the mic stays shut a moment longer than the sound
+      rb.lv = []; rb.trial = { t0: t0, mv: mv };
+      if (slide) {
+        rbTarget(mv, 0); rbPhase('sing', mv.total + 150, 'Your turn: hold ' + a);
+        $('rbMsg').textContent = 'Hold ' + a + ' on "oo", then glide when the guide starts to move.';
+        await until(t0 + T.hold); if (tok !== rb.token) return;
+        rbTarget(mv, 1); $('rbPhase').textContent = 'Slide ' + (mv.b > mv.a ? 'up' : 'down') + ' to ' + b;
+        $('rbMsg').textContent = mv.b > mv.a ? 'Keep it light, and let the sound thin out as you pass ' + brk + '. No push, no flip. Hold ' + b + ' at the end.'
+          : 'Let the sound fill out bit by bit as you come down past ' + brk + '. Hold ' + b + ' at the end.';
+      } else {
+        rbPhase('sing', mv.total + 150, 'Sing with the marker');
+        $('rbMsg').textContent = 'One unbroken sound, "oo-oo-oo". Do not stop between the notes, and keep the top note light.';
+      }
+      await until(t0 + mv.total + 170); if (tok !== rb.token) return;   // read the line a moment later, so late corrections count
+      var lv = {}; rb.lv.forEach(function (e) { lv[e.t] = e.db; });
+      var samples = eng.trail.filter(function (s) { return s.t >= t0 && s.t <= t0 + mv.total; }).map(function (s) { return { t: s.t - t0, m: s.m, db: lv[s.t] }; });
+      var r = slide ? scoreBridgeSlide(samples, mv.a, mv.b) : scoreBridgeArp(samples, mv.notes, T.beat);
+      var shown = trClean(samples);   // the line that stays up: without flicks, like the one that was scored
+      rb.res.push(r); rb.rec.push(shown); rb.trial.res = r; rb.trial.samples = shown; rbCards(); rbTarget(mv);
+      rbPhase('rest', 2800, 'Scored ' + r.score); $('rbMsg').textContent = rbLine(mv, r);
+      await sleep(2800); if (tok !== rb.token) return;
+    }
+    rb.running = false; rb.idx = -1; rb.trial = null; rbPhase('idle'); $('rbStart').textContent = 'Try again'; rbTarget(null); rbBreakDraw();
+    rbFinish();
+  }
+  $('rbStart').onclick = function () { celQuiet(); if (rb.running) { stopSound(); rbStop('Stopped.'); } else rbRun(); };
+
+  // The picture of one move: the two sides of the break, the guide and the sung line.
+  // o: { mv, brk, samples: [{t (ms from the start of the move), m}], res (once scored), now (ms, live),
+  //      demo (ms into the demonstration: the guide lights up as far as the sound has got), note }
+  function rbDraw(cv, o) {
+    var F = fit(cv), g = F.g, w = F.w, h = F.h, padL = 44, padR = 8, mv = o.mv, res = o.res, samples = o.samples || [];
+    g.clearRect(0, 0, w, h);
+    var nLo = Math.min.apply(null, mv.notes), nHi = Math.max.apply(null, mv.notes);
+    var k = res && res.octave != null ? res.octave : samples.length ? transOctave(samples, nLo, nHi) : 0;
+    var brk = o.brk + k, pad = Math.max(2, (nHi - nLo) * 0.2), lo = nLo + k - pad, hi = nHi + k + pad, R = w - 4;
+    var y = function (m) { return h - 12 - (m - lo) / (hi - lo) * (h - 24); };
+    var x = function (t) { return padL + t / mv.total * (w - padL - padR); };
+    var mono = css.getPropertyValue('--mono'), body = css.getPropertyValue('--body');
+    // the two sides of the break
+    g.fillStyle = hexA(RB_HEAD, 0.09); g.fillRect(padL, 0, R - padL, y(brk));
+    g.fillStyle = hexA(C.sky, 0.06); g.fillRect(padL, y(brk), R - padL, h - y(brk));
+    g.font = '600 10px ' + body; g.textAlign = 'right';
+    g.fillStyle = hexA(RB_HEAD, 0.9); g.textBaseline = 'top'; g.fillText('HEAD VOICE', R - 6, 7);
+    g.fillStyle = hexA(C.sky, 0.9); g.textBaseline = 'alphabetic'; g.fillText('CHEST VOICE', R - 6, h - 7);
+    // the notes of the move
+    g.font = '11px ' + mono; g.textAlign = 'left'; g.textBaseline = 'middle';
+    var seen = {};
+    mv.notes.forEach(function (n) {
+      if (seen[n]) return; seen[n] = 1;
+      var above = n + k >= brk;
+      g.strokeStyle = hexA(above ? RB_HEAD : C.sky, 0.45); g.lineWidth = 1; g.setLineDash([3, 4]); g.beginPath(); g.moveTo(padL, y(n + k)); g.lineTo(R, y(n + k)); g.stroke();
+      g.fillStyle = above ? RB_HEAD : C.sky; g.fillText(noteName(n + k), 4, y(n + k));
+    });
+    // the break
+    g.strokeStyle = C.warn; g.lineWidth = 1.5; g.setLineDash([7, 5]); g.beginPath(); g.moveTo(padL, y(brk)); g.lineTo(R, y(brk)); g.stroke(); g.setLineDash([]);
+    g.font = '600 11px ' + body; g.fillStyle = C.warn; g.textAlign = 'right'; g.textBaseline = 'alphabetic'; g.fillText('your break · ' + noteName(brk), R - 6, y(brk) - 5);
+    g.textAlign = 'left'; g.textBaseline = 'middle';
+    var path = function (upTo) {   // the guide as far as time upTo
+      g.beginPath(); g.moveTo(x(0), y(mv.pts[0][1] + k));
+      for (var i = 1; i < mv.pts.length && mv.pts[i - 1][0] < upTo; i++) { var t = Math.min(upTo, mv.pts[i][0]); g.lineTo(x(t), y(bridgeGuide(mv, t) + k)); }
+    };
+    if (!res) { g.strokeStyle = hexA(C.fg, 0.28); g.lineWidth = 9; g.lineCap = 'round'; g.lineJoin = 'round'; path(mv.total); g.stroke(); }
+    // the sung line: one colour under the break, another above it
+    g.lineWidth = 3; g.lineCap = 'round'; g.lineJoin = 'round';
+    var prev = null, cl = function (m) { return Math.min(hi, Math.max(lo, m)); };
+    samples.forEach(function (p) {
+      if (p.m == null || p.t < 0 || p.t > mv.total) return;
+      if (prev && p.t - prev.t < 110) { g.strokeStyle = (prev.m + p.m) / 2 >= brk ? RB_HEAD : C.sky; g.beginPath(); g.moveTo(x(prev.t), y(cl(prev.m))); g.lineTo(x(p.t), y(cl(p.m))); g.stroke(); }
+      prev = p;
+    });
+    // where the line broke: a ring, with its name on the side the line does not use (under a
+    // slide that climbs, above one that falls, above the notes of the arpeggio)
+    var mark = function (t, m, label, side) {
+      var mx = x(t), my = y(cl(m));
+      g.strokeStyle = C.coral; g.lineWidth = 2; g.beginPath(); g.arc(mx, my, 8, 0, 2 * Math.PI); g.stroke();
+      g.font = '600 11px ' + body; g.fillStyle = C.coral; g.textBaseline = 'middle';
+      if (side) { g.textAlign = 'left'; g.fillText(label, Math.min(R - 30, mx + 13), Math.max(10, Math.min(h - 10, my + side * 14))); }
+      else { g.textAlign = 'center'; g.fillText(label, Math.max(padL + 22, Math.min(R - 22, mx)), Math.max(10, my - 17)); }
+      g.textAlign = 'left';
+    };
+    if (res && res.events) res.events.forEach(function (e) { mark(e.t + (e.kind === 'gap' ? e.ms / 2 : 0), e.m + (e.kind === 'gap' ? e.leap / 2 : 0), e.kind === 'flip' ? 'flip' : 'gap', mv.b > mv.a ? 1 : -1); });
+    if (res && res.legs) res.legs.forEach(function (l, i) {
+      var at = res.cross[i] != null ? res.cross[i] : (i + 1) * BRIDGE_T.beat;
+      if (l.none || l.missed) mark(at + 200, mv.notes[i + 1] + k, 'not reached'); else if (l.cut) mark(at, (mv.notes[i] + mv.notes[i + 1]) / 2 + k, 'gap');
+    });
+    if (o.demo != null) {   // the demonstration: the guide lights up behind the playhead
+      var dt = Math.max(0, Math.min(o.demo, mv.total));
+      g.strokeStyle = C.fg; g.lineWidth = 4; path(dt); g.stroke();
+      g.lineWidth = 1.5; g.beginPath(); g.moveTo(x(dt), 4); g.lineTo(x(dt), h - 4); g.stroke();
+    }
+    if (o.now != null && o.now >= 0 && o.now <= mv.total) { g.strokeStyle = C.fg; g.lineWidth = 1.5; g.beginPath(); g.moveTo(x(o.now), 4); g.lineTo(x(o.now), h - 4); g.stroke(); }
+    if (o.note) {   // in the left corner the move starts away from
+      g.font = '11px ' + mono; g.fillStyle = C.muted; g.textAlign = 'left';
+      if (mv.key === 'down') { g.textBaseline = 'alphabetic'; g.fillText(o.note, padL + 8, h - 8); } else { g.textBaseline = 'top'; g.fillText(o.note, padL + 8, 8); }
+      g.textBaseline = 'middle';
+    }
+  }
+  function renderBridge(now) {
+    var tr = rb.trial, mv = tr ? tr.mv : rb.moves[rb.idx >= 0 ? rb.idx : 0];
+    if (mv && !$('v-bridge').hidden) {
+      if (rb.demo) rbDraw($('cBridge'), { mv: mv, brk: rb.brk, demo: Math.min(now - rb.demo.t0, rb.demo.len), note: 'Listen first' });
+      else if (tr) rbDraw($('cBridge'), { mv: mv, brk: rb.brk, res: tr.res, now: tr.res ? null : now - tr.t0,
+        samples: tr.samples || trClean(eng.trail.filter(function (s) { return s.t >= tr.t0; }).map(function (s) { return { t: s.t - tr.t0, m: s.m }; })) });
+      else rbDraw($('cBridge'), { mv: mv, brk: rb.brk, note: rb.running ? '' : 'Sing over this guide' });
+    }
+    var p = rb.phase === 'idle' ? 0 : Math.min(1, (now - rb.ps) / rb.plen);
+    $('rbTimer').style.width = (p * 100) + '%';
+    $('rbTimer').style.background = rb.phase === 'sing' ? C.coral : C.sky;
+  }
+  function rbPlots() {
+    document.querySelectorAll('#rbFinal .ntplot').forEach(function (cv) {
+      var i = +cv.dataset.i, mv = rb.moves[i];
+      if (mv && rb.res[i]) rbDraw(cv, { mv: mv, brk: rb.brk, res: rb.res[i], samples: rb.rec[i] });
+    });
+  }
+  window.addEventListener('resize', function () { if (tab === 'bridge') { rbPlots(); if (!eng.on) renderBridge(performance.now()); } });
+  function rbFinish() {
+    var heard = function (r) { return !(r.none || (r.slide && r.slide.none)); };
+    if (!rb.res.some(heard)) { $('rbMsg').textContent = 'No singing was heard. Check that the mic level bar moves when you sing, then try again.'; return; }
+    rb.done = true;
+    var slides = [], arp = null;
+    rb.moves.forEach(function (mv, i) { if (mv.kind === 'slide') slides.push({ mv: mv, r: rb.res[i] }); else arp = rb.res[i]; });
+    var sAvg = Math.round(mean(slides.map(function (s) { return s.r.score; }))), total = Math.round(mean(rb.res.map(function (r) { return r.score; }))), pbr = pbSet(RB_KEY, total);
+    $('rbMsg').textContent = 'Score: ' + total + ' out of 100, the average of the four moves.';
+    // what happened at the break, from the slides
+    var tips = [], ev = [], away = rb.res.some(function (r) { return heard(r) && r.octave; }), move = null;
+    slides.forEach(function (s) { if (!s.r.octave) s.r.events.forEach(function (e) { ev.push(e); }); });
+    var measured = slides.filter(function (s) { return heard(s.r) && s.r.slide.tLeave != null && s.r.verdict !== 'jumped'; });
+    if (ev.length) {
+      tips.push('Your line broke <b>' + (ev.length === 1 ? 'once' : ev.length + ' times') + '</b> in the slides, at about <b>' + rbWhere(ev) + '</b>. That is where your voice changes gear. Go through that spot slowly and softly, and it gets smoother run by run.');
+      var at = Math.round(median(ev.map(function (e) { return e.m; })));
+      if (ev.length >= 2 && Math.abs(at - rb.brk) >= 2 && at >= RB_MIN && at <= RB_MAX && ev.filter(function (e) { return Math.abs(e.m - at) <= 2; }).length >= 2) {
+        move = at; tips.push('That is ' + (at > rb.brk ? 'higher' : 'lower') + ' than the break set on this page (' + noteName(rb.brk) + '). Move it to ' + noteName(at) + ' so the moves sit around your own break.');
+      }
+    } else if (measured.length) tips.push('No flip and no gap in ' + (measured.length === slides.length ? 'any of the three slides' : 'the slides that were measured') + '. Your voice crossed the break in one piece.');
+    var up = slides[0].r, dn = slides[1].r;
+    if (heard(up) && heard(dn) && Math.abs(up.score - dn.score) >= 15) tips.push(up.score < dn.score ? 'Going up was harder than coming down. On the way up, start softer than feels natural, so there is less weight to carry across.' : 'Coming down was harder than going up. Start the top note lightly and keep that light sound a little longer on the way down.');
+    var vols = slides.filter(function (s) { return s.r.vol; }), steps = vols.filter(function (s) { return Math.abs(s.r.vol.db) >= 6; });
+    if (steps.length) tips.push('Your volume changed all at once in ' + (steps.length === 1 ? 'one slide' : steps.length + ' slides') + ' (by about ' + Math.round(mean(steps.map(function (s) { return Math.abs(s.r.vol.db); }))) + ' dB). That is often the voice switching register in one step. Aim for the same loudness on both sides of the break: lighter below it, fuller above it. Volume is shown as a guide and is not scored.');
+    else if (vols.length && measured.length) tips.push('Your volume stayed even on the way across, with no sudden step. (Shown as a guide, not scored.)');
+    if (away) tips.push('Some moves were sung an octave away from the guide. They are scored the same, but they do not cross your break.');
+    tips.push('Keep it light and stop if your throat feels tight or sore. A few short runs a day do more than one long push.');
+    var part = function (name, v, text) { return '<div class="part"><div class="top"><span>' + name + '</span><b>' + v + '/100</b></div><div class="bar"><i style="width:' + v + '%"></i></div><p>' + text + '</p></div>'; };
+    var bar = function (label, value, f) { return '<div><span>' + label + '</span><b>' + value + '</b><i><em style="width:' + Math.round(clamp01(f) * 100) + '%;background:' + (f >= 0.75 ? C.good : f >= 0.5 ? C.warn : C.bad) + '"></em></i></div>'; };
+    var metrics = function (mv, r) {
+      if (!heard(r)) return '';
+      if (mv.kind === 'arp') return '<div class="ntm">' + bar('Notes', r.hit + ' of ' + r.legs.length, r.hit / r.legs.length) + bar('Landing', r.landMs == null ? '–' : ntSec(r.landMs), r.L) + bar('Unbroken', r.gaps ? (r.gaps === 1 ? '1 gap' : r.gaps + ' gaps') : 'yes', 1 - r.gaps / r.legs.length * 2) + '</div>';
+      var S = r.slide; if (S.noStart || S.short) return '';
+      var n = r.events.length, v = r.vol ? Math.abs(r.vol.db) : null;
+      return '<div class="ntm">' + bar('Glide', S.score + '/100', S.score / 100) + bar('Crossing', n ? (n === 1 ? '1 break' : n + ' breaks') : 'clean', r.cross)
+        + bar('Volume', v == null ? '–' : (Math.round(v) ? (r.vol.db < 0 ? '−' : '+') : '') + Math.round(v) + ' dB', v == null ? 0 : 1 - (v - 4) / 8) + '</div>';
+    };
+    var items = rb.moves.map(function (mv, i) {
+      var r = rb.res[i];
+      return '<div class="ntitem"><div class="head"><div><small>Move ' + (i + 1) + ' · ' + mv.name + '</small><b>' + rbNotes(mv) + '</b></div><span class="sc ' + rbClass(r) + '">' + r.score + '</span></div>'
+        + (heard(r) ? '<canvas class="ntplot" data-i="' + i + '" role="img" aria-label="Pitch line of ' + mv.name.toLowerCase() + ': ' + r.verdict + '"></canvas>' : '') + metrics(mv, r) + '<p>' + rbLine(mv, r, true) + '</p></div>';
+    }).join('');
+    var key = function (c, t, ring) { return '<span><i style="background:' + (ring ? 'none;box-shadow:inset 0 0 0 2px ' + c + ';width:10px;height:10px;border-radius:50%' : c) + '"></i>' + t + '</span>'; };
+    $('rbFinal').innerHTML = '<div class="final"><div><div class="big">' + total + '<span style="font-size:24px">/100</span></div><div class="muted" style="font-size:13px">' + bestLine(pbr) + '</div></div>'
+      + '<div><h3>' + (total >= 90 && !ev.length && !arp.gaps ? 'One voice, no seam' : total >= 75 ? 'Almost seamless' : total >= 55 ? 'The bridge is building' : 'The break is showing') + '</h3><div class="parts">'
+      + part('Slides', sAvg, 'The average of your three slides: an even, steady glide, with marks taken off for every flip or gap on the way across.')
+      + part('Arpeggio', arp.score, 'The average of its six changes of note (landing, overshoot and settling), sung in one unbroken sound.')
+      + '</div><ul class="tips" style="margin-top:12px"><li>' + tips.join('</li><li>') + '</li></ul>'
+      + (move != null ? '<div class="row" style="margin-top:12px"><button class="btn sky" id="rbMove">Move my break to ' + noteName(move) + '</button></div>' : '')
+      + '<p class="muted" style="font-size:12px;margin-top:10px">Your score is the average of the four moves. Your best is kept on the home page and has no rank.</p></div>'
+      + '<div><h3>Your pitch lines</h3><div class="ntkey">' + key(C.sky, 'under your break') + key(RB_HEAD, 'above your break') + key(C.warn, 'your break') + key(C.coral, 'where the line broke', true) + '</div><div class="ntlist">' + items + '</div></div></div>';
+    if (move != null) $('rbMove').onclick = function () { rbSetBreak(move); $('v-bridge').scrollIntoView({ block: 'start', behavior: 'smooth' }); };
+    $('rbFinal').hidden = false; rbPlots(); rbResetDraw();
+    $('rbFinal').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    // for the other parts of the site (the daily practice plan ticks this exercise off)
+    document.dispatchEvent(new CustomEvent('voicepro:done', { detail: { route: RB_KEY, score: total } }));
+  }
+
   // ---------- tone quality ----------
   // Sing "ah" on three comfortable notes (low, middle, high) for 4 seconds each. Which note you hit
   // is not scored here, only how it sounds: see toneFrame / toneNote / scoreTone in the core above.
