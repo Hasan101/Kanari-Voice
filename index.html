@@ -539,6 +539,29 @@ footer{color:var(--muted);font-size:12px;line-height:1.6}
 @keyframes celFlash{0%{opacity:.85;transform:scale(.2)}100%{opacity:0;transform:scale(1)}}
 @keyframes celShake{0%{transform:translateY(7px)}35%{transform:translateY(-4px)}70%{transform:translateY(2px)}100%{transform:none}}
 @media (prefers-reduced-motion:reduce){#cel,#cel *,.rank.celpop>*,.pbnew{animation:none!important}}
+/* range sirens */
+.rxbar{position:relative;padding:20px 0 22px}
+.rxcells{display:flex;gap:2px;height:16px}
+.rxcells i{flex:1;min-width:0;border-radius:3px;background:var(--panel2)}
+.rxcells i.in{background:var(--sky)}
+.rxcells i.new{background:var(--good)}
+.rxcells i.goal{background:transparent;box-shadow:inset 0 0 0 1.5px var(--coral)}
+.rxcells i.now{outline:2px solid var(--fg);outline-offset:1px}
+.rxbar span{position:absolute;transform:translateX(-50%);white-space:nowrap;font:600 12px/1 var(--display)}
+.rxbar span.b{bottom:2px} .rxbar span.g{top:2px;color:var(--coral)}
+.rxkey{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--muted)}
+.rxkey i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.rxkey .in{background:var(--sky)} .rxkey .new{background:var(--good)} .rxkey .goal{box-shadow:inset 0 0 0 1.5px var(--coral)}
+.rxsteps{display:grid;gap:6px}
+.rxsteps div{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.rxsteps small{font:600 10px var(--body);text-transform:uppercase;letter-spacing:.12em;color:var(--muted);min-width:38px}
+.rxsteps span{font:600 13px/1 var(--display);padding:6px 9px;border-radius:999px;background:var(--panel2);box-shadow:inset 0 0 0 1px var(--line)}
+.rxsteps span.ok{color:var(--good);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--good) 55%,transparent)}
+.rxsteps span.no{color:var(--bad);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--bad) 50%,transparent)}
+.rxsteps span.now{color:var(--fg);box-shadow:inset 0 0 0 1.5px var(--coral)}
+#rxPhase.hit{color:var(--good)}
+.rxends .step small{display:block;font:600 10px var(--body);text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
+.rxends .step em{display:block;font-style:normal;font-size:13px;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
@@ -581,7 +604,7 @@ footer{color:var(--muted);font-size:12px;line-height:1.6}
     <h2 class="eyebrow">Exercises</h2>
     <div class="xlist">
       <button class="tile xt" data-go="maqam-training"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 21h26" opacity=".4"/><circle cx="5" cy="21" r="2.6" fill="currentColor"/><circle cx="13" cy="21" r="2.6" fill="currentColor"/><circle cx="19" cy="21" r="2.6" fill="currentColor"/><circle cx="27" cy="21" r="2.6" fill="currentColor"/><path d="M5 14v-3h14v3"/></svg></span><div><h3>Maqamat training</h3><p>Train your ear on the maqamat, then sing each one.</p></div><span class="pb" hidden><small>Average</small><b></b></span></button>
-      <button class="tile xt" data-go="siren"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 24C8 24 9 8 16 8s8 16 13 16"/></svg></span><div><h3>Siren</h3><p>Glide smoothly from low to high and back.</p></div><span class="pb"><small>Best</small><b>–</b></span></button>
+      <button class="tile xt" data-go="range-sirens"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 27c5 0 7-15 13-15s8 15 13 15"/><path d="M6 4h20" stroke-dasharray="2 3.5" opacity=".6"/><path d="M16 12V6"/><path d="M13.2 8.6 16 5.8l2.8 2.8"/></svg></span><div><h3>Range sirens</h3><p>Stretch your range one note at a time.</p></div><span class="pb"><small>Octaves</small><b>–</b></span></button>
     </div>
     <h2 class="eyebrow">Tools</h2>
     <div class="tools">
@@ -661,6 +684,29 @@ footer{color:var(--muted);font-size:12px;line-height:1.6}
     <div class="mptext" id="mpText"></div>
     <div class="row"><button class="btn ghost" id="mpBoth">Play one after the other</button><button class="btn ghost" id="mpDiff"></button></div>
     <div class="row mpquiz" id="mpBack" hidden><button class="btn sky" id="mpQuiz">Back to your round</button></div>
+  </section>
+
+  <!-- RANGE SIRENS: sirens to a target note that moves a little past the singer's best -->
+  <section class="card" id="v-rsir" hidden>
+    <div class="row between">
+      <h2>Range sirens</h2>
+      <span class="muted" style="font-size:13px" id="rxFrom"></span>
+    </div>
+    <p class="muted" style="font-size:14px">Sirens that stretch your range one note at a time. You hear a slide, then you slide the same way on "oo" or "ng": from an easy note to the target note and back. Each time you touch the target, the next one is one note further, until it is past the furthest note you have reached here. First towards the top of your voice, then towards the bottom. Keep it light, never push, and stop if anything hurts.</p>
+    <div id="rxReach" hidden><div class="rxbar" id="rxBar" role="img"></div><div class="rxkey" id="rxKey"></div></div>
+    <div class="stage" id="rxStage">
+      <div>
+        <div class="phase" id="rxPhase">Ready</div>
+        <div class="target" id="rxBig">–</div>
+        <p class="muted" id="rxMsg">Press start.</p>
+      </div>
+      <div class="row"><button class="btn" id="rxStart">Start</button></div>
+    </div>
+    <div class="timer"><i id="rxTimer"></i></div>
+    <canvas class="trail" id="cRx"></canvas>
+    <div class="rxsteps" id="rxSteps" hidden></div>
+    <div id="rxResult" hidden></div>
+    <div class="pbreset" id="rxReset" hidden></div>
   </section>
 
   <!-- LIVE PITCH -->
@@ -1819,41 +1865,6 @@ function scoreLongTone(sec, wobble, full) {
   var dur = Math.pow(clamp01(sec / full), 0.7), steady = clamp01((30 - wobble) / 25);
   return { score: Math.round(100 * dur * (0.5 + 0.5 * steady)), duration: Math.round(100 * dur), steadiness: Math.round(100 * steady), full: full };
 }
-// Siren: how smoothly the voice glides. pts: [{t, m}] from the start of the siren.
-//  - roughness: how far each reading sits from a smoothed line (shaky, stepped gliding), in cents
-//  - gaps: how much of the glide (first to last voiced reading) had no voice
-//  - breaks: sudden jumps of more than 2.5 semitones inside a continuous stretch (register flips)
-//  - a glide must cover about an octave for full marks, so holding one note does not score 100
-function scoreSiren(pts) {
-  var v = pts.filter(function (s) { return s.m != null; }).map(function (s) { return s.m; });
-  if (v.length < 30) return null;
-  var sm = v.map(function (x, i) { return median(v.slice(Math.max(0, i - 3), i + 4)); });
-  var srt = sm.slice().sort(function (a, b) { return a - b; });
-  var lo = Math.round(srt[Math.floor(srt.length * 0.02)]), hi = Math.round(srt[Math.floor(srt.length * 0.98)]);
-  // breaks: the first and last ~0.15 s of each stretch are ignored (where the voice starts and stops)
-  var breaks = [], run = [], dev = [];
-  var scanRun = function () {
-    if (run.length > 30) {
-      var sr7 = run.map(function (x, i) { return median(run.slice(Math.max(0, i - 3), i + 4)); });
-      for (var i = 12; i < sr7.length - 12; i++) if (Math.abs(sr7[i] - sr7[i - 3]) > 2.5) { breaks.push(Math.round(Math.min(sr7[i], sr7[i - 3]))); i += 15; }
-      // roughness: distance from a wider smoothed line (15 readings, about a quarter second)
-      for (var j = 7; j < run.length - 7; j++) {
-        var lw = run.slice(j - 7, j + 8), mid = mean(lw);
-        if (Math.abs(run[j] - mid) < 2) dev.push(Math.abs(run[j] - mid) * 100);
-      }
-    }
-    run = [];
-  };
-  pts.forEach(function (s) { if (s.m != null) run.push(s.m); else scanRun(); }); scanRun();
-  var first = -1, last = -1;
-  pts.forEach(function (s, i) { if (s.m != null) { if (first < 0) first = i; last = i; } });
-  var span = pts.slice(first, last + 1), voiced = span.filter(function (s) { return s.m != null; }).length / span.length;
-  var rough = dev.length ? mean(dev) : 30;
-  var smooth = clamp01(1 - (rough - 4) / 26), cont = clamp01((voiced - 0.6) / 0.35);
-  var breakPen = Math.min(0.6, 0.15 * breaks.length), reach = Math.min(1, 0.25 + 0.75 * (hi - lo) / 12);
-  var score = 100 * (0.6 * smooth + 0.4 * cont) * (1 - breakPen) * reach;
-  return { score: Math.round(score), lo: lo, hi: hi, breaks: breaks, roughness: Math.round(rough), voiced: voiced, smoothness: Math.round(100 * smooth), continuity: Math.round(100 * cont) };
-}
 
 // ======================= Note transitions (jumps and slides) =======================
 // How cleanly the voice moves from one note to another. Each item is sung as: hold note a, then
@@ -2571,7 +2582,69 @@ function toneWords(p) {
   return (colour ? [colour] : []).concat([body, texture]);
 }
 
-if (typeof module !== 'undefined' && module.exports) module.exports = { trClean: trClean, smoothFlicks: smoothFlicks, FLICK: FLICK, SCALE_PLAY: SCALE_PLAY, SCALE_BEAT: SCALE_BEAT, SCALE_LAG: SCALE_LAG, scoreScale: scoreScale, LONG_FULL: LONG_FULL, LONG_DRIFT: LONG_DRIFT, isHighVoice: isHighVoice, comfortZoneOf: comfortZoneOf, voiceTypeFromComfort: voiceTypeFromComfort, comfortNotes: comfortNotes, scoreJump: scoreJump, scoreSlide: scoreSlide, pickTransitions: pickTransitions, transOctave: transOctave, intervalName: intervalName, LONG_NOTES: LONG_NOTES, toneFrame: toneFrame, toneNote: toneNote, toneVibrato: toneVibrato, toneVibMark: toneVibMark, toneFormants: toneFormants, toneRef: toneRef, tonePart: tonePart, scoreTone: scoreTone, toneWords: toneWords, TONE_CAL: TONE_CAL, highPass: highPass, MAQAM_LEARN: MAQAM_LEARN, maqamHome: maqamHome, maqamLesson: maqamLesson, MAQAM_PAIRS: MAQAM_PAIRS, EAR_ROUND: EAR_ROUND, maqamPair: maqamPair, earPhrase: earPhrase, earRound: earRound, maqamCompare: maqamCompare, MAQAMAT: MAQAMAT, SCALE_SHAPES: SCALE_SHAPES, scaleOffsets: scaleOffsets, spellMaqam: spellMaqam, pickScale: pickScale, scoreLongTone: scoreLongTone, scoreSiren: scoreSiren, VoiceGate: VoiceGate, voiceBandLevel: voiceBandLevel, harmonicRichness: harmonicRichness, classifyRegister: classifyRegister, heldNoteInfo: heldNoteInfo, tessitura: tessitura, pyinCandidates: pyinCandidates, PitchTracker: PitchTracker, yinDiff: yinDiff, pyinBand: pyinBand, voiceTypeLikelihood: voiceTypeLikelihood, yin: yin, rms: rms, f2m: f2m, m2f: m2f, noteName: noteName, scoreNote: scoreNote, heldNote: heldNote, guessVoiceType: guessVoiceType, median: median };
+// ======================= Range sirens (range extension) =======================
+// A siren to a target note: the voice slides from an easy note to the target and back. In a session
+// the target starts a little inside the furthest note the singer has reached in this exercise (the
+// "best") and moves one note further with every siren that reaches it, until it is a little past
+// that best. The same is done towards the top (dir 1) and towards the bottom (dir -1).
+//  back   notes inside the best where the first target sits
+//  past   the most notes past the best that one session adds, once the end of the range is known
+//         (small steps grow a range safely)
+//  first  the most sirens one way while the end of the range is still being looked for
+//  drop   first session only: when the first target is out of reach, the notes it moves back
+//  tries  sirens allowed on one target
+//  tol    a note counts as reached from this many semitones short of it (a quarter tone)
+//  hold   ms the voice must stay on the note, or past it
+//  heard  ms of singing that make a siren a real try
+//  span   semitones between the note a siren starts on and its target (least: `near`)
+//  lo, hi the lowest and the highest target there can be (E1, C7)
+var RSIREN = { back: 2, past: 2, first: 10, drop: 3, tries: 2, tol: 0.5, hold: 120, heard: 700, span: 12, near: 5, lo: 28, hi: 96 };
+// The targets of one direction. best: the furthest note reached so far in this exercise (null: never
+// done). base: where to begin without a best: the end of the tested range, or of the voice type.
+// found: a target at this end was missed in an earlier session, so the end of the range is known.
+// Until then a session keeps climbing (up to RSIREN.first sirens) to find it.
+// Returns { start, last, own }: the first and the last target; own says there was a best to start from.
+function rsirenPlan(dir, best, base, found) {
+  var lim = function (n) { return Math.max(RSIREN.lo, Math.min(RSIREN.hi, Math.round(n))); };
+  if (best != null && found) return { start: lim(best - dir * RSIREN.back), last: lim(best + dir * RSIREN.past), own: true };
+  var s = lim((best != null ? best : base) - dir * RSIREN.back);
+  return { start: s, last: lim(s + dir * (RSIREN.first - 1)), own: best != null };
+}
+// The note a siren starts on: an octave from the target, on the side of the middle of the voice.
+// other: the far end of the singer's range when it is known; the start stays 2 notes inside it.
+function rsirenFrom(target, dir, other) {
+  var f = target - dir * RSIREN.span;
+  if (other != null && dir * (f - (other + dir * 2)) < 0) f = other + dir * 2;
+  if (dir * (target - f) < RSIREN.near) f = target - dir * RSIREN.near;
+  return Math.round(f);
+}
+// How far a siren went. samples: [{t (ms), m (MIDI or null), state}] from the moment the singer may
+// start. Returns { m, voiced, fry }: m is the furthest pitch the voice stayed on (or past) for
+// RSIREN.hold ms without a break, null when there was no such stretch; voiced is the ms of singing
+// heard. A creak (vocal fry) is left out on the way down, because its pitch reads far too low; fry
+// says whether that happened.
+function rsirenReach(samples, dir) {
+  var v = [], fry = false, voiced = 0, best = null, i, j;
+  samples.forEach(function (s) {
+    if (s.m == null) return;
+    if (dir < 0 && s.state === 'fry') { fry = true; return; }
+    v.push(s);
+  });
+  for (i = 1; i < v.length; i++) if (v[i].t - v[i - 1].t <= 80) voiced += v[i].t - v[i - 1].t;
+  for (i = 0; i < v.length; i++) {
+    var near = dir * v[i].m;   // the reading of this stretch that is closest to the middle of the voice
+    for (j = i + 1; j < v.length && v[j].t - v[j - 1].t <= 80; j++) {
+      if (dir * v[j].m < near) near = dir * v[j].m;
+      if (v[j].t - v[i].t >= RSIREN.hold) { if (best == null || near > best) best = near; break; }
+    }
+  }
+  return { m: best == null ? null : dir * best, voiced: voiced, fry: fry };
+}
+// Did that reach the target? And the furthest whole note it reached.
+function rsirenHit(m, target, dir) { return m != null && dir * (m - target) >= -RSIREN.tol; }
+function rsirenNote(m, dir) { return m == null ? null : dir > 0 ? Math.floor(m + RSIREN.tol) : Math.ceil(m - RSIREN.tol); }
+
+if (typeof module !== 'undefined' && module.exports) module.exports = { RSIREN: RSIREN, rsirenPlan: rsirenPlan, rsirenFrom: rsirenFrom, rsirenReach: rsirenReach, rsirenHit: rsirenHit, rsirenNote: rsirenNote, trClean: trClean, smoothFlicks: smoothFlicks, FLICK: FLICK, SCALE_PLAY: SCALE_PLAY, SCALE_BEAT: SCALE_BEAT, SCALE_LAG: SCALE_LAG, scoreScale: scoreScale, LONG_FULL: LONG_FULL, LONG_DRIFT: LONG_DRIFT, isHighVoice: isHighVoice, comfortZoneOf: comfortZoneOf, voiceTypeFromComfort: voiceTypeFromComfort, comfortNotes: comfortNotes, scoreJump: scoreJump, scoreSlide: scoreSlide, pickTransitions: pickTransitions, transOctave: transOctave, intervalName: intervalName, LONG_NOTES: LONG_NOTES, toneFrame: toneFrame, toneNote: toneNote, toneVibrato: toneVibrato, toneVibMark: toneVibMark, toneFormants: toneFormants, toneRef: toneRef, tonePart: tonePart, scoreTone: scoreTone, toneWords: toneWords, TONE_CAL: TONE_CAL, highPass: highPass, MAQAM_LEARN: MAQAM_LEARN, maqamHome: maqamHome, maqamLesson: maqamLesson, MAQAM_PAIRS: MAQAM_PAIRS, EAR_ROUND: EAR_ROUND, maqamPair: maqamPair, earPhrase: earPhrase, earRound: earRound, maqamCompare: maqamCompare, MAQAMAT: MAQAMAT, SCALE_SHAPES: SCALE_SHAPES, scaleOffsets: scaleOffsets, spellMaqam: spellMaqam, pickScale: pickScale, scoreLongTone: scoreLongTone, VoiceGate: VoiceGate, voiceBandLevel: voiceBandLevel, harmonicRichness: harmonicRichness, classifyRegister: classifyRegister, heldNoteInfo: heldNoteInfo, tessitura: tessitura, pyinCandidates: pyinCandidates, PitchTracker: PitchTracker, yinDiff: yinDiff, pyinBand: pyinBand, voiceTypeLikelihood: voiceTypeLikelihood, yin: yin, rms: rms, f2m: f2m, m2f: m2f, noteName: noteName, scoreNote: scoreNote, heldNote: heldNote, guessVoiceType: guessVoiceType, median: median };
 
 // ---- App (browser only) ----
 (function () {
@@ -2970,16 +3043,16 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
   // Each card on the home page opens a view; the address (#pitch-match etc.) follows it so the
   // phone's back button returns home.
   var ROUTES = { 'live-pitch': ['tuner'], 'pitch-match': ['game'], 'range-finder': ['range'], 'long-tone': ['ex', 'long'],
-    'scale-match': ['ex', 'scale'], 'siren': ['ex', 'siren'], 'maqam-training': ['maqs'], 'name-the-maqam': ['mear'], 'hear-the-difference': ['mpair'], 'note-transition': ['trans'], 'tone-quality': ['tone'], 'voice-type': ['vtype'], 'analyze-clip': ['file'] };
+    'scale-match': ['ex', 'scale'], 'maqam-training': ['maqs'], 'name-the-maqam': ['mear'], 'hear-the-difference': ['mpair'], 'note-transition': ['trans'], 'tone-quality': ['tone'], 'voice-type': ['vtype'], 'analyze-clip': ['file'] };
   MAQAMAT.forEach(function (m) { ROUTES['maqam-' + m.id] = ['ex', 'maqam', m.id]; });   // a page for each maqam of the training
+  ROUTES['range-sirens'] = ['rsir'];
   var tab = 'home';
   // ---------- personal bests (shown on the home page cards) ----------
   // pitch, long, scale, trans, tone: score out of 100. range: widest range in semitones (shown as octaves).
-  // siren is an exercise now: it keeps its own best score, without a rank.
   var PB_KEYS = { 'pitch-match': 'pitch', 'range-finder': 'range', 'long-tone': 'long', 'scale-match': 'scale', 'note-transition': 'trans', 'tone-quality': 'tone' };
   // Scoring became stricter in version 2 (December 2026). Bests reached with the easier scoring are
   // set aside (kept in pitchlab.pb.v1, never deleted) so that ranks show the new scoring. The range
-  // and the Siren exercise are scored as before and keep their bests.
+  // is scored as before and keeps its best.
   // Version 3 (2026-12-14): Tone quality became much stricter (a run that scored 100 now scores about
   // 90), so its old bests are set aside the same way, in pitchlab.pb.v2. They were kept through the
   // changes of 2026-12-13, when the ring and the vibrato stopped being scored.
@@ -3184,8 +3257,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     if (c) b.setAttribute('aria-label', 'Voice Type test, comfortable range ' + noteName(c.lo) + ' to ' + noteName(c.hi)); else b.removeAttribute('aria-label');
   }
   // The card at the top of the home page: overall rank, voice type, range and tone
-  // (the tests that count toward the overall rank; Siren became an exercise and no longer counts)
-  var SCORED = ['tone', 'pitch', 'scale', 'trans', 'long'], PB_ROUTE = { pitch: 'pitch-match', range: 'range-finder', long: 'long-tone', scale: 'scale-match', trans: 'note-transition', siren: 'siren', tone: 'tone-quality' };
+  // (the tests that count toward the overall rank)
+  var SCORED = ['tone', 'pitch', 'scale', 'trans', 'long'], PB_ROUTE = { pitch: 'pitch-match', range: 'range-finder', long: 'long-tone', scale: 'scale-match', trans: 'note-transition', tone: 'tone-quality' };
   // What a range counts for in the overall average: the top score of its rank (Hasan, 2026-12-14),
   // so Master 100, Diamond 97, Platinum 92, Gold 84, Silver 74, Bronze 59, Rookie 39.
   function rangePoints(st) { var i = RANKS.indexOf(rankForRange(st)); return i < RANKS.length - 1 ? RANKS[i + 1].min - 1 : 100; }
@@ -3260,18 +3333,18 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
         if (avg == null) b.removeAttribute('aria-label'); else b.setAttribute('aria-label', 'Maqamat training, average of your best scores in the ' + MAQAMAT.length + ' maqamat: ' + avg + ' out of 100');
         return;
       }
+      if (b.dataset.go === 'range-sirens') { rxHome(b); return; }
       var v = pbGet(b.dataset.go);
       b.querySelector('.pb b').textContent = v == null ? '–' : String(v);
       if (v == null) b.removeAttribute('aria-label'); else b.setAttribute('aria-label', b.querySelector('h3').textContent + ' exercise, best score ' + v + ' out of 100');
     });
   }
   // "Reset personal best" at the bottom of each test page, with an are-you-sure step
-  var PB_NAMES = { pitch: 'Pitch match', range: 'Range finder', long: 'Long tone', scale: 'Maqam match', trans: 'Note transition', siren: 'Siren', tone: 'Tone quality' };
+  var PB_NAMES = { pitch: 'Pitch match', range: 'Range finder', long: 'Long tone', scale: 'Maqam match', trans: 'Note transition', tone: 'Tone quality' };
   function pbReset(k) {
     var pb = pbAll(); pb[k] = null; store.set('pitchlab.pb', pb);
     if (k === 'pitch') store.set('pitchlab.best', null);
     if (k === 'long') store.set('pitchlab.ex.long', null);   // longest hold
-    if (k === 'siren') store.set('pitchlab.ex.siren', null); // widest glide (next goal)
   }
   function drawResets() {
     document.querySelectorAll('.pbreset[data-pb]').forEach(function (el) {
@@ -3289,7 +3362,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     });
   }
   // "Reset all test scores" under the Tests list on the home page, with the same are-you-sure step.
-  // It clears the personal best of every test (the six cards above it). The Siren exercise, the
+  // It clears the personal best of every test (the six cards above it). The exercises, the
   // voice type and the notes of the measured range are not scores and stay.
   var resetAllDone = false;
   function resetAllScores() {
@@ -3578,10 +3651,11 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     if (tq.running && tab !== 'tone') tqStop();
     if (nt.running && tab !== 'trans') ntStop();
     if (vtest.step !== 'idle' && tab !== 'vtype') vtReset();
+    if (rx.running && tab !== 'rsir') rxLeave();
     if (r[1]) ex.kind = r[1];
     if (r[2]) ex.mqId = r[2];
     eng.keep = tab === 'ex' && ex.kind === 'maqam' ? 14000 : 0;
-    ['home', 'board', 'acct', 'maqs', 'mear', 'mpair', 'tuner', 'game', 'range', 'vtype', 'ex', 'tone', 'trans', 'file'].forEach(function (t) { $('v-' + t).hidden = t !== tab; });
+    ['home', 'board', 'acct', 'maqs', 'mear', 'mpair', 'tuner', 'game', 'range', 'vtype', 'ex', 'rsir', 'tone', 'trans', 'file'].forEach(function (t) { $('v-' + t).hidden = t !== tab; });
     var ear = tab === 'mear' || tab === 'mpair';   // the two ear training pages: the piano only, no microphone
     $('backHome').hidden = tab === 'home'; $('micBar').hidden = tab === 'home' || tab === 'file' || tab === 'maqs' || tab === 'board' || tab === 'acct' || ear;
     $('backHome').textContent = ear || (tab === 'ex' && ex.kind === 'maqam') ? '← Maqamat' : '← Home';   // the pages under Maqamat training go back to its list
@@ -3591,6 +3665,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     if (tab === 'mear') meShow();
     if (tab === 'mpair') mpShow();
     if (tab === 'ex') exShow();
+    if (tab === 'rsir') rxShow();
     if (tab === 'tone') { toneShow(); if (!eng.on) drawSpectrum(); }
     if (tab === 'trans') transShow();
     if (tab === 'file') drawFile(); else if (!eng.on) renderIdle();
@@ -3620,6 +3695,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     else if (tab === 'game') renderGame(now);
     else if (tab === 'range') renderRange(now);
     else if (tab === 'ex') renderEx(now);
+    else if (tab === 'rsir') renderRx(now);
     else if (tab === 'tone') renderTone(now);
     else if (tab === 'trans') renderTrans(now);
     else if (tab === 'vtype') renderVt(now);
@@ -4163,15 +4239,13 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
   vtReset();
 
   // ---------- exercises ----------
-  // Long note (breath control), Maqam match (pitch accuracy), Siren (range). Siren uses the middle of
-  // the tested range when there is one, otherwise a middle default (C3-C4).
+  // Long note (breath control), Maqam match (pitch accuracy), and each maqam of the Maqamat training.
   var EX = {
     long: { name: 'Long tone', desc: 'Breath control. Listen to the note, then hold one comfortable note as long as you can on a single breath. Your score out of 100 is how long you held it and how steady it stayed.' },
     scale: { name: 'Maqam match', desc: 'Pitch accuracy. The piano plays 5 notes from an Arabic maqam, and the maqam changes every time: Rast, Bayati, Hijaz, Nahawand, Kurd, Ajam, Saba and Sikah, in different shapes and on different home notes, always on notes that fit your voice. Some of them use quarter tones, the notes that sit between two piano keys. Then sing them back a little slower, one note after the other as each one lights up. Each note gets a score out of 100 and your result is the average, like Pitch match.' },
-    maqam: { name: 'Maqamat training', desc: 'The piano plays the eight notes of the maqam. Then sing them back a little slower, one note after the other as each one lights up. Maqam practice shows your pitch line while you sing, and its score is not saved. Maqam by ear hides the line until the last note, and your best score there is kept as your best for this maqam.' },
-    siren: { name: 'Siren', desc: 'An exercise for smooth gliding and for stretching your range. Slide slowly from a low note up as high as you can and back down, like a siren, on "oo" or "ng". Your score out of 100 is how smooth the glide was: no wobbles, no gaps, no sudden jumps. Cover at least an octave for full marks.' }
+    maqam: { name: 'Maqamat training', desc: 'The piano plays the eight notes of the maqam. Then sing them back a little slower, one note after the other as each one lights up. Maqam practice shows your pitch line while you sing, and its score is not saved. Maqam by ear hides the line until the last note, and your best score there is kept as your best for this maqam.' }
   };
-  var ex = { kind: 'long', running: false, practice: false, segs: null, token: 0, phase: 'idle', ps: 0, plen: 1, target: null, ln: null, sir: null, scale: null, scaleSung: false, run: null, hold: null, mqId: null };
+  var ex = { kind: 'long', running: false, practice: false, segs: null, token: 0, phase: 'idle', ps: 0, plen: 1, target: null, ln: null, scale: null, scaleSung: false, run: null, hold: null, mqId: null };
   // Maqam match and Maqamat training both sing a row of notes one after the other (ex.run: { notes, names })
   function exSeq() { return ex.kind === 'scale' || ex.kind === 'maqam'; }
   function exZone() { var u = saved.use; return u ? { lo: u.tlo, hi: Math.max(u.thi, u.tlo + 4), mine: true } : { lo: 48, hi: 60, mine: false }; }
@@ -4190,11 +4264,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     var el = $('exPhase'); el.className = 'phase' + (p === 'sing' ? ' sing' : p === 'ready' ? ' ready' : ''); el.textContent = label || { listen: 'Listen', sing: 'Sing now', idle: 'Ready', done: 'Done' }[p];
   }
   function exShow() {
-    var z = exZone();
     if (ex.kind === 'scale') { var sz = scaleZone(); $('exZone').textContent = sz.from === 'comfort' ? 'Maqamat inside your comfortable range, ' + noteName(sz.lo) + '–' + noteName(sz.hi) : sz.from === 'range' ? 'Maqamat inside your range, ' + noteName(sz.lo) + '–' + noteName(sz.hi) : sz.from === 'voice' ? 'Maqamat for the voice type you chose: ' + sz.vt.name + ' (' + noteName(sz.lo) + '–' + noteName(sz.hi) + ')' : 'Take the Voice Type test on the home page to get maqamat that fit your voice'; }
     else if (ex.kind === 'maqam') $('exZone').textContent = scaleZone().from === 'default' ? 'Take the Voice Type test on the home page to get a home note that fits your voice' : 'On a home note that fits your voice';
     else if (ex.kind === 'long') { var ln = longNote(); $('exZone').textContent = ln.from === 'comfort' ? 'An easy note from your comfortable range (' + noteName(ln.note) + ')' : ln.from === 'voice' ? 'Note for the voice type you chose: ' + capital(ln.vt.name) + ' (' + noteName(ln.note) + ')' : ln.from === 'range' ? 'Using the middle of your range, ' + noteName(ln.lo) + '–' + noteName(ln.hi) : 'Take the Voice Type test on the home page to get a note that fits your voice'; }
-    else $('exZone').textContent = z.mine ? 'Using the middle of your range, ' + noteName(z.lo) + '–' + noteName(z.hi) : 'Do the range test first to use notes from your own range';
     $('exTitle').textContent = EX[ex.kind].name;
     $('exDesc').textContent = EX[ex.kind].desc + (ex.kind === 'long' ? ' Full marks for length: ' + LONG_FULL + ' seconds. Drifting more than a quarter tone off the note ends the hold.' : '');
     $('exModes').hidden = ex.kind !== 'scale'; drawModes();
@@ -4218,10 +4290,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
   }
   $('exStart').onclick = async function () {
     celQuiet();
-    if (ex.running) {
-      if (ex.kind === 'siren' && ex.phase === 'sing') { exSirenFinish(); return; }
-      stopSound(); exStop('Stopped.'); return;
-    }
+    if (ex.running) { stopSound(); exStop('Stopped.'); return; }
     if (!(await ensureMic())) return;
     ex.running = true; ex.practice = ex.kind === 'scale' ? !earMode : ex.kind === 'maqam' && mqMode().line; ex.segs = exSeq() ? [] : null; ex.hold = null; drawModes();
     if (ex.kind === 'maqam') {
@@ -4229,9 +4298,9 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
       // the page is long above the Start button: bring the note, the picture and the cards into view
       if ($('exCards').getBoundingClientRect().bottom > window.innerHeight) $('exStage').scrollIntoView({ block: 'start', behavior: 'smooth' });
     }
-    $('exStart').textContent = ex.kind === 'siren' ? 'Done' : 'Stop'; $('exResult').hidden = true; $('exShuffle').disabled = true;
+    $('exStart').textContent = 'Stop'; $('exResult').hidden = true; $('exShuffle').disabled = true;
     var tok = ++ex.token;
-    if (ex.kind === 'long') exLong(tok); else if (exSeq()) exScale(tok); else exSiren(tok);
+    if (ex.kind === 'long') exLong(tok); else exScale(tok);
   };
   function exResult(html) { $('exResult').innerHTML = html; $('exResult').hidden = false; }
 
@@ -4749,43 +4818,6 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
   $('mpKinds').onclick = function (e) { var b = e.target.closest('[data-kd]'); if (!b) return; stopSound(); mp.kind = b.dataset.kd; earSave('pkind', mp.kind); mpDraw(); };
   $('mpQuiz').onclick = function () { location.hash = 'name-the-maqam'; window.scrollTo(0, 0); };
 
-  // --- Siren: record a slide, measure how low and high it went ---
-  async function exSiren(tok) {
-    var best = exBest('siren'), z = exZone();
-    $('exBig').textContent = best ? noteName(best.hi + 1) : '↗';
-    ex.sir = { t0: performance.now(), voiced: false, lastV: 0 };
-    exPhase('sing', 20000);
-    $('exMsg').textContent = (best ? 'Goal: reach ' + noteName(best.hi + 1) + ' at the top' + (best.lo > 24 ? ' and ' + noteName(best.lo - 1) + ' at the bottom' : '') + '. ' : '') + 'Slide slowly up as high as you can, then back down. Press Done when finished.';
-    ex.target = null;
-  }
-  eng.subs.push(function (m, now) {
-    if (!ex.running || ex.kind !== 'siren' || ex.phase !== 'sing' || !ex.sir) return;
-    if (m != null) { ex.sir.voiced = true; ex.sir.lastV = now; }
-    if ((ex.sir.voiced && now - ex.sir.lastV > 1500) || now - ex.sir.t0 > 20000) exSirenFinish();
-  });
-  function exSirenFinish() {
-    var S = ex.sir, pts = eng.trail.filter(function (s) { return s.t >= S.t0; });
-    exStop(); exPhase('done');
-    var R = scoreSiren(pts);
-    if (!R) { $('exMsg').textContent = 'Not enough singing heard. Try again and slide a bit louder.'; return; }
-    var lo = R.lo, hi = R.hi, breaks = R.breaks, pbr = pbSet('siren', R.score);
-    var best = exBest('siren'), newTop = !best || hi > best.hi, newLow = !best || lo < best.lo;
-    var nb = { lo: best ? Math.min(best.lo, lo) : lo, hi: best ? Math.max(best.hi, hi) : hi };
-    store.set('pitchlab.ex.siren', nb);
-    $('exBig').textContent = R.score;
-    $('exMsg').textContent = 'Smoothness score: ' + R.score + ' out of 100. You slid from ' + noteName(lo) + ' to ' + noteName(hi) + ' (' + spanText(lo, hi) + ').';
-    var tips = [];
-    tips.push('Evenness: ' + R.smoothness + '/100' + (R.smoothness < 70 ? ' (the line wobbled or moved in steps; glide slowly and keep the air steady)' : '') + '. No gaps: ' + R.continuity + '/100' + (R.continuity < 70 ? ' (the sound cut out; do the whole siren on one breath)' : '') + '.');
-    if (hi - lo < 12) tips.push('The glide covered less than an octave, which lowers the score. Go a bit lower and higher next time.');
-    tips.push(breaks.length === 0 ? 'Smooth all the way, no breaks.' : breaks.length === 1 ? 'One break, around ' + noteName(breaks[0]) + '. That is usually where your voice switches register; sliding there slowly and lightly smooths it out.' : breaks.length + ' breaks, around ' + breaks.filter(function (b, i) { return breaks.findIndex(function (c) { return Math.abs(c - b) <= 1; }) === i; }).map(noteName).join(' and ') + '. That is usually where your voice switches register; slide through it slowly and lightly to smooth it out.');
-    if (saved.use) {
-      if (hi > saved.use.hi) tips.push('Your top went ' + (hi - saved.use.hi) + ' semitone' + (hi - saved.use.hi === 1 ? '' : 's') + ' above your measured range. Nice stretch.');
-      if (lo < saved.use.lo) tips.push('Your bottom went below your measured range.');
-    }
-    tips.push('Goal for next time: reach ' + noteName(nb.hi + 1) + ' at the top. Small, gentle steps grow a range safely; stop if anything hurts.');
-    exResult('<div class="final"><div><div class="big">' + R.score + '<span style="font-size:24px">/100</span></div><div class="muted" style="font-size:13px">' + bestLine(pbr) + '</div></div><div><h3>' + (R.score >= 90 ? 'Silky smooth' : R.score >= 70 ? 'Smooth glide' : R.score >= 50 ? 'Getting smoother' : 'Bumpy ride') + ' · ' + noteName(lo) + ' to ' + noteName(hi) + (newTop || newLow ? ' (new widest)' : '') + '</h3><ul class="tips"><li>' + tips.join('</li><li>') + '</li></ul></div></div>');
-  }
-
   [].forEach.call(document.querySelectorAll('.modes .chip'), function (b) {
     b.onclick = function () {
       if (game.running || ex.running || nt.running) return;
@@ -4796,7 +4828,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
   });
   drawModes();
   function renderEx(now) {
-    var w = liveWindow(now, ex.kind === 'siren' ? 14 : 8), seq = exSeq(), nN = seq && ex.run ? ex.run.notes.length : 5;
+    var w = liveWindow(now, 8), seq = exSeq(), nN = seq && ex.run ? ex.run.notes.length : 5;
     // a test is sung by ear: no line at all from Start until the five notes are scored (the notes
     // follow each other without a pause, so a line shown after one note would come up during the next)
     var ear = seq && ex.running && !ex.practice;
@@ -4811,8 +4843,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
       return;
     }
     if (seq && ex.running && ex.run) { var fv = fixedView(ex.run.notes, 8); w.lo = fv.lo; w.hi = fv.hi; view.c = fv.c; }
-    else if (ex.target != null && ex.kind !== 'siren') { view.c += (ex.target - view.c) * 0.15; w.lo = view.c - 8; w.hi = view.c + 8; }
-    drawTrail($('cEx'), eng.trail, Object.assign(w, ex.target != null && ex.kind !== 'siren' ? { target: ex.target, band: ex.kind === 'long' ? LONG_DRIFT : 0.5, show: ear ? [] : null, segs: seq ? ex.segs : null } : { show: ear ? [] : null, segs: seq ? ex.segs : null }));
+    else if (ex.target != null) { view.c += (ex.target - view.c) * 0.15; w.lo = view.c - 8; w.hi = view.c + 8; }
+    drawTrail($('cEx'), eng.trail, Object.assign(w, ex.target != null ? { target: ex.target, band: ex.kind === 'long' ? LONG_DRIFT : 0.5, show: ear ? [] : null, segs: seq ? ex.segs : null } : { show: ear ? [] : null, segs: seq ? ex.segs : null }));
     if (ear && ex.segs && ex.segs.length) drawEarNote($('cEx'), w, ex.segs[0].t0, 'your line shows after the ' + nN + ' notes');
     var p = ex.phase === 'idle' || ex.phase === 'done' ? 0 : Math.min(1, (now - ex.ps) / ex.plen);
     // Long tone: the bar is full at the hold that earns full marks for length (it used to run to the
@@ -4821,6 +4853,320 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     $('exTimer').style.width = (p * 100) + '%';
     $('exTimer').style.background = ex.phase === 'sing' ? C.coral : ex.phase === 'ready' ? C.ready : C.sky;
   }
+  // ---------- range sirens (range extension) ----------
+  // Sirens to a target note that moves one note further each time, first towards the top of the
+  // voice and then towards the bottom: see rsirenPlan and rsirenReach in the core above. It is not
+  // scored. What it keeps is the furthest note reached at each end, so that the next session's
+  // targets go a little past it:
+  //   pitchlab.rsiren = { hi, lo     the furthest notes reached (MIDI)
+  //                       found: { hi, lo }   a target at that end was missed once, so the end of the
+  //                                           range is known (rsirenPlan)
+  //                       first: { d, hi, lo }   the first session, to show how the reach has grown
+  //                       day }                  the day of the last session (YYYY-MM-DD)
+  // RX_DEMO: the slide that is played first (s). RX_INTRO: the pause before each direction (ms).
+  // RX_SING: the longest a siren may take (ms; the pitch line keeps 8 s). RX_WAIT: how long the
+  // exercise waits for the singer to start. RX_ECHO: extra time the microphone stays shut after the
+  // played slide, because phone speakers and Bluetooth play late.
+  var RX_DEMO = { hold: 0.3, travel: 1.4, top: 0.5, tail: 0.3 }, RX_INTRO = 2600, RX_SING = 7000, RX_WAIT = 5500, RX_ECHO = 350;
+  var rx = { running: false, done: false, token: 0, phase: 'idle', ps: 0, plen: 1, dir: 1, target: null, from: null, hit: false, guide: null, sing: null, steps: [], was: null, foundWas: null, plans: null, ended: null, miss: null, fry: false };
+  function rxData() { var d = store.get('pitchlab.rsiren'); return d && typeof d === 'object' ? d : {}; }
+  function rxToday() { var n = new Date(), p = function (x) { return (x < 10 ? '0' : '') + x; }; return n.getFullYear() + '-' + p(n.getMonth() + 1) + '-' + p(n.getDate()); }
+  function rxDay(d) { var a = d.split('-'); return new Date(+a[0], a[1] - 1, +a[2]).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }); }
+  function rxNotes(k) { return k + (k === 1 ? ' note' : ' notes'); }
+  // Where the targets begin while there is no best: the ends of the tested range, else of the
+  // comfortable range (the Voice Type test, or the type picked by hand), else middle notes.
+  function rxBase() {
+    if (saved.use) return { hi: saved.use.hi, lo: saved.use.lo, from: 'range' };
+    var v = chosenVoice(), z = comfortRange() || (v ? comfortZoneOf(v) : null);
+    return z ? { hi: z.hi + RSIREN.back, lo: z.lo - RSIREN.back, from: 'comfort' } : { hi: 62, lo: 50, from: 'default' };
+  }
+  function rxPlans() {
+    var d = rxData(), b = rxBase(), f = d.found || {};
+    return { hi: rsirenPlan(1, d.hi != null ? d.hi : null, b.hi, !!f.hi), lo: rsirenPlan(-1, d.lo != null ? d.lo : null, b.lo, !!f.lo) };
+  }
+  // the two ends of the voice as far as they are known: a siren starts well inside them
+  function rxEnds() { var d = rxData(), b = rxBase(); return { hi: d.hi != null ? d.hi : b.hi, lo: d.lo != null ? d.lo : b.lo }; }
+  function rxPhase(p, len, label) {
+    rx.phase = p; rx.ps = performance.now(); rx.plen = len || 1;
+    var el = $('rxPhase'); el.className = 'phase' + (p === 'sing' ? ' sing' : p === 'ready' ? ' ready' : p === 'hit' ? ' hit' : '');
+    el.textContent = label || { listen: 'Listen', sing: 'Sing now', idle: 'Ready', done: 'Done', ready: 'Get ready', hit: 'Reached' }[p];
+  }
+  function rxShow() {
+    var d = rxData(), b = rxBase();
+    $('rxFrom').textContent = d.hi != null && d.lo != null ? 'Your reach: ' + noteName(d.lo) + '–' + noteName(d.hi)
+      : b.from === 'range' ? 'Starting from your range test, ' + noteName(b.lo) + '–' + noteName(b.hi)
+      : b.from === 'comfort' ? 'Starting from the notes of your voice type' : 'Do the Range finder test first to get targets that fit your voice';
+    if (!rx.running && !rx.done) {
+      var P = rxPlans(), goal = [];
+      if (P.hi.own && (d.found || {}).hi) goal.push('up to ' + noteName(P.hi.last));
+      if (P.lo.own && (d.found || {}).lo) goal.push('down to ' + noteName(P.lo.last));
+      $('rxBig').textContent = '–'; $('rxStart').textContent = 'Start'; rxPhase('idle'); $('rxResult').hidden = true; rx.steps = [];
+      $('rxMsg').textContent = (goal.length ? 'This session\'s targets go ' + goal.join(' and ') + '. ' : d.hi == null && d.lo == null ? 'Your first session finds where your range ends today. ' : '')
+        + (d.day === rxToday() ? 'You have done a session today, and once a day is enough for stretching.' : 'Warm up with a few easy slides, then press start.');
+    }
+    rxStepsDraw(); rxBarDraw(); rxResetDraw();
+    if (!eng.on) renderRx(performance.now());
+  }
+  // The reach as a row of notes, one cell a semitone: the notes reached before this session, the new
+  // targets past them, and the notes that are new today.
+  function rxBarDraw() {
+    var d = rxData(), live = rx.running || rx.done, was = live ? rx.was : { hi: d.hi != null ? d.hi : null, lo: d.lo != null ? d.lo : null }, P = live ? rx.plans : rxPlans();
+    var hits = rx.steps.filter(function (s) { return s.ok; }).map(function (s) { return s.target; }), all = hits.slice();
+    if (was.hi != null) all.push(was.hi); if (was.lo != null) all.push(was.lo);
+    $('rxReach').hidden = !all.length;
+    if (!all.length) return;
+    var inLo = was.lo != null ? was.lo : was.hi, inHi = was.hi != null ? was.hi : was.lo, rLo = Math.min.apply(null, all), rHi = Math.max.apply(null, all), goals = [], n;
+    var found = live ? rx.foundWas : d.found || {};
+    if (was.hi != null && found.hi) for (n = rHi + 1; n <= P.hi.last; n++) goals.push(n);
+    if (was.lo != null && found.lo) for (n = rLo - 1; n >= P.lo.last; n--) goals.push(n);
+    var ext = goals.concat(rx.target != null ? [rx.target] : []), a = Math.min.apply(null, [rLo].concat(ext)) - 2, z = Math.max.apply(null, [rHi].concat(ext)) + 2, N = z - a + 1;
+    var cells = '', kinds = {}, at = function (m) { return ((m - a + 0.5) / N * 100).toFixed(2) + '%'; };
+    for (n = a; n <= z; n++) {
+      var k = inLo != null && n >= inLo && n <= inHi ? 'in' : n >= rLo && n <= rHi ? 'new' : goals.indexOf(n) >= 0 ? 'goal' : '';
+      if (k) kinds[k] = true;
+      cells += '<i class="' + k + (rx.running && n === rx.target ? ' now' : '') + '"></i>';
+    }
+    var labels = '<span class="b" style="left:' + at(rLo) + '">' + noteName(rLo) + '</span>' + (rHi > rLo ? '<span class="b" style="left:' + at(rHi) + '">' + noteName(rHi) + '</span>' : '');
+    var gHi = goals.length ? Math.max.apply(null, goals) : null, gLo = goals.length ? Math.min.apply(null, goals) : null;
+    if (gHi != null && gHi > rHi) labels += '<span class="g" style="left:' + at(gHi) + '">' + noteName(gHi) + '</span>';
+    if (gLo != null && gLo < rLo) labels += '<span class="g" style="left:' + at(gLo) + '">' + noteName(gLo) + '</span>';
+    $('rxBar').innerHTML = '<div class="rxcells">' + cells + '</div>' + labels;
+    $('rxBar').setAttribute('aria-label', 'Your reach: ' + noteName(rLo) + ' to ' + noteName(rHi) + (gHi != null && gHi > rHi ? '. New targets up to ' + noteName(gHi) : '') + (gLo != null && gLo < rLo ? (gHi != null && gHi > rHi ? ' and' : '. New targets') + ' down to ' + noteName(gLo) : '') + '.');
+    var first = inLo == null;
+    $('rxKey').innerHTML = (kinds.in ? '<span><i class="in"></i>Notes you have reached</span>' : '') + (kinds.goal ? '<span><i class="goal"></i>New targets</span>' : '') + (kinds.new ? '<span><i class="new"></i>' + (first ? 'Reached today' : 'New today') + '</span>' : '');
+  }
+  // the sirens of this session, in the order they were sung
+  function rxStepsDraw() {
+    var html = [[1, 'High'], [-1, 'Low']].map(function (r) {
+      var st = rx.steps.filter(function (s) { return s.dir === r[0]; }), now = rx.running && rx.dir === r[0] && rx.target != null, last = st[st.length - 1];
+      if (!st.length && !now) return '';
+      return '<div><small>' + r[1] + '</small>' + st.map(function (s) { return '<span class="' + (s.ok ? 'ok' : 'no') + '">' + (s.ok ? '✓ ' : '✗ ') + noteName(s.target) + '</span>'; }).join('')
+        + (now && !(last && last.ok && last.target === rx.target) ? '<span class="' + (rx.hit ? 'ok">✓ ' : 'now">') + noteName(rx.target) + '</span>' : '') + '</div>';
+    }).join('');
+    $('rxSteps').innerHTML = html; $('rxSteps').hidden = !html;
+  }
+  // The slide that is played first, in one unbroken tone like playMove: it holds note a, glides to
+  // note b, stays there a moment and glides back. Low slides get stronger overtones, because a small
+  // speaker cannot play the low note itself.
+  function rxDemo(a, b) {
+    var D = RX_DEMO, c = ctx(); c.resume();
+    var t = c.currentTime + 0.03, dur = D.hold + 2 * D.travel + D.top + D.tail, g = c.createGain(), oscs = [];
+    var low = Math.min(a, b) < 48, vol = low ? 0.22 : 0.28, t1 = t + D.hold, t2 = t1 + D.travel, t3 = t2 + D.top;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.05);
+    g.gain.setValueAtTime(vol, t + dur - 0.15); g.gain.linearRampToValueAtTime(0, t + dur);
+    g.connect(c.destination);
+    [[1, 'triangle', 1], [2, 'sine', low ? 0.6 : 0.3], [3, 'sine', low ? 0.35 : 0.12], [4, 'sine', low ? 0.2 : 0.05]].forEach(function (p) {
+      var o = c.createOscillator(), og = c.createGain(), fa = p[0] * m2f(a), fb = p[0] * m2f(b); o.type = p[1]; og.gain.value = p[2];
+      o.frequency.setValueAtTime(fa, t); o.frequency.setValueAtTime(fa, t1);
+      o.frequency.exponentialRampToValueAtTime(fb, t2); o.frequency.setValueAtTime(fb, t3);   // even in pitch, like a voice gliding
+      o.frequency.exponentialRampToValueAtTime(fa, t3 + D.travel);
+      o.connect(og); og.connect(g); o.start(t); o.stop(t + dur + 0.05); oscs.push(o);
+    });
+    soundOn(g, oscs);
+    rx.guide = { t0: performance.now() + 30, a: a, b: b };
+    eng.muteUntil = performance.now() + dur * 1000 + 250;   // the mic must not hear it as singing
+    return sleep(dur * 1000 + 250);
+  }
+  // the pitch of the played slide at time t (ms); null before and after it
+  function rxGuideAt(G, t) {
+    var D = RX_DEMO, s = (t - G.t0) / 1000, up = D.hold + D.travel, dn = up + D.top;
+    if (s < 0 || s > dn + D.travel + D.tail) return null;
+    return s <= D.hold ? G.a : s <= up ? G.a + (G.b - G.a) * (s - D.hold) / D.travel : s <= dn ? G.b : s <= dn + D.travel ? G.b + (G.a - G.b) * (s - dn) / D.travel : G.a;
+  }
+  // One siren: the singer's turn. Resolves when it is over with what rsirenReach heard and whether the
+  // target was reached, or with null when the exercise was stopped.
+  function rxSing(target, dir) {
+    return new Promise(function (done) { rx.sing = { t0: performance.now(), target: target, dir: dir, lastV: 0, hitAt: 0, done: done }; });
+  }
+  eng.subs.push(function (m, now) {
+    var S = rx.sing; if (!rx.running || !S) return;
+    var R = rsirenReach(eng.trail.filter(function (s) { return s.t >= S.t0; }), S.dir);
+    if (m != null) S.lastV = now;
+    if (!S.hitAt && rsirenHit(R.m, S.target, S.dir)) {
+      S.hitAt = now; rx.hit = true; rxPhase('hit', 1); rxStepsDraw();
+      $('rxMsg').textContent = 'You reached ' + noteName(S.target) + '. Slide back ' + (S.dir > 0 ? 'down' : 'up') + '.';
+    }
+    var quiet = now - (S.lastV || S.t0), heard = R.voiced >= RSIREN.heard;
+    // over: after the target, when the voice stops (or 2.5 s later); without it, when the singer has
+    // sung and stopped, when nobody started, or when the time is up
+    if (S.hitAt ? (quiet > 500 && now - S.hitAt > 300) || now - S.hitAt > 2500 : (heard && quiet > 900) || (!heard && now - S.t0 > RX_WAIT) || now - S.t0 > RX_SING) {
+      rx.sing = null; S.done({ hit: !!S.hitAt, m: R.m, voiced: R.voiced, fry: R.fry });
+    }
+  });
+  // what to say after a siren that did not reach its target
+  function rxShort(m, target, dir) {
+    var name = noteName(target);
+    if (m == null) return 'I could not follow that slide to ' + name + '.';
+    var k = dir * (target - rsirenNote(m, dir));
+    return dir * (target - m) < 1 ? 'Almost: you were just ' + (dir > 0 ? 'under ' : 'above ') + name + '.' : 'You got to ' + noteName(rsirenNote(m, dir)) + ', ' + rxNotes(k) + ' short of ' + name + '.';
+  }
+  async function rxRun(tok) {
+    var d = rxData(), E = rxEnds(), P = rxPlans();
+    rx.was = { hi: d.hi != null ? d.hi : null, lo: d.lo != null ? d.lo : null }; rx.foundWas = d.found || {}; rx.plans = P;
+    rx.steps = []; rx.ended = { hi: null, lo: null }; rx.miss = { hi: null, lo: null }; rx.fry = false;
+    for (var di = 0; di < 2; di++) {
+      var dir = di ? -1 : 1, key = dir > 0 ? 'hi' : 'lo', plan = P[key], target = plan.start, tries = 0, unheard = 0, drops = 0, any = false;
+      rx.dir = dir; rx.target = null; rx.guide = null; rx.hit = false;
+      $('rxBig').textContent = dir > 0 ? '↑' : '↓'; rxPhase('ready', RX_INTRO); rxStepsDraw(); rxBarDraw();
+      $('rxMsg').textContent = dir > 0 ? 'First the top of your voice. You hear each slide, then you sing it.' : 'Now the bottom of your voice. The slides go down and come back up.';
+      await sleep(RX_INTRO);
+      if (tok !== rx.token) return;
+      for (;;) {
+        var from = rsirenFrom(target, dir, dir > 0 ? E.lo : E.hi), name = noteName(target);
+        rx.target = target; rx.from = from; rx.hit = false;
+        $('rxBig').textContent = name; rxStepsDraw(); rxBarDraw();
+        rxPhase('listen', (RX_DEMO.hold + 2 * RX_DEMO.travel + RX_DEMO.top + RX_DEMO.tail) * 1000 + 250);
+        $('rxMsg').textContent = 'Listen: from ' + noteName(from) + (dir > 0 ? ' up to ' : ' down to ') + name + ' and back.';
+        await rxDemo(from, target);
+        if (tok !== rx.token) return;
+        eng.muteUntil = Math.max(eng.muteUntil, performance.now() + RX_ECHO);
+        rxPhase('sing', RX_SING);
+        $('rxMsg').textContent = 'Slide ' + (dir > 0 ? 'up' : 'down') + ' to ' + name + ', touch it for a moment and slide back.';
+        var R = await rxSing(target, dir);
+        if (!R || tok !== rx.token) return;
+        if (R.fry) rx.fry = true;
+        if (!R.hit && R.voiced < RSIREN.heard) {   // nobody sang: this was not a try
+          if (++unheard >= 2) { rxFinish(false, 'No singing heard. Check the microphone and sing a little louder.'); return; }
+          rxPhase('idle', 1, 'Not heard'); $('rxMsg').textContent = 'I did not hear you. Sing a little louder, right after the slide.';
+          await sleep(1900);
+          if (tok !== rx.token) return;
+          continue;
+        }
+        unheard = 0; rx.steps.push({ dir: dir, target: target, ok: R.hit, m: R.m });
+        if (R.hit) {
+          any = true; tries = 0;
+          rxPhase('hit', 1); $('rxMsg').textContent = name + ' reached.' + (rx.was[key] != null && dir * (target - rx.was[key]) > 0 ? ' That is a new note for you.' : '');
+          rxStepsDraw(); rxBarDraw();
+          await sleep(1100);
+          if (tok !== rx.token) return;
+          if (target === plan.last) { rx.ended[key] = 'last'; break; }
+          target += dir; continue;
+        }
+        tries++;
+        var again = tries < RSIREN.tries;
+        rxPhase('idle', 1, 'Not yet'); $('rxMsg').textContent = rxShort(R.m, target, dir) + (again ? ' One more try.' : '');
+        rxStepsDraw();
+        await sleep(1900);
+        if (tok !== rx.token) return;
+        if (again) continue;
+        // a first session whose first target is out of reach begins again closer in
+        if (!plan.own && !any && drops < 2) { drops++; target -= dir * RSIREN.drop; tries = 0; continue; }
+        rx.ended[key] = 'miss'; rx.miss[key] = { target: target, m: R.m }; break;
+      }
+    }
+    rxFinish(false);
+  }
+  function rxHalt() {
+    rx.token++; rx.running = false; var S = rx.sing; rx.sing = null; if (S) S.done(null);
+    rx.target = null; rx.guide = null; rx.hit = false; $('rxStart').textContent = 'Start';
+  }
+  // The session is over (all sirens sung, stopped, or the page was left): keep what was reached and
+  // show the result. quiet: no sound and no sparks (the page was left). note: said instead of a
+  // result when no siren was sung.
+  function rxFinish(quiet, note) {
+    rxHalt(); rxPhase('done');
+    var got = { hi: null, lo: null }, was = rx.was, d = rxData();
+    rx.steps.forEach(function (s) {
+      if (!s.ok) return;
+      if (s.dir > 0) got.hi = got.hi == null ? s.target : Math.max(got.hi, s.target); else got.lo = got.lo == null ? s.target : Math.min(got.lo, s.target);
+    });
+    if (!rx.steps.length) { rx.done = false; rxPhase('idle'); $('rxBig').textContent = '–'; $('rxMsg').textContent = note || 'Stopped.'; rxStepsDraw(); rxBarDraw(); rxResetDraw(); return; }
+    var nd = { hi: got.hi == null ? was.hi : was.hi == null ? got.hi : Math.max(was.hi, got.hi), lo: got.lo == null ? was.lo : was.lo == null ? got.lo : Math.min(was.lo, got.lo), found: { hi: !!rx.foundWas.hi, lo: !!rx.foundWas.lo }, first: d.first || null, day: rxToday() };
+    if (rx.ended.hi === 'miss' && nd.hi != null) nd.found.hi = true;
+    if (rx.ended.lo === 'miss' && nd.lo != null) nd.found.lo = true;
+    if (!nd.first && (got.hi != null || got.lo != null)) nd.first = { d: nd.day, hi: got.hi, lo: got.lo };
+    store.set('pitchlab.rsiren', nd);
+    rx.done = true;
+    var newHi = was.hi != null && got.hi != null && got.hi > was.hi ? got.hi - was.hi : 0, newLo = was.lo != null && got.lo != null && got.lo < was.lo ? was.lo - got.lo : 0, fresh = newHi + newLo;
+    var firstRun = was.hi == null && was.lo == null;
+    var box = function (key, dir, label) {
+      var g = got[key], w = was[key];
+      var em = g == null ? '<em>' + (rx.ended[key] == null ? 'Not sung today' : 'No target reached') + '</em>' : w == null ? '' : dir * (g - w) > 0 ? '<em class="pbnew">New ' + (dir > 0 ? 'highest' : 'lowest') + ' note</em>' : g === w ? '<em>The same as your best</em>' : '<em>Your best: ' + noteName(w) + '</em>';
+      return '<div class="step"><small>' + label + '</small><div class="v">' + (g == null ? '–' : noteName(g)) + '</div>' + em + '</div>';
+    };
+    var line = function (key, dir, word) {
+      var g = got[key], w = was[key], M = rx.miss[key], t;
+      if (rx.ended[key] == null && g == null) return null;   // stopped before this direction
+      if (g == null) t = word + ': no target reached today.' + (w != null ? ' Your best stays ' + noteName(w) + '; a voice changes from day to day.' : '');
+      else if (w == null) t = word + ': you reached ' + noteName(g) + '.';
+      else if (dir * (g - w) > 0) t = word + ': ' + noteName(g) + ', ' + rxNotes(dir * (g - w)) + ' past your best (' + noteName(w) + ').';
+      else if (g === w) t = word + ': ' + noteName(g) + ', the same as your best.';
+      else t = word + ': ' + noteName(g) + ' today. Your best is ' + noteName(w) + '; a voice changes from day to day.';
+      if (g != null && M && M.m != null && dir * (M.target - M.m) < 1) t += ' You were close to ' + noteName(M.target) + ', the next one.';
+      else if (g != null && rx.ended[key] === 'last') t += rx.foundWas[key] ? ' That is enough stretch for one session.' : ' The session stops there, and the next one carries on from this note.';
+      return t;
+    };
+    var tips = [line('hi', 1, 'Top'), line('lo', -1, 'Bottom')].filter(Boolean);
+    if (rx.fry) tips.push('Some of the lowest sounds were a creak (vocal fry), which is not counted. Keep a clear, easy tone on the way down.');
+    var F = nd.first;
+    if (F && F.hi != null && F.lo != null && nd.hi != null && nd.lo != null && F.d !== nd.day && nd.hi - nd.lo > F.hi - F.lo)
+      tips.push('Since your first session on ' + rxDay(F.d) + ', your reach has grown by ' + rxNotes(nd.hi - nd.lo - (F.hi - F.lo)) + ': from ' + octaves(F.hi - F.lo) + ' to ' + octaves(nd.hi - nd.lo) + ' octaves.');
+    var P = rxPlans(), next = [];
+    if (nd.found.hi) next.push('up to ' + noteName(P.hi.last)); if (nd.found.lo) next.push('down to ' + noteName(P.lo.last));
+    if (next.length) tips.push('Next time the targets go ' + next.join(' and ') + '.');
+    tips.push('A range grows in small steps over weeks. Once a day is enough, and stop if anything hurts.');
+    var head = firstRun ? 'Your starting point' : fresh ? (fresh === 1 ? 'One new note' : fresh + ' new notes') : got.hi === was.hi && got.lo === was.lo ? 'You matched your best' : 'No new notes today';
+    var whole = nd.hi != null && nd.lo != null && nd.hi > nd.lo;
+    $('rxBig').textContent = whole ? octaves(nd.hi - nd.lo) : '–';
+    $('rxMsg').textContent = note || (whole ? 'Your reach is ' + noteName(nd.lo) + ' to ' + noteName(nd.hi) + ': ' + octaves(nd.hi - nd.lo) + ' octaves.' : 'Session over.');
+    $('rxResult').innerHTML = '<div class="final"><div class="rxends"><div class="steps">' + box('lo', -1, 'Lowest today') + box('hi', 1, 'Highest today') + '</div></div><div><h3>' + head + '</h3><ul class="tips"><li>' + tips.join('</li><li>') + '</li></ul></div></div>';
+    $('rxResult').hidden = false; $('rxStart').textContent = 'Go again';
+    rxShow();
+    document.dispatchEvent(new CustomEvent('voicepro:done', { detail: { route: 'range-sirens' } }));   // the daily practice plan ticks its step on this
+    if (quiet) return;
+    $('rxResult').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    if (fresh) {   // a new note: the clear note of a personal best, and sparks
+      try { sfx(function (o) { return sBest(o, 0, 0.16); }); } catch (e) { }
+      var r = $('rxResult').querySelector('.steps').getBoundingClientRect();
+      fxBurst(r.left + r.width / 2, r.top + r.height / 2, 60, [C.good, C.sky, '#ffd66b', '#ffffff'], 520);
+    }
+  }
+  $('rxStart').onclick = async function () {
+    celQuiet();
+    if (rx.running) { rxFinish(false); return; }
+    if (!(await ensureMic())) return;
+    rx.running = true; rx.done = false; $('rxStart').textContent = 'Stop'; $('rxResult').hidden = true; rxResetDraw();
+    if ($('cRx').getBoundingClientRect().bottom > window.innerHeight) $('rxStage').scrollIntoView({ block: 'start', behavior: 'smooth' });   // keep the note and the picture on screen on a phone
+    rxRun(++rx.token);
+  };
+  function rxLeave() { rxFinish(true); }
+  function rxResetDraw(msg) {
+    var el = $('rxReset'), d = rxData(), any = d.hi != null || d.lo != null;
+    el.hidden = rx.running || (!any && !msg);
+    if (!any) { el.innerHTML = msg ? '<p class="muted">' + msg + '</p>' : ''; return; }
+    el.innerHTML = '<button class="btn ghost">Reset my reach</button><span class="muted" style="font-size:13px">Furthest notes reached: ' + (d.lo != null ? noteName(d.lo) : '–') + ' and ' + (d.hi != null ? noteName(d.hi) : '–') + '</span>';
+    el.querySelector('button').onclick = function () {
+      el.innerHTML = '<p>Reset the notes you have reached in Range sirens? The targets start again from your range. This can\'t be undone.</p><button class="btn danger">Yes, reset</button><button class="btn ghost">Cancel</button>';
+      var b = el.querySelectorAll('button');
+      b[0].onclick = function () { celQuiet(); store.set('pitchlab.rsiren', null); rx.done = false; rxShow(); rxResetDraw('Your reach was reset.'); };
+      b[1].onclick = function () { rxResetDraw(); };
+    };
+  }
+  // the home page card: the reach in octaves, like the range test
+  function rxHome(b) {
+    var d = rxData(), ok = d.hi != null && d.lo != null && d.hi > d.lo;
+    b.querySelector('.pb b').textContent = ok ? octaves(d.hi - d.lo) : '–';
+    if (ok) b.setAttribute('aria-label', 'Range sirens exercise, your reach: ' + noteName(d.lo) + ' to ' + noteName(d.hi) + ', ' + octaves(d.hi - d.lo) + ' octaves'); else b.removeAttribute('aria-label');
+  }
+  // The picture: the siren's start note and its target as lines, the slide that was played as a
+  // dotted line, and the singer's pitch line. At rest it shows the first siren of the next session.
+  function renderRx(now) {
+    var G = rx.guide, a = rx.from, b = rx.target;
+    if (b == null) { b = rxPlans().hi.start; a = rsirenFrom(b, 1, rxEnds().lo); G = { t0: now - 6200, a: a, b: b }; }
+    var o = { t0: now - 8000, t1: now, lo: Math.min(a, b) - 3, hi: Math.max(a, b) + 3,
+      marks: [{ m: a, color: C.muted, label: 'start ' + noteName(a) }, { m: b, color: rx.hit ? C.good : C.coral, label: (rx.hit ? 'reached ' : 'target ') + noteName(b) }] };
+    drawTrail($('cRx'), eng.on ? eng.trail : [], o);
+    if (G) {
+      var F = fit($('cRx')), g = F.g, x = function (t) { return 40 + (t - o.t0) / (o.t1 - o.t0) * (F.w - 48); }, y = function (m) { return F.h - 10 - (m - o.lo) / (o.hi - o.lo) * (F.h - 20); }, on = false;
+      g.strokeStyle = C.muted; g.lineWidth = 3; g.lineCap = 'round'; g.lineJoin = 'round'; g.setLineDash([1, 7]); g.beginPath();
+      for (var t = Math.max(G.t0, o.t0); t <= now; t += 40) { var m = rxGuideAt(G, t); if (m == null) break; if (on) g.lineTo(x(t), y(m)); else { g.moveTo(x(t), y(m)); on = true; } }
+      g.stroke(); g.setLineDash([]);
+    }
+    var p = rx.phase === 'listen' || rx.phase === 'sing' || rx.phase === 'ready' ? Math.min(1, (now - rx.ps) / rx.plen) : 0;
+    $('rxTimer').style.width = (p * 100) + '%';
+    $('rxTimer').style.background = rx.phase === 'sing' ? C.coral : rx.phase === 'ready' ? C.ready : C.sky;
+  }
+
   // ---------- tone quality ----------
   // Sing "ah" on three comfortable notes (low, middle, high) for 4 seconds each. Which note you hit
   // is not scored here, only how it sounds: see toneFrame / toneNote / scoreTone in the core above.
@@ -5917,7 +6263,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
     game.notes = [57, 60, 55, 62, 59]; drawCards(); game.notes = [];
     renderIdle(); drawFile();
   })();
-  window.addEventListener('resize', function () { if (!eng.on) renderIdle(); drawFile(); if (tab === 'range') showResults(); if (tab === 'vtype') vtShow(); if (tab === 'tone' && !eng.on) drawSpectrum(); if (tab === 'trans') { ntPlots(); if (!eng.on) renderTrans(performance.now()); } });
+  window.addEventListener('resize', function () { if (!eng.on) renderIdle(); drawFile(); if (tab === 'range') showResults(); if (tab === 'vtype') vtShow(); if (tab === 'tone' && !eng.on) drawSpectrum(); if (tab === 'trans') { ntPlots(); if (!eng.on) renderTrans(performance.now()); } if (tab === 'rsir' && !eng.on) renderRx(performance.now()); });
 })();
 
 </script>
