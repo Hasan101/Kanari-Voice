@@ -1,0 +1,46 @@
+rules_version = '2';
+// Accounts and leaderboard. Paste this into Firebase console > Firestore Database > Rules.
+//   users/{uid}  private: the signed-in person's saved scores and settings
+//   names/{key}  public:  who owns a display name (one person per name)
+//   board/{uid}  public:  the leaderboard row of a person (display name and best scores)
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function score(d, k) { return !(k in d) || (d[k] is int && d[k] >= 0 && d[k] <= 100); }
+
+    match /users/{uid} {
+      allow read, delete: if signedIn() && request.auth.uid == uid;
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['state', 'pbv', 'name', 'key', 'updated'])
+        && request.resource.data.state is string && request.resource.data.state.size() < 200000;
+    }
+
+    match /names/{key} {
+      allow get: if true;
+      // a name that exists can only be changed (its capital letters) or freed by its owner
+      allow create: if signedIn() && name(request.resource.data);
+      allow update: if signedIn() && resource.data.uid == request.auth.uid && name(request.resource.data);
+      allow delete: if signedIn() && resource.data.uid == request.auth.uid;
+    }
+
+    match /board/{uid} {
+      allow get: if true;
+      allow list: if request.query.limit <= 1000;
+      allow delete: if signedIn() && request.auth.uid == uid;
+      allow create, update: if signedIn() && request.auth.uid == uid && row(request.resource.data);
+    }
+    function name(d) {
+      return d.uid == request.auth.uid && d.keys().hasOnly(['uid', 'name'])
+        && d.name is string && d.name.size() >= 3 && d.name.size() <= 20;
+    }
+    // a leaderboard row: the person's own display name, and scores that are possible
+    function row(d) {
+      return d.keys().hasOnly(['name', 'key', 'overall', 'tone', 'pitch', 'scale', 'trans', 'long', 'range', 'updated'])
+        && d.name is string && d.key is string
+        && getAfter(/databases/$(database)/documents/names/$(d.key)).data.uid == request.auth.uid
+        && getAfter(/databases/$(database)/documents/names/$(d.key)).data.name == d.name
+        && score(d, 'overall') && score(d, 'tone') && score(d, 'pitch') && score(d, 'scale') && score(d, 'trans') && score(d, 'long')
+        && (!('range' in d) || (d.range is number && d.range >= 0 && d.range <= 96));
+    }
+  }
+}
