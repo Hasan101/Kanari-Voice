@@ -3730,24 +3730,24 @@ if (typeof module !== 'undefined' && module.exports) module.exports = { trClean:
   // the list each day. An entry is an address, or [address, the tip for this goal].
   var PLAN_GOALS = [
     { id: 'deeper', name: 'Deeper voice', about: 'Relax the throat and settle into your low notes.', icon: '<path d="M16 4v15"/><path d="M10 13l6 6 6-6"/><path d="M4 26c3-3 5-3 8 0s5 3 8 0 5-3 8 0"/>', slots: [
-      { one: ['deepening', ['siren', 'Start with a yawn, then glide. Let the bottom of the slide sink low and loose.']] },
+      { one: ['deepening', ['siren', 'Start with a yawn, then glide. Let the bottom of the slide sink low and loose.'], ['tone-quality', 'Aim for a warm, full sound: open throat, loose jaw.']] },
       { one: [['long-tone', 'Hold the note softly with an open throat, as at the start of a yawn. Do not press the voice down.']] },
       { any: [['breath-control', 'Deep notes need slow, steady air. Breathe low into the belly.'], ['tone-quality', 'Aim for a warm, full sound: open throat, loose jaw.'], ['pitch-match', 'Keep the same relaxed, open throat on every note.']] }] },
     { id: 'range', name: 'Wider range', about: 'Stretch gently past your highest and lowest notes.', icon: '<path d="M16 4v24"/><path d="M10 10l6-6 6 6"/><path d="M10 22l6 6 6-6"/>', slots: [
-      { one: [['siren', 'Warm up: glide low to high and back, lightly. Never push the top.']] },
+      { one: [['siren', 'Warm up: glide low to high and back, lightly. Never push the top.'], ['long-tone', 'Warm up first: one soft, easy note on steady air. Never stretch a cold voice.']] },
       { one: ['range-sirens', ['note-transition', 'Let the voice travel: reach the far note lightly instead of pushing for it.']] },
-      { any: ['register-bridge', ['long-tone', 'Steady air is what carries the high and the low notes. Hold it soft and even.'], 'range-finder', ['note-transition', 'Let the voice travel: reach the far note lightly instead of pushing for it.'], ['tone-quality', 'Keep the high note as easy and clear as the low one.']] }] },
+      { any: ['register-bridge', ['long-tone', 'Steady air is what carries the high and the low notes. Hold it soft and even.'], 'range-finder', ['note-transition', 'Let the voice travel: reach the far note lightly instead of pushing for it.'], ['tone-quality', 'Keep the high note as easy and clear as the low one.'], ['breath-control', 'Steady air is what carries the high and the low notes.']] }] },
     { id: 'pitch', name: 'Steadier pitch', about: 'Land on the note and stay on it.', icon: '<circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="5.5"/><circle cx="16" cy="16" r="1.4" fill="currentColor"/>', slots: [
-      { any: [['long-tone', 'Warm up: lock onto the note and keep it from drifting.'], ['siren', 'Warm up with one slow, even glide.']] },
+      { any: [['long-tone', 'Warm up: lock onto the note and keep it from drifting.'], ['siren', 'Warm up with one slow, even glide.'], ['breath-control', 'Warm up: steady air is what holds a note in place.']] },
       { one: ['pitch-match'] },
       { any: ['scale-match', 'maqam-training', ['note-transition', 'Arrive on the second note and hold it still.'], 'name-the-maqam'] }] },
     { id: 'registers', name: 'Smoother registers', about: 'Cross between chest and head voice without a crack.', icon: '<path d="M3 24h7c7 0 5-16 12-16h7"/><circle cx="16" cy="16" r="1.6" fill="currentColor"/>', slots: [
-      { one: [['siren', 'Slide slowly and lightly through the spot where your voice flips.']] },
+      { one: [['siren', 'Slide slowly and lightly through the spot where your voice flips.'], ['long-tone', 'Warm up: one soft, easy note. A light, steady sound is what makes the crossing smooth.']] },
       { one: ['register-bridge', ['note-transition', 'On the slides, keep the sound light as you cross from chest to head voice.']] },
       { any: [['note-transition', 'On the slides, keep the sound light as you cross from chest to head voice.'], 'range-sirens', ['tone-quality', 'Keep the same clear sound on the low, the middle and the high note.'], ['long-tone', 'Hold it softly: an easy, steady sound is what makes the crossing smooth.']] }] },
     { id: 'breath', name: 'Stronger breath', about: 'Longer, steadier air for long phrases.', icon: '<path d="M4 11h13a4 4 0 1 0-4-4"/><path d="M4 16.5h19a4 4 0 1 1-4 4"/><path d="M4 22h8"/>', slots: [
       { one: ['breath-control', ['long-tone', 'Breathe low into the belly and let the air out slowly. Try to add a second to yesterday.']] },
-      { any: [['long-tone', 'Breathe low into the belly and let the air out slowly. Try to add a second to yesterday.'], ['siren', 'The whole glide on one slow, even breath.']] },
+      { any: [['long-tone', 'Breathe low into the belly and let the air out slowly. Try to add a second to yesterday.'], ['siren', 'The whole glide on one slow, even breath.'], ['range-sirens', 'Sing each slide on one slow, even breath.']] },
       { any: [['tone-quality', 'Three held notes: keep the air even from the start of each note to its end.'], ['pitch-match', 'One calm, low breath before each note.'], ['scale-match', 'Take one low breath and sing the five notes on it.']] }] },
     { id: 'all', name: 'All-round voice', about: 'A bit of everything, different each day.', icon: '<path d="M16 4l3.4 8.6L28 16l-8.6 3.4L16 28l-3.4-8.6L4 16l8.6-3.4z"/>', slots: [
       { any: ['siren', 'breath-control', 'deepening', 'long-tone'] },
