@@ -1,5 +1,5 @@
-# Voice Pro
-Prototype voice pitch tester: live pitch, pitch-matching game, range finder, clip analysis. Live at https://hasan101.github.io/pitch-lab/
+# Kanari Voice
+Prototype voice pitch tester: live pitch, pitch-matching game, range finder, clip analysis. Live at https://hasan101.github.io/Kanari-Voice/
 
 ## Accounts and leaderboard
 Signing in and the leaderboard use a Firebase project (free Spark plan): Authentication (Email/Password, Google) and Firestore.
