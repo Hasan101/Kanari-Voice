@@ -7584,6 +7584,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     if (path === 'rsiren.hi' && typeof L === 'number' && typeof C === 'number') return Math.max(L, C);
     if (/^rsiren\.found\./.test(path)) return !!(L || C);
     if (path === 'rsiren.first' && isObj(L) && isObj(C)) return String(C.d) < String(L.d) ? C : L;
+    if (path === 'rsiren.full' && isObj(L) && isObj(C)) return (C.hi - C.lo) > (L.hi - L.lo) ? C : L;   // the widest single slide stays
     if (path === 'rsiren.day' && typeof L === 'string' && typeof C === 'string') return C > L ? C : L;
     if (/^plan\.days\.[^.]+\.done$/.test(path) && Array.isArray(L) && Array.isArray(C)) return L.concat(C.filter(function (x) { return L.indexOf(x) < 0; }));
     if (/^plan\.days\.[^.]+\.full$/.test(path)) return !!(L || C);
