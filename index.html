@@ -471,6 +471,8 @@ footer{color:var(--muted);font-size:12px;line-height:1.6}
 .pgoal span span{display:block;font:500 13px/1.3 var(--body);color:var(--muted);margin-top:2px}
 .pgoal:hover{border-color:var(--sky)}
 .pgoal:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+.pgoal[aria-pressed="true"]{border-color:var(--sky);background:rgba(121,208,255,.12)}
+.pgoal[aria-pressed="true"] .ico{background:var(--sky);color:#06263a}
 .pnote{font-size:13px}
 .ptip{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center;background:color-mix(in srgb,var(--s2) 9%,var(--panel));border:1px solid color-mix(in srgb,var(--s2) 34%,var(--line));border-radius:14px;padding:10px 14px 10px 12px}
 .ptip>svg{width:22px;height:22px;fill:color-mix(in srgb,var(--s2) 30%,transparent);stroke:var(--s2);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -4147,14 +4149,17 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
   }
 
   // ---------- daily practice ----------
-  // The singer picks a goal and gets three short steps a day, built from the tests and exercises of
-  // the site (#daily-practice; a card on the home page opens it). A step is done when a run of its
-  // page ends with a result, in test or practice mode, wherever the singer opened the page from. A
-  // day with all three steps done is a full day, and the streak is the number of full days in a row.
+  // The singer picks one or more goals and gets a few short steps a day, built from the tests and
+  // exercises of the site (#daily-practice; a card on the home page opens it): three steps for one
+  // goal, four for two goals, five for three or more (see planPick). A step is done when a run of
+  // its page ends with a result, in test or practice mode, wherever the singer opened the page from.
+  // A day with all its steps done is a full day, and the streak is the number of full days in a row.
   //
-  // Kept in pitchlab.plan: { goal, days: { 'YYYY-MM-DD' (local date): { goal, set: today's steps,
-  // done: everything finished that day, full } }, best: the longest streak }. Days older than three
-  // weeks keep only what the streak needs: 1 for a full day, nothing for the others.
+  // Kept in pitchlab.plan: { goals: [ids], days: { 'YYYY-MM-DD' (local date): { goal: the day's goals
+  // (ids joined with '+'), set: today's steps, done: everything finished that day, full } }, best:
+  // the longest streak }. Before several goals could be picked the one goal was kept as `goal`; it
+  // is still read. Days older than three weeks keep only what the streak needs: 1 for a full day,
+  // nothing for the others.
   //
   // PLAN_ACTS lists every page a step can be, by its address. A page that is not on the site (not in
   // ROUTES) is left out, so an exercise joins the plans the moment its page exists. A page built
@@ -4177,35 +4182,40 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
   };
   // A goal's day is one step from each of its three slots. one: the first page of the list that is on
   // the site (the exercise made for the goal, then what stands in for it). any: a different page of
-  // the list each day. An entry is an address, or [address, the tip for this goal].
+  // the list each day. An entry is an address, or [address, the tip for this goal]. main: the slot
+  // with the goal's own exercise, which is in the day's steps whenever the goal is picked, also among
+  // several goals. alone: a goal that is not combined with others (it already mixes everything).
   var PLAN_GOALS = [
     { id: 'deeper', name: 'Deeper voice', about: 'Relax the throat and settle into your low notes.', icon: '<path d="M16 4v15"/><path d="M10 13l6 6 6-6"/><path d="M4 26c3-3 5-3 8 0s5 3 8 0 5-3 8 0"/>', slots: [
-      { one: ['deepening', ['tone-quality', 'Aim for a warm, full sound: open throat, loose jaw.']] },
+      { main: true, one: ['deepening', ['tone-quality', 'Aim for a warm, full sound: open throat, loose jaw.']] },
       { one: [['long-tone', 'Hold the note softly with an open throat, as at the start of a yawn. Do not press the voice down.']] },
       { any: [['breath-control', 'Deep notes need slow, steady air. Breathe low into the belly.'], ['tone-quality', 'Aim for a warm, full sound: open throat, loose jaw.'], ['pitch-match', 'Keep the same relaxed, open throat on every note.']] }] },
     { id: 'range', name: 'Wider range', about: 'Stretch gently past your highest and lowest notes.', icon: '<path d="M16 4v24"/><path d="M10 10l6-6 6 6"/><path d="M10 22l6 6 6-6"/>', slots: [
       { one: [['long-tone', 'Warm up first: one soft, easy note on steady air. Never stretch a cold voice.']] },
-      { one: ['range-sirens', ['note-transition', 'Let the voice travel: reach the far note lightly instead of pushing for it.']] },
+      { main: true, one: ['range-sirens', ['note-transition', 'Let the voice travel: reach the far note lightly instead of pushing for it.']] },
       { any: ['register-bridge', ['long-tone', 'Steady air is what carries the high and the low notes. Hold it soft and even.'], 'range-finder', ['note-transition', 'Let the voice travel: reach the far note lightly instead of pushing for it.'], ['tone-quality', 'Keep the high note as easy and clear as the low one.'], ['breath-control', 'Steady air is what carries the high and the low notes.']] }] },
     { id: 'pitch', name: 'Steadier pitch', about: 'Land on the note and stay on it.', icon: '<circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="5.5"/><circle cx="16" cy="16" r="1.4" fill="currentColor"/>', slots: [
       { any: [['long-tone', 'Warm up: lock onto the note and keep it from drifting.'], ['breath-control', 'Warm up: steady air is what holds a note in place.']] },
-      { one: ['pitch-match'] },
+      { main: true, one: ['pitch-match'] },
       { any: ['scale-match', 'maqam-training', ['note-transition', 'Arrive on the second note and hold it still.'], 'name-the-maqam'] }] },
     { id: 'registers', name: 'Smoother registers', about: 'Cross between chest and head voice without a crack.', icon: '<path d="M3 24h7c7 0 5-16 12-16h7"/><circle cx="16" cy="16" r="1.6" fill="currentColor"/>', slots: [
       { one: [['long-tone', 'Warm up: one soft, easy note. A light, steady sound is what makes the crossing smooth.']] },
-      { one: ['register-bridge', ['note-transition', 'On the slides, keep the sound light as you cross from chest to head voice.']] },
+      { main: true, one: ['register-bridge', ['note-transition', 'On the slides, keep the sound light as you cross from chest to head voice.']] },
       { any: [['note-transition', 'On the slides, keep the sound light as you cross from chest to head voice.'], 'range-sirens', ['tone-quality', 'Keep the same clear sound on the low, the middle and the high note.'], ['long-tone', 'Hold it softly: an easy, steady sound is what makes the crossing smooth.']] }] },
     { id: 'breath', name: 'Stronger breath', about: 'Longer, steadier air for long phrases.', icon: '<path d="M4 11h13a4 4 0 1 0-4-4"/><path d="M4 16.5h19a4 4 0 1 1-4 4"/><path d="M4 22h8"/>', slots: [
-      { one: ['breath-control', ['long-tone', 'Breathe low into the belly and let the air out slowly. Try to add a second to yesterday.']] },
+      { main: true, one: ['breath-control', ['long-tone', 'Breathe low into the belly and let the air out slowly. Try to add a second to yesterday.']] },
       { any: [['long-tone', 'Breathe low into the belly and let the air out slowly. Try to add a second to yesterday.'], ['range-sirens', 'Sing each slide on one slow, even breath.']] },
       { any: [['tone-quality', 'Three held notes: keep the air even from the start of each note to its end.'], ['pitch-match', 'One calm, low breath before each note.'], ['scale-match', 'Take one low breath and sing the five notes on it.']] }] },
-    { id: 'all', name: 'All-round voice', about: 'A bit of everything, different each day.', icon: '<path d="M16 4l3.4 8.6L28 16l-8.6 3.4L16 28l-3.4-8.6L4 16l8.6-3.4z"/>', slots: [
+    { id: 'all', alone: true, name: 'All-round voice', about: 'A bit of everything, different each day.', icon: '<path d="M16 4l3.4 8.6L28 16l-8.6 3.4L16 28l-3.4-8.6L4 16l8.6-3.4z"/>', slots: [
       { any: ['breath-control', 'deepening', 'long-tone'] },
       { any: ['pitch-match', 'scale-match', 'maqam-training', 'range-sirens'] },
       { any: ['note-transition', 'tone-quality', 'register-bridge', 'name-the-maqam'] }] }
   ];
+  // the order of the steps in a day with several goals: breath and easy notes first, then the stretches, then accuracy and the ear
+  var PLAN_EASY = ['breath-control', 'long-tone', 'deepening'];   // a gentle start: a day with several goals holds at least one of these
+  var PLAN_ORDER = ['breath-control', 'long-tone', 'deepening', 'range-finder', 'range-sirens', 'register-bridge', 'note-transition', 'pitch-match', 'scale-match', 'maqam-training', 'tone-quality', 'name-the-maqam'];
   var FLAME = '<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c.9 5.3 8 8.6 8 16.4a8 8 0 0 1-16 0c0-3.3 1.6-5.6 3.5-7.4.1 2.3 1 4 2.6 4.5C13.5 11.6 13.7 7 16 3z"/></svg>', TICK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-  var plan = { live: false, shut: false, resetDone: false };   // live: the strips show on the pages of today's steps; shut: the "step done" strip was closed
+  var plan = { live: false, shut: false, resetDone: false, picked: [] };   // live: the strips show on the pages of today's steps; shut: the "step done" strip was closed; picked: the goals ticked before the plan is started
   function planEsc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function planHas(a) { return !!PLAN_ACTS[a] && !!ROUTES[a]; }
   function planGoal(id) { return PLAN_GOALS.filter(function (g) { return g.id === id; })[0] || null; }
@@ -4214,8 +4224,23 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
   function dayBack(n) { var d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() - n); return d; }   // noon, n days ago
   function planData() {
     var d = store.get('pitchlab.plan') || {};
-    return { goal: planGoal(d.goal) ? d.goal : null, days: d.days && typeof d.days === 'object' ? d.days : {}, best: +d.best || 0 };
+    return { goals: planClean(Array.isArray(d.goals) ? d.goals : [d.goal]), days: d.days && typeof d.days === 'object' ? d.days : {}, best: +d.best || 0 };
   }
+  // a list of goals as it may be kept: known goals, each once, and a goal that stands alone only by itself
+  function planClean(ids) {
+    var out = []; ids.forEach(function (id) { if (planGoal(id) && out.indexOf(id) < 0) out.push(id); });
+    var mix = out.filter(function (id) { return !planGoal(id).alone; });
+    return mix.length ? mix : out.slice(0, 1);
+  }
+  // goals after one more is tapped: it joins the others or leaves them (the last one stays), and a goal that stands alone replaces them
+  function planToggle(ids, id) {
+    if (planGoal(id).alone) return [id];
+    var out = ids.filter(function (x) { return !planGoal(x).alone; }), i = out.indexOf(id);
+    if (i < 0) out.push(id); else if (out.length > 1) out.splice(i, 1);
+    return out;
+  }
+  function planGoals(key) { return String(key).split('+').map(planGoal).filter(Boolean); }
+  function planGoalNames(gs) { return gs.length > 2 ? gs.length + ' goals' : gs.map(function (g) { return g.name; }).join(' and '); }
   function planFull(d, key) { var v = d.days[key]; return v === 1 || !!(v && v.full); }
   // full days in a row up to today; a day still open does not break the streak before it has ended
   function planStreak(d) {
@@ -4224,19 +4249,35 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     return n;
   }
   function planDays(n) { return n + (n === 1 ? ' day' : ' days'); }
-  // the day's three steps for a goal: `day` (a day number) turns the "any" slots, so the set changes daily
-  function planPick(goalId, day) {
-    var set = [];
-    planGoal(goalId).slots.forEach(function (slot, k) {
+  // The day's steps for the goals `key` (ids joined with '+'). `day` (a day number) turns the "any"
+  // slots, so the steps change daily. One goal: its three slots in their order. Several goals, up to
+  // four steps for two goals and five for more: the main step of each; a warm-up (a first slot)
+  // unless one of those is already a gentle start (PLAN_EASY); then steps from the other slots,
+  // beginning at a different one each day. The steps are put in PLAN_ORDER.
+  function planPick(key, day) {
+    var gs = planGoals(key), set = [];
+    var take = function (slot, k) {
       var free = (slot.one || slot.any).map(function (e) { return typeof e === 'string' ? e : e[0]; }).filter(function (a) { return planHas(a) && set.indexOf(a) < 0; });
       if (free.length) set.push(slot.one ? free[0] : free[(day + k) % free.length]);
-    });
-    return set;
+    };
+    if (gs.length === 1) { gs[0].slots.forEach(take); return set; }
+    var n = gs.length, most = n === 2 ? 4 : 5, rest = [];
+    gs.forEach(function (g) { g.slots.forEach(function (slot, k) { if (slot.main) take(slot, k); }); });
+    var easy = function () { return set.some(function (a) { return PLAN_EASY.indexOf(a) >= 0; }); };
+    gs.forEach(function (g) { if (!g.slots[0].main && set.length < most && !easy()) take(g.slots[0], 0); });
+    for (var k = 1; k < 3; k++) gs.forEach(function (g) { if (!g.slots[k].main) rest.push([g.slots[k], k]); });
+    rest.forEach(function (x, i) { var r = rest[(i + day) % rest.length]; if (set.length < most) take(r[0], r[1]); });
+    return set.sort(function (a, b) { return PLAN_ORDER.indexOf(a) - PLAN_ORDER.indexOf(b); });
   }
-  function planTip(goalId, act) {
-    var own = null, g = planGoal(goalId);
-    if (g) g.slots.forEach(function (slot) { (slot.one || slot.any).forEach(function (e) { if (!own && typeof e !== 'string' && e[0] === act) own = e[1]; }); });
-    return own || PLAN_ACTS[act].tip;
+  // the words for a step: those of the goal whose main step it is, else the first goal that has words of its own for it
+  function planTip(key, act) {
+    var own = null, main = null;
+    planGoals(key).forEach(function (g) { g.slots.forEach(function (slot) { (slot.one || slot.any).forEach(function (e) {
+      var a = typeof e === 'string' ? e : e[0], words = typeof e === 'string' ? PLAN_ACTS[e].tip : e[1];
+      if (a !== act) return;
+      if (slot.main && !main) main = words; else if (!own && typeof e !== 'string') own = words;
+    }); }); });
+    return main || own || PLAN_ACTS[act].tip;
   }
   // "Sing a maqam" is a different maqam each day
   function planMaqam() { return MAQAMAT[dayNum(new Date()) % MAQAMAT.length]; }
@@ -4249,12 +4290,12 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
   // which step a page is: every maqam's page (and their list) is the step "Sing a maqam"
   function planActOf(route) { var r = ROUTES[route]; return !r ? null : r[1] === 'maqam' ? 'maqam-training' : PLAN_ACTS[route] ? route : null; }
   // Today's record, or null while no goal is picked. Its steps are drawn once a day; they are drawn
-  // again when the goal changed or a page left the site, and whatever was finished today still counts.
+  // again when the goals changed or a page left the site, and whatever was finished today still counts.
   function planToday() {
-    var d = planData(); if (!d.goal) return null;
-    var key = dayKey(new Date()), rec = d.days[key], isRec = !!rec && rec !== 1 && Array.isArray(rec.set) && Array.isArray(rec.done);
-    if (!isRec || rec.goal !== d.goal || !rec.set.length || !rec.set.every(planHas)) {
-      rec = d.days[key] = { goal: d.goal, set: planPick(d.goal, dayNum(new Date())), done: isRec ? rec.done : [], full: planFull(d, key) };
+    var d = planData(); if (!d.goals.length) return null;
+    var key = dayKey(new Date()), goal = d.goals.join('+'), rec = d.days[key], isRec = !!rec && rec !== 1 && Array.isArray(rec.set) && Array.isArray(rec.done);
+    if (!isRec || rec.goal !== goal || !rec.set.length || !rec.set.every(planHas)) {
+      rec = d.days[key] = { goal: goal, set: planPick(goal, dayNum(new Date())), done: isRec ? rec.done : [], full: planFull(d, key) };
       var keep = dayKey(dayBack(21));
       Object.keys(d.days).forEach(function (k) { if (k < keep) { if (planFull(d, k)) d.days[k] = 1; else delete d.days[k]; } });
       planMark(d, rec); store.set('pitchlab.plan', d);
@@ -4307,41 +4348,44 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
 
   // the card on the home page
   function planTile() {
-    var T = planToday(), g = T && planGoal(T.rec.goal), pips = $('planTilePips'), b = $('planTile');
+    var T = planToday(), goals = T && planGoalNames(planGoals(T.rec.goal)), pips = $('planTilePips'), b = $('planTile');
     pips.hidden = !T;
     if (!T) {
-      $('planTileP').textContent = 'Pick a goal and get three short exercises a day.';
+      $('planTileP').textContent = 'Pick your goals and get a few short exercises a day.';
       $('planTileR').innerHTML = '<span class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>';
       b.removeAttribute('aria-label'); return;
     }
     var n = T.rec.set.length, done = T.rec.set.filter(function (a) { return T.rec.done.indexOf(a) >= 0; }).length, streak = planStreak(T.d), full = T.rec.full;
     var mins = T.rec.set.reduce(function (s, a) { return s + PLAN_ACTS[a].min; }, 0);
     var line = full ? 'done for today' : done ? done + ' of ' + n + ' done today' : n + ' steps, about ' + mins + ' minutes';
-    $('planTileP').textContent = g.name + ' · ' + line;
+    $('planTileP').textContent = goals + ' · ' + line;
     $('planTileR').innerHTML = '<span class="pstk' + (full ? ' lit' : '') + '"><b>' + FLAME + streak + '</b><small>day streak</small></span>';
     pips.innerHTML = T.rec.set.map(function (a) { return '<i' + (full || T.rec.done.indexOf(a) >= 0 ? ' class="on"' : '') + '></i>'; }).join('');
-    b.setAttribute('aria-label', 'Daily practice, ' + g.name + ', ' + line + ', streak of ' + planDays(streak));
+    b.setAttribute('aria-label', 'Daily practice, ' + goals + ', ' + line + ', streak of ' + planDays(streak));
   }
 
-  // the plan's page: the six goals as cards before one is picked, as a row of chips afterwards
-  function planGoalsHTML() {
+  // the plan's page: the six goals as cards to tick before the plan is started, as a row of chips afterwards
+  function planGoalsHTML(on) {
     return '<div class="pgoals">' + PLAN_GOALS.map(function (g) {
-      return '<button class="pgoal" data-goal="' + g.id + '"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true">' + g.icon + '</svg></span><span><b>' + g.name + '</b><span>' + g.about + '</span></span></button>';
+      return '<button class="pgoal" data-goal="' + g.id + '" aria-pressed="' + (on.indexOf(g.id) >= 0) + '"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true">' + g.icon + '</svg></span><span><b>' + g.name + '</b><span>' + g.about + '</span></span></button>';
     }).join('') + '</div>';
   }
+  var PLAN_STEPS_NOTE = 'One goal gives three steps a day, two goals four, and three or more five. All-round voice mixes everything, so it stands alone.';
   function planDraw() {
     var T = planToday(), body = $('planBody');
     if (!T) {
-      $('planLead').textContent = 'Three short exercises a day, chosen for what you want to improve. Each day you finish them adds to your streak.';
-      body.innerHTML = '<h2 class="eyebrow">What do you want to work on?</h2>' + planGoalsHTML()
-        + '<p class="muted pnote">You can change your goal at any time.</p>' + (plan.resetDone ? '<p class="muted pnote">Your daily practice was reset.</p>' : '');
+      var on = plan.picked = planClean(plan.picked);
+      $('planLead').textContent = 'A few short exercises a day, chosen for what you want to improve. Each day you finish them adds to your streak.';
+      body.innerHTML = '<h2 class="eyebrow">What do you want to work on?</h2><p class="muted pnote">Pick one or more.</p>' + planGoalsHTML(on)
+        + '<div class="row"><button class="btn" id="planGo"' + (on.length ? '' : ' disabled') + '>' + (on.length > 1 ? 'Start with these ' + on.length + ' goals' : 'Start my daily practice') + '</button></div>'
+        + '<p class="muted pnote">' + PLAN_STEPS_NOTE + ' You can change your goals at any time.</p>' + (plan.resetDone ? '<p class="muted pnote">Your daily practice was reset.</p>' : '');
       return;
     }
-    plan.resetDone = false;
-    var d = T.d, rec = T.rec, g = planGoal(rec.goal), streak = planStreak(d), n = rec.set.length;
+    plan.resetDone = false; plan.picked = [];
+    var d = T.d, rec = T.rec, gs = planGoals(rec.goal), streak = planStreak(d), n = rec.set.length;
     var isDone = function (a) { return rec.done.indexOf(a) >= 0; }, left = rec.set.filter(function (a) { return !isDone(a); });
     var mins = rec.set.reduce(function (s, a) { return s + PLAN_ACTS[a].min; }, 0);
-    $('planLead').textContent = 'Three short exercises a day for your goal. Each day you finish them adds to your streak.';
+    $('planLead').textContent = 'A few short exercises a day for your ' + (gs.length > 1 ? 'goals' : 'goal') + '. Each day you finish them adds to your streak.';
     var msg = rec.full ? 'Done for today. Come back tomorrow to make it ' + planDays(streak + 1) + '.'
       : streak ? 'Finish today\'s steps to make it ' + planDays(streak + 1) + '.'
       : d.best ? 'A new streak starts with today\'s steps.' : 'Finish today\'s ' + n + ' steps to start your streak.';
@@ -4357,26 +4401,30 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
       var dn = isDone(a), next = !dn && a === left[0];
       return '<button class="tile xt pstep' + (dn ? ' done' : next ? ' next' : '') + '" data-step="' + a + '" aria-label="Step ' + (i + 1) + ', ' + planEsc(planName(a)) + (dn ? ', done' : '') + '"><span class="ico">' + (dn ? TICK : i + 1) + '</span><div><h3>' + planEsc(planName(a)) + '</h3><p>' + planEsc(planTip(rec.goal, a)) + '</p></div><span class="pgo">' + (dn ? 'Done' : 'Start') + '</span></button>';
     }).join('') + '</div>';
-    html += '<h2 class="eyebrow">Your goal</h2><div class="row">' + PLAN_GOALS.map(function (x) { return '<button class="chip" data-goal="' + x.id + '" aria-pressed="' + (x === g) + '">' + x.name + '</button>'; }).join('') + '</div>'
-      + '<p class="muted pnote">' + g.about + ' A new goal changes today\'s steps. What you already finished today still counts, and your streak stays.</p>'
+    html += '<h2 class="eyebrow">Your goals</h2><div class="row">' + PLAN_GOALS.map(function (x) { return '<button class="chip" data-goal="' + x.id + '" aria-pressed="' + (gs.indexOf(x) >= 0) + '">' + x.name + '</button>'; }).join('') + '</div>'
+      + '<p class="muted pnote">Tap a goal to add it or take it out. ' + PLAN_STEPS_NOTE + ' Changing your goals changes today\'s steps. What you already finished today still counts, and your streak stays.</p>'
       + '<div class="pbreset homereset" id="planReset"><button class="btn ghost">Reset daily practice</button></div>';
     body.innerHTML = html;
   }
   $('planBody').onclick = function (e) {
     var b = e.target.closest('button'); if (!b) return;
     if (b.dataset.step) { planOpen(b.dataset.step); return; }
-    if (b.dataset.goal) {
-      var d = planData(), first = !d.goal;
-      d.goal = b.dataset.goal; store.set('pitchlab.plan', d); planDraw();
-      if (first) window.scrollTo(0, 0);
-      var again = $('planBody').querySelector('[data-goal="' + d.goal + '"]'); if (again) again.focus({ preventScroll: true });
+    var d = planData(), tapped = b.dataset.goal;
+    if (tapped || b.id === 'planGo') {
+      if (b.id === 'planGo') { if (!plan.picked.length) return; d.goals = plan.picked; }   // the plan starts
+      else if (d.goals.length) d.goals = planToggle(d.goals, tapped);
+      else plan.picked = planToggle(plan.picked, tapped);   // still choosing: nothing is kept yet
+      if (d.goals.length) { store.set('pitchlab.plan', { goals: d.goals, days: d.days, best: d.best }); }
+      planDraw();
+      if (b.id === 'planGo') window.scrollTo(0, 0);
+      var again = tapped && $('planBody').querySelector('[data-goal="' + tapped + '"]'); if (again) again.focus({ preventScroll: true });
       return;
     }
     var box = b.closest('#planReset'); if (!box) return;
     if (b.classList.contains('danger')) { store.set('pitchlab.plan', null); plan.resetDone = true; plan.live = false; planDraw(); window.scrollTo(0, 0); }
     else if (box.querySelector('.danger')) planDraw();   // Cancel
     else {
-      box.innerHTML = '<p>Reset your daily practice? Your goal, your streak and your practice days are cleared. This can\'t be undone.</p><button class="btn danger">Yes, reset</button><button class="btn ghost">Cancel</button>';
+      box.innerHTML = '<p>Reset your daily practice? Your goals, your streak and your practice days are cleared. This can\'t be undone.</p><button class="btn danger">Yes, reset</button><button class="btn ghost">Cancel</button>';
       box.querySelectorAll('button')[1].focus();
     }
   };
@@ -7415,7 +7463,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
   // device, so a side that still equals B did not change and the other side wins: a new best and a
   // reset both travel. When both changed, or on the first join (no B), nothing is lost: of two
   // scores the higher stays, the widest glide and the longest hold stay, a practice day keeps what
-  // either device did (pitchlab.plan: { goal, days: { 'YYYY-MM-DD': { goal, set, done, full } or 1
+  // either device did (pitchlab.plan: { goals, days: { 'YYYY-MM-DD': { goal, set, done, full } or 1
   // for an old full day }, best: the longest streak }), and for a setting this device wins.
   var SYNC_OBJ = { '': 1, pb: 1, maqam: 1, 'maqam.best': 1, maqamEar: 1, plan: 1, 'plan.days': 1, breath: 1, deep: 1, 'deep.days': 1, rsiren: 1, 'rsiren.found': 1 };
   function clash(L, C, path) {
