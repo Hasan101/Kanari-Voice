@@ -4207,6 +4207,10 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
       { main: true, one: ['breath-control', ['long-tone', 'Breathe low into the belly and let the air out slowly. Try to add a second to yesterday.']] },
       { any: [['long-tone', 'Breathe low into the belly and let the air out slowly. Try to add a second to yesterday.'], ['range-sirens', 'Sing each slide on one slow, even breath.']] },
       { any: [['tone-quality', 'Three held notes: keep the air even from the start of each note to its end.'], ['pitch-match', 'One calm, low breath before each note.'], ['scale-match', 'Take one low breath and sing the five notes on it.']] }] },
+    { id: 'maqamat', name: 'Learn the maqamat', about: 'Sing a different maqam each day and learn to tell them apart.', icon: '<path d="M12 23V7l12-3v16"/><circle cx="9" cy="23" r="3"/><circle cx="21" cy="20" r="3"/>', slots: [
+      { any: [['long-tone', 'Warm up: hold one easy note perfectly still. A maqam is built on notes that sit exactly in place.'], ['pitch-match', 'Warm up your ear: land in the middle of each note. The quarter tones of a maqam need that.']] },
+      { main: true, one: [['maqam-training', 'Today\'s maqam: listen to it first, then sing its eight notes. Maqam practice shows your pitch line, Maqam by ear hides it.']] },
+      { any: [['name-the-maqam', 'Hear a maqam and pick which one it is. This is how the maqamat become familiar.'], ['scale-match', 'Five notes of a maqam, sung in time. Choose Practice to watch your pitch line.']] }] },
     { id: 'all', alone: true, name: 'All-round voice', about: 'A bit of everything, different each day.', icon: '<path d="M16 4l3.4 8.6L28 16l-8.6 3.4L16 28l-3.4-8.6L4 16l8.6-3.4z"/>', slots: [
       { any: ['breath-control', 'deepening', 'long-tone'] },
       { any: ['pitch-match', 'scale-match', 'maqam-training', 'range-sirens'] },
@@ -4263,7 +4267,10 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     };
     if (gs.length === 1) { gs[0].slots.forEach(take); return set; }
     var n = gs.length, most = n === 2 ? 4 : 5, rest = [];
-    gs.forEach(function (g) { g.slots.forEach(function (slot, k) { if (slot.main) take(slot, k); }); });
+    gs.forEach(function (g, i) {
+      if (n > most && i === day % n) return;   // more goals than steps: one goal rests each day, in turn
+      g.slots.forEach(function (slot, k) { if (slot.main) take(slot, k); });
+    });
     var easy = function () { return set.some(function (a) { return PLAN_EASY.indexOf(a) >= 0; }); };
     gs.forEach(function (g) { if (!g.slots[0].main && set.length < most && !easy()) take(g.slots[0], 0); });
     for (var k = 1; k < 3; k++) gs.forEach(function (g) { if (!g.slots[k].main) rest.push([g.slots[k], k]); });
@@ -4365,7 +4372,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     b.setAttribute('aria-label', 'Daily practice, ' + goals + ', ' + line + ', streak of ' + planDays(streak));
   }
 
-  // the plan's page: the six goals as cards to tick before the plan is started, as a row of chips afterwards
+  // the plan's page: the goals as cards to tick before the plan is started, as a row of chips afterwards
   function planGoalsHTML(on) {
     return '<div class="pgoals">' + PLAN_GOALS.map(function (g) {
       return '<button class="pgoal" data-goal="' + g.id + '" aria-pressed="' + (on.indexOf(g.id) >= 0) + '"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true">' + g.icon + '</svg></span><span><b>' + g.name + '</b><span>' + g.about + '</span></span></button>';
