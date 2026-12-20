@@ -4233,11 +4233,11 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     var mix = out.filter(function (id) { return !planGoal(id).alone; });
     return mix.length ? mix : out.slice(0, 1);
   }
-  // goals after one more is tapped: it joins the others or leaves them (the last one stays), and a goal that stands alone replaces them
+  // goals after one more is tapped: it joins the others or leaves them (the list may end up empty), and a goal that stands alone replaces them
   function planToggle(ids, id) {
-    if (planGoal(id).alone) return [id];
+    if (planGoal(id).alone) return ids.indexOf(id) >= 0 ? [] : [id];
     var out = ids.filter(function (x) { return !planGoal(x).alone; }), i = out.indexOf(id);
-    if (i < 0) out.push(id); else if (out.length > 1) out.splice(i, 1);
+    if (i < 0) out.push(id); else out.splice(i, 1);
     return out;
   }
   function planGoals(key) { return String(key).split('+').map(planGoal).filter(Boolean); }
@@ -4375,11 +4375,11 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
   function planDraw() {
     var T = planToday(), body = $('planBody');
     if (!T) {
-      var on = plan.picked = planClean(plan.picked);
+      var on = plan.picked = planClean(plan.picked), kept = planData(), had = kept.best || Object.keys(kept.days).length;
       $('planLead').textContent = 'A few short exercises a day, chosen for what you want to improve. Each day you finish them adds to your streak.';
       body.innerHTML = '<h2 class="eyebrow">What do you want to work on?</h2><p class="muted pnote">Pick one or more.</p>' + planGoalsHTML(on)
         + '<div class="row"><button class="btn" id="planGo"' + (on.length ? '' : ' disabled') + '>' + (on.length > 1 ? 'Start with these ' + on.length + ' goals' : 'Start my daily practice') + '</button></div>'
-        + '<p class="muted pnote">' + PLAN_STEPS_NOTE + ' You can change your goals at any time.</p>' + (plan.resetDone ? '<p class="muted pnote">Your daily practice was reset.</p>' : '');
+        + '<p class="muted pnote">' + PLAN_STEPS_NOTE + ' You can change your goals at any time.</p>' + (had ? '<p class="muted pnote">Your streak and your practice days are kept while you choose.</p>' : '') + (plan.resetDone ? '<p class="muted pnote">Your daily practice was reset.</p>' : '');
       return;
     }
     plan.resetDone = false; plan.picked = [];
@@ -4410,12 +4410,12 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
   $('planBody').onclick = function (e) {
     var b = e.target.closest('button'); if (!b) return;
     if (b.dataset.step) { planOpen(b.dataset.step); return; }
-    var d = planData(), tapped = b.dataset.goal;
+    var d = planData(), tapped = b.dataset.goal, was = d.goals.length;
     if (tapped || b.id === 'planGo') {
       if (b.id === 'planGo') { if (!plan.picked.length) return; d.goals = plan.picked; }   // the plan starts
-      else if (d.goals.length) d.goals = planToggle(d.goals, tapped);
+      else if (d.goals.length) d.goals = planToggle(d.goals, tapped);   // taking the last goal out leads back to the cards, streak and days kept
       else plan.picked = planToggle(plan.picked, tapped);   // still choosing: nothing is kept yet
-      if (d.goals.length) { store.set('pitchlab.plan', { goals: d.goals, days: d.days, best: d.best }); }
+      if (was || d.goals.length) { store.set('pitchlab.plan', { goals: d.goals, days: d.days, best: d.best }); }
       planDraw();
       if (b.id === 'planGo') window.scrollTo(0, 0);
       var again = tapped && $('planBody').querySelector('[data-goal="' + tapped + '"]'); if (again) again.focus({ preventScroll: true });
