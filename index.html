@@ -590,7 +590,6 @@ footer{color:var(--muted);font-size:12px;line-height:1.6}
   <section class="home" id="v-home">
     <div class="profile rankline" id="profile"></div>
     <button class="tile vtile rankline" data-go="voice-type" id="vtTile"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="12" cy="10.5" r="4.5"/><path d="M3.5 27c0-5.5 3.8-9 8.5-9s8.5 3.5 8.5 9"/><path d="M22.5 6.5a6.5 6.5 0 0 1 0 8"/><path d="M26 3.5a11.5 11.5 0 0 1 0 14" opacity=".5"/></svg></span><div><h3>Voice Type</h3><p id="vtTileP"></p></div><span id="vtTileR"></span></button>
-    <button class="tile lbtile" data-go="leaderboard" id="lbTile" hidden><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 27h26"/><path d="M5 27v-8h6v8"/><path d="M13 27V11h6v16"/><path d="M21 27v-11h6v11"/><path d="M16 3.5l1.2 2.3 2.5.4-1.8 1.8.4 2.5-2.3-1.2-2.3 1.2.4-2.5-1.8-1.8 2.5-.4z" fill="currentColor" stroke="none"/></svg></span><div><h3>Leaderboard</h3><p id="lbTileP">The best voices in every test and overall.</p></div><span class="pb" id="lbTileR"></span></button>
     <h2 class="eyebrow">Tests</h2>
     <div class="tlist">
       <button class="tile tt" data-go="range-finder"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4v24"/><path d="M10 6h12"/><path d="M10 26h12"/><circle cx="16" cy="13" r="2.5" fill="currentColor"/><circle cx="16" cy="19" r="2.5" fill="currentColor"/></svg></span><div><h3>Range finder</h3><p>The lowest and highest note you can reach.</p></div><span class="pbw"><span class="pbr"></span><span class="pb"><small>Best</small><b>–</b></span></span><span class="prog"><span class="bar"><i></i></span><small></small></span></button>
@@ -613,6 +612,7 @@ footer{color:var(--muted);font-size:12px;line-height:1.6}
       <button class="tile tw" data-go="analyze-clip"><h3>Analyze a clip</h3><p>Upload a recording, see its pitch.</p>
         <svg class="wave" viewBox="0 0 32 22" preserveAspectRatio="xMinYMid meet" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round"><path d="M4 11v0M8 7v8M12 3v16M16 6v10M20 1v20M24 7v8M28 10v2"/></svg></button>
     </div>
+    <button class="tile lbtile" data-go="leaderboard" id="lbTile" hidden><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 27h26"/><path d="M5 27v-8h6v8"/><path d="M13 27V11h6v16"/><path d="M21 27v-11h6v11"/><path d="M16 3.5l1.2 2.3 2.5.4-1.8 1.8.4 2.5-2.3-1.2-2.3 1.2.4-2.5-1.8-1.8 2.5-.4z" fill="currentColor" stroke="none"/></svg></span><div><h3>Leaderboard</h3><p id="lbTileP">The best voices in every test and overall.</p></div><span class="pb" id="lbTileR"></span></button>
     <h2 class="eyebrow">Ranks</h2>
     <div class="ranks" id="rankList"></div>
     <p class="ranks-note" id="rankNote"></p>
