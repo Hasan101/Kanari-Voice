@@ -308,7 +308,18 @@ ul.tips{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:
 .xt .pb{display:flex;flex-direction:column;align-items:flex-end;line-height:1;min-width:44px;text-align:right}
 .xt .pb small{font:600 10px var(--body);text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
 .xt .pb b{font:700 24px var(--display);margin-top:3px;white-space:nowrap}
-footer{color:var(--muted);font-size:12px;line-height:1.6}
+footer{display:flex;justify-content:center}
+footer .btn{padding:8px 16px;font-size:14px}
+/* How it works: the measuring details, opened from the button at the bottom of every page */
+.about{width:min(680px,calc(100% - 24px));max-height:min(86vh,calc(100% - 24px));padding:0;border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--fg);overflow:hidden}
+.about[open]{display:flex;flex-direction:column}
+.about::backdrop{background:rgba(2,6,12,.7)}
+.abouthead{padding:14px 18px;border-bottom:1px solid var(--line);flex-wrap:nowrap}
+.abouthead .btn{padding:8px 16px;font-size:14px}
+.aboutbody{padding:16px 18px 20px;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:8px}
+.aboutbody h3{margin-top:10px}
+.aboutbody h3:first-child{margin-top:0}
+.aboutbody p{color:var(--muted);font-size:14px;line-height:1.6}
 /* home page (Spectrum: each test a colour band, low to high) */
 .home{display:flex;flex-direction:column;gap:12px}
 .home h2.eyebrow{font:700 14px var(--display);text-transform:uppercase;letter-spacing:.16em;color:var(--muted);margin-top:4px}
@@ -1097,8 +1108,27 @@ footer{color:var(--muted);font-size:12px;line-height:1.6}
   </section>
 
   <footer>
-    Pitch detection: pYIN (probabilistic YIN) with HMM tracking on raw microphone audio (echo cancellation, noise suppression and auto gain all off), about 60 readings a second. Low notes use a ~100 ms window plus the loudness envelope, so very low sounds draw a continuous line down to about F0 (22 Hz). A voice gate ignores steady background sound such as a car engine, fan or hum: it learns the background level and only shows a pitch when sound in the voice range (250-4000 Hz) rises above it and repeats at that pitch, as a human voice does even on the lowest notes. On synthetic test voices it stays within 1 cent from C1 to C7 and 5 cents up to C8. Many phone mics barely pick up notes below about E1, and very rough, creaky sounds can still break up. Use headphones or a quiet room; the mic is muted while reference notes play. Tone quality: each reading of a held note is resampled so every vocal-fold cycle has the same length (so vibrato does not blur it), then measured. Clarity is the part of the sound that repeats from one vocal-fold cycle to the next against the part that does not (air noise), read both from the waveform and from the hiss between the overtones, taking the higher of the two; full marks from 30 dB. Steadiness is three things in equal parts: loudness shake (full marks under 0.25 dB; the loudness changes that follow a vibrato are left out), roughness from cycle to cycle (under 0.12 dB) and pitch movement (under 4 cents of drift and irregular movement, read from the pitch averaged over about an eighth of a second so the natural flutter between single cycles does not count; an even vibrato is left out). These three are judged on a ratio scale, so halving one is worth the same marks wherever you start. Consistency compares the three notes in clarity (full marks within 3 dB, counted only up to the 30 dB that earns full clarity), loudness (within 3 dB, after taking out the natural rise of up to 6 dB an octave as the voice goes up) and steadiness. Bonus points, up to 3 each on top of the three parts, with the total stopping at 100: the ring (the strongest overtone in 2-4 kHz against the strongest below 2 kHz, with the hiss between overtones subtracted; it grows with loudness; the bonus follows where the ring line stands) and vibrato (the regular wave in the pitch: how many waves a second, how far either side of the note, and how alike the waves are; an even vibrato at the usual speed earns one point for each note it is sung on). Not scored: tone colour. Tone colour comes from the first two formants of your "ah", the overtone bands your mouth and throat strengthen: the overtones below about 2 kHz are matched against a model voice with two formant peaks, with the source's slope (which is what loudness changes) fitted separately, and the result is compared with the usual "ah" for your voice type (averages from Peterson and Barney 1952 and Hillenbrand and others 1995). Low notes count most, because the overtones of high notes are too far apart to place a formant well. Microphones colour the sound, so treat that score as a guide. Note transition: a jump is timed from the moment your voice moves 50 cents away from the first note until it comes within 25 cents of the second; the detector needs about 50 ms to follow even an instant jump, and full marks start well above that. Piano sound: Salamander Grand Piano by Alexander Holm (CC BY 3.0).
+    <button class="btn ghost" id="aboutOpen" aria-haspopup="dialog">How it works</button>
   </footer>
+  <dialog class="about" id="about" aria-labelledby="aboutTitle">
+    <div class="row between abouthead"><h2 id="aboutTitle">How it works</h2><button class="btn ghost" id="aboutClose">Close</button></div>
+    <div class="aboutbody">
+      <h3>Pitch detection</h3>
+      <p>pYIN (probabilistic YIN) with HMM tracking on raw microphone audio (echo cancellation, noise suppression and auto gain all off), about 60 readings a second. Low notes use a ~100 ms window plus the loudness envelope, so very low sounds draw a continuous line down to about F0 (22 Hz). A voice gate ignores steady background sound such as a car engine, fan or hum: it learns the background level and only shows a pitch when sound in the voice range (250-4000 Hz) rises above it and repeats at that pitch, as a human voice does even on the lowest notes. On synthetic test voices it stays within 1 cent from C1 to C7 and 5 cents up to C8. Many phone mics barely pick up notes below about E1, and very rough, creaky sounds can still break up. Use headphones or a quiet room; the mic is muted while reference notes play.</p>
+      <h3>Tone quality</h3>
+      <p>Each reading of a held note is resampled so every vocal-fold cycle has the same length (so vibrato does not blur it), then measured.</p>
+      <p>Clarity is the part of the sound that repeats from one vocal-fold cycle to the next against the part that does not (air noise), read both from the waveform and from the hiss between the overtones, taking the higher of the two; full marks from 30 dB.</p>
+      <p>Steadiness is three things in equal parts: loudness shake (full marks under 0.25 dB; the loudness changes that follow a vibrato are left out), roughness from cycle to cycle (under 0.12 dB) and pitch movement (under 4 cents of drift and irregular movement, read from the pitch averaged over about an eighth of a second so the natural flutter between single cycles does not count; an even vibrato is left out). These three are judged on a ratio scale, so halving one is worth the same marks wherever you start.</p>
+      <p>Consistency compares the three notes in clarity (full marks within 3 dB, counted only up to the 30 dB that earns full clarity), loudness (within 3 dB, after taking out the natural rise of up to 6 dB an octave as the voice goes up) and steadiness.</p>
+      <p>Bonus points, up to 3 each on top of the three parts, with the total stopping at 100: the ring (the strongest overtone in 2-4 kHz against the strongest below 2 kHz, with the hiss between overtones subtracted; it grows with loudness; the bonus follows where the ring line stands) and vibrato (the regular wave in the pitch: how many waves a second, how far either side of the note, and how alike the waves are; an even vibrato at the usual speed earns one point for each note it is sung on).</p>
+      <h3>Tone colour</h3>
+      <p>Not scored. Tone colour comes from the first two formants of your "ah", the overtone bands your mouth and throat strengthen: the overtones below about 2 kHz are matched against a model voice with two formant peaks, with the source's slope (which is what loudness changes) fitted separately, and the result is compared with the usual "ah" for your voice type (averages from Peterson and Barney 1952 and Hillenbrand and others 1995). Low notes count most, because the overtones of high notes are too far apart to place a formant well. Microphones colour the sound, so treat that score as a guide.</p>
+      <h3>Note transition</h3>
+      <p>A jump is timed from the moment your voice moves 50 cents away from the first note until it comes within 25 cents of the second; the detector needs about 50 ms to follow even an instant jump, and full marks start well above that.</p>
+      <h3>Piano sound</h3>
+      <p>Salamander Grand Piano by Alexander Holm (CC BY 3.0).</p>
+    </div>
+  </dialog>
   <div class="pnext" id="planNext" role="status" hidden></div>
 </div>
 
@@ -4137,6 +4167,15 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     acctDraw();
   }
   function routeFromHash() { return location.hash.replace(/^#/, ''); }
+  // How it works: the button at the bottom of every page opens the measuring details.
+  (function () {
+    var d = $('about');
+    function shut() { if (d.close) d.close(); else d.removeAttribute('open'); }
+    $('aboutOpen').onclick = function () { if (d.showModal) d.showModal(); else d.setAttribute('open', ''); d.querySelector('.aboutbody').scrollTop = 0; };
+    $('aboutClose').onclick = shut;
+    d.addEventListener('click', function (e) { if (e.target === d) shut(); });   // a click on the dimmed page around it
+    window.addEventListener('hashchange', function () { if (d.open) shut(); });
+  })();
   document.querySelectorAll('[data-go]').forEach(function (b) {
     b.onclick = function () { location.hash = b.dataset.go; window.scrollTo(0, 0); };
   });
