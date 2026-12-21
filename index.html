@@ -354,12 +354,22 @@ footer .btn{padding:8px 16px;font-size:14px}
 .rank{gap:14px;margin-top:12px}
 .rank>svg{width:84px;height:128px;flex:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))}
 .tt .pbw{display:flex;align-items:center;gap:8px}
-.tt .pbr:not(:empty){width:56px;height:85px;flex:none;margin:-12px 4px -6px 0;align-self:start}
+/* a home test card: the banner hangs from the card's top edge and runs down its whole height, the rank's name to its left and
+   the best score to its right. The name's place has one width on every card, so the banners stand in one column down the
+   page and the progress bars all end at the same line. */
+.tt[data-go]{--bw:88px;--bh:134px}
+.tt[data-go] .pbw{grid-column:3;grid-row:1/span 2}
+.tt[data-go] .prog{grid-column:1/span 2;grid-row:2}
+.tt[data-go].hasrk .pbw{min-width:calc(var(--bw) + 286px)}
+.tt[data-go] .pb{min-width:62px}
+.tt[data-go] .pb b{font-size:28px}
+.tt .pbr:not(:empty){width:var(--bw);height:var(--bh);flex:none;margin:-12px 6px -6px 0;align-self:start}
 .tt .pbw{align-self:stretch}
 /* the rank's name beside the banner on a test card: jagged lettering in the rank's colours on a rough brush stroke
    that runs in under the banner; the stroke takes the banner's dark colour */
 .tt .pbr{position:relative;z-index:1}
-.tt .pbn{position:relative;align-self:center;display:flex;align-items:center;padding:11px 6px 11px 26px;margin-right:-6px}
+.tt .pbn{position:relative;align-self:center;display:flex;align-items:center;padding:14px 8px 14px 32px;margin:0 -6px 0 auto}
+.tt .pbn i{font-size:38px}
 .tt .pbn:empty{display:none}
 /* the same paint behind the overall rank's name on the profile card; here the banner is on the left, so the stroke is mirrored */
 .profile .top>svg{position:relative;z-index:1}
@@ -367,7 +377,7 @@ footer .btn{padding:8px 16px;font-size:14px}
 .profile .top .opn .br{position:absolute;right:0;top:0;height:100%;width:calc(100% + 46px);transform:scaleX(-1);overflow:visible}
 .profile .top .opn .br path{fill:var(--nb)}
 .profile .top .opn .brv{display:none}
-.tt .pbn .br{position:absolute;left:0;top:0;width:calc(100% + 44px);height:100%;overflow:visible}
+.tt .pbn .br{position:absolute;left:0;top:0;width:calc(100% + 58px);height:100%;overflow:visible}
 .tt .pbn .brv{display:none}
 .tt .pbn .br path{fill:var(--nb)}
 .rkw i{position:relative;font:400 30px/1 'Metal Mania',var(--display);font-style:normal;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;
@@ -380,14 +390,20 @@ footer .btn{padding:8px 16px;font-size:14px}
 .rkw.rk4{--n1:#f2fffd;--n2:#35c9bd;--nb:#0a4044;--ng:5px;--nc:rgba(125,219,210,.8)}
 .rkw.rk5{--n1:#ffffff;--n2:#5aa2ff;--nb:#0f2b78;--ng:7px;--nc:rgba(120,190,255,.95)}
 .rkw.rk6{--n1:#ff5a68;--n2:#b30018;--nb:#050506;--ng:3px;--nc:rgba(255,30,50,.8)}
-@media (max-width:560px){
-  .tt .pbn{writing-mode:vertical-rl;transform:rotate(180deg);padding:20px 8px 6px 0;margin:-3px -4px 0 0;align-self:flex-start}
-  .tt .pbn i{font-size:16px;letter-spacing:.05em}
+@media (max-width:719px){
+  /* phone: no room beside the banner, so the name stands upright along it and the best score sits under the two */
+  .tt[data-go]{--bw:72px;--bh:109px}
+  .tt[data-go].hasrk .pbw{min-width:0;display:grid;grid-template-columns:auto auto;align-content:space-between;justify-items:end;gap:6px 0}
+  .tt[data-go].hasrk .pb{grid-column:1/-1;justify-self:center;flex-direction:row;align-items:baseline;gap:6px;min-width:0}
+  .tt[data-go].hasrk .pb b{font-size:24px;margin-top:0}
+  .tt .pbr:not(:empty){margin:-12px 0 0}
+  .tt .pbn{writing-mode:vertical-rl;transform:rotate(180deg);padding:26px 9px 8px 0;margin:-3px -5px 0 0;align-self:flex-start}
+  .tt .pbn i{font-size:20px;letter-spacing:.05em}
   .tt .pbn .brh{display:none}
-  .tt .pbn .brv{display:block;left:-24px;top:0;width:calc(100% + 24px);height:100%}
+  .tt .pbn .brv{display:block;left:-30px;top:0;width:calc(100% + 30px);height:100%}
 }
 .tt .pbw>.pb{align-self:center}
-.tt .pbr>svg{width:56px;height:85px;display:block;filter:drop-shadow(0 3px 3px rgba(8,28,19,.4))}
+.tt .pbr>svg{width:var(--bw);height:var(--bh);display:block;filter:drop-shadow(0 3px 3px rgba(8,28,19,.4))}
 .ranks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 6px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px 8px}
 .ranks div{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;min-width:0}
 .ranks div>svg{width:100%;max-width:96px;height:auto;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))}
@@ -412,6 +428,28 @@ footer .btn{padding:8px 16px;font-size:14px}
 .profile .top b{display:block;font:700 28px var(--display);line-height:1.15}
 .profile .top p{margin:2px 0 0;font-size:13px;color:var(--muted)}
 .profile .top p strong{color:var(--fg)}
+/* once there is an overall rank its banner is the big picture of the card: a tall banner on the left with the name and the
+   average beside it; on a wide screen the facts stand beside it too */
+.profile.hasrank .top{gap:6px}
+.profile.hasrank .top>svg{width:104px;height:158px}
+.profile.hasrank .top .opn{padding:16px 44px 16px 8px;margin:4px 0 4px -6px}
+.profile.hasrank .top .opn i{font-size:34px}
+.profile.hasrank .top p{font-size:13px}
+.profile.hasrank .top>div{min-width:0}
+.profile.hasrank .top p strong{display:block;font:700 22px/1.1 var(--display);margin-top:2px}
+@media (max-width:380px){.profile.hasrank .top>svg{width:92px;height:140px} .profile.hasrank .top .opn i{font-size:30px} .profile.hasrank .top p{font-size:12px}}
+@media (max-width:340px){.profile.hasrank .top>svg{width:76px;height:116px} .profile.hasrank .top .opn{padding:13px 34px 13px 6px} .profile.hasrank .top .opn i{font-size:24px}}
+@media (min-width:700px){
+  .profile.hasrank{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 10px;align-items:start}
+  .profile.hasrank .top{display:contents}
+  .profile.hasrank .top>svg{width:150px;height:228px;grid-row:1/span 2;align-self:center}
+  .profile.hasrank .top>div,.profile.hasrank .facts,.profile.hasrank .vtlist{grid-column:2}
+  .profile.hasrank .top .opn{padding:20px 60px 20px 10px;margin:5px 0 5px -8px}
+  .profile.hasrank .top .opn i{font-size:50px}
+  .profile.hasrank .top .opn .br{width:calc(100% + 60px)}
+  .profile.hasrank .top p{font-size:15px}
+  .profile.hasrank .top p strong{display:inline;font:inherit;font-weight:700;margin:0}
+}
 .profile .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .profile .facts>*{background:var(--panel2);border-radius:14px;padding:10px 12px;min-width:0}
 .profile .facts span{display:block;font-size:11px;color:var(--muted)}
@@ -3737,6 +3775,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
         // always the last row: back to the type and the range found by the Voice Type test (it shows that range)
         + '<button data-v="" class="auto' + (picked ? '' : ' on') + '"><b>Use test result</b><span>' + (comfort ? noteName(comfort.lo) + ' to ' + noteName(comfort.hi) : 'Not tested yet') + '</span></button></div>';
     }
+    el.classList.toggle('hasrank', done === total);
     el.innerHTML = '<div class="top">' + top + '</div>' + facts;
     $('vtBtn').onclick = function () { voiceOpen = !voiceOpen; drawProfile(); };
     el.querySelectorAll('.vtlist button').forEach(function (b) {
@@ -3759,7 +3798,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
       var rk = v == null ? null : (k === 'range' ? rankForRange(v) : rankFor(v)), pbr = b.querySelector('.pbr'), pbn = b.querySelector('.pbn');
       if (!pbn) { pbn = document.createElement('span'); pbn.setAttribute('aria-hidden', 'true'); pbr.parentNode.insertBefore(pbn, pbr); }
       pbn.className = 'pbn rkw' + (rk ? ' rk' + RANKS.indexOf(rk) : ''); pbn.innerHTML = rk ? BRUSH + '<i>' + rk.name + '</i>' : '';
-      pbr.innerHTML = rk ? rankBanner(rk) : '';
+      pbr.innerHTML = rk ? rankBanner(rk) : ''; b.classList.toggle('hasrk', !!rk);
       var pg = nextRank(k, v), bar = b.querySelector('.prog .bar'), lab = b.querySelector('.prog small');
       bar.hidden = v == null; bar.firstChild.style.width = Math.round(pg.frac * 100) + '%'; lab.textContent = pg.text;
       if (v == null) { el.textContent = '–'; b.removeAttribute('aria-label'); return; }
