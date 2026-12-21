@@ -740,6 +740,8 @@ footer .btn{padding:8px 16px;font-size:14px}
         <svg class="wave" viewBox="0 0 32 22" preserveAspectRatio="xMinYMid meet" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round"><path d="M4 11v0M8 7v8M12 3v16M16 6v10M20 1v20M24 7v8M28 10v2"/></svg></button>
     </div>
     <button class="tile lbtile" data-go="leaderboard" id="lbTile" hidden><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 27h26"/><path d="M5 27v-8h6v8"/><path d="M13 27V11h6v16"/><path d="M21 27v-11h6v11"/><path d="M16 3.5l1.2 2.3 2.5.4-1.8 1.8.4 2.5-2.3-1.2-2.3 1.2.4-2.5-1.8-1.8 2.5-.4z" fill="currentColor" stroke="none"/></svg></span><div><h3>Leaderboard</h3><p id="lbTileP">The best voices in every test and overall.</p></div><span class="pb" id="lbTileR"></span></button>
+    <h2 class="eyebrow">Ranks</h2>
+    <div class="ranks" id="rankList"></div>
   </section>
 
   <!-- DAILY PRACTICE: the streak, today's steps and the goal (all drawn by planDraw) -->
@@ -1129,7 +1131,7 @@ footer .btn{padding:8px 16px;font-size:14px}
     <div class="aboutbody">
       <h3>Ranks</h3>
       <p>Every test is scored out of 100, and your best score in a test sets its rank.</p>
-      <div class="ranks" id="rankList"></div>
+      <div class="ranks" id="rankListAbout"></div>
       <p id="rankNote"></p>
       <h3>Pitch detection</h3>
       <p>pYIN (probabilistic YIN) with HMM tracking on raw microphone audio (echo cancellation, noise suppression and auto gain all off), about 60 readings a second. Low notes use a ~100 ms window plus the loudness envelope, so very low sounds draw a continuous line down to about F0 (22 Hz). A voice gate ignores steady background sound such as a car engine, fan or hum: it learns the background level and only shows a pitch when sound in the voice range (250-4000 Hz) rises above it and repeats at that pitch, as a human voice does even on the lowest notes. On synthetic test voices it stays within 1 cent from C1 to C7 and 5 cents up to C8. Many phone mics barely pick up notes below about E1, and very rough, creaky sounds can still break up. Use headphones or a quiet room; the mic is muted while reference notes play.</p>
@@ -3644,7 +3646,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
   function rankHTML(r) { return '<div class="rank">' + rankBanner(r) + '<span>' + r.name + '</span></div>'; }
   function rankBanner(r) { return '<svg viewBox="0 0 100 152" aria-hidden="true"><image href="' + RANK_ART[RANKS.indexOf(r)] + '" width="100" height="152" preserveAspectRatio="xMidYMin meet"/></svg>'; }
   function drawRankList() {
-    $('rankList').innerHTML = RANKS.map(function (r, i) {
+    $('rankList').innerHTML = $('rankListAbout').innerHTML = RANKS.map(function (r, i) {
       var hi = i < RANKS.length - 1 ? RANKS[i + 1].min - 1 : 100;
       return '<div>' + rankBanner(r) + '<b>' + r.name + '</b><span>' + r.min + (i === RANKS.length - 1 ? '+' : '–' + hi) + '</span></div>';
     }).join('');
