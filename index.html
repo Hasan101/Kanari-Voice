@@ -420,7 +420,8 @@ footer{color:var(--muted);font-size:12px;line-height:1.6}
 .tt .pb small{font:600 10px var(--body);text-transform:uppercase;letter-spacing:.12em;color:rgba(8,28,19,.6)}
 .tt .pb b{font:700 24px var(--display);color:#0b1f17;margin-top:3px;white-space:nowrap}
 .tt .pb b i{font-style:normal;font-size:12px;font-weight:600;margin-left:2px}
-.tt:nth-child(1){background:var(--s1)} .tt:nth-child(2){background:var(--s2)} .tt:nth-child(3){background:var(--s3)} .tt:nth-child(4){background:var(--s4)} .tt:nth-child(5){background:var(--s5)} .tt:nth-child(6){background:var(--s6)}
+/* the test cards run from leaf green down to canary yellow (the set Hasan chose from four, "Leaf to canary", 2026-12-21) */
+.tt:nth-child(1){background:#4fb870} .tt:nth-child(2){background:#77c765} .tt:nth-child(3){background:#9fd45d} .tt:nth-child(4){background:#c6de57} .tt:nth-child(5){background:#e8e052} .tt:nth-child(6){background:#ffd84a}
 /* the top (profile) card has no outline in the colours of the rank (Hasan, 2026-12-21: it did not fit the forest theme) */
 /* the Voice Type card has no outline (Hasan, 2026-12-20); only its symbol takes the colours of the overall rank */
 .vtile{display:grid;grid-template-columns:46px minmax(0,1fr) auto;align-items:center;gap:12px;padding:13px 15px 13px 13px;border-radius:16px;color:var(--fg);background:var(--panel)}
@@ -5366,9 +5367,9 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
   }
   // The list of maqamat. Each card: a small picture of the maqam's lower jins (its notes as rising
   // dots, spaced by their real steps), its name, a few words on its sound, and the maqam's best
-  // score: the best of Maqam by ear (Hasan's rule). The colours are the set Hasan chose from four ("Ocean"): one family that flows
-  // down the list from dark blue through teal to green, with white writing.
-  var MQ_COLOR = { rast: '#1b2f6e', bayati: '#1f3f8a', hijaz: '#1f5299', nahawand: '#1a66a3', kurd: '#157a9e', ajam: '#128a8f', saba: '#108f78', sikah: '#1a8f5f' };
+  // score: the best of Maqam by ear (Hasan's rule). The colours are the set Hasan chose from four for the forest theme ("Forest
+  // depths", 2026-12-21; before that "Ocean"): one family that flows down the list from dark pine to fern green, with white writing.
+  var MQ_COLOR = { rast: '#14463a', bayati: '#17523f', hijaz: '#1a5e45', nahawand: '#1e6a4a', kurd: '#24764f', ajam: '#2c8253', saba: '#378e56', sikah: '#459a58' };
   function mqIcon(m) {
     var j = MAQAM_LEARN[m.id].ajnas[0], st = m.steps.slice(j[1], j[2] + 1), span = st[st.length - 1] - st[0];
     var pts = st.map(function (o, i) { return [f1(5 + i * 22 / (st.length - 1)), f1(26 - (o - st[0]) / span * 20)]; });
