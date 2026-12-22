@@ -449,6 +449,17 @@ footer .btn{padding:8px 16px;font-size:14px}
   .profile.hasrank .top p{font-size:15px}
   .profile.hasrank .top p strong{display:inline;font:inherit;font-weight:700;margin:0}
 }
+/* On a computer (Hasan, 2026-12-22: "less empty space"): the banner with the rank's name and the average at the left,
+   the four facts at the right, as tall as the banner. The open voice type list runs under both, two to a row. */
+@media (min-width:900px){
+  .profile.hasrank{grid-template-columns:auto auto minmax(0,1fr);gap:14px 12px}
+  .profile.hasrank .top>svg{grid-row:1}
+  .profile.hasrank .top>div{grid-column:2;grid-row:1}
+  .profile.hasrank .facts{grid-column:3;grid-row:1;align-self:stretch;grid-auto-rows:1fr;margin-left:6px}
+  .profile.hasrank .facts>*{display:flex;flex-direction:column;justify-content:center}
+  .profile.hasrank .vtlist{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .profile.hasrank .vtlist button.auto{grid-column:1/-1}
+}
 .profile .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .profile .facts>*{background:var(--panel2);border-radius:14px;padding:10px 12px;min-width:0}
 .profile .facts span{display:block;font-size:11px;color:var(--muted)}
