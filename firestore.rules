@@ -3,6 +3,7 @@ rules_version = '2';
 //   users/{uid}  private: the signed-in person's saved scores and settings
 //   names/{key}  public:  who owns a display name (one person per name)
 //   board/{uid}  public:  the leaderboard row of a person (display name and best scores)
+//   pics/{uid}   public:  the profile picture of a person (one of the site's rank birds)
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
@@ -28,6 +29,14 @@ service cloud.firestore {
       allow list: if request.query.limit <= 1000;
       allow delete: if signedIn() && request.auth.uid == uid;
       allow create, update: if signedIn() && request.auth.uid == uid && row(request.resource.data);
+    }
+    match /pics/{uid} {
+      allow get: if true;
+      allow delete: if signedIn() && request.auth.uid == uid;
+      // a rank bird from the person's inventory: 'r0' (Rookie) to 'r6' (Master), nothing else
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['pic', 'updated'])
+        && request.resource.data.pic is string && request.resource.data.pic.matches('r[0-6]');
     }
     function name(d) {
       return d.uid == request.auth.uid && d.keys().hasOnly(['uid', 'name'])

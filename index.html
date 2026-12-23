@@ -658,7 +658,7 @@ footer .btn{padding:8px 16px;font-size:14px}
 .lbtabs::-webkit-scrollbar{display:none}
 .lbtabs .chip{flex:none;padding:9px 14px;font-size:14px}
 .lblist{display:flex;flex-direction:column;gap:6px;list-style:none;margin:0;padding:0}
-.lbrow{display:grid;grid-template-columns:34px 34px minmax(0,1fr) auto;align-items:center;gap:10px;background:var(--panel2);border-radius:14px;padding:8px 14px 8px 8px;min-height:54px}
+.lbrow{display:grid;grid-template-columns:34px 36px minmax(0,1fr) 34px auto;align-items:center;gap:10px;background:var(--panel2);border-radius:14px;padding:8px 14px 8px 8px;min-height:54px}
 .lbrow .pl{font:700 16px var(--display);text-align:center;color:var(--muted);font-variant-numeric:tabular-nums}
 .lbrow.p1 .pl,.lbrow.p2 .pl,.lbrow.p3 .pl{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;margin:0 auto;color:#0b1f17;font-size:15px}
 .lbrow.p1 .pl{background:#f2b72a} .lbrow.p2 .pl{background:#c3ccd9} .lbrow.p3 .pl{background:#c47b42}
@@ -696,9 +696,40 @@ footer .btn{padding:8px 16px;font-size:14px}
 .acmsg.err{background:color-mix(in srgb,var(--bad) 14%,var(--panel));border:1px solid color-mix(in srgb,var(--bad) 45%,var(--line))}
 .acmsg.ok{background:color-mix(in srgb,var(--good) 12%,var(--panel));border:1px solid color-mix(in srgb,var(--good) 40%,var(--line))}
 .acwho{display:flex;align-items:center;gap:14px}
-.acwho .av{width:56px;height:56px;border-radius:50%;flex:none;display:grid;place-items:center;font:700 24px var(--display);text-transform:uppercase;background:color-mix(in srgb,var(--accent) 18%,var(--panel2));box-shadow:inset 0 0 0 2px var(--accent);color:var(--accent)}
+/* a profile picture: the first letter of the name, or a rank bird from the inventory (r) */
+.pfp{width:56px;height:56px;border-radius:50%;flex:none;display:grid;place-items:center;font:700 24px var(--display);line-height:1;text-transform:uppercase;background:color-mix(in srgb,var(--accent) 18%,var(--panel2));box-shadow:inset 0 0 0 2px var(--accent);color:var(--accent)}
+.pfp.r{background:none;box-shadow:none}
+.pfp.r svg{width:100%;height:100%;display:block}
+.acctbtn .pfp{width:100%;height:100%;font:inherit}
+.acctbtn.pic{background:none;box-shadow:none}
+.acctbtn .pfp svg{width:100%;height:100%}
+.lbrow .pfp{width:36px;height:36px;font-size:16px;background:var(--panel);box-shadow:inset 0 0 0 1.5px var(--line);color:var(--fg)}
+.lbrow .pfp.r{background:none;box-shadow:none}
+.lbrow.you .pfp{background:color-mix(in srgb,var(--accent) 18%,var(--panel2));box-shadow:inset 0 0 0 2px var(--accent);color:var(--accent)}
+.lbrow.you .pfp.r{background:none;box-shadow:none}
+.acpic{appearance:none;border:0;background:none;padding:0;border-radius:50%;cursor:pointer;position:relative;flex:none;color:inherit;transition:transform .15s,filter .15s}
+.acpic .pfp{width:76px;height:76px;font-size:32px}
+.acpic i{position:absolute;right:-4px;bottom:-4px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;box-shadow:0 0 0 3px var(--panel)}
+.acpic i svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.acpic:hover{filter:brightness(1.12)} .acpic:active{transform:scale(.96)}
+.acpic:focus-visible{outline:2px solid var(--fg);outline-offset:4px}
+.pk{display:flex;flex-direction:column;gap:14px;border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--panel2)}
+.pk h3{font:700 17px var(--display);display:flex;align-items:baseline;gap:10px;margin:0}
+.pk h3 small{font:600 12px var(--body);color:var(--muted);letter-spacing:.04em}
+.pk p{margin:-8px 0 0;font-size:13px;color:var(--muted);max-width:520px}
+.pkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:10px}
+.pkopt{appearance:none;border:0;background:var(--panel);border-radius:14px;padding:10px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer;color:var(--fg);font:600 12px var(--body);position:relative;box-shadow:inset 0 0 0 1.5px var(--line);transition:transform .15s,filter .15s}
+.pkopt .pfp{width:56px;height:56px}
+.pkopt:hover:not(:disabled){filter:brightness(1.15)} .pkopt:active:not(:disabled){transform:scale(.96)}
+.pkopt:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.pkopt[aria-pressed=true]{box-shadow:inset 0 0 0 2.5px var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--panel))}
+.pkopt[aria-pressed=true]::after{content:"";position:absolute;top:6px;right:6px;width:18px;height:18px;border-radius:50%;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b1f17' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 12.5l4.5 4.5 8.5-10'/%3E%3C/svg%3E") center/12px no-repeat}
+.pkopt:disabled{cursor:default;color:var(--muted)}
+.pkopt:disabled .pfp{filter:grayscale(1) brightness(.55);opacity:.7}
+.pkopt .lock{position:absolute;top:24px;left:50%;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:rgba(6,18,13,.82);display:grid;place-items:center;color:#fff}
+.pkopt .lock svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .acwho b{display:block;font:700 22px var(--display);line-height:1.15;overflow-wrap:anywhere}
-.acwho span{color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+.acwho div span{color:var(--muted);font-size:13px;overflow-wrap:anywhere}
 .acsync{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
 .acsync .dot.bad{background:var(--bad)} .acsync .dot.busy{background:var(--warn)}
 .acbtns{display:flex;flex-wrap:wrap;gap:10px}
@@ -3644,7 +3675,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
   // and the overall rank before and after (null until every test has a result)
   function pbSet(k, v) {
     var pb = pbAll(), prev = typeof pb[k] === 'number' ? pb[k] : null, isNew = prev == null || v > prev, was = overallRank();
-    if (isNew) { pb[k] = v; store.set('pitchlab.pb', pb); drawResets(); }
+    if (isNew) { pb[k] = v; store.set('pitchlab.pb', pb); drawResets(); invTop(); }   // invTop: a new rank joins the inventory
     return { prev: prev, isNew: isNew, overallWas: was, overall: overallRank() };
   }
   // ---------- ranks ----------
@@ -7512,6 +7543,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
   //   users/{uid}   private: { state: the saved scores and settings as JSON, pbv, name, key }
   //   names/{key}   public:  { uid, name }: who owns a display name (key is the name in lower case)
   //   board/{uid}   public:  the leaderboard row: { name, key, overall, tone, pitch, scale, trans, long, range }
+  //   pics/{uid}    public:  the profile picture others see: { pic }, a rank bird 'r0'..'r6'
   // The rules that guard them are in firestore.rules. The tests keep reading and writing
   // localStorage as before; while someone is signed in, that copy is joined with the account's copy
   // (acctSync) after every change, when the page opens and when it comes back into view.
@@ -7589,9 +7621,10 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
 
   // --- what is saved in the account ---
   // One object: { pb: { pitch: 92, ... }, voice, comfort, range, abs, tone, exLong, exSiren, plan,
-  // breath, deep, rsiren, bridge (the exercises' own keys, as they keep them),
+  // breath, deep, rsiren, bridge (the exercises' own keys, as they keep them), pic (the profile
+  // picture, a setting) and inv (the rank inventory: the highest rank ever reached),
   // maqam: { best: { rast: 86 }, mode }, maqamEar: { best, ppair, pkind } }. Nothing empty is kept.
-  var SYNC_STORE = { voice: 'pitchlab.voice', comfort: 'pitchlab.comfort', range: 'pitchlab.range', abs: 'pitchlab.abs', tone: 'pitchlab.tone', exLong: 'pitchlab.ex.long', exSiren: 'pitchlab.ex.siren', plan: 'pitchlab.plan', breath: 'pitchlab.breath', deep: 'pitchlab.deep', rsiren: 'pitchlab.rsiren', bridge: 'pitchlab.bridge' };
+  var SYNC_STORE = { voice: 'pitchlab.voice', comfort: 'pitchlab.comfort', range: 'pitchlab.range', abs: 'pitchlab.abs', tone: 'pitchlab.tone', exLong: 'pitchlab.ex.long', exSiren: 'pitchlab.ex.siren', plan: 'pitchlab.plan', breath: 'pitchlab.breath', deep: 'pitchlab.deep', rsiren: 'pitchlab.rsiren', bridge: 'pitchlab.bridge', pic: 'pitchlab.pic', inv: 'pitchlab.inv' };
   var SYNC_WATCH = { 'pitchlab.pb': 1, 'pitchlab.maqam': 1, 'pitchlab.maqamEar': 1 }; Object.keys(SYNC_STORE).forEach(function (k) { SYNC_WATCH[SYNC_STORE[k]] = 1; });
   var PB_ALL = ['pitch', 'range', 'long', 'scale', 'trans', 'tone', 'siren'];
   function isObj(v) { return !!v && typeof v === 'object' && !Array.isArray(v); }
@@ -7627,7 +7660,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     saved.abs = store.get('pitchlab.abs'); saved.use = store.get('pitchlab.range');
     if (!saved.abs && saved.use && saved.use.alo != null) saved.abs = { lo: { n: saved.use.alo, reg: 'normal' }, hi: { n: saved.use.ahi, reg: 'normal' } };
     REG_CTX.useTop = saved.use ? saved.use.hi : null;
-    mp.loaded = false; rebuildPresets();
+    mp.loaded = false; rebuildPresets(); invTop();
     if (tab === 'home') { drawProfile(); drawVtTile(); drawHomeBests(); drawRankList(); drawResetAll(); }
     if (tab === 'maqs') mqListDraw();
     if (tab === 'home' || tab === 'plan') planShow();   // the daily practice card, or its page
@@ -7652,6 +7685,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     if (path === 'rsiren.first' && isObj(L) && isObj(C)) return String(C.d) < String(L.d) ? C : L;
     if (path === 'rsiren.full' && isObj(L) && isObj(C)) return (C.hi - C.lo) > (L.hi - L.lo) ? C : L;   // the widest single slide stays
     if (path === 'rsiren.day' && typeof L === 'string' && typeof C === 'string') return C > L ? C : L;
+    if (path === 'inv' && typeof L === 'number' && typeof C === 'number') return Math.max(L, C);   // a rank once reached stays in the inventory
     if (/^plan\.days\.[^.]+\.done$/.test(path) && Array.isArray(L) && Array.isArray(C)) return L.concat(C.filter(function (x) { return L.indexOf(x) < 0; }));
     if (/^plan\.days\.[^.]+\.full$/.test(path)) return !!(L || C);
     if (/^plan\.days\.[^.]+$/.test(path)) return L === 1 || C === 1 ? 1 : L;   // an old day is kept as 1, a full day
@@ -7688,6 +7722,62 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     return d;
   }
 
+  // --- profile picture and rank inventory ---
+  // Hasan, 2026-12-23: reaching a rank puts its bird, and the bird of every rank below it, in the
+  // inventory, and a bird from the inventory can be the profile picture. Only the site's own pictures:
+  // he cancelled uploading a picture of your own the same day.
+  // pitchlab.inv: the highest rank ever reached (its place in RANKS), in any of the six tests or
+  //   overall. It only goes up: a reset of the scores does not empty the inventory.
+  // pitchlab.pic: { r: the rank whose bird is the picture }; nothing saved: the first letter of the name.
+  // Both follow the account. What others see on the leaderboard is a copy in pics/{uid} (picPush).
+  var PIC_KEY = 'pitchlab.pic', INV_KEY = 'pitchlab.inv';
+  function invNow() {
+    var top = -1, rb = pbGet('range'), o = overallRank();
+    SCORED.forEach(function (k) { var v = pbGet(k); if (v != null) top = Math.max(top, RANKS.indexOf(rankFor(v))); });
+    if (rb != null) top = Math.max(top, RANKS.indexOf(rankForRange(rb)));
+    if (o) top = Math.max(top, RANKS.indexOf(o));
+    return top;
+  }
+  // the highest rank in the inventory, or -1 while it is empty
+  function invTop() {
+    var s = store.get(INV_KEY), n = invNow();
+    s = typeof s === 'number' && s >= 0 ? Math.min(Math.floor(s), RANKS.length - 1) : -1;
+    if (n > s) { s = n; store.set(INV_KEY, s); }
+    return s;
+  }
+  // a picture as it is kept and shown: a rank bird, 'r0' (Rookie) to 'r6' (Master)
+  function picOk(v) { return typeof v === 'string' && /^r[0-6]$/.test(v); }
+  // the signed-in person's picture, or null for the first letter of the name
+  function myPic() {
+    var p = store.get(PIC_KEY), r = isObj(p) ? p.r : null;
+    return Number.isInteger(r) && r >= 0 && r <= invTop() ? 'r' + r : null;
+  }
+  function pfpHtml(name, pic, cls) {
+    var bird = picOk(pic);
+    return '<span class="pfp' + (bird ? ' r' : '') + (cls ? ' ' + cls : '') + '" aria-hidden="true">' + (bird ? rankBadge(RANKS[+pic.charAt(1)]) : escH(Array.from(String(name || '?'))[0] || '?')) + '</span>';
+  }
+  // The copy others see. It is saved on its own, after the scores, so a problem here never stops a save.
+  var pics = { cache: {}, off: 0, offRead: 0 };
+  function picPush() {
+    var m = syncMeta(), want = (acct && acct.name && myPic()) || '', uid = acct && acct.uid;
+    if (!m || !acct.name || m.pic === want || Date.now() < pics.off) return Promise.resolve();
+    return idToken().then(function (tok) {
+      return fsCommit([want ? fsWrite('pics/' + uid, { pic: want }) : { delete: docName('pics/' + uid) }], tok);
+    }).then(function () {
+      var m2 = syncMeta(); if (m2 && m2.uid === uid) { m2.pic = want; rawSet(SYNC_KEY, m2); }
+    }, function (e) { if (e && e.code === 'PERMISSION_DENIED') pics.off = Date.now() + 600000; });   // the service does not take pictures (yet): ask again later
+  }
+  // the pictures of the people on a board, read once and kept for five minutes
+  function picsFor(uids) {
+    var now = Date.now(), need = uids.filter(function (u, i) { var c = pics.cache[u]; return u && uids.indexOf(u) === i && (!c || now - c.at > 300000); });
+    if (!need.length || now < pics.offRead) return Promise.resolve();
+    return cloudCall(FS_URL + fsRoot() + ':batchGet', { method: 'POST', headers: fsHead(), body: JSON.stringify({ documents: need.map(function (u) { return docName('pics/' + u); }) }) }).then(function (res) {
+      need.forEach(function (u) { pics.cache[u] = { v: null, at: now }; });
+      (res || []).forEach(function (x) { if (x.found) { var v = fsPlain(x.found).pic; pics.cache[x.found.name.split('/').pop()] = { v: picOk(v) ? v : null, at: now }; } });
+    }, function () { pics.offRead = now + 300000; });   // no pictures this time: the rows show first letters
+  }
+  function picOf(uid) { return acct && uid === acct.uid ? myPic() : (pics.cache[uid] || {}).v || null; }
+
   // --- joining with the account ---
   var sync = { busy: null, again: false, timer: 0, err: null, at: 0 };
   function syncMeta() { var m = store.get(SYNC_KEY); return m && acct && m.uid === acct.uid ? m : null; }
@@ -7696,7 +7786,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     if (!acct) return Promise.resolve();
     if (sync.busy) { sync.again = true; return sync.busy; }
     clearTimeout(sync.timer);
-    sync.busy = syncOnce(0).then(function () { sync.err = null; sync.at = Date.now(); }, function (e) {
+    sync.busy = syncOnce(0).then(function () { sync.err = null; sync.at = Date.now(); return picPush(); }, function (e) {
       sync.err = (e && e.code) || 'ERROR';
       if (!/^(NEED_NAME|OLD_PAGE|SIGNED_OUT|SESSION_ENDED)$/.test(sync.err)) sync.timer = setTimeout(acctSync, 45000);   // try again later
     }).then(function () {
@@ -7723,7 +7813,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
       var L = localState(), M = merge3(L, B, C, '', !meta) || {};
       var changed = !sameJ(M, L) && applyState(M);
       var row = boardRow(acct.name, acct.key), writes = [];
-      var done = function () { rawSet(SYNC_KEY, { uid: uid, base: M, row: row, at: Date.now() }); if (writes.length > 0) lb.cache = {}; if (changed) afterApply(); };
+      var done = function () { rawSet(SYNC_KEY, { uid: uid, base: M, row: row, pic: meta ? meta.pic : undefined, at: Date.now() }); if (writes.length > 0) lb.cache = {}; if (changed) afterApply(); };
       if (canon(M) !== C0 || d.pbv !== PB_VERSION) writes.push(fsWrite('users/' + uid, { state: JSON.stringify(M), pbv: PB_VERSION, name: acct.name, key: acct.key }, { updateTime: doc.updateTime }));
       if (!meta || !sameJ(meta.row, row)) writes.push(fsWrite('board/' + uid, row));
       if (!writes.length) { done(); return; }
@@ -7792,7 +7882,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
   // The scores on this device stay.
   function acctDelete() {
     var uid = acct.uid, tok;
-    return idToken().then(function (t) { tok = t; return fsGet('users/' + uid, tok); }).then(function (doc) {
+    return idToken().then(function (t) { tok = t; return fsCommit([{ delete: docName('pics/' + uid) }], tok).catch(function () { }); }).then(function () { return fsGet('users/' + uid, tok); }).then(function (doc) {
       var key = (doc && fsPlain(doc).key) || acct.key, writes = [{ delete: docName('board/' + uid) }, { delete: docName('users/' + uid) }];
       if (key) writes.push({ delete: docName('names/' + key) });
       return fsCommit(writes, tok);
@@ -7932,17 +8022,46 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
       : 'Your scores could not be saved just now. It will try again shortly.';
     el.innerHTML = '<span class="dot ' + cls + '"></span><span>' + text + '</span>';
   }
+  // --- choosing the profile picture ---
+  var PIC_PEN = '<svg viewBox="0 0 24 24"><path d="M4 20l1-4.5L16.5 4l3.5 3.5L8.5 19z"/><path d="M14 6.5l3.5 3.5"/></svg>';
+  var PIC_LOCK = '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9.5" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+  // the picture changed: the header and the account page show it at once (the account follows by itself)
+  function picChanged() {
+    acctDraw();
+    var b = $('acPic'); if (b && acct && acct.name) b.firstChild.outerHTML = pfpHtml(acct.name, myPic());
+  }
+  // The window under the name: the first letter, and the rank inventory with the birds not reached yet locked.
+  function pkDraw(panel, shut) {
+    var cur = myPic(), top = invTop(), has = top + 1;
+    var opt = function (v, inner, label) { return '<button class="pkopt" data-p="' + v + '" aria-pressed="' + ((cur || '') === v) + '">' + inner + '<span>' + label + '</span></button>'; };
+    panel.innerHTML = '<div class="pk"><h3>Profile picture <small>Rank inventory: ' + has + ' of ' + RANKS.length + '</small></h3>'
+      + '<p>' + (has === RANKS.length ? 'You have every rank bird. Pick the one others see beside your name.' : 'Reach a rank in any test, or overall, to get its bird and the bird of every rank below it. They stay yours.') + '</p>'
+      + '<div class="pkgrid">' + opt('', pfpHtml(acct.name, null), 'Letter') + RANKS.map(function (r, i) {
+        return i <= top ? opt('r' + i, pfpHtml('', 'r' + i), r.name)
+          : '<button class="pkopt" disabled aria-label="' + r.name + ', locked. Reach ' + r.name + ' to get it.">' + pfpHtml('', 'r' + i) + '<span class="lock" aria-hidden="true">' + PIC_LOCK + '</span><span>' + r.name + '</span></button>';
+      }).join('') + '</div>'
+      + '<div class="acbtns"><button class="btn sky" id="pkDone">Done</button></div></div>';
+    [].forEach.call(panel.querySelectorAll('[data-p]'), function (b) {
+      b.onclick = function () {
+        var v = b.dataset.p; store.set(PIC_KEY, v ? { r: +v.charAt(1) } : null);
+        picChanged(); pkDraw(panel, shut);
+        var again = panel.querySelector('[data-p="' + v + '"]'); if (again) again.focus();
+      };
+    });
+    $('pkDone').onclick = shut;
+  }
   function acDrawIn() {
     var body = $('acBody');
     body.innerHTML = '<h2>Your account</h2>'
-      + '<div class="acwho"><span class="av" aria-hidden="true">' + escH(acct.name.charAt(0)) + '</span><div><b>' + escH(acct.name) + '</b><span>' + escH(acct.email) + '</span></div></div>'
+      + '<div class="acwho"><button class="acpic" id="acPic" aria-label="Change your profile picture" title="Change your profile picture">' + pfpHtml(acct.name, myPic()) + '<i aria-hidden="true">' + PIC_PEN + '</i></button><div><b>' + escH(acct.name) + '</b><span>' + escH(acct.email) + '</span></div></div>'
       + '<div class="acsync" id="acSync" role="status"></div>'
-      + '<div class="acbtns"><button class="btn sky" id="acBoard">Leaderboard</button><button class="btn ghost" id="acRename">Change display name</button><button class="btn ghost" id="acOut">Sign out</button></div>'
+      + '<div class="acbtns"><button class="btn sky" id="acBoard">Leaderboard</button><button class="btn ghost" id="acPicBtn">Profile picture</button><button class="btn ghost" id="acRename">Change display name</button><button class="btn ghost" id="acOut">Sign out</button></div>'
       + '<div id="acPanel" hidden></div>'
       + '<div class="aczone" id="acDel"><button class="btn ghost">Delete account</button></div>';
     acSyncLine();
     var panel = $('acPanel'), shut = function () { panel.hidden = true; panel.innerHTML = ''; };
     $('acBoard').onclick = function () { location.hash = 'leaderboard'; window.scrollTo(0, 0); };
+    $('acPic').onclick = $('acPicBtn').onclick = function () { if (panel.querySelector('.pk')) shut(); else { panel.hidden = false; pkDraw(panel, shut); } };
     $('acRename').onclick = function () {
       panel.hidden = false;
       panel.innerHTML = '<form class="acform" id="acForm" novalidate><label>New display name <small>3 to 20 characters.</small><input type="text" id="acName" autocomplete="nickname" maxlength="20" autocapitalize="words" spellcheck="false"></label>'
@@ -8014,7 +8133,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     $('lbList').innerHTML = '<li class="lbempty">Loading…</li>'; $('lbFoot').innerHTML = ''; $('lbCount').textContent = '';
     lbQuery(k).then(function (rows) {
       var mine = acct && acct.name ? lbMine(k) : null, inTop = acct && rows.some(function (r) { return r.uid === acct.uid; });
-      return Promise.all([rows.length < LB_TOP ? rows.length : lbCount(k, null), mine != null && !inTop && rows.length >= LB_TOP ? lbCount(k, mine) : null]).then(function (n) {
+      return Promise.all([rows.length < LB_TOP ? rows.length : lbCount(k, null), mine != null && !inTop && rows.length >= LB_TOP ? lbCount(k, mine) : null, picsFor(rows.map(function (r) { return r.uid; }))]).then(function (n) {
         return { k: k, rows: rows, total: n[0], above: n[1], at: Date.now() };
       });
     }).then(function (c) { lb.cache[k] = c; if (gen === lb.gen && tab === 'board') lbDraw(c); }, function () {
@@ -8025,8 +8144,8 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
   }
   function lbRowHtml(r, place, k, you) {
     var rk = k === 'range' ? rankForRange(r.v) : rankFor(r.v), val = k === 'range' ? octaves(r.v) + '<i>oct</i>' : String(Math.round(r.v));
-    return '<li class="lbrow' + (place <= 3 ? ' p' + place : '') + (you ? ' you' : '') + '"><span class="pl">' + place + '</span><span class="bd" aria-hidden="true">' + rankBadge(rk) + '</span>'
-      + '<span class="nm"><b>' + escH(r.name) + '</b><small>' + rk.name + '</small></span><span class="sc">' + val + '</span></li>';
+    return '<li class="lbrow' + (place <= 3 ? ' p' + place : '') + (you ? ' you' : '') + '"><span class="pl">' + place + '</span>' + pfpHtml(r.name, you ? myPic() : picOf(r.uid))
+      + '<span class="nm"><b>' + escH(r.name) + '</b><small>' + rk.name + '</small></span><span class="bd" aria-hidden="true">' + rankBadge(rk) + '</span><span class="sc">' + val + '</span></li>';
   }
   function lbDraw(c) {
     var k = c.k, uid = acct && acct.name ? acct.uid : null, mine = uid ? lbMine(k) : null, place = 0, myPlace = null, html = '';
@@ -8055,9 +8174,10 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     if (!cloudOn) return;
     var b = $('acctBtn'), inn = !!(acct && acct.name);
     b.hidden = false; $('lbTile').hidden = false;
-    b.classList.toggle('in', inn);
-    if (inn) { b.textContent = acct.name.charAt(0); b.setAttribute('aria-label', 'Your account, signed in as ' + acct.name); b.title = 'Your account'; }
-    else if (!b.querySelector('svg')) b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4 20.5c0-4.2 3.6-7 8-7s8 2.8 8 7"/></svg>';
+    var pic = inn ? myPic() : null;
+    b.classList.toggle('in', inn); b.classList.toggle('pic', !!pic);
+    if (inn) { b.innerHTML = pic ? pfpHtml(acct.name, pic) : escH(Array.from(acct.name)[0] || '?'); b.setAttribute('aria-label', 'Your account, signed in as ' + acct.name); b.title = 'Your account'; }
+    else if (!b.querySelector(':scope > svg')) b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4 20.5c0-4.2 3.6-7 8-7s8 2.8 8 7"/></svg>';
     if (!inn) { b.setAttribute('aria-label', acct ? 'Finish setting up your account' : 'Sign in'); b.title = acct ? 'Your account' : 'Sign in'; }
     $('lbTileP').textContent = inn ? 'See where you stand in every test and overall.' : 'The best voices in every test and overall. Sign in to join.';
     $('lbTileR').innerHTML = inn ? '<small>Signed in</small><b>' + escH(acct.name) + '</b>' : '';
@@ -8073,6 +8193,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     window.addEventListener('storage', function (e) { if (e.key === ACCT_KEY) { acct = store.get(ACCT_KEY); if (acct && !(acct.uid && acct.refresh)) acct = null; afterApply(); acctDraw(); } });
   }
 
+  invTop();
   exShow();
   showView(routeFromHash());
 
