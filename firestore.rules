@@ -3,7 +3,7 @@ rules_version = '2';
 //   users/{uid}  private: the signed-in person's saved scores and settings
 //   names/{key}  public:  who owns a display name (one person per name)
 //   board/{uid}  public:  the leaderboard row of a person (display name and best scores)
-//   pics/{uid}   public:  the profile picture of a person (one of the site's rank birds, in a rank frame)
+//   pics/{uid}   public:  the profile picture of a person (a short code: a rank bird, a rank frame, a background colour)
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
@@ -33,11 +33,12 @@ service cloud.firestore {
     match /pics/{uid} {
       allow get: if true;
       allow delete: if signedIn() && request.auth.uid == uid;
-      // a rank bird and a rank frame from the person's inventory, nothing else: 'r4' (the Platinum bird),
-      // 'r4f6' (that bird in the Master frame) or 'f6' (the first letter of the name in the Master frame)
+      // a short code for one of the site's own pictures, never a picture or a link: 'r4' (the Platinum bird),
+      // 'r4f6' (that bird in the Master frame), 'f6' (the first letter of the name in the Master frame), and
+      // 'ck' at the end for a background colour. The page shows only the codes it knows.
       allow create, update: if signedIn() && request.auth.uid == uid
         && request.resource.data.keys().hasOnly(['pic', 'updated'])
-        && request.resource.data.pic is string && request.resource.data.pic.matches('(r[0-6](f[0-6])?|f[0-6])');
+        && request.resource.data.pic is string && request.resource.data.pic.matches('[a-z0-9]{2,12}');
     }
     function name(d) {
       return d.uid == request.auth.uid && d.keys().hasOnly(['uid', 'name'])
