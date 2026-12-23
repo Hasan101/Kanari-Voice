@@ -399,7 +399,10 @@ footer .btn{padding:8px 16px;font-size:14px}
   .tt .pbr:not(:empty){margin:0}
   .tt .pbn{order:1;padding:5px 10px;margin:-12px 0 0;z-index:2;align-self:center}
   .tt .pbn i{font-size:17px;letter-spacing:.05em}
-  .tt .pbn .br{left:0;width:100%}
+  /* the stroke is ragged at its left end and solid at its right, so set square on the plate it looks heavier on the right
+     and the name seems to sit left of the middle; moved 3px left, the solid paint reaches the same distance past the
+     name's first and last letters */
+  .tt .pbn .br{left:-3px;width:100%}
 }
 .tt .pbw>.pb{align-self:center}
 .tt .pbr>svg{width:var(--bw);height:var(--bh);display:block;filter:drop-shadow(0 3px 3px rgba(8,28,19,.4))}
