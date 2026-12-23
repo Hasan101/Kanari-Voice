@@ -42,7 +42,7 @@ h1 .k{color:var(--accent)}
 @media (max-width:389px){h1{font-size:28px}}
 @media (max-width:380px){h1{font-size:25px}.brand{gap:8px}.brand .logo{height:36px}}
 @media (max-width:351px){h1{font-size:21px}}
-@media (max-width:330px){.brand{gap:6px}.brand .logo{height:30px}header{gap:10px}header .hbtns{gap:8px}header .acctbtn,header .micround{width:44px;height:44px}}
+@media (max-width:330px){.brand{gap:6px}.brand .logo{height:30px}header{gap:10px}header .hbtns{gap:8px}header .acctbtn,header .micround{width:40px;height:40px}}
 h2{font-family:var(--display);font-weight:600;font-size:22px;margin:0;text-wrap:balance}
 h3{font-family:var(--display);font-weight:600;font-size:17px;margin:0}
 p{margin:0}
@@ -61,8 +61,8 @@ p{margin:0}
 .trail{width:100%;height:220px;display:block;border-radius:12px;background:var(--bg)}
 .tall{height:260px}
 .micbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
-.micround{appearance:none;border:0;width:48px;height:48px;flex:none;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;cursor:pointer;transition:transform .15s,filter .15s}
-.micround svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.micround{appearance:none;border:0;width:44px;height:44px;flex:none;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;cursor:pointer;transition:transform .15s,filter .15s}
+.micround svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .micround:hover{filter:brightness(1.08)} .micround:active{transform:scale(.95)}
 .micround:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
 .micround.on{background:transparent;color:var(--good);box-shadow:inset 0 0 0 2px var(--good),0 0 0 4px color-mix(in srgb,var(--good) 22%,transparent);cursor:default}
@@ -638,10 +638,10 @@ footer .btn{padding:8px 16px;font-size:14px}
 @keyframes celPop{0%{opacity:0;transform:scale(.3)}60%{opacity:1;transform:scale(1.12)}100%{transform:none}}
 @keyframes celSlam{0%{opacity:0;transform:scale(1.9)}100%{transform:none}}
 @keyframes celCharge{0%{transform:none;filter:none}20%{transform:translateX(-3px) rotate(-1deg)}35%{transform:translateX(4px) rotate(1.5deg)}50%{transform:translateX(-5px) rotate(-2deg)}65%{transform:translateX(6px) rotate(2deg) scale(1.03)}80%{transform:translateX(-6px) rotate(-2.5deg) scale(1.06);filter:brightness(1.7)}100%{transform:scale(1.14);filter:brightness(3);opacity:0}}
-/* accounts and leaderboard */
+/* accounts and leaderboard. The account button and the mic button in the header are the same size (Hasan, 2026-12-23): 44 px, 40 px on the narrowest phones; a rank bird as the picture fills the whole button. */
 .hbtns{display:flex;gap:10px;align-items:center;flex:none}
-.acctbtn{appearance:none;border:0;width:48px;height:48px;flex:none;border-radius:50%;background:var(--panel2);color:var(--fg);box-shadow:inset 0 0 0 1.5px var(--line);display:grid;place-items:center;cursor:pointer;font:700 19px var(--display);text-transform:uppercase;transition:transform .15s,filter .15s}
-.acctbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.acctbtn{appearance:none;border:0;padding:0;width:44px;height:44px;flex:none;border-radius:50%;background:var(--panel2);color:var(--fg);box-shadow:inset 0 0 0 1.5px var(--line);display:grid;place-items:center;cursor:pointer;font:700 18px var(--display);text-transform:uppercase;transition:transform .15s,filter .15s}
+.acctbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .acctbtn.in{background:color-mix(in srgb,var(--accent) 18%,var(--panel2));box-shadow:inset 0 0 0 2px var(--accent);color:var(--accent)}
 .acctbtn:hover{filter:brightness(1.15)} .acctbtn:active{transform:scale(.95)}
 .acctbtn:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
@@ -657,12 +657,10 @@ footer .btn{padding:8px 16px;font-size:14px}
 .lbtabs::-webkit-scrollbar{display:none}
 .lbtabs .chip{flex:none;padding:9px 14px;font-size:14px}
 .lblist{display:flex;flex-direction:column;gap:6px;list-style:none;margin:0;padding:0}
-.lbrow{display:grid;grid-template-columns:34px 36px minmax(0,1fr) 34px auto;align-items:center;gap:10px;background:var(--panel2);border-radius:14px;padding:8px 14px 8px 8px;min-height:54px}
+.lbrow{display:grid;grid-template-columns:34px 36px minmax(0,1fr) auto;align-items:center;gap:10px;background:var(--panel2);border-radius:14px;padding:8px 14px 8px 8px;min-height:54px}
 .lbrow .pl{font:700 16px var(--display);text-align:center;color:var(--muted);font-variant-numeric:tabular-nums}
 .lbrow.p1 .pl,.lbrow.p2 .pl,.lbrow.p3 .pl{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;margin:0 auto;color:#0b1f17;font-size:15px}
 .lbrow.p1 .pl{background:#f2b72a} .lbrow.p2 .pl{background:#c3ccd9} .lbrow.p3 .pl{background:#c47b42}
-.lbrow .bd{width:34px;height:34px;display:block}
-.lbrow .bd svg{width:100%;height:100%;display:block}
 .lbrow .nm{min-width:0;display:flex;flex-direction:column;line-height:1.2}
 .lbrow .nm b{font:600 16px var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lbrow .nm small{font:600 11px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
@@ -8140,10 +8138,13 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
       $('lbFoot').innerHTML = '<button class="btn ghost">Try again</button>'; $('lbFoot').firstChild.onclick = function () { lbLoad(true); };
     });
   }
+  // A row: place, profile picture, name with the rank of the score, and the score in the colour of that
+  // rank (Hasan, 2026-12-23: the rank bird beside the score went when the profile pictures came).
+  var LB_COL = ['#aeb7c4', '#d98a4a', '#eef2f7', '#f5b921', '#45d3c7', '#62aaff', '#ff4558'];
   function lbRowHtml(r, place, k, you) {
     var rk = k === 'range' ? rankForRange(r.v) : rankFor(r.v), val = k === 'range' ? octaves(r.v) + '<i>oct</i>' : String(Math.round(r.v));
     return '<li class="lbrow' + (place <= 3 ? ' p' + place : '') + (you ? ' you' : '') + '"><span class="pl">' + place + '</span>' + pfpHtml(r.name, you ? myPic() : picOf(r.uid))
-      + '<span class="nm"><b>' + escH(r.name) + '</b><small>' + rk.name + '</small></span><span class="bd" aria-hidden="true">' + rankBadge(rk) + '</span><span class="sc">' + val + '</span></li>';
+      + '<span class="nm"><b>' + escH(r.name) + '</b><small>' + rk.name + '</small></span><span class="sc" style="color:' + LB_COL[RANKS.indexOf(rk)] + '">' + val + '</span></li>';
   }
   function lbDraw(c) {
     var k = c.k, uid = acct && acct.name ? acct.uid : null, mine = uid ? lbMine(k) : null, place = 0, myPlace = null, html = '';
