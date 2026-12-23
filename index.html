@@ -722,10 +722,12 @@ footer .btn{padding:8px 16px;font-size:14px}
 .pk h3{font:700 17px var(--display);display:flex;align-items:baseline;gap:10px;margin:0}
 .pk h3 small{font:600 12px var(--body);color:var(--muted);letter-spacing:.04em}
 .pk p{margin:-8px 0 0;font-size:13px;color:var(--muted);max-width:520px}
-.pk h4{margin:2px 0 -6px;font:600 12px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.pk .row{gap:8px}
 .pkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:10px}
 .pkopt{appearance:none;border:0;background:var(--panel);border-radius:14px;padding:10px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer;color:var(--fg);font:600 12px var(--body);position:relative;box-shadow:inset 0 0 0 1.5px var(--line);transition:transform .15s,filter .15s}
 .pkopt .pfp{width:56px;height:56px}
+.pkopt>span:not(.pfp):not(.lock){text-align:center;line-height:1.2}
+.pkopt small{font:600 10px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:-4px}
 .pkopt:hover:not(:disabled){filter:brightness(1.15)} .pkopt:active:not(:disabled){transform:scale(.96)}
 .pkopt:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
 .pkopt[aria-pressed=true]{box-shadow:inset 0 0 0 2.5px var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--panel))}
@@ -7779,7 +7781,8 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
   //   overall. It only goes up: a reset of the scores does not empty the inventory.
   // pitchlab.pic: { r: the rank whose bird is the picture (none: the first letter of the name),
   //   f: the rank whose frame is around it (none: the bird's own frame; the letter's plain circle) }.
-  //   The frame choice came the same day ("add the option to change the frame of the profile picture").
+  //   The frame choice came the same day ("add the option to change the frame of the profile picture");
+  //   choosing a bird clears f, so the bird comes with its own frame.
   // Both follow the account. What others see on the leaderboard is a copy in pics/{uid} (picPush).
   var PIC_KEY = 'pitchlab.pic', INV_KEY = 'pitchlab.inv';
   function invNow() {
@@ -8088,25 +8091,33 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     acctDraw();
     var b = $('acPic'); if (b && acct && acct.name) b.firstChild.outerHTML = pfpHtml(acct.name, myPic());
   }
-  // The window under the name: the picture (the first letter or a bird) and the frame around it, both
-  // from the rank inventory; what is not reached yet is locked. The frame tiles show the chosen picture.
+  // The window under the name. A switch at the top shows one list at a time (Hasan, 2026-12-23): Birds
+  // (the first letter, then each rank's bird under its own name) or Frames (each rank's frame, drawn
+  // around the chosen bird). Both come from the rank inventory; what is not reached yet is locked.
+  // Choosing a bird also gives it its own frame; another frame can then be picked under Frames.
+  var BIRDS = ['Canary', 'Sparrow', 'Bulbul', 'Sun parakeet', 'Cockatoo', 'Spix\'s macaw', 'Scarlet macaw'], pkTab = 'b';
   function pkDraw(panel, shut) {
-    var p = picGet(), top = invTop(), has = top + 1, frame = p.f != null ? p.f : p.r;
+    var p = picGet(), top = invTop(), has = top + 1, frame = p.f != null ? p.f : p.r, birds = pkTab === 'b';
     var opt = function (attr, on, inner, label) { return '<button class="pkopt" ' + attr + ' aria-pressed="' + on + '">' + inner + '<span>' + label + '</span></button>'; };
-    var locked = function (inner, r, what) { return '<button class="pkopt" disabled aria-label="' + r.name + ' ' + what + ', locked. Reach ' + r.name + ' to get it.">' + inner + '<span class="lock" aria-hidden="true">' + PIC_LOCK + '</span><span>' + r.name + '</span></button>'; };
+    var locked = function (inner, r, label, what) { return '<button class="pkopt" disabled aria-label="' + escH(label) + (what ? ' ' + what : '') + ', locked. Reach ' + r.name + ' to get it.">' + inner + '<span class="lock" aria-hidden="true">' + PIC_LOCK + '</span><span>' + escH(label) + '</span><small>' + (birds ? r.name : 'Locked') + '</small></button>'; };
     panel.innerHTML = '<div class="pk"><h3>Profile picture <small>Rank inventory: ' + has + ' of ' + RANKS.length + '</small></h3>'
       + '<p>' + (has === RANKS.length ? 'You have every rank bird and frame. Pick the bird and the frame others see beside your name.' : 'Reach a rank in any test, or overall, to get its bird and its frame, and those of every rank below it. They stay yours.') + '</p>'
-      + '<h4>Picture</h4><div class="pkgrid">' + opt('data-b=""', p.r == null, pfpHtml(acct.name, null), 'Letter') + RANKS.map(function (r, i) {
-        return i <= top ? opt('data-b="' + i + '"', p.r === i, pfpHtml('', 'r' + i), r.name) : locked(pfpHtml('', 'r' + i), r, 'bird');
-      }).join('') + '</div>'
-      + '<h4>Frame</h4><div class="pkgrid">' + (p.r == null ? opt('data-f=""', p.f == null, pfpHtml(acct.name, null), 'Plain') : '') + RANKS.map(function (r, i) {
-        return i <= top ? opt('data-f="' + i + '"', frame === i, pfpHtml(acct.name, picJoin(p.r, i)), r.name) : locked(pfpHtml(' ', 'f' + i), r, 'frame');
-      }).join('') + '</div>'
+      + '<div class="row" role="group" aria-label="Birds or frames"><button class="chip" data-t="b" aria-pressed="' + birds + '">Birds</button><button class="chip" data-t="f" aria-pressed="' + !birds + '">Frames</button></div>'
+      + '<div class="pkgrid">' + (birds
+        ? opt('data-b=""', p.r == null, pfpHtml(acct.name, null), 'Letter') + RANKS.map(function (r, i) {
+          return i <= top ? opt('data-b="' + i + '"', p.r === i, pfpHtml('', 'r' + i), escH(BIRDS[i])) : locked(pfpHtml('', 'r' + i), r, BIRDS[i], '');
+        }).join('')
+        : (p.r == null ? opt('data-f=""', p.f == null, pfpHtml(acct.name, null), 'Plain') : '') + RANKS.map(function (r, i) {
+          return i <= top ? opt('data-f="' + i + '"', frame === i, pfpHtml(acct.name, picJoin(p.r, i)), r.name) : locked(pfpHtml(' ', 'f' + i), r, r.name, 'frame');
+        }).join('')) + '</div>'
       + '<div class="acbtns"><button class="btn sky" id="pkDone">Done</button></div></div>';
+    [].forEach.call(panel.querySelectorAll('[data-t]'), function (b) {
+      b.onclick = function () { if (pkTab === b.dataset.t) return; pkTab = b.dataset.t; pkDraw(panel, shut); panel.querySelector('[data-t="' + pkTab + '"]').focus(); };
+    });
     [].forEach.call(panel.querySelectorAll('[data-b],[data-f]'), function (b) {
       b.onclick = function () {
         var isB = 'b' in b.dataset, v = isB ? b.dataset.b : b.dataset.f, n = v === '' ? null : +v;
-        if (isB) picSet(n, p.f); else picSet(p.r, n);
+        if (isB) picSet(n, null); else picSet(p.r, n);   // a bird comes with its own frame (the letter with its plain circle)
         picChanged(); pkDraw(panel, shut);
         var again = panel.querySelector('[data-' + (isB ? 'b' : 'f') + '="' + v + '"]'); if (again) again.focus();
       };
@@ -8124,7 +8135,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     acSyncLine();
     var panel = $('acPanel'), shut = function () { panel.hidden = true; panel.innerHTML = ''; };
     $('acBoard').onclick = function () { location.hash = 'leaderboard'; window.scrollTo(0, 0); };
-    $('acPic').onclick = $('acPicBtn').onclick = function () { if (panel.querySelector('.pk')) shut(); else { panel.hidden = false; pkDraw(panel, shut); } };
+    $('acPic').onclick = $('acPicBtn').onclick = function () { if (panel.querySelector('.pk')) shut(); else { panel.hidden = false; pkTab = 'b'; pkDraw(panel, shut); } };
     $('acRename').onclick = function () {
       panel.hidden = false;
       panel.innerHTML = '<form class="acform" id="acForm" novalidate><label>New display name <small>3 to 20 characters.</small><input type="text" id="acName" autocomplete="nickname" maxlength="20" autocapitalize="words" spellcheck="false"></label>'
