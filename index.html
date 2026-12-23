@@ -42,7 +42,7 @@ h1 .k{color:var(--accent)}
 @media (max-width:389px){h1{font-size:28px}}
 @media (max-width:380px){h1{font-size:25px}.brand{gap:8px}.brand .logo{height:36px}}
 @media (max-width:351px){h1{font-size:21px}}
-@media (max-width:330px){.brand{gap:6px}.brand .logo{height:30px}header{gap:10px}header .hbtns{gap:8px}header .acctbtn,header .micround{width:44px;height:44px}}
+@media (max-width:330px){.brand{gap:6px}.brand .logo{height:30px}header{gap:10px}header .hbtns{gap:8px}header .acctbtn,header .micround{width:40px;height:40px}}
 h2{font-family:var(--display);font-weight:600;font-size:22px;margin:0;text-wrap:balance}
 h3{font-family:var(--display);font-weight:600;font-size:17px;margin:0}
 p{margin:0}
@@ -61,8 +61,8 @@ p{margin:0}
 .trail{width:100%;height:220px;display:block;border-radius:12px;background:var(--bg)}
 .tall{height:260px}
 .micbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
-.micround{appearance:none;border:0;width:48px;height:48px;flex:none;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;cursor:pointer;transition:transform .15s,filter .15s}
-.micround svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.micround{appearance:none;border:0;width:44px;height:44px;flex:none;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;cursor:pointer;transition:transform .15s,filter .15s}
+.micround svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .micround:hover{filter:brightness(1.08)} .micround:active{transform:scale(.95)}
 .micround:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
 .micround.on{background:transparent;color:var(--good);box-shadow:inset 0 0 0 2px var(--good),0 0 0 4px color-mix(in srgb,var(--good) 22%,transparent);cursor:default}
@@ -638,10 +638,10 @@ footer .btn{padding:8px 16px;font-size:14px}
 @keyframes celPop{0%{opacity:0;transform:scale(.3)}60%{opacity:1;transform:scale(1.12)}100%{transform:none}}
 @keyframes celSlam{0%{opacity:0;transform:scale(1.9)}100%{transform:none}}
 @keyframes celCharge{0%{transform:none;filter:none}20%{transform:translateX(-3px) rotate(-1deg)}35%{transform:translateX(4px) rotate(1.5deg)}50%{transform:translateX(-5px) rotate(-2deg)}65%{transform:translateX(6px) rotate(2deg) scale(1.03)}80%{transform:translateX(-6px) rotate(-2.5deg) scale(1.06);filter:brightness(1.7)}100%{transform:scale(1.14);filter:brightness(3);opacity:0}}
-/* accounts and leaderboard */
+/* accounts and leaderboard. The account button and the mic button in the header are the same size (Hasan, 2026-12-23): 44 px, 40 px on the narrowest phones; a rank bird as the picture fills the whole button. */
 .hbtns{display:flex;gap:10px;align-items:center;flex:none}
-.acctbtn{appearance:none;border:0;width:48px;height:48px;flex:none;border-radius:50%;background:var(--panel2);color:var(--fg);box-shadow:inset 0 0 0 1.5px var(--line);display:grid;place-items:center;cursor:pointer;font:700 19px var(--display);text-transform:uppercase;transition:transform .15s,filter .15s}
-.acctbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.acctbtn{appearance:none;border:0;padding:0;width:44px;height:44px;flex:none;border-radius:50%;background:var(--panel2);color:var(--fg);box-shadow:inset 0 0 0 1.5px var(--line);display:grid;place-items:center;cursor:pointer;font:700 18px var(--display);text-transform:uppercase;transition:transform .15s,filter .15s}
+.acctbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .acctbtn.in{background:color-mix(in srgb,var(--accent) 18%,var(--panel2));box-shadow:inset 0 0 0 2px var(--accent);color:var(--accent)}
 .acctbtn:hover{filter:brightness(1.15)} .acctbtn:active{transform:scale(.95)}
 .acctbtn:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
@@ -657,12 +657,10 @@ footer .btn{padding:8px 16px;font-size:14px}
 .lbtabs::-webkit-scrollbar{display:none}
 .lbtabs .chip{flex:none;padding:9px 14px;font-size:14px}
 .lblist{display:flex;flex-direction:column;gap:6px;list-style:none;margin:0;padding:0}
-.lbrow{display:grid;grid-template-columns:34px 34px minmax(0,1fr) auto;align-items:center;gap:10px;background:var(--panel2);border-radius:14px;padding:8px 14px 8px 8px;min-height:54px}
+.lbrow{display:grid;grid-template-columns:34px 36px minmax(0,1fr) auto;align-items:center;gap:10px;background:var(--panel2);border-radius:14px;padding:8px 14px 8px 8px;min-height:54px}
 .lbrow .pl{font:700 16px var(--display);text-align:center;color:var(--muted);font-variant-numeric:tabular-nums}
 .lbrow.p1 .pl,.lbrow.p2 .pl,.lbrow.p3 .pl{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;margin:0 auto;color:#0b1f17;font-size:15px}
 .lbrow.p1 .pl{background:#f2b72a} .lbrow.p2 .pl{background:#c3ccd9} .lbrow.p3 .pl{background:#c47b42}
-.lbrow .bd{width:34px;height:34px;display:block}
-.lbrow .bd svg{width:100%;height:100%;display:block}
 .lbrow .nm{min-width:0;display:flex;flex-direction:column;line-height:1.2}
 .lbrow .nm b{font:600 16px var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lbrow .nm small{font:600 11px var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
@@ -695,9 +693,51 @@ footer .btn{padding:8px 16px;font-size:14px}
 .acmsg.err{background:color-mix(in srgb,var(--bad) 14%,var(--panel));border:1px solid color-mix(in srgb,var(--bad) 45%,var(--line))}
 .acmsg.ok{background:color-mix(in srgb,var(--good) 12%,var(--panel));border:1px solid color-mix(in srgb,var(--good) 40%,var(--line))}
 .acwho{display:flex;align-items:center;gap:14px}
-.acwho .av{width:56px;height:56px;border-radius:50%;flex:none;display:grid;place-items:center;font:700 24px var(--display);text-transform:uppercase;background:color-mix(in srgb,var(--accent) 18%,var(--panel2));box-shadow:inset 0 0 0 2px var(--accent);color:var(--accent)}
+/* a profile picture: the first letter of the name, or a rank bird from the inventory (r) */
+.pfp{width:56px;height:56px;border-radius:50%;flex:none;display:grid;place-items:center;font:700 24px var(--display);line-height:1;text-transform:uppercase;background:color-mix(in srgb,var(--accent) 18%,var(--panel2));box-shadow:inset 0 0 0 2px var(--accent);color:var(--accent)}
+.pfp.r{background:none;box-shadow:none}
+.pfp.r svg{width:100%;height:100%;display:block}
+/* a bird, or the letter, in the frame of another rank: the frame's picture, the bird's disc cut round on top, the cockatoo's crest (taller picture) over it */
+.pfx{position:relative;display:block;width:100%;height:100%}
+.pfx img{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+.pfx img.b{-webkit-clip-path:circle(41.9% at 50% 50%);clip-path:circle(41.9% at 50% 50%)}
+.pfx img.up{top:-7.61%;height:107.61%}
+.pfx img.b.up{-webkit-clip-path:ellipse(41.9% 38.94% at 50% 53.54%);clip-path:ellipse(41.9% 38.94% at 50% 53.54%)}
+.pfx .lt{position:absolute;left:8.1%;top:8.1%;right:8.1%;bottom:8.1%;border-radius:50%;display:grid;place-items:center;background:#1b3a2a;color:var(--accent);font-size:.9em;line-height:1}
+.lbrow .pfx .lt{color:var(--fg)} .lbrow.you .pfx .lt{color:var(--accent)}
+.acctbtn .pfp{width:100%;height:100%;font:inherit}
+.acctbtn.pic{background:none;box-shadow:none}
+.acctbtn .pfp svg{width:100%;height:100%}
+.lbrow .pfp{width:36px;height:36px;font-size:16px;background:var(--panel);box-shadow:inset 0 0 0 1.5px var(--line);color:var(--fg)}
+.lbrow .pfp.r{background:none;box-shadow:none}
+.lbrow.you .pfp{background:color-mix(in srgb,var(--accent) 18%,var(--panel2));box-shadow:inset 0 0 0 2px var(--accent);color:var(--accent)}
+.lbrow.you .pfp.r{background:none;box-shadow:none}
+.acpic{appearance:none;border:0;background:none;padding:0;border-radius:50%;cursor:pointer;position:relative;flex:none;color:inherit;transition:transform .15s,filter .15s}
+.acpic .pfp{width:76px;height:76px;font-size:32px}
+.acpic i{position:absolute;right:-4px;bottom:-4px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;box-shadow:0 0 0 3px var(--panel)}
+.acpic i svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.acpic:hover{filter:brightness(1.12)} .acpic:active{transform:scale(.96)}
+.acpic:focus-visible{outline:2px solid var(--fg);outline-offset:4px}
+.pk{display:flex;flex-direction:column;gap:14px;border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--panel2)}
+.pk h3{font:700 17px var(--display);display:flex;align-items:baseline;gap:10px;margin:0}
+.pk h3 small{font:600 12px var(--body);color:var(--muted);letter-spacing:.04em}
+.pk p{margin:-8px 0 0;font-size:13px;color:var(--muted);max-width:520px}
+.pk .row{gap:8px}
+.pkgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:10px}
+.pkopt{appearance:none;border:0;background:var(--panel);border-radius:14px;padding:10px 4px 8px;display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer;color:var(--fg);font:600 12px var(--body);position:relative;box-shadow:inset 0 0 0 1.5px var(--line);transition:transform .15s,filter .15s}
+.pkopt .pfp{width:56px;height:56px}
+.pkopt>span:not(.pfp):not(.lock){text-align:center;line-height:1.2}
+.pkopt small{font:600 10px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:-4px}
+.pkopt:hover:not(:disabled){filter:brightness(1.15)} .pkopt:active:not(:disabled){transform:scale(.96)}
+.pkopt:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
+.pkopt[aria-pressed=true]{box-shadow:inset 0 0 0 2.5px var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--panel))}
+.pkopt[aria-pressed=true]::after{content:"";position:absolute;top:6px;right:6px;width:18px;height:18px;border-radius:50%;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b1f17' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 12.5l4.5 4.5 8.5-10'/%3E%3C/svg%3E") center/12px no-repeat}
+.pkopt:disabled{cursor:default;color:var(--muted)}
+.pkopt:disabled .pfp{filter:grayscale(1) brightness(.55);opacity:.7}
+.pkopt .lock{position:absolute;top:24px;left:50%;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:rgba(6,18,13,.82);display:grid;place-items:center;color:#fff}
+.pkopt .lock svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .acwho b{display:block;font:700 22px var(--display);line-height:1.15;overflow-wrap:anywhere}
-.acwho span{color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+.acwho div span{color:var(--muted);font-size:13px;overflow-wrap:anywhere}
 .acsync{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
 .acsync .dot.bad{background:var(--bad)} .acsync .dot.busy{background:var(--warn)}
 .acbtns{display:flex;flex-wrap:wrap;gap:10px}
@@ -3643,7 +3683,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
   // and the overall rank before and after (null until every test has a result)
   function pbSet(k, v) {
     var pb = pbAll(), prev = typeof pb[k] === 'number' ? pb[k] : null, isNew = prev == null || v > prev, was = overallRank();
-    if (isNew) { pb[k] = v; store.set('pitchlab.pb', pb); drawResets(); }
+    if (isNew) { pb[k] = v; store.set('pitchlab.pb', pb); drawResets(); invTop(); }   // invTop: a new rank joins the inventory
     return { prev: prev, isNew: isNew, overallWas: was, overall: overallRank() };
   }
   // ---------- ranks ----------
@@ -3701,6 +3741,16 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
   // was tinted turquoise the same day and Hasan took it back to the drawn steel grey (23 Dec 2026).
   // the Platinum picture is taller than the others: the cockatoo's crest stands above its frame, outside the 100 x 100 box
   var RANK_MEDAL_UP = [0, 0, 0, 0, 7.61, 0, 0];
+  // For a profile picture with the frame of another rank: the Platinum ring without the cockatoo's crest
+  // (184 px, built like the others, frames4.py without its crest step), and that crest alone (184 x 198,
+  // see-through elsewhere), which is laid over whatever frame the cockatoo sits in.
+  var RANK_FRAME4 = 'data:image/webp;base64,UklGRowjAABXRUJQVlA4WAoAAAAQAAAAtwAAtwAAQUxQSKsFAAABDkrUthmSrMzssZpXO9u2bdtqXNYsZ3aeWV9rZe/VxnI8s7vG2GbVORWRWYr81v8ff2RkRLiCbSVuAPsQjd3buEG+yRAOoyYhnSe2Hn/2lbc9+NSLnT0k7inOrzw7a50Ye1DlhxcSDGbJmBS7M+/oWfxF34q/tuw9VEpgtzfLfZ9dTHec2ao/TgxFLEJENNU/NOeH5RsTX6ZijBNfOFr+w5yHvNXuRkIAlvGnPfn26IbYq3TkMBElv05cZiLyFHskG0bdk6eNT7dBs0y/avZPa0uKtddJamLtXkTxWjfbZtojT2V9Jpp05ZyxXaqsUt1aq+pFuZ1zZaY9/LRpRHRqoW+nXiZ1Z70oc4VcVQ/TpU2+9dP/ki2NMvjs1lwp6dE6nu/dr54zSwM59rDz3uc7lJIO7bi3lpTrxy2NNpTr5fY4pZivHTNzVcX6BlRflXnDFSFq7lquvT1GsVJcV3NAkcHWpgeG45p5SpY3mWoUogu+PBDTjFQOOGukMWRqmbW2JJpmqCLCtqX8/Myz3jBY22+XKb9pg84wYyjUPGd7qahpRisslppNalKILumtcJTRB/VeYo5RSDrXVjjK8IPWdkaGiFDHB0fi1nQYKWMTJBQ6d0CrliaRgazxTTDT3b8lVktNrd/yRv8QM1G3lcOSOvZiu4kaKRGNn3MoqVq6ark544OogWnquyUpSiqZRcg2TISaP9PaSKmQ5M0NEqG277SUYsl8Q0TI/6ilVIstSyNK43q61XJh/VvLtZR6yW2dJeTx72oJgLw7PuT6nlTM0RIEmVPXUw2hblcsJwjCzlNUx3TX9lI5gRCxWd1E6Jw/SkcEBpO4c+okIXUMqoREuCMI6zPb8oFKWCRrqkcDQq+U5ySwEJN/pQ4moYvXKUQD6/KaJeSWfpXwiLfMteIclRDJnBpB6PrtRUZEzPZ6imqzDSvEBFnZVAvOUgmV2BpA6Lz1RVzEma9aQh73lUJc4McxV4v3HSgyLmI+4CiqEmeMKEQGPmeuDjuLCpEBd1YFEh69UiE2WOm4ChGaWdJ0aKpkFFWBx65RiA6yYyuD0JsK8QFVhJDalyrEB5wHYSV8XrUIEJgqQEiTexUihN48GSK6dR/KG58lQ0ifKsQIWcCJeMr/OCn3SSBUiLeMsOFCAoU0qU8hSnBZwHG8chfSm/xKiuoweIBtSCGkaWNYybqAY/ndKo8zu7ucTRw9QApWo5DG/4SW3PiAFZ62Hi1lrEDoySKXoDKzVxTS26XDWMmLIyamKaMqjzU7OiXgiM7cWEKbEfJB1EQPaxpYxVGWeHKB9hQj/BExWQ6odQVi8i6gMzYJ3AIW64huP4yYPAXUpRJecUQLVQnegoUBfSYeL3nJacIvmG9y27YUM7E/8TfM9BuftwHzYf68a3dgJpffvRczufzxQ5jJPf6CpgFWbLeAZv8GavIF1FTATbgzuKvgbgj3/x3u8wvc53O4z59x91dw9w9x98dhj3/gHm/CPb6HezwV9/g18PkC3PMzqOfDkM8/4p7vxT2/Dns9A+71I7jX6+BeHwV7PRru9X+411vCXt+Kez0x7vXbsNfL496fAHo/CPL9N7j3O8HeX4Z7Px/s/ZO496vC3h+Mez827P3vuP0NwPbvgNufBmz/JbD9xeD2zwPbHxJs/1O4/X3B9q8G258dbv+BsP01wvaPCdsfKWz/r7j97cL2bwzbnzRs/92w/aXD9k8POx4A7PgLsONdwI4vAjueC+z4OajjFcGODwU7Hhfs+Geo483Bju+HOp4i7PiVqOOFwo7PijoeLur4w6jjPaOOr406njno+PGo4/VjuD6Ch+f8uGJTjf+DZP2Pc1zF6yNIuyF+PQq3dy387Jelv23YsfdQMYZu7w5PS/PPFnbdHr8eBUMsJl7/Q9uJ51979+MvdL9REN9tH8+vJW4z8PofCABWUDgguh0AAJBpAJ0BKrgAuAA+MRaJQqIhIROrJuAgAwSxgGdUR4nSV7b/9ZwRCCu9D+n9rvzY9Jfi49QnzW/sz6Yn7HdgZ/Mv75//+xu9Bzy5vZ+/az9m/Z3wdDk7+Q/KH0D/H/q38N+TP9l9uvOH2W/7Hot/J/u1+W/uv7e8qvzT/y/UF/Gf5h/ify7/LfltLe/7T1CPfj6x/q/8J+5n+A5+Pst/oPtm+wH9UP9d+aXrYeLlQF/oX90/8n97913+v/6v+c/1n7h+6H82/wv/c/yv+l/8H0Ffy3+r/7j+8/vN/lf//9WvtL/dj2if04SOWXuqwIR1//+2qI4//6Y0z+vkNrGBYIexeESeDJRbJtAZxdXLDqeOAzFxzG/gfu3bO4BnV/9vFN/35QvVUkHFXo3gkP6gY1UbqlJb84ot0Cfo/nIe0lM7TVnGWWFaaEM6IY/932mowtswu5XMSoO/ITQeP0+fjBIlxLjCxKMS+3h6rVNlRLEWPqZNMNogkPqk+7XdFymK7XnJzhALiEuUSqmhBqELbIz7A24gzboszLijDL6cNkGJ42OL1MU3ekj2WfA6cXOZRN8NRDpZ/MW7xvXHL3HigH8zmPK4eH1r6zyxNEI9WwajCMk+ASqOGcpyXmC0bO/9nIJS1xZRO0pQlXRSUY/OsxuZtKDRJlhxQIcZsahAsJ19JW3a0bjcRDNrmsbooC1GaecE7+bfI7nDi6SvEDo4qKgYSjFVvur9BiRnp7E1uMsG4rkMSrviMkonfrrzhANLKgczKisfKOWdU92nU6ye+LmHQLlqN7cVhDn4TAWWZ/BPswOUkutw+rsfSE5x4Xx1/S33NFo9R3QKIJU5zJO3+p2pk6+ToTG3Js9Yz4ZNFFIAR0P9mYALtztzFCfk21/gu43uBdvTJsyOKkJLBPrRqYFsiYGKjb2JumT9OXRMu5AkTFxDK5J++IdGbP9xFxJNuI2DBGu/N8oxeNi9vahMPK6NLowpjb3BM7zRg1SEuXwRYE5Eo+sz/s3NgAxdnxR1Ux2vXa7XXE+OeTq9aEUV/ctGkB6tyXN6NEIefpLsMe+8pNOZvybuvt6yIH+57gWsmHWCxoP+5zyj707qV0N5GW2u3TJ6OO15M7PC7jGzqu5p33SwPAAA/v7uqgx/eAfBPugVZDYytg4ujbuuepKbuJhQQFQb3KXMzZMwmdrwseNCIiFpKkvT56gDlNjhMGSrhxHjSRxm395OT3G/xaVXjujTS0pDHJwoQFL2dkVpw8KTQLpJ/N3t7rJeijcM1cHu5mPLwTCbpIIPV6Xd2vVD7SYxSJGi7K4KbiB8j34kJLLZXrr6fI5/R9ct4gvESHM9d20dmEVfE/01JmanzGufRU0r35RRg+Nne1x/SS1AblhA9VApg8oLASmufZ6rXcG3tPC/XECfiM3srILAw8nL/BTRuTwKWDl3L2Y12fJO093QTDb72WDiYmA5hiiwa4zyBSXFMacbFXwR4EvRygFsBXPt2nft5IVMEBJTk32IFEqiKOTr/epomBy+8k0mloz2vbmkALewD8ljpzc6sGfnW0plhC4A6dAEdXA+1v11xM1Ob3q9qNjkrAB39EkHvtGblZZw3wD+jqLSgpbRHnugnYMHo+D7authXgrlBILLpDW0OH5cfRo3i0MzRUhr3wkea5mg8XBZ4MHqDxv4yBwpFWaRur6cgeii8vCJbCfvNqZK181doW0gfBgyXH5Y3uCZK/+atU12Mwnf7ll7vOYzOhEcIDOHRNdtzX7uIABF8atCPKn+4LSvMxL0SnMG4JwrnrYMOcCAMnJCmQzKod1ltVXOYl5oT17vfbpkjAMVqOn5r/4ut5C28wD/pHwASRpwNz9E3XxXr5EQwQ2587+im+MRaKsgbQcvcTmsUj8PO9AGVzTHYAhtlgFgRiUP1JZ+3rpOS7FpS3zsJ8MaePMnAKnIDQ1DT/R4586sJqbV3cOON8Sk83n4+hoWYTACtoRA7/oN7dBGvdY9Jx3SyZ5NX//oSGfJT+jT2fO7cP7JyJKg3bmUbpHY4XOIhwcLOkUShW+FJls/Dsl0uIb9kqi6koHE0F0922h3MNiY/B9LFsJv/Pd2okJ9SNy4UZ//Uc0dtWxBlQKhYXaX0euBL1LFd8YrTgOJq4KqEpPHZltuXPVy954VCpE5EtS/RvmRGqHbb8R0B0AsylcN/tnwIIHvrmvU/SfcBef9CE8YK4Qtynyacy+ryfklzuSLk+5v54EZMoxByXneq7Dv9aXd8sdt3Q6aOhV4LxcKAevmlcyEAR5dcBTe4tahLQ7smy0d9HDOadptxm5T5g7tfvxbQnwgHfPQJ81dT+BV319OmGMFGBZCCZzV4/YN1Oro2lswKCykIUFnI5nTcxgSBizCjK2LQjgWmqUlkS92m+6gN7oidXbXxRyRDBlviIlf/+3hRXdjkcmXvCjbkzq134EPt/s2v8GvoqMmNvKwnJ6XPsDewKLQRW/W+Zep/ygCJssDcwa0Pet7bQVo3pHk15ChU93dAcMSPDTOanuTJtZmCp6mrBwE2BXJwJHW/oSp41PN69OOCbxpdkZj8GuwB5pN2FGsJuAfQ08gfcDm5tABqJIZB3eppG5+oXqmEwQX3CCPv+jFxISWjwFTWuFccAO3gBunea4Q0HYsTP7ZPeh0QU6B0J9zIWASE7SvR0los5ndc8c6Q1e3HhXI6kKeVIkYLrftZni+ctx0jA7sujDOfQU/kE251bu9bSrWOB1NkQlYP8CMZ/5oMe2TD7s8Agvn0X+FoCBO0csqJsqDiW8cPSBVZpX3PrLcx4n2fqcYQHbDXOvUykfpwyHQ7uU+lLwQWGiT0X+4EXXSJRZHSuzLFP2HiN/8Gv5+/oqs827rU1UOjE/cugG8EWu1h+nxYjlQtAYfdUy+/x1WBidtl6ooP4O2adVwgT24LcaLx/RUobQyxr/ZrXJnj+LKeg3v99zW0NZkmfRitZRs9ORve59GEBUzRuqEQLOmccA81ApMUCZJ5R/nTyttz1XRg0ANQ8kaNlvLb+WyYEeyz8R0CbjGAas7hXZpp9Fu5WdQightZyRWgnCA5NBPW1Wlk0GD67ONmnOgAZGR2gjq0+BM2v6juVLTBD9PG4Gt9zOCA3ve26WC/kMxMIl4G5zXlYfbaMRcj8VUyPvRl3gbiSXqhjJHNZ1n//iWhctUWxmGjRkSovPPvqFk+zH9p3PDgqkSmrl/Nob2VdvfYrDmzkqxDPpeHOiqOi+IFy0o7Aa3PlSpXPW14+XcQuyt76kCyKJ79SJ/uPIWbc0SzgABA6Y9gLP+iD4eG5jr5OtTJxwV91/WPw5peTvebxDyLk1BsK480hm8kfJJ1OMb14N/lQMZlcyH1vClGksvVeRXVKXnlgiSvG791+Jf4gyvqTiPAmY7+Tv4CPMLmc932jmarvwGzZOKFfe7D9FPDgqE84ZEFAJtlsbNkXw6lmLReDMfUIlrT/4/v48sxYdnGQXEbKtga2WpxqxTitn88/vVNduoY2U93tKV6jlPWDx24/dfZLL1W+XsW4uEQx3XJ1mutT859Osg4Rgdg82B+EiFTgywLCDVCVCOmzVNXpGO1jtz8RSJ7SCqEdtSJvxI6S3u03Tt49gAz4xG/wlKyvAEcylMbiKTy8Nh4/r3AADFCVpvL2OoiG88o0T4whzD9IUBi/M86RPOU2czNZQkk7nK339rIJ2g7XWmdYQNgtTAGa5tGXKA1C3acT052Ysjee5QQeKr5TqUwU6KWFZUheWQVNTeqYlYAAcxlXJFa63UFhfFkqz4b7Yal8LzFJobjYkffzPzXo4BHeyc06MCQdC/Ul/1+KoTAOlwF9ft+pbTqhhPpUOL9Ed9QC17ciJYR0VwbG4SXgGa6wk7S24mP6pnoBxJ0mV+QkM9QddvOQFSuvsUlfxkFaOCCePl76SA0aNcE9R3ZYDzIXz8mavN0nsgA1OtBX0StJh9E536/DjqeeheQHCIZI82cjzwb5Z6UJWTSld24sSZq5N91H6NZ3xGJHF/hTnmjy29KkeMyyFPgeImxTTn+WE53AAb5AHs5/2+ag4X3pfmQyDNi0uEo/NAXOiy4GB5/PO1I9EOBPcUiG3GfCAyQ0kaTtspgD5Iy19hTLo3HHEsAtOUvHm5w4Hq2eZtaf6AYfbL4jUH6mLRUeQfCTDjjvC/BApeaElSt0YHJGF3v45hasooUoeP4pF2lfLGUZw2Q/23IK7VH//CBbul852Jq3ySX0StcPcrO1MH8okF8qxFOFUubaDEkhAaY0+y0Dntk3qMFj9xJI2vAUV1K2ONnhsCkaHH0X8N1z9xd4S6E+CTqXYIWA5fxq7fSog1LMKLwBezMAa6tTVDbFCcXPDMmmQuW41EZUDizCRQ/Rgm+aiVBL/C+f3uqhNfhZUYJJ4fxbYQn/BOVgQGKXEWQnlW2BG2ZeMcU4+NUl1iEboTVTZlxwmd9SSA+v3NbZC8rP5q52qKStDveAIIteX1fkmQjmG/5zkz5jBqYfSB97vzDqP+w8gvteUA6vOlg/Xq39pwzNDrA9fmrkBoYFHtUXxy+Z/2n/K6uiUGlM3f2nS56nAS6i6PpAvT8/4+Cf4QzyXOeKonJPYKx9jOny6vHHmwYOsg8au425BUrj2g2tu3nps+/4l4y5M4ho+Md95lBzXXotMdskg4qHw1cmo2mRB565g6rl+KFqKuwg5tecOLYaCZkTw5Q17A1rnKdq+wJKc8pDab7dY1zj5OehXvAMqRPs4VF7LIupVWeO56vo1EQzaswihLRUUM1Bl8a7RJ370GbwKlsifJbXjvqrKK1RTfuZuAbCYRluNBuUm9l0qm7HvVeXDEfwjr+HsHWJyd0ynX/Opie++Hn8kYMDCmlOyHlAxM4u47UzEzrLSh8pjAm3LQfPrqFxnYYefrM19rNLmQCv15x2KbljHYKTUBItHkat4H0v3OOnbQyv5PMRHH+h1cYA+OU7ObQjFmp3lOzEGlkmmUAxE2sHr235hrKAvXb2h0T9yHfRueLCVKrp8Iq5Ve8bydExz865GyTGXUXv+nCMRaRdCf/nRE/yV6+/MS+xC2f/IcN7vok4fLBCnFdG58ZLHxWbpz6VM/YRoFOhtWOIcnGTipV3SRZk7Luxr9ouq8G/u719IBNv9s1j0nBXr+q3DXJRFlYvBc5vF8I+EemSywWCFDIiwGEL9Dh5GozxHxQ4HndKEYgAjVLLTpbDZUpFG81FdHl/sdzTJjvv68JZkkV2G/vfKxWytiF9mzNFUqSdD2XxZBF4h2WbHHBLU4/1WYJXrf4dTRHCdw+T38shbw1VzB93VDvKQhV2vjxevPyM25hTxPrIzP6gsiKnrbJG2ewnBF3FoPrvu7yRygWO8/H2QlzWZuw2UfP2I3jezRkq19SNbu3yLQ8Yf5RhTT2P7/4M4XCey1mEBeG9DUXdxOSfeoyqZRP153fyEahbMlr0OhdrnqXGzcFuNSItDROvpJDoahf7TTeIET9OoC8yZUuBkmxAFqklc7hOVMgO4dZ14u2eapqQUNIyhOxI8Vcis7MRFfLznm8wZVnOGCK5oMGncIvQUCNwKn6qNf3ibWlo8vUkLzJBuZCXGz/y7vweUuYXmHsK75sQlEXOqMSjkj8fiLYidJnloRZPBh0VALCjkmHx0YV1YRXxPtbs/qX2ukZhJIbAPCDN/TWdcwvbwmVnIVGQncrBk6C6aLWzAzVDaQ0wTj0YYbwuGfFAJCEJXmdqkYo4lmXhpYlssWhujg+NJCIUnncH9C47n18UJooTGvnqpiuXYLCA5rmNaQo5GdQuVuHQPDeplpoDZAx792caW1FYB/fMOTx+7/UzMn6OvwkWo5t3XC8N64EmvV72IxTIslwj5XinQwUSqcmzjDnmOH/Lo8+cVSNgh5T2r/4jB98vb3CS2wHwMJXmDDUq7SlzVLE+ahqR9lBsS+fKg/wyihtoI+9LFbthhaKgJ5Pjf+3tRvRU3XhK5q9N0n3lCAsRipDW6Ce6nGaKSczDtUurh4AkghPJHUXo/DCRc687qljUBJ0utOrHn4FMRS4Yv8nOjFg/V3aZsRQbNic8j3NEFKiVRZfuK96r8H88cGy4dIa1mXQG2XvD8dQA8V8Iem+5Z/qD0sf+GA7UxPQBznLGOLs9slRimPO+MSrvchcEYn5SUMcWDThZ4QrfeabTo2/gJW9+jOPcrfKnL6GHMsF73dbwKcLzvj3bkwcCHeDD874n6iY9qxPcp6BqNOIbBTLy7edrqjCwzKKq8dOqF2ghIQHWBM6L0/ylPm45uaFQ5FHn7p0+6E15fSODz3NNCi3ds3jlYiIz9xYjEON3+5qule4YbVksWArG6j7Bc+XcBCHUrmHCQe5VvtqA96d7aNQG4CTzeVEhoVYox0LkwCVxSY0ToRp3kSfMpguV/0OXBJCg+3FSuLe/bAYlWTM7zw0RYaWTP0nwC7/4Saccqkchu1cSaRJmF6el74kyeOTDt+injyLrb/dVIavXYc6UMQcn3mDl/YC7cz80WpCbd58k0MXfZUe4trOtvyFGyGEDjxqvYcpelGTxgcM7zaPsGydt7EDAflJfist5kFAwbtxDdkaKp0Z0oxqbNmo8NLr2N42v6Du5Ffd6uRROCxq1YreI4YilEj5wS4n/+iH/WkLE4/Nz4oEz0g3CMrNU07wsLLZV+6dOc9MrFpgOFOmKpR4mBOdP4QATdqbQeP/wmJNmS536SoahL6uDmhD4drogX++1z2zZ/Yjyb3TeG4rRhONaiyKRDYljy6jc0qe6HNHrBwvn4cbhKUXWuDs5u+ffjzkjDCjes5eSULKRdQ+n42Ot6qWWBAzED3WsbJVJrYL7d2YbzrzoIZAyFEPr4nC89LMxzuj9arZPWu+/xU8ac/AYi/uia5efxB5BGKQ9F7Kj3ObDsVMaYhCmXQjFSPu0x2PmhE2+oaUq6C4B40USz5cTjg4MqwhggKS0ROUVrjaHOSelP7Q+NPrNEJu0YDYFvBuhOTVVr1eII7w7maS+UvnZJZN3bYVoNDj8WepthUDGlWOPzEBLRRb4hJUG7PLjcrD80lQg/fsw14IR5gzmPEj0reRTFb2uv6th/frqZhYJTQz9yrUE/XyZmDt2JOJYFe+RDtBAvCdxAFVgfm02T0AnmnVkW8l1O70A1qfDbj5fIf3g7vQhV83Nz+9TGTFJ+lSN2vwFm5GGEE6dN6y3SjzQE6wE/r3DsYF4R3f5YIKzYPMbOsCRdOxlV5QnHMJkyyAsrVB+tVhdonf5Y/MuyVoAIu6o8RT2RjulXXu5ZgAnsqoT721pygC/IWmEFNlI4gElXTUnXj5nSY5srT5ylOY+6vJkXfYN5b7alKQ6XVgBaMfEZJkdK0vnwLANas3pLUjSAxo1dbeQZ8JL4qa3BLI8sJLMqQiX45bXzxZ+9RRrkM434L4TWyHzvfuz6r0yxwfoYYSDOonONCohL+f4RwN9oYnTG3dTtMRFWEpMngag0t0wckQdntFEdtTLdFxdsZgAlLlUENTIyzoC5FDQRlFfJWG2T/hVA7nOg6PZLemIf9FCkZrPvjVSs3eU7HltgY8awWNH+6oOlnpSiEZ8l7F4mIxcN+KEBzvRfBTef+1eJ1OoCvWRzgb3TjRdkkvCjcltIPxZGReFuVqaLl0IC6ka64TxMS8lKsq/14e0l039Vy1hJZ3QEJPJj1RPylCw9tEcWXsxx4eZrE6oboYko2XLdWPFm+5G2Wf3zzYw9VK/WD7U3yLVKMa7AI0uOtbJ3HAeC28YU2U5gcjExDQ58MfJ7APS8DBzEqRUUun7Z/LJ25Moa6u6zcJvz6vgXMAviAq+N/butlanKwIYuk8eORmlBmUaaUxYI1Yn3YqwbjeB5BQY32S0LgMfnFUZ9U7N8HrQVSG3vhWfBQBidzK9S2PL/+kUah2csbPIbJojR3zzbPleseosIVlF+uCebV5Odfg2xvTLoHu46INsBjwp9eZ85V9hnKN+cef/coUghSiKdtU4gpJVKpuAkbZaocTbtiqNM+CcqtZ4yCvuyDG6E2LR55H79L8+ESyC7PnnYy1IX7Q1wbYc9xi/1lk34S5aVgHTkNNwSQr5JioeXqYicSDwDaPZmHEIGzsfoC+WBNLLhXO2GV/kzq/MOMi7arFt/jVCQf5KYT9eJNHGI1pEWZ2kYTRbenq5Jz8MAf+03VSuB76veYta6hDJnOQATNaaWkDmjHNtCkO70ya34aroavOr/oETH8zbAZ03Xm4u+9+zvkx1FH/s77DoSncSJI7gUMMI/C6Td21UUe7v+2kKCari3h0LKPreC6UHU7NvHDYRS2MHTxck6xWtIdsEHfjzY/3bP8iZoC8EygRLLxw4c1dLyUKxqTZv1OrBvmwLLKsy8/0FRcy91nNkOov4/8IDDWwkJ3iPYKielIyf96Es5wee1Vh1qvSRAF11MydIcYO6C70lZY3keeTKb2z3dY6ELaXp+nynXZqQAwNhwrc8skXd6fq/vL2AAi7kUFdN7Vs5gT/CsCSheqUF4ptX7GH4/WfCoXoYBiNv+Cx89UGXVUw6TWCoR4+oAs0hR8tfE2U1Xdq0Zx3MPUqdMT54pTnkRNXvD6aqRftvJa6DUdgG8d/qPp01j3Md9obThwjkZ7It6MFIeMwq38H2CQHmcNwNBPnGOosSFRQicSqjYcmaEw7lp0Zwp7lVzyhljZ/N/hAJSh3N3ZUf9LZJCJxw+1tSlxdct2p2k9QsDky3dbMDvWw3yxNCua2MCNF7/RDGyxSd6SYq8nbfXJMoSdh/6JP4JG+EZKcr6MWJFdStb4UfdQ6OY0R1FS45TR6+hPhja9iq0hdh8+OqxMBUF7Px3LxOEB1pAX01ioUe9iH9CQZhnnLTB9Af+LewgZn+83vOgxNeVc/c/1Lw89BuPs0n/b6c/pqnL/W48QUlUnFyuLWegdoHlIO6CUfr46mp/YUR1IYVtbVhZWpxAaLy/Sm46FLHuFtREFoaNyDNcC2r+0lP9uGNfkKrUJTrUALNJTGOxhkSrqVMqPBJ6PUlt8L/WNnSwvHbrXz6xDRR0e9YI9ps+Ur+sKq8avWABu+Oc5eYZQstInKxwmPN3HzC72IyvmFG1x6EOx/Tyr0kYLpAS8glF7XNyu9UQfUN0ajAgkS1cBSOWR1fftWfJ59EnGIbE71fZ2S9qYfelOlJJTTuRqyJJWzSkR4+aRGObS+jQ+eM8HQc/XQ4qD40FWwOO00AHbLd3cHLvI4iyhIRuXn4BYKXdq1HAjC5Lx+vpjg4Xcmxx3BZkM3q7WKtikeCRl0Wsz+tliW8Guv+9pOLbugxXCH/ZSPWiivfGPXwvgae23xocBvNxRScp1hil5Nf+O7yZI/1r9UOxeKIBqMKZUHDhPjlRb8z//jZvjhP0VEt+8l/XG2ZOauqKZBd7daiXJZtmQrSeA2Qx4kX/uA0c7wyeB5dBF1Fd+RHaOsFOTqvv2K8wTs82+el6IKNkXDF0mJ9cbW/uh1QTqKdd/q5Yd1e/8OzVVHJ6J6ujLXLPZCghXgwmAV7M0AfvRp8+OcmFRuk339t8dWx8vzDTgrmZIyC7E9l9seezl3YQly7IP1EQgtceDcYJj/vB6b3uY9mFOuf93HBSG9GmTrRcizq920D+BaGOBNxdm0XF8wsSNqAwgTNtZMA1V6Hcz4YmLb3UEm5ZYlhVxVSeOJZgE6DK2vlSJGci9p+NBqPyjExJZEB8xEs4mL13HG77al0JxQrumEIkWyvBjqvLcR/iQFbdlW+xZt/vIC8qrhffddY8An5CaTC2b+tsAyx0tQ2J1D34RezAXkJAu3bcNLr9HOaH1gxdqOAPjb8OG5IobTRMtRMACn04/UlHQTJ2r7PeyFqZcwCd3SPak5INkRHW2E0/niJdPTsKXYUKYvXWk99DbBkrgZMnFu0JOdn1quB7Yw7luk1lJv6bIAeV2WSgXAgyLsb9eHfi8MAmRbnuHmLRYBwrAbBYz6OKDYtcAE/c7CL8zs74UaH70hODN7QZdl+eTAXZCYDJKnJJv+eATtOdOTiX3xRXMO/EtAIJbqd4xeNP6p/grmxo7iG85uzrEkR4sgguyMu3MjsWqVhFsA/W86I2VMN4vWpdJidbkHNEBYWx8c/E60/XD9L6106bhgAAAAAAA';
+  var RANK_CREST = 'data:image/webp;base64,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';
+  // bird b in the frame of rank f: the frame's picture, the bird's disc cut round on top of it, then the crest
+  function rankPic(b, f) {
+    if (f == null || f === b) return rankBadge(RANKS[b]);
+    return '<span class="pfx"><img src="' + (f === 4 ? RANK_FRAME4 : RANK_MEDAL[f]) + '" alt=""><img class="b' + (b === 4 ? ' up' : '') + '" src="' + RANK_MEDAL[b] + '" alt="">' + (b === 4 ? '<img class="up" src="' + RANK_CREST + '" alt="">' : '') + '</span>';
+  }
   function rankBadge(r) { var i = RANKS.indexOf(r), up = RANK_MEDAL_UP[i]; return '<svg viewBox="0 0 100 100" aria-hidden="true" style="overflow:visible"><image href="' + RANK_MEDAL[i] + '" y="' + (-up) + '" width="100" height="' + (100 + up) + '"/></svg>'; }
   function rankHTML(r) { return '<div class="rank">' + rankBanner(r) + '<span>' + r.name + '</span></div>'; }
   function rankBanner(r) { return '<svg viewBox="0 0 100 152" aria-hidden="true"><image href="' + RANK_ART[RANKS.indexOf(r)] + '" width="100" height="152" preserveAspectRatio="xMidYMin meet"/></svg>'; }
@@ -7541,6 +7591,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
   //   users/{uid}   private: { state: the saved scores and settings as JSON, pbv, name, key }
   //   names/{key}   public:  { uid, name }: who owns a display name (key is the name in lower case)
   //   board/{uid}   public:  the leaderboard row: { name, key, overall, tone, pitch, scale, trans, long, range }
+  //   pics/{uid}    public:  the profile picture others see: { pic }, a rank bird and a rank frame ('r4', 'r4f6', 'f6')
   // The rules that guard them are in firestore.rules. The tests keep reading and writing
   // localStorage as before; while someone is signed in, that copy is joined with the account's copy
   // (acctSync) after every change, when the page opens and when it comes back into view.
@@ -7618,9 +7669,10 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
 
   // --- what is saved in the account ---
   // One object: { pb: { pitch: 92, ... }, voice, comfort, range, abs, tone, exLong, exSiren, plan,
-  // breath, deep, rsiren, bridge (the exercises' own keys, as they keep them),
+  // breath, deep, rsiren, bridge (the exercises' own keys, as they keep them), pic (the profile
+  // picture, a setting) and inv (the rank inventory: the highest rank ever reached),
   // maqam: { best: { rast: 86 }, mode }, maqamEar: { best, ppair, pkind } }. Nothing empty is kept.
-  var SYNC_STORE = { voice: 'pitchlab.voice', comfort: 'pitchlab.comfort', range: 'pitchlab.range', abs: 'pitchlab.abs', tone: 'pitchlab.tone', exLong: 'pitchlab.ex.long', exSiren: 'pitchlab.ex.siren', plan: 'pitchlab.plan', breath: 'pitchlab.breath', deep: 'pitchlab.deep', rsiren: 'pitchlab.rsiren', bridge: 'pitchlab.bridge' };
+  var SYNC_STORE = { voice: 'pitchlab.voice', comfort: 'pitchlab.comfort', range: 'pitchlab.range', abs: 'pitchlab.abs', tone: 'pitchlab.tone', exLong: 'pitchlab.ex.long', exSiren: 'pitchlab.ex.siren', plan: 'pitchlab.plan', breath: 'pitchlab.breath', deep: 'pitchlab.deep', rsiren: 'pitchlab.rsiren', bridge: 'pitchlab.bridge', pic: 'pitchlab.pic', inv: 'pitchlab.inv' };
   var SYNC_WATCH = { 'pitchlab.pb': 1, 'pitchlab.maqam': 1, 'pitchlab.maqamEar': 1 }; Object.keys(SYNC_STORE).forEach(function (k) { SYNC_WATCH[SYNC_STORE[k]] = 1; });
   var PB_ALL = ['pitch', 'range', 'long', 'scale', 'trans', 'tone', 'siren'];
   function isObj(v) { return !!v && typeof v === 'object' && !Array.isArray(v); }
@@ -7656,7 +7708,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     saved.abs = store.get('pitchlab.abs'); saved.use = store.get('pitchlab.range');
     if (!saved.abs && saved.use && saved.use.alo != null) saved.abs = { lo: { n: saved.use.alo, reg: 'normal' }, hi: { n: saved.use.ahi, reg: 'normal' } };
     REG_CTX.useTop = saved.use ? saved.use.hi : null;
-    mp.loaded = false; rebuildPresets();
+    mp.loaded = false; rebuildPresets(); invTop();
     var ts = toneSaved();   // the Tone quality result on the page is no longer the saved one
     if (!tq.running && (ts ? ts.at : null) !== tq.at) { tq.done = false; if (tab === 'tone') toneShow(); }
     if (tab === 'home') { drawProfile(); drawVtTile(); drawHomeBests(); drawRankList(); drawResetAll(); }
@@ -7684,6 +7736,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     if (path === 'rsiren.first' && isObj(L) && isObj(C)) return String(C.d) < String(L.d) ? C : L;
     if (path === 'rsiren.full' && isObj(L) && isObj(C)) return (C.hi - C.lo) > (L.hi - L.lo) ? C : L;   // the widest single slide stays
     if (path === 'rsiren.day' && typeof L === 'string' && typeof C === 'string') return C > L ? C : L;
+    if (path === 'inv' && typeof L === 'number' && typeof C === 'number') return Math.max(L, C);   // a rank once reached stays in the inventory
     if (/^plan\.days\.[^.]+\.done$/.test(path) && Array.isArray(L) && Array.isArray(C)) return L.concat(C.filter(function (x) { return L.indexOf(x) < 0; }));
     if (/^plan\.days\.[^.]+\.full$/.test(path)) return !!(L || C);
     if (/^plan\.days\.[^.]+$/.test(path)) return L === 1 || C === 1 ? 1 : L;   // an old day is kept as 1, a full day
@@ -7720,6 +7773,72 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     return d;
   }
 
+  // --- profile picture and rank inventory ---
+  // Hasan, 2026-12-23: reaching a rank puts its bird, and the bird of every rank below it, in the
+  // inventory, and a bird from the inventory can be the profile picture. Only the site's own pictures:
+  // he cancelled uploading a picture of your own the same day.
+  // pitchlab.inv: the highest rank ever reached (its place in RANKS), in any of the six tests or
+  //   overall. It only goes up: a reset of the scores does not empty the inventory.
+  // pitchlab.pic: { r: the rank whose bird is the picture (none: the first letter of the name),
+  //   f: the rank whose frame is around it (none: the bird's own frame; the letter's plain circle) }.
+  //   The frame choice came the same day ("add the option to change the frame of the profile picture");
+  //   choosing a bird clears f, so the bird comes with its own frame.
+  // Both follow the account. What others see on the leaderboard is a copy in pics/{uid} (picPush).
+  var PIC_KEY = 'pitchlab.pic', INV_KEY = 'pitchlab.inv';
+  function invNow() {
+    var top = -1, rb = pbGet('range'), o = overallRank();
+    SCORED.forEach(function (k) { var v = pbGet(k); if (v != null) top = Math.max(top, RANKS.indexOf(rankFor(v))); });
+    if (rb != null) top = Math.max(top, RANKS.indexOf(rankForRange(rb)));
+    if (o) top = Math.max(top, RANKS.indexOf(o));
+    return top;
+  }
+  // the highest rank in the inventory, or -1 while it is empty
+  function invTop() {
+    var s = store.get(INV_KEY), n = invNow();
+    s = typeof s === 'number' && s >= 0 ? Math.min(Math.floor(s), RANKS.length - 1) : -1;
+    if (n > s) { s = n; store.set(INV_KEY, s); }
+    return s;
+  }
+  // A picture as it is shown and shared: 'r4' the Platinum bird in its own frame, 'r4f6' that bird in the
+  // Master frame, 'f6' the first letter in the Master frame. Ranks run from 0 (Rookie) to 6 (Master).
+  function picOk(v) { return typeof v === 'string' && /^(r[0-6](f[0-6])?|f[0-6])$/.test(v); }
+  function picParts(v) { var m = picOk(v) ? /^(?:r(\d))?(?:f(\d))?$/.exec(v) : null; return m ? { r: m[1] == null ? null : +m[1], f: m[2] == null ? null : +m[2] } : { r: null, f: null }; }
+  function picJoin(r, f) { return (r != null ? 'r' + r : '') + (f != null && f !== r ? 'f' + f : '') || null; }
+  // what is saved, kept to the inventory: { r, f }, each a rank or null
+  function picGet() {
+    var p = store.get(PIC_KEY), top = invTop(), ok = function (x) { return Number.isInteger(x) && x >= 0 && x <= top ? x : null; };
+    return isObj(p) ? { r: ok(p.r), f: ok(p.f) } : { r: null, f: null };
+  }
+  function picSet(r, f) { var p = {}; if (r != null) p.r = r; if (f != null) p.f = f; store.set(PIC_KEY, r == null && f == null ? null : p); }
+  // the signed-in person's picture, or null for the first letter in its plain circle
+  function myPic() { var p = picGet(); return picJoin(p.r, p.f); }
+  function pfpHtml(name, pic, cls) {
+    var p = picParts(pic), letter = escH(Array.from(String(name || '?'))[0] || '?');
+    return '<span class="pfp' + (p.r != null || p.f != null ? ' r' : '') + (cls ? ' ' + cls : '') + '" aria-hidden="true">'
+      + (p.r != null ? rankPic(p.r, p.f) : p.f != null ? '<span class="pfx"><img src="' + (p.f === 4 ? RANK_FRAME4 : RANK_MEDAL[p.f]) + '" alt=""><span class="lt">' + letter + '</span></span>' : letter) + '</span>';
+  }
+  // The copy others see. It is saved on its own, after the scores, so a problem here never stops a save.
+  var pics = { cache: {}, off: 0, offRead: 0 };
+  function picPush() {
+    var m = syncMeta(), want = (acct && acct.name && myPic()) || '', uid = acct && acct.uid;
+    if (!m || !acct.name || m.pic === want || Date.now() < pics.off) return Promise.resolve();
+    return idToken().then(function (tok) {
+      return fsCommit([want ? fsWrite('pics/' + uid, { pic: want }) : { delete: docName('pics/' + uid) }], tok);
+    }).then(function () {
+      var m2 = syncMeta(); if (m2 && m2.uid === uid) { m2.pic = want; rawSet(SYNC_KEY, m2); }
+    }, function (e) { if (e && e.code === 'PERMISSION_DENIED') pics.off = Date.now() + 600000; });   // the service does not take pictures (yet): ask again later
+  }
+  // the pictures of the people on a board, read once and kept for five minutes
+  function picsFor(uids) {
+    var now = Date.now(), need = uids.filter(function (u, i) { var c = pics.cache[u]; return u && uids.indexOf(u) === i && (!c || now - c.at > 300000); });
+    if (!need.length || now < pics.offRead) return Promise.resolve();
+    return cloudCall(FS_URL + fsRoot() + ':batchGet', { method: 'POST', headers: fsHead(), body: JSON.stringify({ documents: need.map(function (u) { return docName('pics/' + u); }) }) }).then(function (res) {
+      need.forEach(function (u) { pics.cache[u] = { v: null, at: now }; });
+      (res || []).forEach(function (x) { if (x.found) { var v = fsPlain(x.found).pic; pics.cache[x.found.name.split('/').pop()] = { v: picOk(v) ? v : null, at: now }; } });
+    }, function () { pics.offRead = now + 300000; });   // no pictures this time: the rows show first letters
+  }
+  function picOf(uid) { return acct && uid === acct.uid ? myPic() : (pics.cache[uid] || {}).v || null; }
+
   // --- joining with the account ---
   var sync = { busy: null, again: false, timer: 0, err: null, at: 0 };
   function syncMeta() { var m = store.get(SYNC_KEY); return m && acct && m.uid === acct.uid ? m : null; }
@@ -7728,7 +7847,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     if (!acct) return Promise.resolve();
     if (sync.busy) { sync.again = true; return sync.busy; }
     clearTimeout(sync.timer);
-    sync.busy = syncOnce(0).then(function () { sync.err = null; sync.at = Date.now(); }, function (e) {
+    sync.busy = syncOnce(0).then(function () { sync.err = null; sync.at = Date.now(); return picPush(); }, function (e) {
       sync.err = (e && e.code) || 'ERROR';
       if (!/^(NEED_NAME|OLD_PAGE|SIGNED_OUT|SESSION_ENDED)$/.test(sync.err)) sync.timer = setTimeout(acctSync, 45000);   // try again later
     }).then(function () {
@@ -7755,7 +7874,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
       var L = localState(), M = merge3(L, B, C, '', !meta) || {};
       var changed = !sameJ(M, L) && applyState(M);
       var row = boardRow(acct.name, acct.key), writes = [];
-      var done = function () { rawSet(SYNC_KEY, { uid: uid, base: M, row: row, at: Date.now() }); if (writes.length > 0) lb.cache = {}; if (changed) afterApply(); };
+      var done = function () { rawSet(SYNC_KEY, { uid: uid, base: M, row: row, pic: meta ? meta.pic : undefined, at: Date.now() }); if (writes.length > 0) lb.cache = {}; if (changed) afterApply(); };
       if (canon(M) !== C0 || d.pbv !== PB_VERSION) writes.push(fsWrite('users/' + uid, { state: JSON.stringify(M), pbv: PB_VERSION, name: acct.name, key: acct.key }, { updateTime: doc.updateTime }));
       if (!meta || !sameJ(meta.row, row)) writes.push(fsWrite('board/' + uid, row));
       if (!writes.length) { done(); return; }
@@ -7824,7 +7943,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
   // The scores on this device stay.
   function acctDelete() {
     var uid = acct.uid, tok;
-    return idToken().then(function (t) { tok = t; return fsGet('users/' + uid, tok); }).then(function (doc) {
+    return idToken().then(function (t) { tok = t; return fsCommit([{ delete: docName('pics/' + uid) }], tok).catch(function () { }); }).then(function () { return fsGet('users/' + uid, tok); }).then(function (doc) {
       var key = (doc && fsPlain(doc).key) || acct.key, writes = [{ delete: docName('board/' + uid) }, { delete: docName('users/' + uid) }];
       if (key) writes.push({ delete: docName('names/' + key) });
       return fsCommit(writes, tok);
@@ -7964,17 +8083,59 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
       : 'Your scores could not be saved just now. It will try again shortly.';
     el.innerHTML = '<span class="dot ' + cls + '"></span><span>' + text + '</span>';
   }
+  // --- choosing the profile picture ---
+  var PIC_PEN = '<svg viewBox="0 0 24 24"><path d="M4 20l1-4.5L16.5 4l3.5 3.5L8.5 19z"/><path d="M14 6.5l3.5 3.5"/></svg>';
+  var PIC_LOCK = '<svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9.5" rx="2.2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+  // the picture or its frame changed: the header and the account page show it at once (the account follows by itself)
+  function picChanged() {
+    acctDraw();
+    var b = $('acPic'); if (b && acct && acct.name) b.firstChild.outerHTML = pfpHtml(acct.name, myPic());
+  }
+  // The window under the name. A switch at the top shows one list at a time (Hasan, 2026-12-23): Birds
+  // (the first letter, then each rank's bird under its own name) or Frames (each rank's frame, drawn
+  // around the chosen bird). Both come from the rank inventory; what is not reached yet is locked.
+  // Choosing a bird also gives it its own frame; another frame can then be picked under Frames.
+  var BIRDS = ['Canary', 'Sparrow', 'Bulbul', 'Sun parakeet', 'Cockatoo', 'Spix\'s macaw', 'Scarlet macaw'], pkTab = 'b';
+  function pkDraw(panel, shut) {
+    var p = picGet(), top = invTop(), has = top + 1, frame = p.f != null ? p.f : p.r, birds = pkTab === 'b';
+    var opt = function (attr, on, inner, label) { return '<button class="pkopt" ' + attr + ' aria-pressed="' + on + '">' + inner + '<span>' + label + '</span></button>'; };
+    var locked = function (inner, r, label, what) { return '<button class="pkopt" disabled aria-label="' + escH(label) + (what ? ' ' + what : '') + ', locked. Reach ' + r.name + ' to get it.">' + inner + '<span class="lock" aria-hidden="true">' + PIC_LOCK + '</span><span>' + escH(label) + '</span><small>' + (birds ? r.name : 'Locked') + '</small></button>'; };
+    panel.innerHTML = '<div class="pk"><h3>Profile picture <small>Rank inventory: ' + has + ' of ' + RANKS.length + '</small></h3>'
+      + '<p>' + (has === RANKS.length ? 'You have every rank bird and frame. Pick the bird and the frame others see beside your name.' : 'Reach a rank in any test, or overall, to get its bird and its frame, and those of every rank below it. They stay yours.') + '</p>'
+      + '<div class="row" role="group" aria-label="Birds or frames"><button class="chip" data-t="b" aria-pressed="' + birds + '">Birds</button><button class="chip" data-t="f" aria-pressed="' + !birds + '">Frames</button></div>'
+      + '<div class="pkgrid">' + (birds
+        ? opt('data-b=""', p.r == null, pfpHtml(acct.name, null), 'Letter') + RANKS.map(function (r, i) {
+          return i <= top ? opt('data-b="' + i + '"', p.r === i, pfpHtml('', 'r' + i), escH(BIRDS[i])) : locked(pfpHtml('', 'r' + i), r, BIRDS[i], '');
+        }).join('')
+        : (p.r == null ? opt('data-f=""', p.f == null, pfpHtml(acct.name, null), 'Plain') : '') + RANKS.map(function (r, i) {
+          return i <= top ? opt('data-f="' + i + '"', frame === i, pfpHtml(acct.name, picJoin(p.r, i)), r.name) : locked(pfpHtml(' ', 'f' + i), r, r.name, 'frame');
+        }).join('')) + '</div>'
+      + '<div class="acbtns"><button class="btn sky" id="pkDone">Done</button></div></div>';
+    [].forEach.call(panel.querySelectorAll('[data-t]'), function (b) {
+      b.onclick = function () { if (pkTab === b.dataset.t) return; pkTab = b.dataset.t; pkDraw(panel, shut); panel.querySelector('[data-t="' + pkTab + '"]').focus(); };
+    });
+    [].forEach.call(panel.querySelectorAll('[data-b],[data-f]'), function (b) {
+      b.onclick = function () {
+        var isB = 'b' in b.dataset, v = isB ? b.dataset.b : b.dataset.f, n = v === '' ? null : +v;
+        if (isB) picSet(n, null); else picSet(p.r, n);   // a bird comes with its own frame (the letter with its plain circle)
+        picChanged(); pkDraw(panel, shut);
+        var again = panel.querySelector('[data-' + (isB ? 'b' : 'f') + '="' + v + '"]'); if (again) again.focus();
+      };
+    });
+    $('pkDone').onclick = shut;
+  }
   function acDrawIn() {
     var body = $('acBody');
     body.innerHTML = '<h2>Your account</h2>'
-      + '<div class="acwho"><span class="av" aria-hidden="true">' + escH(acct.name.charAt(0)) + '</span><div><b>' + escH(acct.name) + '</b><span>' + escH(acct.email) + '</span></div></div>'
+      + '<div class="acwho"><button class="acpic" id="acPic" aria-label="Change your profile picture" title="Change your profile picture">' + pfpHtml(acct.name, myPic()) + '<i aria-hidden="true">' + PIC_PEN + '</i></button><div><b>' + escH(acct.name) + '</b><span>' + escH(acct.email) + '</span></div></div>'
       + '<div class="acsync" id="acSync" role="status"></div>'
-      + '<div class="acbtns"><button class="btn sky" id="acBoard">Leaderboard</button><button class="btn ghost" id="acRename">Change display name</button><button class="btn ghost" id="acOut">Sign out</button></div>'
+      + '<div class="acbtns"><button class="btn sky" id="acBoard">Leaderboard</button><button class="btn ghost" id="acPicBtn">Profile picture</button><button class="btn ghost" id="acRename">Change display name</button><button class="btn ghost" id="acOut">Sign out</button></div>'
       + '<div id="acPanel" hidden></div>'
       + '<div class="aczone" id="acDel"><button class="btn ghost">Delete account</button></div>';
     acSyncLine();
     var panel = $('acPanel'), shut = function () { panel.hidden = true; panel.innerHTML = ''; };
     $('acBoard').onclick = function () { location.hash = 'leaderboard'; window.scrollTo(0, 0); };
+    $('acPic').onclick = $('acPicBtn').onclick = function () { if (panel.querySelector('.pk')) shut(); else { panel.hidden = false; pkTab = 'b'; pkDraw(panel, shut); } };
     $('acRename').onclick = function () {
       panel.hidden = false;
       panel.innerHTML = '<form class="acform" id="acForm" novalidate><label>New display name <small>3 to 20 characters.</small><input type="text" id="acName" autocomplete="nickname" maxlength="20" autocapitalize="words" spellcheck="false"></label>'
@@ -8046,7 +8207,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     $('lbList').innerHTML = '<li class="lbempty">Loading…</li>'; $('lbFoot').innerHTML = ''; $('lbCount').textContent = '';
     lbQuery(k).then(function (rows) {
       var mine = acct && acct.name ? lbMine(k) : null, inTop = acct && rows.some(function (r) { return r.uid === acct.uid; });
-      return Promise.all([rows.length < LB_TOP ? rows.length : lbCount(k, null), mine != null && !inTop && rows.length >= LB_TOP ? lbCount(k, mine) : null]).then(function (n) {
+      return Promise.all([rows.length < LB_TOP ? rows.length : lbCount(k, null), mine != null && !inTop && rows.length >= LB_TOP ? lbCount(k, mine) : null, picsFor(rows.map(function (r) { return r.uid; }))]).then(function (n) {
         return { k: k, rows: rows, total: n[0], above: n[1], at: Date.now() };
       });
     }).then(function (c) { lb.cache[k] = c; if (gen === lb.gen && tab === 'board') lbDraw(c); }, function () {
@@ -8055,9 +8216,11 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
       $('lbFoot').innerHTML = '<button class="btn ghost">Try again</button>'; $('lbFoot').firstChild.onclick = function () { lbLoad(true); };
     });
   }
+  // A row: place, profile picture, name with the rank of the score, and the score in white. The rank bird
+  // beside the score went when the profile pictures came; rank-coloured scores were tried and dropped (Hasan, 2026-12-23).
   function lbRowHtml(r, place, k, you) {
     var rk = k === 'range' ? rankForRange(r.v) : rankFor(r.v), val = k === 'range' ? octaves(r.v) + '<i>oct</i>' : String(Math.round(r.v));
-    return '<li class="lbrow' + (place <= 3 ? ' p' + place : '') + (you ? ' you' : '') + '"><span class="pl">' + place + '</span><span class="bd" aria-hidden="true">' + rankBadge(rk) + '</span>'
+    return '<li class="lbrow' + (place <= 3 ? ' p' + place : '') + (you ? ' you' : '') + '"><span class="pl">' + place + '</span>' + pfpHtml(r.name, you ? myPic() : picOf(r.uid))
       + '<span class="nm"><b>' + escH(r.name) + '</b><small>' + rk.name + '</small></span><span class="sc">' + val + '</span></li>';
   }
   function lbDraw(c) {
@@ -8087,9 +8250,10 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     if (!cloudOn) return;
     var b = $('acctBtn'), inn = !!(acct && acct.name);
     b.hidden = false; $('lbTile').hidden = false;
-    b.classList.toggle('in', inn);
-    if (inn) { b.textContent = acct.name.charAt(0); b.setAttribute('aria-label', 'Your account, signed in as ' + acct.name); b.title = 'Your account'; }
-    else if (!b.querySelector('svg')) b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4 20.5c0-4.2 3.6-7 8-7s8 2.8 8 7"/></svg>';
+    var pic = inn ? myPic() : null;
+    b.classList.toggle('in', inn); b.classList.toggle('pic', !!pic);
+    if (inn) { b.innerHTML = pic ? pfpHtml(acct.name, pic) : escH(Array.from(acct.name)[0] || '?'); b.setAttribute('aria-label', 'Your account, signed in as ' + acct.name); b.title = 'Your account'; }
+    else if (!b.querySelector(':scope > svg')) b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4 20.5c0-4.2 3.6-7 8-7s8 2.8 8 7"/></svg>';
     if (!inn) { b.setAttribute('aria-label', acct ? 'Finish setting up your account' : 'Sign in'); b.title = acct ? 'Your account' : 'Sign in'; }
     $('lbTileP').textContent = inn ? 'See where you stand in every test and overall.' : 'The best voices in every test and overall. Sign in to join.';
     $('lbTileR').innerHTML = inn ? '<small>Signed in</small><b>' + escH(acct.name) + '</b>' : '';
@@ -8105,6 +8269,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     window.addEventListener('storage', function (e) { if (e.key === ACCT_KEY) { acct = store.get(ACCT_KEY); if (acct && !(acct.uid && acct.refresh)) acct = null; afterApply(); acctDraw(); } });
   }
 
+  invTop();
   exShow();
   showView(routeFromHash());
 
