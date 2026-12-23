@@ -356,9 +356,6 @@ footer .btn{padding:8px 16px;font-size:14px}
 .hub .ico{width:46px;height:46px;border-radius:12px;background:rgba(8,28,19,.14);padding:10px;margin-bottom:auto}
 .hub h3{font-size:20px;font-weight:700;line-height:1.1;margin-top:14px}
 .hub p{margin:3px 0 0;font:500 13px/1.3 var(--body);color:rgba(8,28,19,.78)}
-.hub .hv{position:absolute;top:14px;right:14px;display:flex;flex-direction:column;align-items:flex-end;line-height:1}
-.hub .hv small{font:600 10px var(--body);text-transform:uppercase;letter-spacing:.12em;color:rgba(8,28,19,.6)}
-.hub .hv b{font:700 24px var(--display);margin-top:3px}
 .hub:nth-child(1){--hc:#4fb870} .hub:nth-child(2){--hc:#7cc964} .hub:nth-child(3){--hc:#a9d75b} .hub:nth-child(4){--hc:#d4e054} .hub:nth-child(5){--hc:#ffd84a}
 .hub:nth-child(5){grid-column:1/-1}
 @media (min-width:700px){ .hubs{grid-template-columns:repeat(6,minmax(0,1fr))} .hub{grid-column:span 2} .hub:nth-child(n+4){grid-column:span 3} }
@@ -841,7 +838,7 @@ footer .btn{padding:8px 16px;font-size:14px}
     <div class="hubs">
       <button class="tile hub" data-go="tests"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27V17"/><path d="M12 27V9"/><path d="M19 27v-13"/><path d="M26 27V5"/><path d="M3 27h26" opacity=".45"/></svg></span><h3>Tests</h3><p>Measure your voice.</p></button>
       <button class="tile hub" data-go="exercises"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h3"/><path d="M26 16h3"/><path d="M6 10v12"/><path d="M26 10v12"/><path d="M10 7v18"/><path d="M22 7v18"/><path d="M10 16h12"/></svg></span><h3>Exercises</h3><p>Train your voice.</p></button>
-      <button class="tile hub" data-go="maqam-training"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 21h26" opacity=".4"/><circle cx="5" cy="21" r="2.6" fill="currentColor"/><circle cx="13" cy="21" r="2.6" fill="currentColor"/><circle cx="19" cy="21" r="2.6" fill="currentColor"/><circle cx="27" cy="21" r="2.6" fill="currentColor"/><path d="M5 14v-3h14v3"/></svg></span><h3>Maqamat</h3><p>Listen and sing.</p><span class="hv" id="hubMqAvg" hidden><small>Average</small><b></b></span></button>
+      <button class="tile hub" data-go="maqam-training"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 21h26" opacity=".4"/><circle cx="5" cy="21" r="2.6" fill="currentColor"/><circle cx="13" cy="21" r="2.6" fill="currentColor"/><circle cx="19" cy="21" r="2.6" fill="currentColor"/><circle cx="27" cy="21" r="2.6" fill="currentColor"/><path d="M5 14v-3h14v3"/></svg></span><h3>Maqamat</h3><p>Listen and sing.</p></button>
       <button class="tile hub" data-go="tools"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 9h11"/><path d="M21 9h7"/><circle cx="18" cy="9" r="3"/><path d="M4 23h5"/><path d="M15 23h13"/><circle cx="12" cy="23" r="3"/></svg></span><h3>Tools</h3><p>Live pitch and clips.</p></button>
       <button class="tile hub" data-go="achievements"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 4h12v8a6 6 0 0 1-12 0z"/><path d="M10 6H5v2a5 5 0 0 0 5 5"/><path d="M22 6h5v2a5 5 0 0 1-5 5"/><path d="M16 18v6"/><path d="M10 27h12"/><path d="M12 24h8"/></svg></span><h3>Achievements</h3><p>Your birds and ranks.</p></button>
     </div>
@@ -4073,11 +4070,6 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
       el.textContent = k === 'range' ? octaves(v) : String(v);
       b.setAttribute('aria-label', b.querySelector('h3').textContent + ', personal best ' + (k === 'range' ? octaves(v) + ' octaves' : v + ' out of 100') + ', ' + (k === 'range' ? rankForRange(v) : rankFor(v)).name + ' rank');
     });
-    // The Maqamat rectangle on the home page: nothing more on it until all the maqamat have a best
-    // score; then the average of those bests (Hasan, 18 Dec 2026).
-    var avg = mqAverage(), hv = $('hubMqAvg'), hb = hv.parentNode;
-    hv.hidden = avg == null; hv.querySelector('b').textContent = avg == null ? '' : avg;
-    if (avg == null) hb.removeAttribute('aria-label'); else hb.setAttribute('aria-label', 'Maqamat, average of your best scores in the ' + MAQAMAT.length + ' maqamat: ' + avg + ' out of 100');
     // exercises: best score only, no rank
     document.querySelectorAll('.xt[data-go]').forEach(function (b) {
       if (b.dataset.go === 'breath-control') {   // Breath control: the best time of the long hiss, in seconds
@@ -5646,8 +5638,6 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
   }
   function mqBest(id) { var b = mqData().best[id]; return b == null ? null : b; }
   function mqScored() { return MAQAMAT.filter(function (m) { return mqBest(m.id) != null; }).length; }
-  // the average of the maqamat's best scores, once every maqam has one (else null)
-  function mqAverage() { return mqScored() < MAQAMAT.length ? null : Math.round(mean(MAQAMAT.map(function (m) { return mqBest(m.id); }))); }
   function mqMode() { return mq.L.modes.filter(function (m) { return m.key === mq.mode; })[0] || mq.L.modes[0]; }
   // Open a maqam in Maqam practice or Maqam by ear (without one: the one last picked) and clear the stage.
   function mqOpen(id, mode) {
