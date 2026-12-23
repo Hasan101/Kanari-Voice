@@ -616,7 +616,10 @@ footer .btn{padding:8px 16px;font-size:14px}
 .celnote{font-size:13px;color:var(--muted);opacity:0}
 #celOk{margin-top:16px;opacity:0;pointer-events:none;background:var(--r-base);color:#0b0f18;min-width:160px}
 #cel.master #celOk{color:#fff}
-#cel.up .celold{animation:celCharge .6s ease-in both}
+.celbird svg{width:176px;height:176px}
+.celold.celbird .pfx{width:176px;height:176px;filter:drop-shadow(0 12px 22px rgba(0,0,0,.6))}
+.celold.celbird .pfx .bg~img{filter:brightness(0);opacity:.85}
+#cel.up .celold,#cel.bird .celold{animation:celCharge .6s ease-in both}
 #cel.go .celold,#cel.go .celdots{display:none}
 #cel.go .celnew{opacity:1;animation:celPop .7s cubic-bezier(.2,1.5,.4,1) both}
 #cel.all.go .celnew{transform-origin:50% 0;animation:celDrop .9s cubic-bezier(.25,1,.4,1) both}
@@ -3681,11 +3684,12 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
   }
   function practiceLine() { return 'Practice run: not saved. Switch to Test to set a personal best.'; }
   // saves v if it beats the old best; returns the previous best (null if none), whether it is new,
-  // and the overall rank before and after (null until every test has a result)
+  // the overall rank before and after (null until every test has a result), and the top rank of the
+  // inventory before and after (-1 while it is empty): the ranks between are the birds just acquired
   function pbSet(k, v) {
-    var pb = pbAll(), prev = typeof pb[k] === 'number' ? pb[k] : null, isNew = prev == null || v > prev, was = overallRank();
-    if (isNew) { pb[k] = v; store.set('pitchlab.pb', pb); drawResets(); invTop(); }   // invTop: a new rank joins the inventory
-    return { prev: prev, isNew: isNew, overallWas: was, overall: overallRank() };
+    var pb = pbAll(), prev = typeof pb[k] === 'number' ? pb[k] : null, isNew = prev == null || v > prev, was = overallRank(), invWas = invTop();
+    if (isNew) { pb[k] = v; store.set('pitchlab.pb', pb); drawResets(); }
+    return { prev: prev, isNew: isNew, overallWas: was, overall: overallRank(), invWas: invWas, inv: invTop() };   // invTop: a new rank joins the inventory
   }
   // ---------- ranks ----------
   // Scores out of 100. Range uses octaves instead (RANGE_OCT, Hasan's steps).
@@ -4075,6 +4079,16 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     if (k >= 4 || big) sShimmer(o, at, 0.9 + 0.25 * k, vol * 0.1);
     return len;
   }
+  // A bird joins the inventory: a flutter of air, a light landing, an open chord in D and two clear
+  // notes that step up, a fourth apart. Lighter than a rank's landing, so it reads as a gift after it.
+  function sBird(o, at, k, vol) {
+    for (var i = 0; i < 4; i++) sShimmer(o, at - 0.38 + i * 0.09, 0.07, vol * (0.14 + 0.05 * i));
+    sHit(o, at, vol * 0.6, k / 12);
+    [0, 7, 12].concat(k === 6 ? [15] : k >= 3 ? [16] : []).forEach(function (d) { sPad(o, at, 62 + d, 1.6, vol * 0.24); });
+    sShimmer(o, at, 1.0, vol * 0.1);
+    sPing(o, at + 0.1, 81, 1.4, vol * 0.42); sPing(o, at + 0.25, 86, 1.7, vol * 0.36);
+    return 1.9;
+  }
   // one clear note over the landing: a new personal best
   function sBest(o, at, vol) { sPing(o, at, 69, 1.8, vol); sPing(o, at + 0.012, 81, 1.2, vol * 0.18); return 1.8; }
 
@@ -4154,7 +4168,10 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
   var celGen = 0;
   function celQuiet() { celGen++; stopSound(); }
 
-  // The full-screen scenes. s: { kind: 'up' | 'all', kicker, from (rank, for 'up'), to (rank), sub, num, dec, unit, note }
+  // The full-screen scenes. s: { kind: 'up' | 'all', kicker, from (rank, for 'up'), to (rank), sub, num, dec, unit, note },
+  // or { kind: 'bird', to (rank) }: the bird of that rank joins the inventory (Hasan, 2026-12-23: after the
+  // rank's scene, "then i can press next, and see canary aquired, then next sparrow aquired").
+  // The button reads Next while more scenes wait, and Continue on the last one.
   var cel = { el: null, queue: [], timers: [], back: null };
   function celBuild() {
     var E = document.createElement('div'); E.id = 'cel'; E.hidden = true; E.setAttribute('role', 'dialog'); E.setAttribute('aria-modal', 'true'); E.setAttribute('aria-labelledby', 'celName');
@@ -4178,18 +4195,29 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
   function celClose() { cel.queue = []; if (celOpen()) celNext(); }
   function celShow(s) {
     if (!cel.el) celBuild();
-    var E = cel.el, k = RANKS.indexOf(s.to), H = HEXC[k], hit = s.kind === 'all' ? 1.45 : 0.6, later = function (ms, fn) { cel.timers.push(setTimeout(fn, ms)); };
+    var E = cel.el, k = RANKS.indexOf(s.to), H = HEXC[k], bird = s.kind === 'bird', hit = s.kind === 'all' ? 1.45 : 0.6, later = function (ms, fn) { cel.timers.push(setTimeout(fn, ms)); };
     E.className = k === 6 ? 'master' : ''; E.hidden = false;
     E.style.setProperty('--r-hi', H.hi); E.style.setProperty('--r-base', H.rim);
-    $('celKick').textContent = s.kicker;
-    $('celArt').innerHTML = (s.from ? '<div class="celold">' + rankBanner(s.from) + '</div>' : '<div class="celdots">' + SCORED.concat('range').map(function () { return '<i></i>'; }).join('') + '</div>') + '<div class="celnew">' + rankBanner(s.to) + '</div>';
-    $('celName').textContent = s.to.name;
-    $('celSub').textContent = s.from ? s.sub + ' · ' + s.from.name + ' → ' + s.to.name : s.sub;
-    $('celScore').innerHTML = (0).toFixed(s.dec) + '<small>' + s.unit + '</small>'; $('celNote').textContent = s.note || '';
+    $('celOk').textContent = cel.queue.length ? 'Next' : 'Continue';
+    $('celScore').hidden = bird;
+    if (bird) {   // the frame with the bird's shadow in it shakes, then the bird shows in full colour
+      $('celKick').textContent = 'New bird';
+      $('celArt').innerHTML = '<div class="celold celbird"><span class="pfx">' + frameImg(k) + bgLayer(RANK_BG[k]) + '<img src="' + RANK_BIRD[k] + '" alt="">' + (k === 4 ? '<img class="up" src="' + RANK_CREST + '" alt="">' : '') + '</span></div><div class="celnew celbird">' + rankBadge(s.to) + '</div>';
+      $('celName').textContent = BIRDS[k];
+      $('celSub').textContent = 'Acquired · the ' + s.to.name + ' bird' + (bgOf(RANK_BG[k]).rank === k ? ', frame and background' : ' and frame');
+      $('celNote').textContent = acct && acct.name ? 'Now in your profile pictures' : 'Sign in to use it as your profile picture';
+    } else {
+      $('celKick').textContent = s.kicker;
+      $('celArt').innerHTML = (s.from ? '<div class="celold">' + rankBanner(s.from) + '</div>' : '<div class="celdots">' + SCORED.concat('range').map(function () { return '<i></i>'; }).join('') + '</div>') + '<div class="celnew">' + rankBanner(s.to) + '</div>';
+      $('celName').textContent = s.to.name;
+      $('celSub').textContent = s.from ? s.sub + ' · ' + s.from.name + ' → ' + s.to.name : s.sub;
+      $('celScore').innerHTML = (0).toFixed(s.dec) + '<small>' + s.unit + '</small>'; $('celNote').textContent = s.note || '';
+    }
     void E.offsetWidth;   // so the animations start again for the next scene
     E.classList.add(s.kind);
     try {
       sfx(function (o) {
+        if (bird) { sRise(o, 0.15, hit - 0.15, 0.1); return hit + sBird(o, hit, k, 0.3) + 0.5; }
         if (s.kind === 'all') {   // six muffled drums, one per test, growing, then the rush into the landing
           for (var i = 0; i < 6; i++) sTok(o, 0.1 + i * 0.13, 0.12 + 0.03 * i);
           sRise(o, hit - 0.55, 0.55, 0.16);
@@ -4203,10 +4231,10 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     if (s.kind === 'all') [].forEach.call(E.querySelectorAll('.celdots i'), function (d, i) { later(100 + i * 130, function () { d.classList.add('on'); }); });
     later(hit * 1000, function () {
       E.classList.add('go');
-      var st = E.querySelector('.celstage').getBoundingClientRect(), n = s.kind === 'all' ? 220 : s.big ? 180 : 130;
+      var st = E.querySelector('.celstage').getBoundingClientRect(), n = s.kind === 'all' ? 220 : s.big ? 180 : bird ? 90 : 130;
       fxBurst(st.left + st.width / 2, st.top + st.height * 0.46, n, rankColors(s.to), 760);
       if (s.kind === 'all' || s.big) later(450, function () { fxBurst(st.left + st.width / 2, st.top + st.height * 0.3, 90, rankColors(s.to), 560); });
-      later(500, function () { countUp($('celScore').firstChild, s.num, s.dec, 700, function () { }); });
+      if (!bird) later(500, function () { countUp($('celScore').firstChild, s.num, s.dec, 700, function () { }); });
       later(1000, function () { $('celOk').focus({ preventScroll: true }); });
     });
   }
@@ -4222,8 +4250,11 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
       if (!pbr.overallWas) scenes.push({ kind: 'all', kicker: 'All tests complete', to: pbr.overall, sub: 'Your overall rank', num: avg, dec: 0, unit: '/100', note: 'The average of your best scores' });
       else if (ix(pbr.overall) > ix(pbr.overallWas)) scenes.push({ kind: 'up', big: true, kicker: 'Overall rank up', from: pbr.overallWas, to: pbr.overall, sub: 'Overall rank', num: avg, dec: 0, unit: '/100', note: 'The average of your best scores' });
     }
-    celInline(el, { rank: r, best: !!(pbr && pbr.isNew), quiet: scenes.length > 0, pct: isR ? Math.min(100, v / 72 * 100) : v }, function () {
-      if (scenes.length) setTimeout(function () { if (tab === here && gen === celGen) celRun(scenes); }, 350);
+    var ranked = scenes.length > 0;   // a rank scene follows: the result box stays quiet and the scene comes at once
+    if (pbr) for (var b = pbr.invWas + 1; b <= pbr.inv; b++) scenes.push({ kind: 'bird', to: RANKS[b] });   // one scene for each bird just acquired, lowest first
+    celInline(el, { rank: r, best: !!(pbr && pbr.isNew), quiet: ranked, pct: isR ? Math.min(100, v / 72 * 100) : v }, function () {
+      // birds alone (a first result, or a rank reached in a new test): the rank lands in the result box with its sound first
+      if (scenes.length) setTimeout(function () { if (tab === here && gen === celGen) celRun(scenes); }, ranked ? 350 : 1700);
     });
   }
 
