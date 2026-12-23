@@ -479,7 +479,7 @@ footer .btn{padding:8px 16px;font-size:14px}
   .profile.hasrank .facts{grid-column:3;grid-row:1;align-self:stretch;grid-auto-rows:1fr;margin-left:6px}
   .profile.hasrank .facts>*{display:flex;flex-direction:column;justify-content:center}
   .profile.hasrank .vtlist{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-  .profile.hasrank .vtlist button.auto{grid-column:1/-1}
+  .profile.hasrank .vtlist button.auto,.profile.hasrank .vtlist button.test{grid-column:1/-1}
 }
 .profile .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .profile .facts>*{background:var(--panel2);border-radius:14px;padding:10px 12px;min-width:0}
@@ -494,6 +494,9 @@ footer .btn{padding:8px 16px;font-size:14px}
 .profile .vtlist button{appearance:none;border:1px solid var(--line);background:var(--panel2);color:var(--fg);font:inherit;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:46px;padding:0 14px;border-radius:12px;text-align:left}
 .profile .vtlist button b{font:700 15px var(--display);text-transform:capitalize} .profile .vtlist button.auto b{text-transform:none}
 .profile .vtlist button.auto{margin-top:6px}
+.profile .vtlist button.test{margin-bottom:6px;background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.profile .vtlist button.test b{text-transform:none;white-space:nowrap} .profile .vtlist button.test span{text-align:right} .profile .vtlist button.test span{color:var(--on-accent);opacity:.8}
+.profile .vtlist button.test:hover{filter:brightness(1.06)}
 .profile .vtlist button span{font:500 13px var(--mono, monospace);color:var(--muted)}
 .profile .vtlist button.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)} .profile .vtlist button.on span{color:var(--fg)}
 .profile .vtlist button:hover{border-color:var(--accent)}
@@ -504,16 +507,7 @@ footer .btn{padding:8px 16px;font-size:14px}
 /* the test cards run from leaf green down to canary yellow (the set Hasan chose from four, "Leaf to canary", 2026-12-21) */
 .tt:nth-child(1){background:#4fb870} .tt:nth-child(2){background:#77c765} .tt:nth-child(3){background:#9fd45d} .tt:nth-child(4){background:#c6de57} .tt:nth-child(5){background:#e8e052} .tt:nth-child(6){background:#ffd84a}
 /* the top (profile) card has no outline in the colours of the rank (Hasan, 2026-12-21: it did not fit the forest theme) */
-/* the Voice Type card has no outline (Hasan, 2026-12-20); its symbol and the Daily practice one are canary yellow at every rank (Hasan, 2026-12-23) */
-.vtile{display:grid;grid-template-columns:46px minmax(0,1fr) auto;align-items:center;gap:12px;padding:13px 15px 13px 13px;border-radius:16px;color:var(--fg);background:var(--panel)}
-.vtile .ico{width:46px;height:46px;border-radius:12px;padding:10px;background:color-mix(in srgb,var(--accent) 16%,var(--panel2));color:var(--accent)}
-.vtile h3{font-size:17px;font-weight:700;line-height:1.1}
-.vtile p{margin:2px 0 0;font:500 13px/1.3 var(--body);color:var(--muted)}
-.vtile .pb{display:flex;flex-direction:column;align-items:flex-end;line-height:1;text-align:right}
-.vtile .pb small{font:600 10px var(--body);text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}
-.vtile .pb b{font:700 20px var(--display);margin-top:3px;white-space:nowrap}
-.vtile .go{width:36px;height:36px;border-radius:50%;background:var(--coral);color:#2a1208;display:grid;place-items:center}
-.vtile .go svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+/* the Daily practice symbol is canary yellow at every rank (Hasan, 2026-12-23) */
 .vtbig{font-family:var(--display);font-weight:800;font-size:clamp(34px,10vw,58px);line-height:1.05;text-transform:capitalize}
 .vtype a{color:var(--accent)}
 /* Daily practice: the card on the home page, the plan's own page (streak, today's steps, goals) and
@@ -821,7 +815,6 @@ footer .btn{padding:8px 16px;font-size:14px}
   <!-- HOME -->
   <section class="home" id="v-home">
     <div class="profile" id="profile"></div>
-    <button class="tile vtile" data-go="voice-type" id="vtTile"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="12" cy="10.5" r="4.5"/><path d="M3.5 27c0-5.5 3.8-9 8.5-9s8.5 3.5 8.5 9"/><path d="M22.5 6.5a6.5 6.5 0 0 1 0 8"/><path d="M26 3.5a11.5 11.5 0 0 1 0 14" opacity=".5"/></svg></span><div><h3>Voice Type</h3><p id="vtTileP"></p></div><span id="vtTileR"></span></button>
     <button class="tile ptile" data-go="daily-practice" id="planTile"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c.9 5.3 8 8.6 8 16.4a8 8 0 0 1-16 0c0-3.3 1.6-5.6 3.5-7.4.1 2.3 1 4 2.6 4.5C13.5 11.6 13.7 7 16 3z"/></svg></span><div><h3>Daily practice</h3><p id="planTileP"></p></div><span id="planTileR"></span><span class="ppips" id="planTilePips" hidden></span></button>
     <!-- the sections of the site: each rectangle opens a page of its own (Hasan, 23 Dec 2026) -->
     <div class="hubs">
@@ -3866,22 +3859,13 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     var c = comfortRange();
     return c && !chosenVoice() ? { lo: c.lo, hi: c.hi, vt: testedVoice() } : null;
   }
-  // choose a type from the list, or nothing for "Use test result"
+  // choose a type from the list, or nothing for the result of the Voice Type test
   function setVoicePick(name) { store.set('pitchlab.voice', name || null); voiceChanged(); }
   function voiceChanged() {
-    rebuildPresets(); drawVtTile();
+    rebuildPresets();
     if (saved.use) showResults();
     if (tab === 'home') drawProfile();
     if (tab === 'vtype') vtShow();
-  }
-  // The Voice Type card on the home page, above the tests
-  function drawVtTile() {
-    var c = comfortRange(), my = myComfort(), pick = chosenVoice(), b = $('vtTile');
-    $('vtTileP').textContent = !c ? 'Sing your lowest and highest comfortable notes. It sets your voice type and the notes every test uses.'
-      : my ? 'Your comfortable range. The tests take their notes from it.' : 'You chose ' + pick.name + ', so the tests use the usual ' + pick.name + ' notes.';
-    $('vtTileR').className = c ? 'pb' : 'go';
-    $('vtTileR').innerHTML = c ? '<small>Comfortable</small><b>' + noteName(c.lo) + '–' + noteName(c.hi) + '</b>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>';
-    if (c) b.setAttribute('aria-label', 'Voice Type test, comfortable range ' + noteName(c.lo) + ' to ' + noteName(c.hi)); else b.removeAttribute('aria-label');
   }
   // The card at the top of the home page: overall rank, voice type, range and tone
   // (the tests that count toward the overall rank)
@@ -3904,21 +3888,29 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
       var avg = overallScore(), r = rankFor(avg);
       top = rankBanner(r) + '<div><small>Overall rank</small><span class="opn rkw rk' + RANKS.indexOf(r) + '">' + BRUSH + '<i>' + r.name + '</i></span><p>Average Score: <strong>' + avg + '</strong></p></div>';
     } else if (done) top = '<div><small>Overall rank</small><b>' + done + ' of ' + total + ' tests done</b><p>Complete all ' + total + ' tests to get your overall rank.</p></div>';
-    else top = '<div><small>Your voice</small><b>Welcome</b><p>' + (voiceTypeFor() ? 'Your voice type is set, so the tests use notes that fit you.' : 'Start with Voice Type. It finds your voice type and sets the notes the tests use.') + ' Complete all ' + total + ' tests to get your overall rank.</p></div>';
+    else top = '<div><small>Your voice</small><b>Welcome</b><p>' + (voiceTypeFor() ? 'Your voice type is set, so the tests use notes that fit you.' : 'Start with the Voice Type test: press Voice type, then Take the test. It finds your voice type and sets the notes the tests use.') + ' Complete all ' + total + ' tests to get your overall rank.</p></div>';
     var vt = voiceTypeFor(), picked = chosenVoice(), comfort = comfortRange(), tone = store.get('pitchlab.tone');
     var facts = '<div class="facts"><button class="vt" id="vtBtn" aria-expanded="' + voiceOpen + '" aria-controls="vtList"><span>Voice type</span><b>' + (vt ? vt.name : 'Not tested yet') + '</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>'
       + (U ? '<div><span>Range</span><b>' + octaves(U.hi - U.lo) + ' oct</b></div><div><span>Notes</span><b>' + noteName(U.lo) + '–' + noteName(U.hi) + '</b></div>' : '<div><span>Range</span><b>–</b></div><div><span>Notes</span><b>–</b></div>')
       + (tone && tone.words ? '<div class="wide"><span>Tone</span><b>' + capital(tone.words.join(', ')) + '</b></div>' : '') + '</div>';
     if (voiceOpen) {
-      facts += '<div class="vtlist" id="vtList">' + PICK_TYPES.map(function (v) { return '<button data-v="' + v.name + '"' + (picked === v ? ' class="on"' : '') + '><b>' + v.name + '</b><span>' + noteName(v.lo) + ' to ' + noteName(v.hi) + '</span></button>'; }).join('')
-        // always the last row: back to the type and the range found by the Voice Type test (it shows that range)
-        + '<button data-v="" class="auto' + (picked ? '' : ' on') + '"><b>Use test result</b><span>' + (comfort ? noteName(comfort.lo) + ' to ' + noteName(comfort.hi) : 'Not tested yet') + '</span></button></div>';
+      // The Voice Type test is opened from here, the first row (Hasan, 2026-12-23: the test's own card
+      // left the home page); under it the six types to choose by hand. A second press on the chosen
+      // type takes the choice back. The last row appears only when it does something: a type is
+      // chosen by hand and the test has a result to go back to.
+      facts += '<div class="vtlist" id="vtList"><button class="test" data-test="1"><b>Take the test</b><span>' + (comfort ? 'Comfortable ' + noteName(comfort.lo) + ' to ' + noteName(comfort.hi) : 'Finds your voice type') + '</span></button>'
+        + PICK_TYPES.map(function (v) { return '<button data-v="' + v.name + '"' + (picked === v ? ' class="on" aria-pressed="true"' : '') + '><b>' + v.name + '</b><span>' + noteName(v.lo) + ' to ' + noteName(v.hi) + '</span></button>'; }).join('')
+        + (picked && comfort ? '<button data-v="" class="auto"><b>Use test result</b><span>' + noteName(comfort.lo) + ' to ' + noteName(comfort.hi) + '</span></button>' : '') + '</div>';
     }
     el.classList.toggle('hasrank', done === total);
     el.innerHTML = '<div class="top">' + top + '</div>' + facts;
     $('vtBtn').onclick = function () { voiceOpen = !voiceOpen; drawProfile(); };
     el.querySelectorAll('.vtlist button').forEach(function (b) {
-      b.onclick = function () { voiceOpen = false; setVoicePick(b.dataset.v || null); };
+      b.onclick = function () {
+        voiceOpen = false;
+        if (b.dataset.test) { drawProfile(); location.hash = 'voice-type'; window.scrollTo(0, 0); return; }
+        setVoicePick(b.classList.contains('on') ? null : b.dataset.v || null);
+      };
     });
   }
   // A rough brush stroke behind the rank's name on a test card: ragged at the free end, uneven along the edges.
@@ -4340,7 +4332,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     acctDraw();
   }
   // the home page and the section pages: the profile, the cards with their bests, the ranks
-  function drawHome() { drawProfile(); drawVtTile(); drawHomeBests(); drawRankList(); drawResetAll(); }
+  function drawHome() { drawProfile(); drawHomeBests(); drawRankList(); drawResetAll(); }
   function routeFromHash() { return location.hash.replace(/^#/, ''); }
   // How it works: the button at the bottom of every page opens the ranks and the measuring details.
   (function () {
@@ -5188,7 +5180,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     var tz = comfortZoneOf(tested);
     var html = '<h3>Why ' + tested.name + '</h3><p>The middle of your comfortable range (' + noteName(Math.round(R.centre)) + ') sits closest to where a ' + tested.name + ' is most at ease, around ' + noteName(tz.lo) + ' to ' + noteName(tz.hi) + '. A ' + tested.name + ' is ' + tested.about + '.</p>';
     if (R.alts.length) html += '<p>' + R.alts.map(function (v) { return capital(v.name); }).join(' and ') + (R.alts.length > 1 ? ' are' : ' is') + ' also close: ' + R.alts.map(function (v) { return 'a ' + v.name + ' is ' + v.about; }).join('; ') + '.</p>';
-    html += '<h3>What it changes</h3><p>With "Use test result" chosen under Voice type on the home page, Pitch match, Tone quality, Maqam match, Note transition and Long tone take their notes from your comfortable range, ' + noteName(c.lo) + ' to ' + noteName(c.hi) + '. You can also choose another voice type there to try its usual notes.</p>';
+    html += '<h3>What it changes</h3><p>Pitch match, Tone quality, Maqam match, Note transition and Long tone take their notes from your comfortable range, ' + noteName(c.lo) + ' to ' + noteName(c.hi) + '. Under Voice type on the home page you can also choose another voice type to try its usual notes, and "Use test result" there brings this result back.</p>';
     if (U && (c.lo < U.lo || c.hi > U.hi)) html += '<p>Your comfortable range reaches past the range you measured in <a href="#range-finder">Range finder</a> (' + noteName(U.lo) + ' to ' + noteName(U.hi) + '), so that result looks out of date. Redo it when you have a minute.</p>';
     html += '<p class="muted">Pitch alone cannot tell everything. Voice type also depends on tone colour and on where your voice changes register, and a high male voice and a low female voice can share the same notes. If the name looks wrong, you can choose another type under Voice type on the home page.</p>';
     $('vtWhy').innerHTML = html;
