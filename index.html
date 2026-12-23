@@ -491,10 +491,9 @@ footer .btn{padding:8px 16px;font-size:14px}
 /* the test cards run from leaf green down to canary yellow (the set Hasan chose from four, "Leaf to canary", 2026-12-21) */
 .tt:nth-child(1){background:#4fb870} .tt:nth-child(2){background:#77c765} .tt:nth-child(3){background:#9fd45d} .tt:nth-child(4){background:#c6de57} .tt:nth-child(5){background:#e8e052} .tt:nth-child(6){background:#ffd84a}
 /* the top (profile) card has no outline in the colours of the rank (Hasan, 2026-12-21: it did not fit the forest theme) */
-/* the Voice Type card has no outline (Hasan, 2026-12-20); only its symbol takes the colours of the overall rank */
+/* the Voice Type card has no outline (Hasan, 2026-12-20); its symbol and the Daily practice one are canary yellow at every rank (Hasan, 2026-12-23) */
 .vtile{display:grid;grid-template-columns:46px minmax(0,1fr) auto;align-items:center;gap:12px;padding:13px 15px 13px 13px;border-radius:16px;color:var(--fg);background:var(--panel)}
-.vtile .ico{width:46px;height:46px;border-radius:12px;padding:10px;background:var(--panel2);color:var(--fg)}
-.vtile.ranked .ico{background:color-mix(in srgb,var(--r-base) 18%,var(--panel2));color:color-mix(in srgb,var(--r-base) 55%,var(--r-hi))}
+.vtile .ico{width:46px;height:46px;border-radius:12px;padding:10px;background:color-mix(in srgb,var(--accent) 16%,var(--panel2));color:var(--accent)}
 .vtile h3{font-size:17px;font-weight:700;line-height:1.1}
 .vtile p{margin:2px 0 0;font:500 13px/1.3 var(--body);color:var(--muted)}
 .vtile .pb{display:flex;flex-direction:column;align-items:flex-end;line-height:1;text-align:right}
@@ -506,8 +505,8 @@ footer .btn{padding:8px 16px;font-size:14px}
 .vtype a{color:var(--accent)}
 /* Daily practice: the card on the home page, the plan's own page (streak, today's steps, goals) and
    the two strips shown on an exercise that is one of today's steps */
-.ptile{--fl:var(--s2);display:grid;grid-template-columns:46px minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 14px 12px 12px;border-radius:16px;color:var(--fg);background:var(--panel);border:1px solid var(--line)}
-.ptile .ico{width:46px;height:46px;border-radius:12px;padding:9px;background:color-mix(in srgb,var(--fl) 16%,transparent);color:var(--fl)}
+.ptile{display:grid;grid-template-columns:46px minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 14px 12px 12px;border-radius:16px;color:var(--fg);background:var(--panel);border:1px solid var(--line)}
+.ptile .ico{width:46px;height:46px;border-radius:12px;padding:9px;background:color-mix(in srgb,var(--accent) 16%,var(--panel2));color:var(--accent)}
 .ptile h3{font-size:17px;font-weight:700;line-height:1.1}
 .ptile p{margin:2px 0 0;font:500 13px/1.3 var(--body);color:var(--muted)}
 .ptile .go{width:36px;height:36px;border-radius:50%;background:var(--coral);color:#2a1208;display:grid;place-items:center}
@@ -1029,7 +1028,7 @@ footer .btn{padding:8px 16px;font-size:14px}
       <div class="row"><button class="btn sky" id="rNext">Next: highest note</button><button class="btn ghost" id="rSkip" hidden>Skip this step</button></div>
     </div>
     <div id="rResult" hidden style="display:flex;flex-direction:column;gap:12px">
-      <div class="row between"><h3>Your range</h3><button class="btn ghost" id="rReset">Clear results</button></div>
+      <div class="row between"><h3>Your range</h3></div>
       <div class="final" id="rOct"></div>
       <div class="row" id="rPlay">
         <button class="btn sky" id="rPlayBoth">▶ Hear my range</button>
@@ -3787,8 +3786,6 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
       : my ? 'Your comfortable range. The tests take their notes from it.' : 'You chose ' + pick.name + ', so the tests use the usual ' + pick.name + ' notes.';
     $('vtTileR').className = c ? 'pb' : 'go';
     $('vtTileR').innerHTML = c ? '<small>Comfortable</small><b>' + noteName(c.lo) + '–' + noteName(c.hi) + '</b>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>';
-    // the card's symbol takes the colours of the overall rank (the card itself has no outline)
-    rankLine(b);
     if (c) b.setAttribute('aria-label', 'Voice Type test, comfortable range ' + noteName(c.lo) + ' to ' + noteName(c.hi)); else b.removeAttribute('aria-label');
   }
   // The card at the top of the home page: overall rank, voice type, range and tone
@@ -3804,12 +3801,6 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
   }
   // the overall rank, or null until every test has a result
   function overallRank() { var s = overallScore(); return s == null ? null : rankFor(s); }
-  // give a card the colours of the overall rank (only the Voice Type card uses it now, for its symbol)
-  function rankLine(el) {
-    var r = overallRank(), i = RANKS.indexOf(r);
-    ['hi', 'base', 'dark'].forEach(function (k) { if (r) el.style.setProperty('--r-' + k, r.line || r[k]); else el.style.removeProperty('--r-' + k); });
-    el.classList.toggle('ranked', !!r); el.classList.toggle('glow', i >= 3 && i < RANKS.length - 1); el.classList.toggle('master', i === RANKS.length - 1);
-  }
   function drawProfile() {
     var el = $('profile'), U = saved.use, have = SCORED.filter(function (k) { return pbGet(k) != null; }), rangeBest = pbGet('range');
     var top;
@@ -3886,25 +3877,29 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     var pb = pbAll(); pb[k] = null; store.set('pitchlab.pb', pb);
     if (k === 'pitch') store.set('pitchlab.best', null);
     if (k === 'long') store.set('pitchlab.ex.long', null);   // longest hold
+    if (k === 'range') rangeClear();   // the measured range goes with its best (Hasan, 2026-12-23)
   }
   function drawResets() {
     document.querySelectorAll('.pbreset[data-pb]').forEach(function (el) {
       var k = el.dataset.pb === 'ex' ? ex.kind : el.dataset.pb, v = pbGet(k), name = PB_NAMES[k];
       if (k === 'maqam') { mqResetDraw(el); return; }
       var ask = function () {
-        el.innerHTML = '<p>Reset your ' + name + ' personal best? This can\'t be undone.</p><button class="btn danger">Yes, reset</button><button class="btn ghost">Cancel</button>';
+        el.innerHTML = '<p>Reset your ' + name + ' personal best? ' + (k === 'range' ? 'Your range results are cleared too. ' : '') + 'This can\'t be undone.</p><button class="btn danger">Yes, reset</button><button class="btn ghost">Cancel</button>';
         var b = el.querySelectorAll('button');
-        b[0].onclick = function () { pbReset(k); if (k === 'range') showResults(); else if (tab === 'ex') exShow(); else if (tab === 'tone') { tq.done = false; toneShow(); } else if (tab === 'trans') { nt.done = false; transShow(); } drawResets(); el.hidden = false; el.innerHTML = '<p class="muted">Your ' + name + ' personal best was reset.</p>'; };
+        b[0].onclick = function () { pbReset(k); if (k === 'range') { /* pbReset cleared and redrew the result */ } else if (tab === 'ex') exShow(); else if (tab === 'tone') { tq.done = false; toneShow(); } else if (tab === 'trans') { nt.done = false; transShow(); } drawResets(); el.hidden = false; el.innerHTML = '<p class="muted">Your ' + name + ' personal best was reset' + (k === 'range' ? ' and your range results were cleared' : '') + '.</p>'; };
         b[1].onclick = drawResets;
       };
-      el.hidden = v == null;
-      el.innerHTML = '<button class="btn ghost">Reset personal best</button><span class="muted" style="font-size:13px">Current best: ' + (k === 'range' ? octaves(v || 0) + ' octaves' : v) + '</span>';
+      // a range result whose best is already gone (reset before 2026-12-23) can still be cleared here
+      var left = k === 'range' && v == null && !!store.get('pitchlab.range');
+      el.hidden = v == null && !left;
+      el.innerHTML = '<button class="btn ghost">Reset personal best</button><span class="muted" style="font-size:13px">' + (left ? 'Clears your range results.' : 'Current best: ' + (k === 'range' ? octaves(v || 0) + ' octaves' : v)) + '</span>';
       el.querySelector('button').onclick = ask;
     });
   }
   // "Reset all test scores" under the Tests list on the home page, with the same are-you-sure step.
-  // It clears the personal best of every test (the six cards above it). The exercises, the
-  // voice type and the notes of the measured range are not scores and stay.
+  // It clears the personal best of every test (the six cards above it), and with the Range finder's
+  // best the notes of the measured range. The exercises and the voice
+  // type are not scores and stay.
   var resetAllDone = false;
   function resetAllScores() {
     celQuiet();
@@ -3912,13 +3907,13 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     tq.done = false; nt.done = false;   // a result still on a test page is no longer the best
   }
   function drawResetAll() {
-    var el = $('resetAll'), any = Object.keys(PB_KEYS).some(function (route) { return pbGet(PB_KEYS[route]) != null; });
+    var el = $('resetAll'), any = Object.keys(PB_KEYS).some(function (route) { return pbGet(PB_KEYS[route]) != null; }) || !!store.get('pitchlab.range');
     el.hidden = !any && !resetAllDone;
     if (!any) { el.innerHTML = resetAllDone ? '<p class="muted">All test scores were reset.</p>' : ''; return; }
     resetAllDone = false;
     el.innerHTML = '<button class="btn ghost">Reset all test scores</button>';
     el.querySelector('button').onclick = function () {
-      el.innerHTML = '<p>Reset your personal best in every test? Your overall rank starts again too. This can\'t be undone.</p><button class="btn danger">Yes, reset all</button><button class="btn ghost">Cancel</button>';
+      el.innerHTML = '<p>Reset your personal best in every test? Your range results are cleared and your overall rank starts again too. This can\'t be undone.</p><button class="btn danger">Yes, reset all</button><button class="btn ghost">Cancel</button>';
       var b = el.querySelectorAll('button');
       b[0].onclick = function () { resetAllScores(); resetAllDone = true; drawProfile(); drawVtTile(); drawHomeBests(); drawRankList(); drawResetAll(); };
       b[1].onclick = drawResetAll;
@@ -4830,12 +4825,15 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     setRangeUI();
   };
   $('rSkip').onclick = function () { if (rng && rng.step === 'tess') finishTess(true); };
-  $('rReset').onclick = function () {
+  // Removes the measured range (its notes and the register marks found with it) and puts the test
+  // back at its first step. Used by both resets of the personal best; the page's own "Clear results"
+  // button was removed (Hasan, 2026-12-23), so a reset is the one way to remove a result.
+  function rangeClear() {
     celQuiet();
     saved.abs = null; saved.use = null; REG_CTX.useTop = null;
     REG_CTX.whistleFloor = null; if (eng.breaks) eng.breaks.whistleFloor = null; store.set('pitchlab.breaks', null);
     store.set('pitchlab.abs', null); store.set('pitchlab.range', null);    rebuildPresets(); showResults(); rngReset();
-  };
+  }
   function finishTess(skipped) {
     if (!rng || rng.step !== 'tess') return;
     rng.tessSkipped = !!skipped || rng.tessPts.length < 120;
