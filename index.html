@@ -387,21 +387,14 @@ footer .btn{padding:8px 16px;font-size:14px}
 .tt .pbn .br path{fill:var(--nb)}
 .rkw i{position:relative;font:400 30px/1 'Metal Mania',var(--display);font-style:normal;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;
   background:linear-gradient(180deg,var(--n1),var(--n2));-webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 0 .6px #000) drop-shadow(0 1px 0 #000)}
+  filter:drop-shadow(0 0 .6px #000) drop-shadow(0 1px 0 #000) drop-shadow(0 0 var(--ng,0) var(--nc,transparent))}
 .rkw.rk0{--n1:#eef1f5;--n2:#aeb7c4;--nb:#22382c}
 .rkw.rk1{--n1:#ffd9b0;--n2:#d08445;--nb:#472610}
 .rkw.rk2{--n1:#ffffff;--n2:#b4bfcf;--nb:#3c4454}
 .rkw.rk3{--n1:#fff3a6;--n2:#f0a500;--nb:#5e0716}
-.rkw.rk4{--n1:#f2fffd;--n2:#35c9bd;--nb:#0a4044;--nr:#c9ffd9;--nro:.4}
-.rkw.rk5{--n1:#ffffff;--n2:#5aa2ff;--nb:#0f2b78;--nr:#b9d8ff;--nro:.46}
-.rkw.rk6{--n1:#ff5a68;--n2:#b30018;--nb:#050506;--nr:#ff3b2f;--nro:.46}
-/* the top three ranks are lit by the sun, not by a glow (Hasan, 23 Dec 2026: the glow did not fit the forest): shafts of
-   light cross the paint in a pale tint of the rank's colour (--nr, strength --nro) and the tops of the letters catch it */
-.rkw .br .ray{display:none}
-.rkw.rk4 .br .ray,.rkw.rk5 .br .ray,.rkw.rk6 .br .ray{display:inline}
-.rkw .br .ray rect{fill:var(--nr);opacity:var(--nro)}
-.rkw.rk4 i,.rkw.rk5 i{background-image:linear-gradient(180deg,#fffbe6 0%,var(--n1) 30%,var(--n2) 100%)}
-.rkw.rk6 i{background-image:linear-gradient(180deg,#ffb199 0%,var(--n1) 34%,var(--n2) 100%)}
+.rkw.rk4{--n1:#f2fffd;--n2:#35c9bd;--nb:#0a4044;--ng:5px;--nc:rgba(125,219,210,.8)}
+.rkw.rk5{--n1:#ffffff;--n2:#5aa2ff;--nb:#0f2b78;--ng:7px;--nc:rgba(120,190,255,.95)}
+.rkw.rk6{--n1:#ff5a68;--n2:#b30018;--nb:#050506;--ng:3px;--nc:rgba(255,30,50,.8)}
 @media (max-width:719px){
   /* phone: no room beside the round frame, so the name is a small plate across its foot and the best score sits under the two */
   .tt[data-go]{--bw:68px;--bh:68px}
@@ -3810,20 +3803,9 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
   var BRUSH = (function () {
     var d1 = 'M16 13 C44 7 82 12 122 8 C152 6 182 10 200 8 L200 53 C170 56 140 50 110 55 C80 58 50 51 24 56 L6 51 L19 47 L1 41 L21 37 L8 31 L22 26 L3 21 L20 18 Z';
     var d2 = 'M0 9 L34 8 L30 12 Z M-6 33 L10 31 L10 35 Z M2 57 L40 55 L36 59 Z M60 3 L110 2 L96 6 Z M70 59 L130 57 L120 61 Z';
-    // Light for the top three ranks (Platinum, Diamond, Master): slanted shafts of sunlight across the paint, in place
-    // of the old glow around the letters. They are drawn into the stroke itself (.ray, cut to the stroke's shape and
-    // fading towards the bottom), so they keep to the paint at every size; the colour comes from --nr on the name.
-    var RAYS = [[.12, 0], [.2, .85], [.27, .25], [.31, 0], [.4, 0], [.44, .55], [.48, 0], [.58, 0], [.68, 1], [.8, .35], [.88, 0]].map(function (a) { return '<stop offset="' + a[0] + '" stop-color="#fff" stop-opacity="' + a[1] + '"/>'; }).join('');
     var one = function (cls, vb, tf, freq) { // sideways for wide screens, upright (x and y swapped) for phones
-      var box = ' x="-10" y="-5" width="240" height="70"';
-      return '<svg class="br ' + cls + '" viewBox="' + vb + '" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="brf' + cls + '" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="' + freq + '" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter>'
-        + '<clipPath id="brc' + cls + '"><path d="' + d1 + '"/></clipPath>'
-        + '<linearGradient id="brg' + cls + '" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="200" y2="0" gradientTransform="skewX(-32)">' + RAYS + '</linearGradient>'
-        + '<linearGradient id="brd' + cls + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/></linearGradient>'
-        + '<mask id="brm' + cls + '" maskUnits="userSpaceOnUse"' + box + '><rect' + box + ' fill="url(#brg' + cls + ')"/></mask>'
-        + '<mask id="brn' + cls + '" maskUnits="userSpaceOnUse"' + box + '><rect' + box + ' fill="url(#brd' + cls + ')"/></mask></defs>'
-        + '<g filter="url(#brf' + cls + ')"><g' + tf + '><path d="' + d1 + '"/><path d="' + d2 + '" opacity=".85"/>'
-        + '<g class="ray" clip-path="url(#brc' + cls + ')"><g mask="url(#brn' + cls + ')"><rect' + box + ' mask="url(#brm' + cls + ')"/></g></g></g></g></svg>';
+      return '<svg class="br ' + cls + '" viewBox="' + vb + '" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="brf' + cls + '" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="' + freq + '" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="7" xChannelSelector="R" yChannelSelector="G"/></filter></defs>'
+        + '<g filter="url(#brf' + cls + ')"><g' + tf + '><path d="' + d1 + '"/><path d="' + d2 + '" opacity=".85"/></g></g></svg>';
     };
     return one('brh', '0 0 200 60', '', '.035 .22') + one('brv', '0 0 60 200', ' transform="matrix(0 1 1 0 0 0)"', '.22 .035');
   })();
