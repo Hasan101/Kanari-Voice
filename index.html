@@ -998,7 +998,7 @@ footer .btn{padding:8px 16px;font-size:14px}
       <div class="row"><button class="btn sky" id="rNext">Next: highest note</button><button class="btn ghost" id="rSkip" hidden>Skip this step</button></div>
     </div>
     <div id="rResult" hidden style="display:flex;flex-direction:column;gap:12px">
-      <div class="row between"><h3>Your range</h3><button class="btn ghost" id="rReset">Clear results</button></div>
+      <div class="row between"><h3>Your range</h3></div>
       <div class="final" id="rOct"></div>
       <div class="row" id="rPlay">
         <button class="btn sky" id="rPlayBoth">▶ Hear my range</button>
@@ -3855,25 +3855,29 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     var pb = pbAll(); pb[k] = null; store.set('pitchlab.pb', pb);
     if (k === 'pitch') store.set('pitchlab.best', null);
     if (k === 'long') store.set('pitchlab.ex.long', null);   // longest hold
+    if (k === 'range') rangeClear();   // the measured range goes with its best (Hasan, 2026-12-23)
   }
   function drawResets() {
     document.querySelectorAll('.pbreset[data-pb]').forEach(function (el) {
       var k = el.dataset.pb === 'ex' ? ex.kind : el.dataset.pb, v = pbGet(k), name = PB_NAMES[k];
       if (k === 'maqam') { mqResetDraw(el); return; }
       var ask = function () {
-        el.innerHTML = '<p>Reset your ' + name + ' personal best? This can\'t be undone.</p><button class="btn danger">Yes, reset</button><button class="btn ghost">Cancel</button>';
+        el.innerHTML = '<p>Reset your ' + name + ' personal best? ' + (k === 'range' ? 'Your range results are cleared too. ' : '') + 'This can\'t be undone.</p><button class="btn danger">Yes, reset</button><button class="btn ghost">Cancel</button>';
         var b = el.querySelectorAll('button');
-        b[0].onclick = function () { pbReset(k); if (k === 'range') showResults(); else if (tab === 'ex') exShow(); else if (tab === 'tone') { tq.done = false; toneShow(); } else if (tab === 'trans') { nt.done = false; transShow(); } drawResets(); el.hidden = false; el.innerHTML = '<p class="muted">Your ' + name + ' personal best was reset.</p>'; };
+        b[0].onclick = function () { pbReset(k); if (k === 'range') { /* pbReset cleared and redrew the result */ } else if (tab === 'ex') exShow(); else if (tab === 'tone') { tq.done = false; toneShow(); } else if (tab === 'trans') { nt.done = false; transShow(); } drawResets(); el.hidden = false; el.innerHTML = '<p class="muted">Your ' + name + ' personal best was reset' + (k === 'range' ? ' and your range results were cleared' : '') + '.</p>'; };
         b[1].onclick = drawResets;
       };
-      el.hidden = v == null;
-      el.innerHTML = '<button class="btn ghost">Reset personal best</button><span class="muted" style="font-size:13px">Current best: ' + (k === 'range' ? octaves(v || 0) + ' octaves' : v) + '</span>';
+      // a range result whose best is already gone (reset before 2026-12-23) can still be cleared here
+      var left = k === 'range' && v == null && !!store.get('pitchlab.range');
+      el.hidden = v == null && !left;
+      el.innerHTML = '<button class="btn ghost">Reset personal best</button><span class="muted" style="font-size:13px">' + (left ? 'Clears your range results.' : 'Current best: ' + (k === 'range' ? octaves(v || 0) + ' octaves' : v)) + '</span>';
       el.querySelector('button').onclick = ask;
     });
   }
   // "Reset all test scores" under the Tests list on the home page, with the same are-you-sure step.
-  // It clears the personal best of every test (the six cards above it). The exercises, the
-  // voice type and the notes of the measured range are not scores and stay.
+  // It clears the personal best of every test (the six cards above it), and with the Range finder's
+  // best the notes of the measured range. The exercises and the voice
+  // type are not scores and stay.
   var resetAllDone = false;
   function resetAllScores() {
     celQuiet();
@@ -3881,13 +3885,13 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     tq.done = false; nt.done = false;   // a result still on a test page is no longer the best
   }
   function drawResetAll() {
-    var el = $('resetAll'), any = Object.keys(PB_KEYS).some(function (route) { return pbGet(PB_KEYS[route]) != null; });
+    var el = $('resetAll'), any = Object.keys(PB_KEYS).some(function (route) { return pbGet(PB_KEYS[route]) != null; }) || !!store.get('pitchlab.range');
     el.hidden = !any && !resetAllDone;
     if (!any) { el.innerHTML = resetAllDone ? '<p class="muted">All test scores were reset.</p>' : ''; return; }
     resetAllDone = false;
     el.innerHTML = '<button class="btn ghost">Reset all test scores</button>';
     el.querySelector('button').onclick = function () {
-      el.innerHTML = '<p>Reset your personal best in every test? Your overall rank starts again too. This can\'t be undone.</p><button class="btn danger">Yes, reset all</button><button class="btn ghost">Cancel</button>';
+      el.innerHTML = '<p>Reset your personal best in every test? Your range results are cleared and your overall rank starts again too. This can\'t be undone.</p><button class="btn danger">Yes, reset all</button><button class="btn ghost">Cancel</button>';
       var b = el.querySelectorAll('button');
       b[0].onclick = function () { resetAllScores(); resetAllDone = true; drawProfile(); drawVtTile(); drawHomeBests(); drawRankList(); drawResetAll(); };
       b[1].onclick = drawResetAll;
@@ -4799,12 +4803,15 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     setRangeUI();
   };
   $('rSkip').onclick = function () { if (rng && rng.step === 'tess') finishTess(true); };
-  $('rReset').onclick = function () {
+  // Removes the measured range (its notes and the register marks found with it) and puts the test
+  // back at its first step. Used by both resets of the personal best; the page's own "Clear results"
+  // button was removed (Hasan, 2026-12-23), so a reset is the one way to remove a result.
+  function rangeClear() {
     celQuiet();
     saved.abs = null; saved.use = null; REG_CTX.useTop = null;
     REG_CTX.whistleFloor = null; if (eng.breaks) eng.breaks.whistleFloor = null; store.set('pitchlab.breaks', null);
     store.set('pitchlab.abs', null); store.set('pitchlab.range', null);    rebuildPresets(); showResults(); rngReset();
-  };
+  }
   function finishTess(skipped) {
     if (!rng || rng.step !== 'tess') return;
     rng.tessSkipped = !!skipped || rng.tessPts.length < 120;
