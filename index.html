@@ -349,6 +349,19 @@ footer .btn{padding:8px 16px;font-size:14px}
 .tile:hover{filter:brightness(1.06)}
 .tile:active{transform:scale(.98)}
 .tile:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+/* home page: the rectangles that open the section pages (Tests, Exercises, Maqamat, Tools,
+   Achievements), leaf green to canary yellow like the test cards */
+.hubs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.hub{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-height:124px;padding:14px;border-radius:18px;color:#0b1f17;background:var(--hc)}
+.hub .ico{width:46px;height:46px;border-radius:12px;background:rgba(8,28,19,.14);padding:10px;margin-bottom:auto}
+.hub h3{font-size:20px;font-weight:700;line-height:1.1;margin-top:14px}
+.hub p{margin:3px 0 0;font:500 13px/1.3 var(--body);color:rgba(8,28,19,.78)}
+.hub .hv{position:absolute;top:14px;right:14px;display:flex;flex-direction:column;align-items:flex-end;line-height:1}
+.hub .hv small{font:600 10px var(--body);text-transform:uppercase;letter-spacing:.12em;color:rgba(8,28,19,.6)}
+.hub .hv b{font:700 24px var(--display);margin-top:3px}
+.hub:nth-child(1){--hc:#4fb870} .hub:nth-child(2){--hc:#7cc964} .hub:nth-child(3){--hc:#a9d75b} .hub:nth-child(4){--hc:#d4e054} .hub:nth-child(5){--hc:#ffd84a}
+.hub:nth-child(5){grid-column:1/-1}
+@media (min-width:700px){ .hubs{grid-template-columns:repeat(6,minmax(0,1fr))} .hub{grid-column:span 2} .hub:nth-child(n+4){grid-column:span 3} }
 .tlist{display:grid;gap:8px}
 .tt{display:grid;grid-template-columns:46px minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 14px 12px 12px;border-radius:16px;color:#0b1f17}
 .tt .ico{width:46px;height:46px;border-radius:12px;background:rgba(8,28,19,.14);padding:10px}
@@ -810,7 +823,20 @@ footer .btn{padding:8px 16px;font-size:14px}
     <div class="profile" id="profile"></div>
     <button class="tile vtile" data-go="voice-type" id="vtTile"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="12" cy="10.5" r="4.5"/><path d="M3.5 27c0-5.5 3.8-9 8.5-9s8.5 3.5 8.5 9"/><path d="M22.5 6.5a6.5 6.5 0 0 1 0 8"/><path d="M26 3.5a11.5 11.5 0 0 1 0 14" opacity=".5"/></svg></span><div><h3>Voice Type</h3><p id="vtTileP"></p></div><span id="vtTileR"></span></button>
     <button class="tile ptile" data-go="daily-practice" id="planTile"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c.9 5.3 8 8.6 8 16.4a8 8 0 0 1-16 0c0-3.3 1.6-5.6 3.5-7.4.1 2.3 1 4 2.6 4.5C13.5 11.6 13.7 7 16 3z"/></svg></span><div><h3>Daily practice</h3><p id="planTileP"></p></div><span id="planTileR"></span><span class="ppips" id="planTilePips" hidden></span></button>
-    <h2 class="eyebrow">Tests</h2>
+    <!-- the sections of the site: each rectangle opens a page of its own (Hasan, 23 Dec 2026) -->
+    <div class="hubs">
+      <button class="tile hub" data-go="tests"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27V17"/><path d="M12 27V9"/><path d="M19 27v-13"/><path d="M26 27V5"/><path d="M3 27h26" opacity=".45"/></svg></span><h3>Tests</h3><p>Measure your voice.</p></button>
+      <button class="tile hub" data-go="exercises"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h3"/><path d="M26 16h3"/><path d="M6 10v12"/><path d="M26 10v12"/><path d="M10 7v18"/><path d="M22 7v18"/><path d="M10 16h12"/></svg></span><h3>Exercises</h3><p>Train your voice.</p></button>
+      <button class="tile hub" data-go="maqam-training"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 21h26" opacity=".4"/><circle cx="5" cy="21" r="2.6" fill="currentColor"/><circle cx="13" cy="21" r="2.6" fill="currentColor"/><circle cx="19" cy="21" r="2.6" fill="currentColor"/><circle cx="27" cy="21" r="2.6" fill="currentColor"/><path d="M5 14v-3h14v3"/></svg></span><h3>Maqamat</h3><p>Listen and sing.</p><span class="hv" id="hubMqAvg" hidden><small>Average</small><b></b></span></button>
+      <button class="tile hub" data-go="tools"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 9h11"/><path d="M21 9h7"/><circle cx="18" cy="9" r="3"/><path d="M4 23h5"/><path d="M15 23h13"/><circle cx="12" cy="23" r="3"/></svg></span><h3>Tools</h3><p>Live pitch and clips.</p></button>
+      <button class="tile hub" data-go="achievements"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 4h12v8a6 6 0 0 1-12 0z"/><path d="M10 6H5v2a5 5 0 0 0 5 5"/><path d="M22 6h5v2a5 5 0 0 1-5 5"/><path d="M16 18v6"/><path d="M10 27h12"/><path d="M12 24h8"/></svg></span><h3>Achievements</h3><p>Your ranks.</p></button>
+    </div>
+    <button class="tile lbtile" data-go="leaderboard" id="lbTile" hidden><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 27h26"/><path d="M5 27v-8h6v8"/><path d="M13 27V11h6v16"/><path d="M21 27v-11h6v11"/><path d="M16 3.5l1.2 2.3 2.5.4-1.8 1.8.4 2.5-2.3-1.2-2.3 1.2.4-2.5-1.8-1.8 2.5-.4z" fill="currentColor" stroke="none"/></svg></span><div><h3>Leaderboard</h3><p id="lbTileP">The best voices in every test and overall.</p></div><span class="pb" id="lbTileR"></span></button>
+  </section>
+
+  <!-- TESTS: the six ranked tests, each card opens its test -->
+  <section class="home hubpage" id="v-tests" data-route="tests" hidden>
+    <div class="mqlead"><h2>Tests</h2><p class="muted">Six tests measure your voice. Your best score in a test sets its rank, and the six together set your overall rank.</p></div>
     <div class="tlist">
       <button class="tile tt" data-go="range-finder"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4v24"/><path d="M10 6h12"/><path d="M10 26h12"/><circle cx="16" cy="13" r="2.5" fill="currentColor"/><circle cx="16" cy="19" r="2.5" fill="currentColor"/></svg></span><div><h3>Range finder</h3><p>The lowest and highest note you can reach.</p></div><span class="pbw"><span class="pbr"></span><span class="pb"><small>Best</small><b>–</b></span></span><span class="prog"><span class="bar"><i></i></span><small></small></span></button>
       <button class="tile tt" data-go="tone-quality"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="8" cy="16" r="3" fill="currentColor"/><path d="M15 10a8.5 8.5 0 0 1 0 12"/><path d="M20 6a14 14 0 0 1 0 20"/><path d="M25 2.5a19 19 0 0 1 0 27" opacity=".45"/></svg></span><div><h3>Tone quality</h3><p>How clear, steady and even you sound.</p></div><span class="pbw"><span class="pbr"></span><span class="pb"><small>Best</small><b>–</b></span></span><span class="prog"><span class="bar"><i></i></span><small></small></span></button>
@@ -820,22 +846,33 @@ footer .btn{padding:8px 16px;font-size:14px}
       <button class="tile tt" data-go="long-tone"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h26"/><path d="M3 11v10" opacity=".45"/><path d="M29 11v10" opacity=".45"/><circle cx="16" cy="16" r="3" fill="currentColor"/></svg></span><div><h3>Long tone</h3><p>Hold one note as steady as you can.</p></div><span class="pbw"><span class="pbr"></span><span class="pb"><small>Best</small><b>–</b></span></span><span class="prog"><span class="bar"><i></i></span><small></small></span></button>
     </div>
     <div class="pbreset homereset" id="resetAll" hidden></div>
-    <h2 class="eyebrow">Exercises</h2>
+  </section>
+
+  <!-- EXERCISES: practice pages, not ranked (the maqamat have a page of their own) -->
+  <section class="home hubpage" id="v-exs" data-route="exercises" hidden>
+    <div class="mqlead"><h2>Exercises</h2><p class="muted">Practice to train your voice. Exercises have no rank.</p></div>
     <div class="xlist">
-      <button class="tile xt" data-go="maqam-training"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 21h26" opacity=".4"/><circle cx="5" cy="21" r="2.6" fill="currentColor"/><circle cx="13" cy="21" r="2.6" fill="currentColor"/><circle cx="19" cy="21" r="2.6" fill="currentColor"/><circle cx="27" cy="21" r="2.6" fill="currentColor"/><path d="M5 14v-3h14v3"/></svg></span><div><h3>Maqamat training</h3><p>Train your ear on the maqamat, then sing each one.</p></div><span class="pb" hidden><small>Average</small><b></b></span></button>
       <button class="tile xt" data-go="breath-control"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 12h14a4 4 0 1 0-4-4"/><path d="M3 20h20a4 4 0 1 1-4 4"/><path d="M3 16h9" opacity=".45"/></svg></span><div><h3>Breath control</h3><p>Hiss as long as you can, then hold one even note.</p></div><span class="pb"><small>Best hiss</small><b>–</b></span></button>
       <button class="tile xt" data-go="range-sirens"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 27c5 0 7-15 13-15s8 15 13 15"/><path d="M6 4h20" stroke-dasharray="2 3.5" opacity=".6"/><path d="M16 12V6"/><path d="M13.2 8.6 16 5.8l2.8 2.8"/></svg></span><div><h3>Range sirens</h3><p>Stretch your range one note at a time.</p></div><span class="pb"><small>Octaves</small><b>–</b></span></button>
       <button class="tile xt" data-go="register-bridge"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h26" stroke-dasharray="2 4" opacity=".55"/><path d="M4 26c7 0 6-7 12-10s5-10 12-10"/><circle cx="16" cy="16" r="2.6" fill="currentColor" stroke="none"/></svg></span><div><h3>Register bridge</h3><p>Cross from chest voice to head voice without a flip.</p></div><span class="pb"><small>Best</small><b>–</b></span></button>
       <button class="tile xt" data-go="deepening"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4v13"/><path d="M10.5 11.5l5.5 5.5 5.5-5.5"/><path d="M4 25c3-3.5 5-3.5 8 0s5 3.5 8 0 5-3.5 8 0"/></svg></span><div><h3>Deepening routine</h3><p>A warm-up for a fuller low voice, then your lowest note of the day.</p></div><span class="pb"><small>Lowest</small><b>–</b></span></button>
     </div>
-    <h2 class="eyebrow">Tools</h2>
+  </section>
+
+  <!-- TOOLS -->
+  <section class="home hubpage" id="v-tools" data-route="tools" hidden>
+    <div class="mqlead"><h2>Tools</h2><p class="muted">See the pitch of your voice, live or in a recording.</p></div>
     <div class="tools">
       <button class="tile tw" data-go="live-pitch"><h3>Live pitch</h3><p>The note you're singing, live.</p>
         <svg class="dial" viewBox="0 0 86 46" aria-hidden="true" style="fill:none;stroke-linecap:round;stroke-width:7"><defs><linearGradient id="dialG"><stop offset="0" stop-color="#ff5d73"/><stop offset="1" stop-color="#3ddc97"/></linearGradient></defs><path d="M7 42a36 36 0 0 1 72 0" stroke="var(--line)"/><path d="M7 42a36 36 0 0 1 72 0" stroke="url(#dialG)" stroke-dasharray="70 200"/></svg></button>
       <button class="tile tw" data-go="analyze-clip"><h3>Analyze a clip</h3><p>Upload a recording, see its pitch.</p>
         <svg class="wave" viewBox="0 0 32 22" preserveAspectRatio="xMinYMid meet" aria-hidden="true" style="fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round"><path d="M4 11v0M8 7v8M12 3v16M16 6v10M20 1v20M24 7v8M28 10v2"/></svg></button>
     </div>
-    <button class="tile lbtile" data-go="leaderboard" id="lbTile" hidden><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 27h26"/><path d="M5 27v-8h6v8"/><path d="M13 27V11h6v16"/><path d="M21 27v-11h6v11"/><path d="M16 3.5l1.2 2.3 2.5.4-1.8 1.8.4 2.5-2.3-1.2-2.3 1.2.4-2.5-1.8-1.8 2.5-.4z" fill="currentColor" stroke="none"/></svg></span><div><h3>Leaderboard</h3><p id="lbTileP">The best voices in every test and overall.</p></div><span class="pb" id="lbTileR"></span></button>
+  </section>
+
+  <!-- ACHIEVEMENTS: the ranks; the achievements join them here later -->
+  <section class="home hubpage" id="v-achv" data-route="achievements" hidden>
+    <div class="mqlead"><h2>Achievements</h2><p class="muted">The ranks you can reach in every test and overall.</p></div>
     <h2 class="eyebrow">Ranks</h2>
     <div class="ranks" id="rankList"></div>
   </section>
@@ -865,7 +902,7 @@ footer .btn{padding:8px 16px;font-size:14px}
 
   <!-- MAQAMAT TRAINING: the list of maqamat; each card opens that maqam's page (the EXERCISES view) -->
   <section class="home" id="v-maqs" hidden>
-    <div class="mqlead"><h2>Maqamat training</h2><p class="muted">Train your ear to tell the maqamat apart, and learn to sing each one.</p></div>
+    <div class="mqlead"><h2>Maqamat</h2><p class="muted">Train your ear to tell the maqamat apart, and learn to sing each one.</p></div>
     <h2 class="eyebrow">Train your ear</h2>
     <div class="xlist">
       <button class="tile xt" data-go="name-the-maqam" id="meTile"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 12v8"/><path d="M9 8v16"/><path d="M14 13v6" opacity=".5"/><path d="M21 13.5a3.6 3.6 0 1 1 5 3.3c-1.3.6-1.5 1.5-1.5 2.9"/><circle cx="24.5" cy="24.5" r="1.4" fill="currentColor" stroke="none"/></svg></span><div><h3>Name the maqam</h3><p>Hear a maqam and pick which of the 8 it is.</p></div><span class="pb"><small>Best</small><b>–</b></span></button>
@@ -3639,6 +3676,10 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
   ROUTES['range-sirens'] = ['rsir'];
   ROUTES['register-bridge'] = ['bridge'];   // the Register bridge exercise has a page of its own
   ROUTES['deepening'] = ['deep'];   // the Deepening routine exercise
+  // The section pages: lists of cards that open the pages above. The home page has one rectangle for
+  // each (and one for the maqamat, whose list is 'maqam-training').
+  var HUBS = { tests: 'tests', exs: 'exercises', tools: 'tools', achv: 'achievements' };   // view: its address
+  Object.keys(HUBS).forEach(function (t) { ROUTES[HUBS[t]] = [t]; });
   var tab = 'home';
   // ---------- personal bests (shown on the home page cards) ----------
   // pitch, long, scale, trans, tone: score out of 100. range: widest range in semitones (shown as octaves).
@@ -3903,19 +3944,16 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
       el.textContent = k === 'range' ? octaves(v) : String(v);
       b.setAttribute('aria-label', b.querySelector('h3').textContent + ', personal best ' + (k === 'range' ? octaves(v) + ' octaves' : v + ' out of 100') + ', ' + (k === 'range' ? rankForRange(v) : rankFor(v)).name + ' rank');
     });
+    // The Maqamat rectangle on the home page: nothing more on it until all the maqamat have a best
+    // score; then the average of those bests (Hasan, 18 Dec 2026).
+    var avg = mqAverage(), hv = $('hubMqAvg'), hb = hv.parentNode;
+    hv.hidden = avg == null; hv.querySelector('b').textContent = avg == null ? '' : avg;
+    if (avg == null) hb.removeAttribute('aria-label'); else hb.setAttribute('aria-label', 'Maqamat, average of your best scores in the ' + MAQAMAT.length + ' maqamat: ' + avg + ' out of 100');
     // exercises: best score only, no rank
     document.querySelectorAll('.xt[data-go]').forEach(function (b) {
       if (b.dataset.go === 'breath-control') {   // Breath control: the best time of the long hiss, in seconds
         var bh = brBestHiss(); b.querySelector('.pb b').textContent = bh == null ? '–' : bh.toFixed(1) + ' s';
         if (bh == null) b.removeAttribute('aria-label'); else b.setAttribute('aria-label', 'Breath control exercise, longest hiss ' + bh.toFixed(1) + ' seconds');
-        return;
-      }
-      if (b.dataset.go === 'maqam-training') {
-        // Nothing on the right of this card until all the maqamat have a best score; then the
-        // average of those bests (Hasan, 18 Dec 2026).
-        var avg = mqAverage(), pb = b.querySelector('.pb');
-        pb.hidden = avg == null; pb.querySelector('b').textContent = avg == null ? '' : avg;
-        if (avg == null) b.removeAttribute('aria-label'); else b.setAttribute('aria-label', 'Maqamat training, average of your best scores in the ' + MAQAMAT.length + ' maqamat: ' + avg + ' out of 100');
         return;
       }
       if (b.dataset.go === 'range-sirens') { rxHome(b); return; }
@@ -3951,7 +3989,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
       el.querySelector('button').onclick = ask;
     });
   }
-  // "Reset all test scores" under the Tests list on the home page, with the same are-you-sure step.
+  // "Reset all test scores" under the list on the Tests page, with the same are-you-sure step.
   // It clears the personal best of every test (the six cards above it), and with the Range finder's
   // best the notes of the measured range. The exercises and the voice
   // type are not scores and stay.
@@ -3970,7 +4008,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     el.querySelector('button').onclick = function () {
       el.innerHTML = '<p>Reset your personal best in every test? Your range results are cleared and your overall rank starts again too. This can\'t be undone.</p><button class="btn danger">Yes, reset all</button><button class="btn ghost">Cancel</button>';
       var b = el.querySelectorAll('button');
-      b[0].onclick = function () { resetAllScores(); resetAllDone = true; drawProfile(); drawVtTile(); drawHomeBests(); drawRankList(); drawResetAll(); };
+      b[0].onclick = function () { resetAllScores(); resetAllDone = true; drawHome(); };
       b[1].onclick = drawResetAll;
       b[1].focus();
     };
@@ -4278,11 +4316,10 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     if (br.running && tab !== 'breath') brStop();
     $('v-breath').hidden = tab !== 'breath'; if (tab === 'breath') brShow();
     eng.keep = tab === 'ex' && ex.kind === 'maqam' ? 14000 : 0;
-    ['home', 'board', 'acct', 'maqs', 'mear', 'mpair', 'tuner', 'game', 'range', 'vtype', 'ex', 'rsir', 'tone', 'trans', 'file'].forEach(function (t) { $('v-' + t).hidden = t !== tab; });
+    ['home', 'tests', 'exs', 'tools', 'achv', 'board', 'acct', 'maqs', 'mear', 'mpair', 'tuner', 'game', 'range', 'vtype', 'ex', 'rsir', 'tone', 'trans', 'file'].forEach(function (t) { $('v-' + t).hidden = t !== tab; });
     $('v-deep').hidden = tab !== 'deep';
     var ear = tab === 'mear' || tab === 'mpair';   // the two ear training pages: the piano only, no microphone
-    $('backHome').hidden = tab === 'home'; $('micBar').hidden = tab === 'home' || tab === 'file' || tab === 'maqs' || tab === 'board' || tab === 'acct' || ear;
-    $('backHome').textContent = ear || (tab === 'ex' && ex.kind === 'maqam') ? '← Maqamat' : '← Home';   // the pages under Maqamat training go back to its list
+    $('backHome').hidden = tab === 'home'; $('micBar').hidden = tab === 'home' || !!HUBS[tab] || tab === 'file' || tab === 'maqs' || tab === 'board' || tab === 'acct' || ear;
     if (tab === 'maqs') mqListDraw();
     if (tab === 'board') lbShow();
     if (tab === 'acct') acShow();
@@ -4297,10 +4334,13 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     if (tab === 'range') showResults();
     if (tab === 'vtype') vtShow();
     if (tab === 'deep') deepShow();
-    if (tab === 'home') { drawProfile(); drawVtTile(); drawHomeBests(); drawRankList(); drawResetAll(); } else { resetAllDone = false; drawResets(); }
+    if (tab !== 'tests') resetAllDone = false;   // "All test scores were reset" stays only while its page is open
+    if (tab === 'home' || HUBS[tab]) drawHome(); else drawResets();
     planShow();
     acctDraw();
   }
+  // the home page and the section pages: the profile, the cards with their bests, the ranks
+  function drawHome() { drawProfile(); drawVtTile(); drawHomeBests(); drawRankList(); drawResetAll(); }
   function routeFromHash() { return location.hash.replace(/^#/, ''); }
   // How it works: the button at the bottom of every page opens the ranks and the measuring details.
   (function () {
@@ -4315,9 +4355,21 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     b.onclick = function () { location.hash = b.dataset.go; window.scrollTo(0, 0); };
   });
   // Back goes one level up: from a maqam's page and the ear training pages to the list of maqamat,
-  // from every other page home.
+  // from a page whose card is on a section page (Tests, Exercises, Tools) to that section, and from
+  // every other page home. While the page is a step of today's daily practice (its tip is showing),
+  // Back leads to the plan instead.
+  var BACK_NAMES = { '': 'Home', 'maqam-training': 'Maqamat', 'daily-practice': 'Daily practice', tests: 'Tests', exercises: 'Exercises', tools: 'Tools' };
+  function backUp() {
+    var route = routeFromHash(), r = ROUTES[route];
+    if (!r) return '';
+    if (!$('planTip').hidden) return 'daily-practice';
+    if (r[1] === 'maqam' || r[0] === 'mear' || r[0] === 'mpair') return 'maqam-training';
+    var card = document.querySelector('.hubpage [data-go="' + route + '"]'), page = card && card.closest('.hubpage');
+    return page ? page.dataset.route : '';
+  }
+  function backDraw() { $('backHome').textContent = '← ' + (BACK_NAMES[backUp()] || 'Home'); }
   $('backHome').onclick = function () {
-    var r = ROUTES[routeFromHash()], up = r && (r[1] === 'maqam' || r[0] === 'mear' || r[0] === 'mpair') ? 'maqam-training' : '';
+    var r = ROUTES[routeFromHash()], up = backUp();
     if (r && history.length > 1 && cameFrom === up) history.back(); else location.hash = up;
   };
   var cameFrom = null;   // the page before this one ('' is the home page), null when the site was opened on this page
@@ -4481,7 +4533,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
   function planMaqam() { return MAQAMAT[dayNum(new Date()) % MAQAMAT.length]; }
   function planName(act) {
     if (act === 'maqam-training') return 'Sing maqam ' + planMaqam().name;
-    var h = document.querySelector('#v-home [data-go="' + act + '"] h3');   // the name on the page's own home card
+    var h = document.querySelector('.hubpage [data-go="' + act + '"] h3');   // the name on the page's own card
     return h ? h.textContent : PLAN_ACTS[act].name;
   }
   function planOpen(act) { plan.live = true; plan.shut = false; location.hash = act === 'maqam-training' ? 'maqam-' + planMaqam().id : act; window.scrollTo(0, 0); }
@@ -4527,6 +4579,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     var tipEl = $('planTip'), nextEl = $('planNext'), act = planActOf(routeFromHash()), T = plan.live && act ? planToday() : null;
     var set = T ? T.rec.set : [], i = set.indexOf(act);
     tipEl.hidden = i < 0; nextEl.hidden = true;
+    backDraw();   // a step's page goes back to the plan, every other page one level up
     if (i < 0) return;
     var isDone = function (a) { return T.rec.done.indexOf(a) >= 0; }, left = set.filter(function (a) { return !isDone(a); });
     tipEl.innerHTML = FLAME + '<div><small>Daily practice · step ' + (i + 1) + ' of ' + set.length + '</small><p>' + planEsc(planTip(T.rec.goal, act)) + '</p></div>';
@@ -4631,6 +4684,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     $('v-plan').hidden = tab !== 'plan';
     if (tab === 'plan') { $('micBar').hidden = true; planDraw(); } else plan.resetDone = false;
     if (tab === 'home') { plan.live = false; planTile(); }
+    else if (HUBS[tab]) plan.live = false;   // browsing the section pages is not the plan any more
     planBars();
   }
 
@@ -6112,7 +6166,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
       + part('Arpeggio', arp.score, 'The average of its six changes of note (landing, overshoot and settling), sung in one unbroken sound.')
       + '</div><ul class="tips" style="margin-top:12px"><li>' + tips.join('</li><li>') + '</li></ul>'
       + (move != null ? '<div class="row" style="margin-top:12px"><button class="btn sky" id="rbMove">Move my break to ' + noteName(move) + '</button></div>' : '')
-      + '<p class="muted" style="font-size:12px;margin-top:10px">Your score is the average of the four moves. Your best is kept on the home page and has no rank.</p></div>'
+      + '<p class="muted" style="font-size:12px;margin-top:10px">Your score is the average of the four moves. Your best is kept on the Exercises page and has no rank.</p></div>'
       + '<div><h3>Your pitch lines</h3><div class="ntkey">' + key(C.sky, 'under your break') + key(RB_HEAD, 'above your break') + key(C.warn, 'your break') + key(C.coral, 'where the line broke', true) + '</div><div class="ntlist">' + items + '</div></div></div>';
     if (move != null) $('rbMove').onclick = function () { rbSetBreak(move); $('v-bridge').scrollIntoView({ block: 'start', behavior: 'smooth' }); };
     $('rbFinal').hidden = false; rbPlots(); rbResetDraw();
@@ -7773,7 +7827,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     mp.loaded = false; rebuildPresets(); invTop();
     var ts = toneSaved();   // the Tone quality result on the page is no longer the saved one
     if (!tq.running && (ts ? ts.at : null) !== tq.at) { tq.done = false; if (tab === 'tone') toneShow(); }
-    if (tab === 'home') { drawProfile(); drawVtTile(); drawHomeBests(); drawRankList(); drawResetAll(); }
+    if (tab === 'home' || HUBS[tab]) drawHome();
     if (tab === 'maqs') mqListDraw();
     if (tab === 'home' || tab === 'plan') planShow();   // the daily practice card, or its page
   }
