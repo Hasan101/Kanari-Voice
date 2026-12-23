@@ -750,13 +750,6 @@ footer .btn{padding:8px 16px;font-size:14px}
 .pkgrid h4{grid-column:1/-1;margin:8px 0 -2px;font:700 13px var(--display);color:var(--muted)}
 .pkopt small.goal{text-transform:none;letter-spacing:0;font:500 10.5px/1.25 var(--body);text-align:center}
 .pkopt.secret:disabled .pfp{filter:none;opacity:.9} .pkopt.secret .pfx .bg~img{filter:brightness(0);opacity:.8}
-.achrow{appearance:none;border:1px solid var(--line);background:var(--panel);border-radius:20px;padding:14px 12px 12px;display:grid;gap:12px;width:100%;cursor:pointer;color:var(--fg);font:inherit;text-align:left;transition:filter .15s}
-.achrow:hover{filter:brightness(1.1)} .achrow:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
-.achrow .birds{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px 6px;justify-items:center}
-.achrow .pfp{width:100%;max-width:60px;height:auto;aspect-ratio:1/1}
-.achrow .off{filter:grayscale(1) brightness(.6);opacity:.75} .achrow .secret{filter:none;opacity:.9} .achrow .secret .pfx .bg~img{filter:brightness(0);opacity:.8}
-.achrow .line{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:0 4px}
-.achrow b{font:700 14px var(--display)} .achrow em{font-style:normal;font-size:13px;font-weight:600;color:var(--accent)}
 .achlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin:12px 0 4px}
 .achlist>div{display:flex;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px 12px;min-width:0}
 .achlist .pfp{width:56px;height:56px}
@@ -765,6 +758,14 @@ footer .btn{padding:8px 16px;font-size:14px}
 .achlist .off .pfp{filter:grayscale(1) brightness(.6);opacity:.75}
 .achlist .got{border-color:color-mix(in srgb,var(--accent) 55%,var(--line))} .achlist .got b::after{content:" \2713";color:var(--accent)}
 .achlist .secret .pfp{filter:none;opacity:.9} .achlist .secret .pfx .bg~img{filter:brightness(0);opacity:.8}
+.achpage{grid-template-columns:repeat(2,minmax(0,1fr));margin:0} @media (min-width:640px){ .achpage{grid-template-columns:repeat(auto-fill,minmax(168px,1fr))} }
+.achpage>div{flex-direction:column;text-align:center;gap:10px;padding:16px 10px 14px;border-radius:18px;position:relative}
+.achpage .pfp{width:104px;height:104px;flex:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))} .achpage .off .pfp{filter:drop-shadow(0 3px 4px rgba(0,0,0,.4));opacity:1} .achpage .secret .pfp{opacity:1}
+.achpage b{font-size:15px;line-height:1.2} .achpage span{font-size:12.5px;margin-top:3px} .achpage .got b::after{content:none}
+.achlist em{display:none} .achpage em{display:grid;place-items:center;position:absolute;top:10px;right:10px;width:24px;height:24px;border-radius:50%;background:rgba(6,18,13,.7);color:var(--muted)}
+.achpage em svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.achpage .got em{background:var(--accent);color:#0b1f17} .achpage .got em svg{stroke-width:3.2}
+#achCount{float:right;letter-spacing:.04em;text-transform:none;color:var(--accent)}
 .pkopt .lock svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .acwho b{display:block;font:700 22px var(--display);line-height:1.15;overflow-wrap:anywhere}
 .acwho div span{color:var(--muted);font-size:13px;overflow-wrap:anywhere}
@@ -841,7 +842,7 @@ footer .btn{padding:8px 16px;font-size:14px}
       <button class="tile hub" data-go="exercises"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 16h3"/><path d="M26 16h3"/><path d="M6 10v12"/><path d="M26 10v12"/><path d="M10 7v18"/><path d="M22 7v18"/><path d="M10 16h12"/></svg></span><h3>Exercises</h3><p>Train your voice.</p></button>
       <button class="tile hub" data-go="maqam-training"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 21h26" opacity=".4"/><circle cx="5" cy="21" r="2.6" fill="currentColor"/><circle cx="13" cy="21" r="2.6" fill="currentColor"/><circle cx="19" cy="21" r="2.6" fill="currentColor"/><circle cx="27" cy="21" r="2.6" fill="currentColor"/><path d="M5 14v-3h14v3"/></svg></span><h3>Maqamat</h3><p>Listen and sing.</p><span class="hv" id="hubMqAvg" hidden><small>Average</small><b></b></span></button>
       <button class="tile hub" data-go="tools"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 9h11"/><path d="M21 9h7"/><circle cx="18" cy="9" r="3"/><path d="M4 23h5"/><path d="M15 23h13"/><circle cx="12" cy="23" r="3"/></svg></span><h3>Tools</h3><p>Live pitch and clips.</p></button>
-      <button class="tile hub" data-go="achievements"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 4h12v8a6 6 0 0 1-12 0z"/><path d="M10 6H5v2a5 5 0 0 0 5 5"/><path d="M22 6h5v2a5 5 0 0 1-5 5"/><path d="M16 18v6"/><path d="M10 27h12"/><path d="M12 24h8"/></svg></span><h3>Achievements</h3><p>Your ranks.</p></button>
+      <button class="tile hub" data-go="achievements"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 4h12v8a6 6 0 0 1-12 0z"/><path d="M10 6H5v2a5 5 0 0 0 5 5"/><path d="M22 6h5v2a5 5 0 0 1-5 5"/><path d="M16 18v6"/><path d="M10 27h12"/><path d="M12 24h8"/></svg></span><h3>Achievements</h3><p>Your birds and ranks.</p></button>
     </div>
     <button class="tile lbtile" data-go="leaderboard" id="lbTile" hidden><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 27h26"/><path d="M5 27v-8h6v8"/><path d="M13 27V11h6v16"/><path d="M21 27v-11h6v11"/><path d="M16 3.5l1.2 2.3 2.5.4-1.8 1.8.4 2.5-2.3-1.2-2.3 1.2.4-2.5-1.8-1.8 2.5-.4z" fill="currentColor" stroke="none"/></svg></span><div><h3>Leaderboard</h3><p id="lbTileP">The best voices in every test and overall.</p></div><span class="pb" id="lbTileR"></span></button>
   </section>
@@ -882,13 +883,13 @@ footer .btn{padding:8px 16px;font-size:14px}
     </div>
   </section>
 
-  <!-- ACHIEVEMENTS: the ranks; the achievements join them here later -->
+  <!-- ACHIEVEMENTS: the achievement birds in their frames with their goals, then the ranks -->
   <section class="home hubpage" id="v-achv" data-route="achievements" hidden>
-    <div class="mqlead"><h2>Achievements</h2><p class="muted">The ranks you can reach in every test and overall.</p></div>
+    <div class="mqlead"><h2>Achievements</h2><p class="muted">The birds you win by reaching a goal, and the ranks you can reach in every test and overall.</p></div>
+    <h2 class="eyebrow">Achievement birds<span id="achCount"></span></h2>
+    <div class="achlist achpage" id="achPage"></div>
     <h2 class="eyebrow">Ranks</h2>
     <div class="ranks" id="rankList"></div>
-    <h2 class="eyebrow">Achievement birds</h2>
-    <button class="achrow" id="achRow" aria-haspopup="dialog"></button>
   </section>
 
   <!-- DAILY PRACTICE: the streak, today's steps and the goal (all drawn by planDraw) -->
@@ -3839,7 +3840,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     { k: 'g', name: 'Great horned owl', goal: 'Hold a Long tone for the full 30 seconds, or a Long hiss for 45 seconds', short: 'Long tone 30 s or Long hiss 45 s', bg: 'c', col: '#5a4fcf', glow: '#8f86ee', tone: 3, test: function (F) { return F.long >= LONG_FULL - 0.2 || F.hiss >= 45; } },
     { k: 'h', name: 'Nightingale', goal: 'Sing all 8 maqamat in Maqamat training', short: 'Sing all 8 maqamat', bg: 'c', col: '#22a39a', tone: 3, test: function (F) { return F.maqs >= MAQAMAT.length; }, prog: function (F) { return F.maqs + ' of ' + MAQAMAT.length; } },
     { k: 'i', name: 'Common loon', goal: 'Reach 3 octaves in one Full siren', short: '3 octaves in one Full siren', bg: 'b', col: '#3a3f45', glow: '#a9bccb', tone: 3, test: function (F) { return F.slide >= 3; } },
-    { k: 'j', name: 'African grey', goal: 'Score 95 or more on Scale match, or get all 10 right in Name the maqam', short: 'Scale match 95 or Name the maqam 10 of 10', bg: 'a', col: '#e8e4da', tone: 4, test: function (F) { return F.pb('scale') >= 95 || F.ear >= EAR_ROUND; } },
+    { k: 'j', name: 'African grey parrot', goal: 'Score 95 or more on Scale match, or get all 10 right in Name the maqam', short: 'Scale match 95 or Name the maqam 10 of 10', bg: 'a', col: '#e8e4da', tone: 4, test: function (F) { return F.pb('scale') >= 95 || F.ear >= EAR_ROUND; } },
     { k: 'k', name: 'Blue-and-gold macaw', goal: 'Reach Gold or higher on all six tests', short: 'Gold on all six tests', bg: 'a', col: '#2f7fe0', tone: 4, test: function (F) { return F.at(3) === 6; }, prog: function (F) { return F.at(3) + ' of 6 tests'; } },
     { k: 'l', name: 'Bald eagle', goal: 'Keep a 30-day streak in Daily practice', short: '30-day streak', bg: 'a', col: '#2a4a9a', glow: '#6f8fe0', tone: 5, test: function (F) { return F.streak >= 30; }, prog: function (F) { return Math.min(F.streak, 30) + ' of 30 days'; } },
     { k: 'm', name: 'Peacock', goal: 'Reach Diamond or higher on every test', short: 'Diamond on every test', bg: 'a', col: '#1f5fd0', glow: '#4f9ff0', tone: 5, test: function (F) { return F.at(5) === 6; }, prog: function (F) { return F.at(5) + ' of 6 tests'; } },
@@ -3919,23 +3920,14 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     achLater();
   });
   function hexMix(a, b, t) { var x = parseInt(a.slice(1), 16), y = parseInt(b.slice(1), 16), m = function (sh) { return Math.round((x >> sh & 255) * (1 - t) + (y >> sh & 255) * t); }; return '#' + ((1 << 24) | (m(16) << 16) | (m(8) << 8) | m(0)).toString(16).slice(1); }
-  // the row on the home page: all fourteen, the ones won in colour; a press opens their goals in How it works
-  function achDrawRow() {
-    var d = achData(), n = ACH.filter(function (a) { return d.got[a.k]; }).length;
-    $('achRow').innerHTML = '<span class="birds">' + ACH.map(function (a, j) {
-      var has = !!d.got[a.k];
-      return pfpHtml('', picJoin(7 + j, null, null), has ? '' : a.secret ? 'secret' : 'off');
-    }).join('') + '</span><span class="line"><b>' + n + ' of ' + ACH.length + ' won</b><em>See the goals</em></span>';
-    $('achRow').setAttribute('aria-label', 'Achievement birds: ' + n + ' of ' + ACH.length + ' won. See the goals.');
-    $('achRow').onclick = function () { $('aboutOpen').click(); $('achHead').scrollIntoView({ block: 'start' }); };
-  }
-  // the list in How it works: every bird with its goal, the ones won in colour
+  // every bird in its frame with its goal, the ones won in colour: on the Achievements page and in How it works
   function achDrawList() {
     var d = achData(), F = achFacts(d), n = ACH.filter(function (a) { return d.got[a.k]; }).length;
     $('achNote').textContent = 'More birds for your profile picture, each with its own frame. A bird is won by reaching its goal in a test or an exercise, and it stays yours.' + (n ? ' You have ' + n + ' of ' + ACH.length + '.' : '');
-    $('achList').innerHTML = ACH.map(function (a, j) {
+    $('achCount').textContent = n + ' of ' + ACH.length + ' won';
+    $('achPage').innerHTML = $('achList').innerHTML = ACH.map(function (a, j) {
       var has = !!d.got[a.k], hid = !!a.secret && !has, pr = !has && !hid && a.prog ? a.prog(F) : '';
-      return '<div class="' + (has ? 'got' : 'off') + (hid ? ' secret' : '') + '">' + pfpHtml('', picJoin(7 + j, null, null)) + '<p><b>' + (hid ? '???' : escH(a.name)) + '</b><span>' + (hid ? 'A secret bird' : escH(a.goal)) + (pr ? '<i>' + pr + '</i>' : '') + '</span></p></div>';
+      return '<div class="' + (has ? 'got' : 'off') + (hid ? ' secret' : '') + '">' + pfpHtml('', picJoin(7 + j, null, null)) + '<em title="' + (has ? 'Won' : 'Not won yet') + '"><svg viewBox="0 0 24 24" aria-hidden="true">' + (has ? '<path d="M5.5 12.5l4.5 4.5 8.5-10"/>' : '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>') + '</svg></em><p><b>' + (hid ? '???' : escH(a.name)) + '</b><span>' + (hid ? 'A secret bird' : escH(a.goal)) + (pr ? '<i>' + pr + '</i>' : '') + '</span></p></div>';
     }).join('');
   }
   // Backgrounds for a profile picture. The first three are the ones the ranks are drawn on (Rookie to
@@ -3967,7 +3959,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
   function rankHTML(r) { return '<div class="rank">' + rankBanner(r) + '<span>' + r.name + '</span></div>'; }
   function rankBanner(r) { return '<svg viewBox="0 0 100 152" aria-hidden="true"><image href="' + RANK_ART[RANKS.indexOf(r)] + '" width="100" height="152" preserveAspectRatio="xMidYMin meet"/></svg>'; }
   function drawRankList() {
-    achDrawRow();
+    achDrawList();
     $('rankList').innerHTML = $('rankListAbout').innerHTML = RANKS.map(function (r, i) {
       var hi = i < RANKS.length - 1 ? RANKS[i + 1].min - 1 : 100;
       return '<div>' + rankBanner(r) + '<b>' + r.name + '</b><span>' + r.min + (i === RANKS.length - 1 ? '+' : '–' + hi) + '</span></div>';
@@ -4499,7 +4491,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
   (function () {
     var d = $('about');
     function shut() { if (d.close) d.close(); else d.removeAttribute('open'); }
-    $('aboutOpen').onclick = function () { drawRankList(); achDrawList(); if (d.showModal) d.showModal(); else d.setAttribute('open', ''); d.querySelector('.aboutbody').scrollTop = 0; };
+    $('aboutOpen').onclick = function () { drawRankList(); if (d.showModal) d.showModal(); else d.setAttribute('open', ''); d.querySelector('.aboutbody').scrollTop = 0; };
     $('aboutClose').onclick = shut;
     d.addEventListener('click', function (e) { if (e.target === d) shut(); });   // a click on the dimmed page around it
     window.addEventListener('hashchange', function () { if (d.open) shut(); });
