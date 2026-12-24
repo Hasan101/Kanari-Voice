@@ -3931,12 +3931,12 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
   // Backgrounds for a profile picture. The first three are the ones the ranks are drawn on (Rookie to
   // Platinum on forest green, Diamond on deep sea, Master on night) and come with their ranks; the rest
   // are plain colours anyone can use. `k` is the letter saved and shared; it never changes.
+  // The letters f to n were nine brighter colours (Canary, Orange, Red, Pink, Purple, Blue, Sky, Turquoise,
+  // Leaf), taken out; a picture that still carries one is shown on its frame's own background. Do not
+  // give those letters to new colours.
   var BGS = [
     { k: 'a', name: 'Forest', col: '#223e25' }, { k: 'b', name: 'Deep sea', col: '#19393f', rank: 5 }, { k: 'c', name: 'Night', col: '#211c20', rank: 6 },
-    { k: 'd', name: 'White', col: '#f7f5ee' }, { k: 'e', name: 'Cream', col: '#f1e2b8' }, { k: 'f', name: 'Canary', col: '#f6d743' },
-    { k: 'g', name: 'Orange', col: '#f08a2c' }, { k: 'h', name: 'Red', col: '#d23b3b' }, { k: 'i', name: 'Pink', col: '#f07aa8' },
-    { k: 'j', name: 'Purple', col: '#8656d0' }, { k: 'k', name: 'Blue', col: '#2a6fdb' }, { k: 'l', name: 'Sky', col: '#7cc8f2' },
-    { k: 'm', name: 'Turquoise', col: '#2fb8a6' }, { k: 'n', name: 'Leaf', col: '#5cb848' }, { k: 'o', name: 'Black', col: '#0c0c0e' }
+    { k: 'd', name: 'White', col: '#f7f5ee' }, { k: 'e', name: 'Cream', col: '#f1e2b8' }, { k: 'o', name: 'Black', col: '#0c0c0e' }
   ];
   var RANK_BG = ['a', 'a', 'a', 'a', 'a', 'b', 'c'].concat(ACH.map(function (a) { return a.bg; }));     // the background each frame brings with it: the ranks', then the achievement birds'
   function bgOf(k) { for (var i = 0; i < BGS.length; i++) if (BGS[i].k === k) return BGS[i]; return null; }
@@ -8090,6 +8090,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
   function myPic() { var p = picGet(); return picJoin(p.r, p.f, p.c); }
   function pfpHtml(name, pic, cls) {
     var p = picParts(pic), letter = escH(Array.from(String(name || '?'))[0] || '?'), framed = p.r != null || p.f != null;
+    if (p.c != null && !bgOf(p.c)) p.c = null;   // a colour that is no longer in BGS: the frame's own background
     var g = bgOf(p.c != null ? p.c : p.f != null ? RANK_BG[p.f] : ''), ink = g && p.c != null ? 'color:' + (bgLight(g.col) ? '#14261b' : '#fff') : '';
     return '<span class="pfp' + (framed ? ' r' : '') + (cls ? ' ' + cls : '') + '"' + (!framed && g ? ' style="background:' + g.col + ';' + ink + '"' : '') + ' aria-hidden="true">'
       + (p.r != null ? rankPic(p.r, p.f, p.c) : p.f != null ? '<span class="pfx">' + frameImg(p.f) + bgLayer(g.k) + '<span class="lt"' + (ink ? ' style="' + ink + '"' : '') + '>' + letter + '</span></span>' : letter) + '</span>';
