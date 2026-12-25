@@ -372,10 +372,10 @@ footer .btn{padding:8px 16px;font-size:14px}
 /* a home test card: the rank's bird in its round frame, the rank's name to its left and the best score to its right.
    The name's place has one width on every card, so the frames stand in one column down the page and the progress bars
    all end at the same line. */
-.tt[data-go]{--bw:92px;--bh:92px}
+.tt[data-go]{--bw:68px;--bh:68px}
 .tt[data-go] .pbw{grid-column:3;grid-row:1/span 2}
 .tt[data-go] .prog{grid-column:1/span 2;grid-row:2}
-.tt[data-go].hasrk .pbw{min-width:calc(var(--bw) + 286px)}
+.tt[data-go].hasrk .pbw{min-width:calc(var(--bw) + 232px)}
 .tt[data-go] .pb{min-width:62px}
 .tt[data-go] .pb b{font-size:28px}
 .tt .pbr:not(:empty){width:var(--bw);height:var(--bh);flex:none;margin:0 6px 0 0;align-self:center}
@@ -383,8 +383,8 @@ footer .btn{padding:8px 16px;font-size:14px}
 /* the rank's name beside the round frame on a test card: jagged lettering in the rank's colours on a rough brush stroke
    that runs in under the frame; the stroke takes the rank banner's dark colour */
 .tt .pbr{position:relative;z-index:1}
-.tt .pbn{position:relative;align-self:center;display:flex;align-items:center;padding:14px 8px 14px 32px;margin:0 -6px 0 auto}
-.tt .pbn i{font-size:38px}
+.tt .pbn{position:relative;align-self:center;display:flex;align-items:center;padding:10px 6px 10px 24px;margin:0 -6px 0 auto}
+.tt .pbn i{font-size:28px}
 .tt .pbn:empty{display:none}
 /* the same paint behind the overall rank's name on the profile card; here the banner is on the left, so the stroke is mirrored */
 .profile .top>svg{position:relative;z-index:1}
@@ -392,7 +392,7 @@ footer .btn{padding:8px 16px;font-size:14px}
 .profile .top .opn .br{position:absolute;right:0;top:0;height:100%;width:calc(100% + 46px);transform:scaleX(-1);overflow:visible}
 .profile .top .opn .br path{fill:var(--nb)}
 .profile .top .opn .brv{display:none}
-.tt .pbn .br{position:absolute;left:0;top:0;width:calc(100% + 52px);height:100%;overflow:visible}
+.tt .pbn .br{position:absolute;left:0;top:0;width:calc(100% + 40px);height:100%;overflow:visible}
 .tt .pbn .brv{display:none}
 .tt .pbn .br path{fill:var(--nb)}
 .rkw i{position:relative;font:400 30px/1 'Metal Mania',var(--display);font-style:normal;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;
@@ -420,6 +420,11 @@ footer .btn{padding:8px 16px;font-size:14px}
   .tt .pbn .br{left:-3px;width:100%}
 }
 .tt .pbw>.pb{align-self:center}
+@media (min-width:720px){
+  /* wide screens: a slimmer card, with less air above and below and a smaller symbol, so the card is no taller than its two lines need */
+  .tt[data-go]{padding:9px 14px 9px 12px;row-gap:6px}
+  .tt[data-go] .ico{width:40px;height:40px;padding:8px;border-radius:11px}
+}
 .tt .pbr>svg{width:var(--bw);height:var(--bh);display:block;filter:drop-shadow(0 3px 3px rgba(8,28,19,.4))}
 .ranks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 6px;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px 8px}
 .ranks div{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;min-width:0}
