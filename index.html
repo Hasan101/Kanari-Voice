@@ -980,13 +980,13 @@ footer .btn{padding:8px 16px;font-size:14px}
     <div class="row mpquiz" id="mpBack" hidden><button class="btn sky" id="mpQuiz">Back to your round</button></div>
   </section>
 
-  <!-- RANGE SIRENS: sirens to a target note that moves a little past the singer's best -->
+  <!-- RANGE SIRENS: sirens to a target note that starts inside the singer's best and moves past it a semitone at a time -->
   <section class="card" id="v-rsir" hidden>
     <div class="row between">
       <h2>Range sirens</h2>
       <span class="muted" style="font-size:13px" id="rxFrom"></span>
     </div>
-    <p class="muted" style="font-size:14px">Sirens that stretch your range one note at a time, on "oo" or "ng". In High notes and Low notes you hear a slide, then you slide the same way: from an easy note to the target note and back. Each time you touch the target, the next one is one note further, until it is past the furthest note you have reached here. Full siren is one slide from your lowest note to your highest. Keep it light, never push, and stop if anything hurts.</p>
+    <p class="muted" style="font-size:14px">Sirens that stretch your range a semitone at a time, on "oo" or "ng". In High notes and Low notes you hear a slide, then you slide the same way: from an easy note to the target note and back. The first target is 3 semitones inside the furthest note you have reached here, and each time you touch the target, the next one is a semitone further, for as long as you keep reaching it. If the first target is out of reach that day, the run begins again closer in. Full siren is one slide from your lowest note to your highest. Keep it light, never push, and stop if anything hurts.</p>
     <div class="rxmodes" id="rxModes"><div class="row"><button class="chip" data-rx="hi">High notes</button><button class="chip" data-rx="lo">Low notes</button><button class="chip" data-rx="full">Full siren</button></div><p class="muted" id="rxModeP"></p></div>
     <div id="rxReach" hidden><div class="rxbar" id="rxBar" role="img"></div><div class="rxkey" id="rxKey"></div></div>
     <div class="stage" id="rxStage">
@@ -3229,31 +3229,38 @@ function toneWords(p) {
 
 // ======================= Range sirens (range extension) =======================
 // A siren to a target note: the voice slides from an easy note to the target and back. In a session
-// the target starts a little inside the furthest note the singer has reached in this exercise (the
-// "best") and moves one note further with every siren that reaches it, until it is a little past
-// that best. The same is done towards the top (dir 1) and towards the bottom (dir -1).
-//  back   notes inside the best where the first target sits
-//  past   the most notes past the best that one session adds, once the end of the range is known
-//         (small steps grow a range safely)
-//  first  the most sirens one way while the end of the range is still being looked for
-//  drop   first session only: when the first target is out of reach, the notes it moves back
+// the target starts a tone and a half inside the furthest note the singer has reached in this
+// exercise (the "best") and moves a semitone further with every siren that reaches it, for as long as
+// each one is reached. The same is done towards the top (dir 1) and towards the bottom (dir -1).
+// (Hasan, 25 Dec 2026: after a day with very high notes the next day's targets were out of reach,
+// so a run begins well inside the best and, when even that is too far today, begins again closer in.)
+//  back   semitones inside the best where the first target sits
+//  first  the most targets of one run (it ends sooner, on the first target that is missed)
+//  drop   when the first target is out of reach and no slide was heard to go by, the semitones the
+//         run moves back in; drops: how many times a run may begin again closer in (rsirenBack)
+//  show   the semitones past each end that the reach bar marks as the next targets
 //  tries  sirens allowed on one target
 //  tol    a note counts as reached from this many semitones short of it (a quarter tone)
 //  hold   ms the voice must stay on the note, or past it
 //  heard  ms of singing that make a siren a real try
 //  span   semitones between the note a siren starts on and its target (least: `near`)
 //  lo, hi the lowest and the highest target there can be (F0, G7: as far as the pitch reading goes)
-var RSIREN = { back: 2, past: 2, first: 10, drop: 3, tries: 2, tol: 0.5, hold: 120, heard: 700, span: 12, near: 5, lo: 17, hi: 103 };
+var RSIREN = { back: 3, first: 12, drop: 3, drops: 3, show: 3, tries: 2, tol: 0.5, hold: 120, heard: 700, span: 12, near: 5, lo: 17, hi: 103 };
 // The targets of one direction. best: the furthest note reached so far in this exercise (null: never
 // done). base: where to begin without a best: the end of the tested range, or of the voice type.
-// found: a target at this end was missed in an earlier session, so the end of the range is known.
-// Until then a session keeps climbing (up to RSIREN.first sirens) to find it.
-// Returns { start, last, own }: the first and the last target; own says there was a best to start from.
-function rsirenPlan(dir, best, base, found) {
+// Returns { start, last, own }: the first target, RSIREN.back semitones inside the best, and the
+// last one a run can get to; own says there was a best to start from.
+function rsirenPlan(dir, best, base) {
   var lim = function (n) { return Math.max(RSIREN.lo, Math.min(RSIREN.hi, Math.round(n))); };
-  if (best != null && found) return { start: lim(best - dir * RSIREN.back), last: lim(best + dir * RSIREN.past), own: true };
   var s = lim((best != null ? best : base) - dir * RSIREN.back);
   return { start: s, last: lim(s + dir * (RSIREN.first - 1)), own: best != null };
+}
+// Where a run begins again when its first target was out of reach today. m: the furthest pitch the
+// voice got to in the tries at that target (null: no slide was followed). It is the note the voice
+// did get to, at least one semitone and at most two drops closer in; RSIREN.drop without a reading.
+function rsirenBack(target, dir, m) {
+  var n = rsirenNote(m, dir), k = n == null ? RSIREN.drop : Math.max(1, Math.min(2 * RSIREN.drop, dir * (target - n)));
+  return Math.max(RSIREN.lo, Math.min(RSIREN.hi, target - dir * k));
 }
 // The note a siren starts on: an octave from the target, on the side of the middle of the voice.
 // other: the far end of the singer's range when it is known; the start stays 2 notes inside it.
@@ -3303,7 +3310,7 @@ function rsirenSpan(samples) {
 function rsirenHit(m, target, dir) { return m != null && dir * (m - target) >= -RSIREN.tol; }
 function rsirenNote(m, dir) { return m == null ? null : dir > 0 ? Math.floor(m + RSIREN.tol) : Math.ceil(m - RSIREN.tol); }
 
-if (typeof module !== 'undefined' && module.exports) module.exports = { RSIREN: RSIREN, rsirenPlan: rsirenPlan, rsirenFrom: rsirenFrom, rsirenReach: rsirenReach, rsirenSpan: rsirenSpan, rsirenHit: rsirenHit, rsirenNote: rsirenNote, trClean: trClean, smoothFlicks: smoothFlicks, FLICK: FLICK, SCALE_PLAY: SCALE_PLAY, SCALE_BEAT: SCALE_BEAT, SCALE_LAG: SCALE_LAG, scoreScale: scoreScale, LONG_FULL: LONG_FULL, LONG_DRIFT: LONG_DRIFT, isHighVoice: isHighVoice, comfortZoneOf: comfortZoneOf, voiceTypeFromComfort: voiceTypeFromComfort, comfortNotes: comfortNotes, scoreJump: scoreJump, scoreSlide: scoreSlide, pickTransitions: pickTransitions, transOctave: transOctave, intervalName: intervalName, LONG_NOTES: LONG_NOTES, toneFrame: toneFrame, toneNote: toneNote, toneVibrato: toneVibrato, toneVibMark: toneVibMark, toneFormants: toneFormants, toneRef: toneRef, tonePart: tonePart, scoreTone: scoreTone, toneWords: toneWords, TONE_CAL: TONE_CAL, highPass: highPass, MAQAM_LEARN: MAQAM_LEARN, maqamHome: maqamHome, maqamLesson: maqamLesson, MAQAM_PAIRS: MAQAM_PAIRS, EAR_ROUND: EAR_ROUND, maqamPair: maqamPair, earPhrase: earPhrase, earRound: earRound, maqamCompare: maqamCompare, MAQAMAT: MAQAMAT, SCALE_SHAPES: SCALE_SHAPES, scaleOffsets: scaleOffsets, spellMaqam: spellMaqam, pickScale: pickScale, scoreLongTone: scoreLongTone, VoiceGate: VoiceGate, voiceBandLevel: voiceBandLevel, harmonicRichness: harmonicRichness, classifyRegister: classifyRegister, heldNoteInfo: heldNoteInfo, tessitura: tessitura, pyinCandidates: pyinCandidates, PitchTracker: PitchTracker, yinDiff: yinDiff, pyinBand: pyinBand, voiceTypeLikelihood: voiceTypeLikelihood, yin: yin, rms: rms, f2m: f2m, m2f: m2f, noteName: noteName, scoreNote: scoreNote, heldNote: heldNote, guessVoiceType: guessVoiceType, median: median };
+if (typeof module !== 'undefined' && module.exports) module.exports = { RSIREN: RSIREN, rsirenPlan: rsirenPlan, rsirenBack: rsirenBack, rsirenFrom: rsirenFrom, rsirenReach: rsirenReach, rsirenSpan: rsirenSpan, rsirenHit: rsirenHit, rsirenNote: rsirenNote, trClean: trClean, smoothFlicks: smoothFlicks, FLICK: FLICK, SCALE_PLAY: SCALE_PLAY, SCALE_BEAT: SCALE_BEAT, SCALE_LAG: SCALE_LAG, scoreScale: scoreScale, LONG_FULL: LONG_FULL, LONG_DRIFT: LONG_DRIFT, isHighVoice: isHighVoice, comfortZoneOf: comfortZoneOf, voiceTypeFromComfort: voiceTypeFromComfort, comfortNotes: comfortNotes, scoreJump: scoreJump, scoreSlide: scoreSlide, pickTransitions: pickTransitions, transOctave: transOctave, intervalName: intervalName, LONG_NOTES: LONG_NOTES, toneFrame: toneFrame, toneNote: toneNote, toneVibrato: toneVibrato, toneVibMark: toneVibMark, toneFormants: toneFormants, toneRef: toneRef, tonePart: tonePart, scoreTone: scoreTone, toneWords: toneWords, TONE_CAL: TONE_CAL, highPass: highPass, MAQAM_LEARN: MAQAM_LEARN, maqamHome: maqamHome, maqamLesson: maqamLesson, MAQAM_PAIRS: MAQAM_PAIRS, EAR_ROUND: EAR_ROUND, maqamPair: maqamPair, earPhrase: earPhrase, earRound: earRound, maqamCompare: maqamCompare, MAQAMAT: MAQAMAT, SCALE_SHAPES: SCALE_SHAPES, scaleOffsets: scaleOffsets, spellMaqam: spellMaqam, pickScale: pickScale, scoreLongTone: scoreLongTone, VoiceGate: VoiceGate, voiceBandLevel: voiceBandLevel, harmonicRichness: harmonicRichness, classifyRegister: classifyRegister, heldNoteInfo: heldNoteInfo, tessitura: tessitura, pyinCandidates: pyinCandidates, PitchTracker: PitchTracker, yinDiff: yinDiff, pyinBand: pyinBand, voiceTypeLikelihood: voiceTypeLikelihood, yin: yin, rms: rms, f2m: f2m, m2f: m2f, noteName: noteName, scoreNote: scoreNote, heldNote: heldNote, guessVoiceType: guessVoiceType, median: median };
 
 if (typeof module !== 'undefined' && module.exports) Object.assign(module.exports, { BRIDGE_BREAK: BRIDGE_BREAK, BRIDGE_T: BRIDGE_T, BRIDGE_CUT: BRIDGE_CUT, bridgeBreak: bridgeBreak, bridgeMoves: bridgeMoves, bridgeGuide: bridgeGuide, bridgeEvents: bridgeEvents, bridgeVolume: bridgeVolume, scoreBridgeSlide: scoreBridgeSlide, scoreBridgeArp: scoreBridgeArp });
 // ---- App (browser only) ----
@@ -6430,14 +6437,15 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
 
   // ---------- range sirens (range extension) ----------
   // Three runs, picked with the chips (rx.mode). High notes and Low notes: sirens to a target note
-  // that moves one note further each time it is reached, towards the top or the bottom of the voice:
-  // see rsirenPlan and rsirenReach in the core above. Full siren: one slide from the lowest note
+  // that starts 3 semitones inside the best and moves a semitone further each time it is reached,
+  // towards the top or the bottom of the voice: see rsirenPlan, rsirenBack and rsirenReach in the
+  // core above. Full siren: one slide from the lowest note
   // reached to the highest (rsirenSpan). Nothing is scored. What is kept is the furthest note reached
   // at each end, so that the next run's targets go a little past it:
   //   pitchlab.rsiren = { hi, lo     the furthest notes reached (MIDI)
   //                       full: { lo, hi }    the widest single slide of a Full siren
-  //                       found: { hi, lo }   a target at that end was missed once, so the end of the
-  //                                           range is known (rsirenPlan)
+  //                       found: { hi, lo }   a target at that end was missed once (kept for the
+  //                                           accounts; the targets no longer depend on it)
   //                       first: { d, hi, lo }   the first session, to show how the reach has grown
   //                       day }                  the day of the last session (YYYY-MM-DD)
   // RX_DEMO: the slide that is played first (s); RX_FULL: the one of a Full siren, which does not
@@ -6446,13 +6454,13 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
   // exercise waits for the singer to start. RX_ECHO: extra time the microphone stays shut after the
   // played slide, because phone speakers and Bluetooth play late.
   var RX_DEMO = { hold: 0.3, travel: 1.4, top: 0.5, tail: 0.3 }, RX_FULL = { hold: 0.4, travel: 2.6, top: 0.6, tail: 0.2, oneWay: true }, RX_FULL_TRIES = 3, RX_INTRO = 2600, RX_SING = 7000, RX_WAIT = 5500, RX_ECHO = 350;
-  var rx = { mode: 'hi', ran: 'hi', running: false, done: false, token: 0, phase: 'idle', ps: 0, plen: 1, dir: 1, target: null, from: null, hit: false, hitLo: false, guide: null, sing: null, steps: [], was: null, foundWas: null, plans: null, ended: null, miss: null, fry: false };
+  var rx = { mode: 'hi', ran: 'hi', running: false, done: false, token: 0, phase: 'idle', ps: 0, plen: 1, dir: 1, target: null, from: null, hit: false, hitLo: false, guide: null, sing: null, steps: [], was: null, foundWas: null, plans: null, ended: null, miss: null, fry: false, dropped: false };
   function rxData() { var d = store.get('pitchlab.rsiren'); return d && typeof d === 'object' ? d : {}; }
   function rxToday() { var n = new Date(), p = function (x) { return (x < 10 ? '0' : '') + x; }; return n.getFullYear() + '-' + p(n.getMonth() + 1) + '-' + p(n.getDate()); }
   function rxDay(d) { var a = d.split('-'); return new Date(+a[0], a[1] - 1, +a[2]).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }); }
-  function rxNotes(k) { return k + (k === 1 ? ' note' : ' notes'); }
+  function rxNotes(k) { return k + (k === 1 ? ' semitone' : ' semitones'); }   // every distance is said in semitones: "a note" can also mean a whole tone
   function rxDemoLen(D) { return D.hold + D.travel + D.top + (D.oneWay ? 0 : D.travel) + D.tail; }
-  var RX_MODE_TEXT = { hi: 'Slides up to a target note and back. Each target you touch moves the next one a note higher.', lo: 'Slides down to a target note and back. Each target you touch moves the next one a note lower.', full: 'One slide from your lowest note up to your highest, in one breath.' };
+  var RX_MODE_TEXT = { hi: 'Slides up to a target note and back. Each target you touch moves the next one a semitone higher.', lo: 'Slides down to a target note and back. Each target you touch moves the next one a semitone lower.', full: 'One slide from your lowest note up to your highest, in one breath.' };
   function rxModeDraw() {
     [].forEach.call($('rxModes').querySelectorAll('.chip'), function (b) { b.setAttribute('aria-pressed', String(b.dataset.rx === rx.mode)); b.disabled = rx.running; });
     $('rxModeP').textContent = RX_MODE_TEXT[rx.mode];
@@ -6467,11 +6475,11 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
   function rxBase() {
     if (saved.use) return { hi: saved.use.hi, lo: saved.use.lo, from: 'range' };
     var v = chosenVoice(), z = comfortRange() || (v ? comfortZoneOf(v) : null);
-    return z ? { hi: z.hi + RSIREN.back, lo: z.lo - RSIREN.back, from: 'comfort' } : { hi: 62, lo: 50, from: 'default' };
+    return z ? { hi: z.hi + RSIREN.back, lo: z.lo - RSIREN.back, from: 'comfort' } : { hi: 60 + RSIREN.back, lo: 52 - RSIREN.back, from: 'default' };
   }
   function rxPlans() {
-    var d = rxData(), b = rxBase(), f = d.found || {};
-    return { hi: rsirenPlan(1, d.hi != null ? d.hi : null, b.hi, !!f.hi), lo: rsirenPlan(-1, d.lo != null ? d.lo : null, b.lo, !!f.lo) };
+    var d = rxData(), b = rxBase();
+    return { hi: rsirenPlan(1, d.hi != null ? d.hi : null, b.hi), lo: rsirenPlan(-1, d.lo != null ? d.lo : null, b.lo) };
   }
   // the two ends of the voice as far as they are known: a siren starts well inside them
   function rxEnds() { var d = rxData(), b = rxBase(); return { hi: d.hi != null ? d.hi : b.hi, lo: d.lo != null ? d.lo : b.lo }; }
@@ -6486,9 +6494,9 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
       : b.from === 'range' ? 'Starting from your range test, ' + noteName(b.lo) + '–' + noteName(b.hi)
       : b.from === 'comfort' ? 'Starting from the notes of your voice type' : 'Do the Range finder test first to get targets that fit your voice';
     if (!rx.running && !rx.done) {
-      var P = rxPlans(), E = rxEnds(), f = d.found || {}, key = rx.mode === 'lo' ? 'lo' : 'hi', text;
+      var P = rxPlans(), E = rxEnds(), key = rx.mode === 'lo' ? 'lo' : 'hi', text;
       if (rx.mode === 'full') text = 'One slide from ' + noteName(E.lo) + ' up to ' + noteName(E.hi) + (d.hi != null && d.lo != null ? ', the furthest notes you have reached. ' : '. ');
-      else text = P[key].own && f[key] ? 'This run\'s targets go ' + (key === 'hi' ? 'up' : 'down') + ' to ' + noteName(P[key].last) + '. ' : d[key] == null ? 'Your first run finds where the ' + (key === 'hi' ? 'top' : 'bottom') + ' of your voice is today. ' : '';
+      else text = P[key].own ? 'The first target is ' + noteName(P[key].start) + ', ' + rxNotes(Math.abs(d[key] - P[key].start)) + (key === 'hi' ? ' under your highest note (' : ' above your lowest note (') + noteName(d[key]) + '). ' : 'Your first run finds where the ' + (key === 'hi' ? 'top' : 'bottom') + ' of your voice is today. ';
       rxBig('–'); $('rxStart').textContent = 'Start'; rxPhase('idle'); $('rxResult').hidden = true; rx.steps = [];
       $('rxMsg').textContent = text + 'Warm up with a few easy slides, then press start.';
     }
@@ -6505,9 +6513,9 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     $('rxReach').hidden = !all.length;
     if (!all.length) return;
     var inLo = was.lo != null ? was.lo : was.hi, inHi = was.hi != null ? was.hi : was.lo, rLo = Math.min.apply(null, all), rHi = Math.max.apply(null, all), goals = [], n;
-    var found = live ? rx.foundWas : d.found || {};
-    if (was.hi != null && found.hi) for (n = rHi + 1; n <= P.hi.last; n++) goals.push(n);
-    if (was.lo != null && found.lo) for (n = rLo - 1; n >= P.lo.last; n--) goals.push(n);
+    // the next targets past each end (a run can go further: RSIREN.first)
+    if (was.hi != null) for (n = rHi + 1; n <= Math.min(P.hi.last, rHi + RSIREN.show); n++) goals.push(n);
+    if (was.lo != null) for (n = rLo - 1; n >= Math.max(P.lo.last, rLo - RSIREN.show); n--) goals.push(n);
     var ext = goals.concat(rx.target != null && rx.ran !== 'full' ? [rx.target] : []), a = Math.min.apply(null, [rLo].concat(ext)) - 2, z = Math.max.apply(null, [rHi].concat(ext)) + 2, N = z - a + 1;
     var cells = '', kinds = {}, at = function (m) { return ((m - a + 0.5) / N * 100).toFixed(2) + '%'; };
     for (n = a; n <= z; n++) {
@@ -6598,9 +6606,9 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
   async function rxRun(tok) {
     var d = rxData(), E = rxEnds(), P = rxPlans();
     rx.was = { hi: d.hi != null ? d.hi : null, lo: d.lo != null ? d.lo : null }; rx.foundWas = d.found || {}; rx.plans = P; rx.ran = rx.mode;
-    rx.steps = []; rx.ended = { hi: null, lo: null }; rx.miss = { hi: null, lo: null }; rx.fry = false;
+    rx.steps = []; rx.ended = { hi: null, lo: null }; rx.miss = { hi: null, lo: null }; rx.fry = false; rx.dropped = false;
     if (rx.ran === 'full') { rxFull(tok, E.lo, E.hi); return; }
-    var dir = rx.ran === 'lo' ? -1 : 1, key = dir > 0 ? 'hi' : 'lo', plan = P[key], target = plan.start, tries = 0, unheard = 0, drops = 0, any = false;
+    var dir = rx.ran === 'lo' ? -1 : 1, key = dir > 0 ? 'hi' : 'lo', plan = P[key], target = plan.start, tries = 0, unheard = 0, drops = 0, any = false, far = null;
     rx.dir = dir; rx.target = null; rx.guide = null; rx.hit = false;
     rxBig(dir > 0 ? '↑' : '↓'); rxPhase('ready', RX_INTRO); rxStepsDraw(); rxBarDraw();
     $('rxMsg').textContent = dir > 0 ? 'The top of your voice. You hear each slide, then you sing it.' : 'The bottom of your voice. The slides go down and come back up. You hear each one, then you sing it.';
@@ -6638,14 +6646,23 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
         target += dir; continue;
       }
       tries++;
+      if (R.m != null && (far == null || dir * (R.m - far) > 0)) far = R.m;   // the furthest of the tries at this target
       var again = tries < RSIREN.tries;
       rxPhase('idle', 1, 'Not yet'); $('rxMsg').textContent = rxShort(R.m, target, dir) + (again ? ' One more try.' : '');
       rxStepsDraw();
       await sleep(1900);
       if (tok !== rx.token) return;
       if (again) continue;
-      // a first run whose first target is out of reach begins again closer in
-      if (!plan.own && !any && drops < 2) { drops++; target -= dir * RSIREN.drop; tries = 0; continue; }
+      // a run whose first target is out of reach today begins again closer in, on the note the voice got to
+      var back = rsirenBack(target, dir, far);
+      if (!any && drops < RSIREN.drops && back !== target) {
+        drops++; rx.dropped = true; target = back; tries = 0; far = null; rx.target = target; rx.hit = false;
+        rxBig(noteName(target)); rxPhase('idle', 1, 'Closer in'); rxStepsDraw(); rxBarDraw();
+        $('rxMsg').textContent = 'A voice changes from day to day. Starting again from ' + noteName(target) + '.';
+        await sleep(1900);
+        if (tok !== rx.token) return;
+        continue;
+      }
       rx.ended[key] = 'miss'; rx.miss[key] = { target: target, m: R.m }; break;
     }
     rxFinish(false);
@@ -6739,14 +6756,15 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
       else if (g === w) t = word + ': ' + noteName(g) + ', the same as your best.';
       else t = word + ': ' + noteName(g) + ' today. Your best is ' + noteName(w) + '; a voice changes from day to day.';
       if (g != null && M && M.m != null && dir * (M.target - M.m) < 1) t += ' You were close to ' + noteName(M.target) + ', the next one.';
-      else if (g != null && rx.ended[key] === 'last') t += rx.foundWas[key] ? ' That is enough stretch for one run.' : ' The run stops there, and the next one carries on from this note.';
+      else if (g != null && rx.ended[key] === 'last') t += ' That is enough stretch for one run.';
       tips.push(t);
       if (rx.fry) tips.push('Some of the lowest sounds were a creak (vocal fry), which is not counted. Keep a clear, easy tone on the way down.');
       var F = nd.first;
       if (F && F.hi != null && F.lo != null && whole() && F.d !== nd.day && nd.hi - nd.lo > F.hi - F.lo)
         tips.push('Since your first day on ' + rxDay(F.d) + ', your reach has grown by ' + rxNotes(nd.hi - nd.lo - (F.hi - F.lo)) + ': from ' + octaves(F.hi - F.lo) + ' to ' + octaves(nd.hi - nd.lo) + ' octaves.');
       store.set('pitchlab.rsiren', nd);   // the next targets are read from what is saved
-      if (nd.found[key]) tips.push('Next time the targets go ' + (dir > 0 ? 'up' : 'down') + ' to ' + noteName(rxPlans()[key].last) + '.');
+      if (rx.dropped && g != null) tips.push('The first target was out of reach today, so the run began again closer in.');
+      if (nd[key] != null) tips.push('Your next run starts on ' + noteName(rxPlans()[key].start) + ', ' + rxNotes(Math.abs(nd[key] - rxPlans()[key].start)) + (dir > 0 ? ' under your highest note, and goes a semitone higher' : ' above your lowest note, and goes a semitone lower') + ' each time you reach the target.');
       tips.push(advice);
       var em = g == null ? '<em>No target reached</em>' : w == null ? '' : fresh ? '<em class="pbnew">New ' + (dir > 0 ? 'highest' : 'lowest') + ' note</em>' : g === w ? '<em>The same as your best</em>' : '<em>Your best: ' + noteName(w) + '</em>';
       html = '<div class="final"><div class="rxends"><div class="steps"><div class="step"><small>' + (dir > 0 ? 'Highest today' : 'Lowest today') + '</small><div class="v">' + (g == null ? '–' : noteName(g)) + '</div>' + em + '</div>'
@@ -6830,7 +6848,10 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
   //  2. open throat: an open "aw" held on an easy low note, twice;
   //  3. low hums: three hums, each a semitone lower;
   //  4. walk down: "ah" on each note the piano plays, a semitone lower every time, until a note is
-  //     no longer held clear and steady. The lowest one held is the day's note.
+  //     no longer held clear and steady. The lowest one held is the day's note. The walk starts
+  //     DEEP.above semitones above the lowest note so far, and when that first note is out of reach
+  //     today it starts DEEP.up semitones higher, up to DEEP.ups times. (Hasan, 25 Dec 2026: the
+  //     day after a very good day the notes were out of reach.)
   // Steps 1 to 3 only ask for the right kind of sound (a fall, a steady hold), not for an exact note,
   // so nobody gets stuck in the warm-up. Step 4 uses the Range finder's rule for a held note (steady
   // within half a semitone) and does not count a creaky note (vocal fry).
@@ -6839,7 +6860,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
   // 'voicepro:done' with detail.route 'deepening' (the daily practice plan listens for it).
   // sighMin: a sigh lasts at least this long (ms). walkWait: how long the walk waits for a note (ms).
   // tries: extra tries when a note of the walk is sung too high. keep: days of history that are kept.
-  var DEEP = { sighs: 3, fall: 3, sighMin: 700, holds: 2, holdMs: 4000, hums: 3, humMs: 3000, walkMs: 2000, walkWait: 9000, tries: 2, floor: 24, days: 14, keep: 400 };
+  var DEEP = { sighs: 3, fall: 3, sighMin: 700, holds: 2, holdMs: 4000, hums: 3, humMs: 3000, walkMs: 2000, walkWait: 9000, tries: 2, above: 3, up: 2, ups: 3, floor: 24, days: 14, keep: 400 };
   var DEEP_STEPS = [
     { name: 'Yawn-sigh', short: 'Three falling sighs that open your throat.', how: [
       'Breathe in as if a yawn is starting: mouth open, the back of your throat wide and cool.',
@@ -6856,9 +6877,10 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     { name: 'Walk down', short: 'Note by note down to your lowest clear note. It is saved for the day.', how: [
       'Sing "ah" on each note the piano plays and hold it for ' + (DEEP.walkMs / 1000) + ' seconds. Every note is one step lower.',
       'Keep the open throat and steady air. The note must stay clear: a creaky note does not count.',
-      'When a note feels forced, press "That was my lowest". Never push for a lower one.'] }
+      'When a note feels forced, press "That was my lowest". Never push for a lower one.',
+      'If the first note is already too low today, press "Too low today" and the walk starts higher.'] }
   ];
-  var dp = { running: false, token: 0, step: -1, phase: 'idle', ps: 0, plen: 1, p: null, target: null, check: null, res: null, skipped: false, reps: [], walk: [], anchor: null, last: null };
+  var dp = { running: false, token: 0, step: -1, phase: 'idle', ps: 0, plen: 1, p: null, target: null, check: null, res: null, skipped: false, reps: [], walk: [], anchor: null, best: null, ups: 0 };
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   function dayKey(d) { d = d || new Date(); var p = function (n) { return (n < 10 ? '0' : '') + n; }; return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); }
   function dayOf(key) { var a = key.split('-'); return new Date(+a[0], +a[1] - 1, +a[2]); }
@@ -6880,16 +6902,16 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     return n;
   }
   // Where the low notes start (dp.anchor: the note of step 2 and of the first hum; the walk starts
-  // two semitones under it): a little above the lowest note of the last session, else above the
-  // lowest comfortable note from the Voice Type test, else from the chosen voice type or the Range
-  // finder. With none of these the singer picks the first note (anchor null).
+  // two semitones under it): the walk DEEP.above semitones above the lowest note of any day so far,
+  // else the anchor above the lowest comfortable note from the Voice Type test, else from the chosen
+  // voice type or the Range finder. With none of these the singer picks the first note (anchor null).
   function deepPlan() {
-    var days = deepDays(), last = days.length ? days[days.length - 1] : null, c = comfortRange(), pick = chosenVoice(), u = saved.use, a = null, from = 'free';
-    if (last) { a = last.low + 5; from = 'last'; }
+    var days = deepDays(), last = days.length ? days[days.length - 1] : null, best = deepLowest(days), c = comfortRange(), pick = chosenVoice(), u = saved.use, a = null, from = 'free';
+    if (best) { a = best.low + DEEP.above + 2; from = 'best'; }
     else if (c) { a = c.lo + 5; from = 'comfort'; }
     else if (pick) { a = comfortZoneOf(pick).lo + 5; from = 'voice'; }
     else if (u && u.lo != null) { a = u.lo + 7; from = 'range'; }
-    return { anchor: a == null ? null : Math.max(DEEP.floor + 4, a), from: from, last: last, vt: pick };
+    return { anchor: a == null ? null : Math.max(DEEP.floor + 4, a), from: from, last: last, best: best, vt: pick };
   }
   // the card on the home page: the lowest note so far
   function deepTile(b) {
@@ -6908,7 +6930,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     var S = DEEP_STEPS[i];
     $('dpHow').innerHTML = S ? '<h3>Step ' + (i + 1) + ': ' + S.name + '</h3><ul class="tips"><li>' + S.how.join('</li><li>') + '</li></ul>'
       : '<h3>The four steps</h3><ul class="tips">' + DEEP_STEPS.map(function (s) { return '<li><b>' + s.name + '.</b> ' + s.short + '</li>'; }).join('') + '</ul>';
-    $('dpSkip').hidden = !S; $('dpSkip').textContent = i === 3 ? 'That was my lowest' : 'Skip step';
+    $('dpSkip').hidden = !S; $('dpSkip').textContent = i === 3 ? (dp.walk.length || dp.ups >= DEEP.ups ? 'That was my lowest' : 'Too low today') : 'Skip step';
   }
   function dpDots(total) {
     var s = ''; for (var i = 0; i < total; i++) s += '<i' + (i < dp.reps.length ? ' class="on"' : '') + '></i>';
@@ -6995,7 +7017,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
   async function dpRun() {
     if (!(await ensureMic()) || dp.running) return;
     var tok = ++dp.token, plan = deepPlan(), alive = function () { return tok === dp.token; }, r, i;
-    dp.running = true; dp.anchor = plan.anchor; dp.last = plan.last ? plan.last.low : null; dp.walk = []; dp.reps = [];
+    dp.running = true; dp.anchor = plan.anchor; dp.best = plan.best ? plan.best.low : null; dp.walk = []; dp.reps = []; dp.ups = 0;
     $('dpStart').textContent = 'Stop'; $('dpResult').hidden = true; $('dpDesc').hidden = true;
     // the page is long above the Start button on a phone: bring the steps, the note and the picture into view
     if ($('cDeep').getBoundingClientRect().bottom > window.innerHeight) $('dpSteps').scrollIntoView({ block: 'start', behavior: 'smooth' });
@@ -7058,10 +7080,20 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
       await playPiano(target, 1.2); if (!alive()) return;
       dpPhase('sing', DEEP.walkMs, 'Sing now'); $('dpMsg').textContent = 'Sing "ah" on ' + noteName(target) + ' and hold it for ' + (DEEP.walkMs / 1000) + ' seconds.';
       r = await dpWait(dpWalkCheck(target)); if (!alive()) return;
+      if (r === 'high' && ++tries <= DEEP.tries) continue;
+      // the first note is out of reach today (not held, sung higher, or "Too low today"): the walk starts higher
+      if (low == null && dp.ups < DEEP.ups && (r === 'skip' || r === 'timeout' || r === 'high')) {
+        dp.ups++; tries = 0; target += DEEP.up; dp.target = target; $('dpBig').textContent = noteName(target);
+        if (dp.ups >= DEEP.ups) $('dpSkip').textContent = 'That was my lowest';
+        dpPhase('rest', 2200, 'A little higher'); $('dpMsg').textContent = noteName(target - DEEP.up) + ' is out of reach right now. A voice changes from day to day, so the walk starts higher, on ' + noteName(target) + '.';
+        await sleep(2200); if (!alive()) return;
+        dp.skipped = false;   // one press of the button is one step higher
+        continue;
+      }
       if (r === 'skip') { why = 'stop'; break; }
       if (r === 'timeout') { why = 'time'; break; }
-      if (r === 'high') { if (++tries > DEEP.tries) { why = 'high'; break; } continue; }
-      tries = 0; low = r.n; dp.walk.push(r.n); dpWalkDots();
+      if (r === 'high') { why = 'high'; break; }
+      tries = 0; low = r.n; dp.walk.push(r.n); dpWalkDots(); $('dpSkip').textContent = 'That was my lowest';
       if (r.n <= DEEP.floor) { why = 'floor'; break; }
       target = r.n - 1;
       dpPhase('rest', 900, 'Good'); $('dpMsg').textContent = 'You held ' + noteName(r.n) + '.';
@@ -7090,6 +7122,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     var head = !prev ? 'Your first day is saved' : day < prev.low ? capital(semis(prev.low - day)) + ' lower than ' + (dayWord(prev.day) === 'yesterday' ? 'yesterday' : 'on ' + dayWord(prev.day))
       : day === prev.low ? 'The same note as ' + (dayWord(prev.day) === 'yesterday' ? 'yesterday' : 'on ' + dayWord(prev.day)) : capital(semis(day - prev.low)) + ' higher than ' + (dayWord(prev.day) === 'yesterday' ? 'yesterday' : 'on ' + dayWord(prev.day));
     tips.push('Your walk down: ' + held.map(noteName).join(', ') + '. ' + (why === 'stop' ? 'You stopped there.' : why === 'floor' ? 'That is as low as this exercise goes.' : why === 'high' ? 'Your tries at the next note, ' + noteName(next) + ', came out higher.' : 'The next note, ' + noteName(next) + ', was not held clear and steady for ' + (DEEP.walkMs / 1000) + ' seconds.'));
+    if (dp.ups) tips.push('The first note of the walk was out of reach today, so it started ' + semis(dp.ups * DEEP.up) + ' higher. A voice changes from day to day.');
     if (low > day) tips.push('Earlier today you reached ' + noteName(day) + ', so that stays as today\'s note.');
     if (isBest) tips.push('That is your lowest note so far, ' + semis(oldBest.low - day) + ' under your old one (' + noteName(oldBest.low) + ', ' + dayWord(oldBest.day) + ').');
     else if (oldBest && oldBest.day !== key && oldBest.low < day) tips.push('Your lowest so far is ' + noteName(oldBest.low) + ' (' + dayWord(oldBest.day) + ').');
@@ -7113,12 +7146,12 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     var plan = deepPlan(), a = plan.anchor;
     dp.target = null; dpStepUI(-1); dpPhase('idle', 1, 'Ready');
     $('dpDesc').hidden = false; $('dpResult').hidden = true; $('dpBig').textContent = '–'; $('dpDots').innerHTML = ''; $('dpStart').textContent = 'Start';
-    $('dpMsg').textContent = 'Press start. ' + (plan.from === 'last' ? 'The low notes start at ' + noteName(a) + ', a little above your lowest note from ' + dayWord(plan.last.day) + ' (' + noteName(plan.last.low) + ').'
+    $('dpMsg').textContent = 'Press start. ' + (plan.from === 'best' ? 'The walk down starts at ' + noteName(a - 2) + ', ' + semis(a - 2 - plan.best.low) + ' above your lowest note so far (' + noteName(plan.best.low) + ', ' + dayWord(plan.best.day) + '), and goes a semitone lower each time you hold the note.'
       : plan.from === 'comfort' ? 'The low notes start at ' + noteName(a) + ', taken from your Voice Type test.'
         : plan.from === 'voice' ? 'The low notes start at ' + noteName(a) + ', for the voice type you chose (' + plan.vt.name + ').'
           : plan.from === 'range' ? 'The low notes start at ' + noteName(a) + ', taken from your Range finder result.'
             : 'You choose the first low note yourself. Take the Voice Type test on the home page to get notes that fit your voice.');
-    if (a != null) { preloadPiano([a, a - 3, a - 6, a - 9]); view.c = a - 1; }
+    if (a != null) { preloadPiano([a + 3, a, a - 3, a - 6, a - 9]); view.c = a - 1; }
     deepHist();
     if (!eng.on) drawTrail($('cDeep'), [], { t0: 0, t1: 6000, lo: (a == null ? 48 : a - 1) - 7, hi: (a == null ? 48 : a - 1) + 7 });
   }
@@ -7195,7 +7228,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     if (dp.target != null) { view.c += (dp.target + (dp.step === 3 ? 2 : 0) - view.c) * 0.15; w = { t0: now - 6000, t1: now, lo: view.c - 7, hi: view.c + 7 }; }
     else w = liveWindow(now, dp.step === 0 ? 12 : 8);
     if (dp.running && dp.step === 3) {
-      if (dp.last != null) marks.push({ m: dp.last, color: C.sky, label: 'last time ' + noteName(dp.last) });
+      if (dp.best != null) marks.push({ m: dp.best, color: C.sky, label: 'lowest so far ' + noteName(dp.best) });
       if (dp.walk.length) marks.push({ m: dp.walk[dp.walk.length - 1], color: C.coral, label: 'held ' + noteName(dp.walk[dp.walk.length - 1]) });
     }
     drawTrail($('cDeep'), eng.trail, Object.assign(w, { target: dp.target, band: dp.step === 3 ? 0.5 : 1, marks: marks }));
