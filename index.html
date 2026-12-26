@@ -1013,7 +1013,7 @@ footer .btn{padding:8px 16px;font-size:14px}
   <!-- HEAR IT IN THE QURAN: short clips of the old reciters, grouped by maqam (no microphone) -->
   <section class="card" id="v-mqur" hidden>
     <h2>Hear it in the Quran</h2>
-    <p class="muted" style="font-size:14px">Short clips of the old reciters, one maqam at a time. Listen for the colour of each maqam, then sing its notes on the maqam's own page.</p>
+    <p class="muted" style="font-size:14px">Short clips of the old reciters, one maqam at a time. Listen for the colour of each maqam, then recite its notes on the maqam's own page.</p>
     <div class="qugroups" id="quGroups"></div>
     <p class="muted qunote" id="quNote"></p>
   </section>
@@ -6013,7 +6013,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     var used = {};
     $('quGroups').innerHTML = MAQAMAT.filter(function (m) { return quClips(m.id).length; }).map(function (m) {
       quClips(m.id).forEach(function (c) { used[c.by] = 1; });
-      return '<div class="qugroup" style="--mc:' + MQ_COLOR[m.id] + '"><div class="quhead"><div><h3>' + m.name + '</h3><p>' + MAQAM_LEARN[m.id].short + '</p></div><button class="chip" data-sing="' + m.id + '">Sing it</button></div><div class="qulist">' + quRows(m.id) + '</div></div>';
+      return '<div class="qugroup" style="--mc:' + MQ_COLOR[m.id] + '"><div class="quhead"><div><h3>' + m.name + '</h3><p>' + MAQAM_LEARN[m.id].short + '</p></div><button class="chip" data-sing="' + m.id + '">Recite it</button></div><div class="qulist">' + quRows(m.id) + '</div></div>';
     }).join('');
     var names = Object.keys(QURAN_RECITERS).filter(function (k) { return used[k]; }).map(function (k) { return QURAN_RECITERS[k].name + ' (' + QURAN_RECITERS[k].years + ')'; });
     $('quNote').textContent = names.length ? 'The reciters: ' + names.join(', ') + '. The clips are from their murattal recordings of the 1960s. A recitation moves between maqamat, so each clip is a passage whose notes stay close to one.' : '';
