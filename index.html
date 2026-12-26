@@ -5928,8 +5928,33 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
   // where each one comes from). by: a key of QURAN_RECITERS; kind: Murattal or Mujawwad; n: the
   // surah's number; v: the first and last verse; dur: the clip's length in seconds.
   var QURAN_DIR = 'quran/';
-  var QURAN_RECITERS = {};
-  var QURAN_EX = {};
+  var QURAN_RECITERS = {
+    minshawi: { name: 'Muhammad Siddiq Al-Minshawi', years: '1920–1969' },
+    abdulbasit: { name: 'Abdul Basit Abdus Samad', years: '1927–1988' },
+    husary: { name: 'Mahmoud Khalil Al-Husary', years: '1917–1980' },
+    ismail: { name: 'Mustafa Ismail', years: '1905–1978' } };
+  var QURAN_EX = {
+    rast: [
+      { f: 'rast-minshawi-059-024.mp3', by: 'minshawi', kind: 'Murattal', surah: 'Al-Hashr', ar: 'الحشر', n: 59, v: [24, 24], dur: 18 },
+      { f: 'rast-ismail-067-030.mp3', by: 'ismail', kind: 'Murattal', surah: 'Al-Mulk', ar: 'الملك', n: 67, v: [30, 30], dur: 14 }],
+    bayati: [
+      { f: 'bayati-minshawi-012-004.mp3', by: 'minshawi', kind: 'Murattal', surah: 'Yusuf', ar: 'يوسف', n: 12, v: [4, 4], dur: 18 },
+      { f: 'bayati-abdulbasit-019-044.mp3', by: 'abdulbasit', kind: 'Murattal', surah: 'Maryam', ar: 'مريم', n: 19, v: [44, 44], dur: 12 }],
+    hijaz: [
+      { f: 'hijaz-minshawi-012-019.mp3', by: 'minshawi', kind: 'Murattal', surah: 'Yusuf', ar: 'يوسف', n: 12, v: [19, 19], dur: 26 }],
+    nahawand: [
+      { f: 'nahawand-husary-019-082.mp3', by: 'husary', kind: 'Murattal', surah: 'Maryam', ar: 'مريم', n: 19, v: [82, 82], dur: 13 }],
+    kurd: [
+      { f: 'kurd-husary-078-017.mp3', by: 'husary', kind: 'Murattal', surah: 'An-Naba', ar: 'النبأ', n: 78, v: [17, 18], dur: 19 }],
+    ajam: [
+      { f: 'ajam-minshawi-014-028.mp3', by: 'minshawi', kind: 'Murattal', surah: 'Ibrahim', ar: 'إبراهيم', n: 14, v: [28, 28], dur: 12 },
+      { f: 'ajam-husary-059-016.mp3', by: 'husary', kind: 'Murattal', surah: 'Al-Hashr', ar: 'الحشر', n: 59, v: [16, 16], dur: 21 }],
+    saba: [
+      { f: 'saba-minshawi-019-043.mp3', by: 'minshawi', kind: 'Murattal', surah: 'Maryam', ar: 'مريم', n: 19, v: [43, 43], dur: 17 },
+      { f: 'saba-abdulbasit-067-013.mp3', by: 'abdulbasit', kind: 'Murattal', surah: 'Al-Mulk', ar: 'الملك', n: 67, v: [13, 13], dur: 12 }],
+    sikah: [
+      { f: 'sikah-minshawi-019-025.mp3', by: 'minshawi', kind: 'Murattal', surah: 'Maryam', ar: 'مريم', n: 19, v: [25, 25], dur: 12 },
+      { f: 'sikah-abdulbasit-019-033.mp3', by: 'abdulbasit', kind: 'Murattal', surah: 'Maryam', ar: 'مريم', n: 19, v: [33, 33], dur: 11 }] };
   var qu = { a: null, key: null };
   function quClips(id) { return QURAN_EX[id] || []; }
   function quTotal() { return MAQAMAT.reduce(function (n, m) { return n + quClips(m.id).length; }, 0); }
@@ -5991,7 +6016,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
       return '<div class="qugroup" style="--mc:' + MQ_COLOR[m.id] + '"><div class="quhead"><div><h3>' + m.name + '</h3><p>' + MAQAM_LEARN[m.id].short + '</p></div><button class="chip" data-sing="' + m.id + '">Sing it</button></div><div class="qulist">' + quRows(m.id) + '</div></div>';
     }).join('');
     var names = Object.keys(QURAN_RECITERS).filter(function (k) { return used[k]; }).map(function (k) { return QURAN_RECITERS[k].name + ' (' + QURAN_RECITERS[k].years + ')'; });
-    $('quNote').textContent = names.length ? 'The reciters: ' + names.join(', ') + '. These are old recordings, all made more than fifty years ago. A recitation moves between maqamat, so each clip is a passage that stays in one.' : '';
+    $('quNote').textContent = names.length ? 'The reciters: ' + names.join(', ') + '. The clips are from their murattal recordings of the 1960s. A recitation moves between maqamat, so each clip is a passage whose notes stay close to one.' : '';
     quMark();
   }
   $('quGroups').onclick = function (e) { var b = e.target.closest('[data-sing]'); if (!b) return; location.hash = 'maqam-' + b.dataset.sing; window.scrollTo(0, 0); };
