@@ -602,10 +602,11 @@ footer .btn{padding:8px 16px;font-size:14px}
   .tuner{grid-template-columns:1fr;gap:8px}
   .tests{grid-template-columns:1fr}
   .cards{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
-  .nc .s{font-size:17px}.nc .n{font-size:15px}
+  .nc{padding:10px 3px}.nc .s{font-size:17px}.nc .n{font-size:15px}   /* room for 85.3 in five cards */
   .final{grid-template-columns:1fr}
   .trail{height:190px}
 }
+@media (max-width:350px){.nc .s{font-size:14px}}
 /* celebrations: the result animation in a test's result box, and the full-screen scenes (rank up, all tests complete, overall rank up) */
 .rank.celpop>svg{transform-origin:50% 4%;animation:celDrop .85s cubic-bezier(.25,1,.4,1) both}
 .rank.celpop>span{animation:celRise .45s .35s ease-out both}
@@ -1384,8 +1385,10 @@ function scoreNote(samples, target, needFrac) {
   var acc = clamp01(1 - Math.max(0, absErr - 5) / 70) * 100;
   var stab = clamp01(1 - Math.max(0, wobble - 5) / 40) * 100;
   var score = (0.7 * acc + 0.3 * stab) * Math.min(1, frac / (needFrac || 0.5));
-  return { target: target, score: Math.round(score), absErr: absErr, bias: bias, wobble: wobble, octave: oct, voicedFrac: frac, accuracy: Math.round(acc), stability: Math.round(stab) };
+  return { target: target, score: tenth(score), absErr: absErr, bias: bias, wobble: wobble, octave: oct, voicedFrac: frac, accuracy: Math.round(acc), stability: Math.round(stab) };
 }
+// Scores are counted to one decimal (Hasan, 2026-12-26): 64.1, not 64.
+function tenth(v) { return Math.round(v * 10) / 10; }
 function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
 
 // Maqam match: the piano plays a note every SCALE_PLAY ms, and the singer then gets SCALE_BEAT ms
@@ -2261,7 +2264,7 @@ function isHighVoice(name, m) { return name ? HIGH_TYPES.indexOf(name) >= 0 : m 
 function scoreLongTone(sec, wobble, full) {
   full = full || LONG_FULL;
   var dur = Math.pow(clamp01(sec / full), 0.7), steady = clamp01((30 - wobble) / 25);
-  return { score: Math.round(100 * dur * (0.5 + 0.5 * steady)), duration: Math.round(100 * dur), steadiness: Math.round(100 * steady), full: full };
+  return { score: tenth(100 * dur * (0.5 + 0.5 * steady)), duration: tenth(100 * dur), steadiness: tenth(100 * steady), full: full };
 }
 // ---- Breath control (exercise): a long hiss on "sss", and one steady note ----
 // Both parts are measured on loudness. Level of x in dB (0 dB = full scale).
@@ -2486,14 +2489,14 @@ function scoreJump(samples, a, b, opt) {
   if (band < 0.5 && (!M || (M.settleMs == null && Math.abs(out.endErr) > 25))) { var M2 = measure(0.5); if (M2) { M = M2; relaxed = true; } }
   if (!M) {
     out.missed = true; out.verdict = 'missed';
-    out.score = Math.round(25 * clamp01(1 - (Math.abs(out.endErr) - 50) / 150));
+    out.score = tenth(25 * clamp01(1 - (Math.abs(out.endErr) - 50) / 150));
     return out;
   }
   var fullL = 160 + 8 * iv;
   var L = clamp01(1 - (M.landMs - fullL) / 400), O = clamp01(1 - (M.over - 15) / 100), S = M.settleMs == null ? 0 : clamp01(1 - (M.settleMs - 120) / 880);
   var gap = M.landMs > 250 && _trVoiced(samples, M.tLeave, M.tLand) < 0.4;   // the voice stopped between the notes
   var acc = relaxed ? 1 - 0.4 * clamp01((Math.abs(out.endErr) - 25) / 25) : 1;
-  out.score = Math.round(100 * (0.4 * L + 0.3 * O + 0.3 * S) * acc);
+  out.score = tenth(100 * (0.4 * L + 0.3 * O + 0.3 * S) * acc);
   out.landMs = Math.round(M.landMs); out.over = Math.round(M.over); out.settleMs = M.settleMs == null ? null : Math.round(M.settleMs);
   out.L = L; out.O = O; out.S = S; out.acc = acc; out.tLeave = M.tLeave; out.tLand = M.tLand; out.tSettle = M.tSettle; out.relaxed = relaxed; out.gap = gap; out.band = M.band;
   var worst = Math.min(L, O, S);
@@ -2536,7 +2539,7 @@ function scoreSlide(samples, a, b) {
   out.startErr = Math.round(hold * (B - A) * 100);
   if (iA < 0) {
     var reach = 0; for (i = iStart; i < s.length; i++) if (p[i] > reach) reach = p[i];
-    out.short = true; out.reach = clamp01(reach); out.verdict = 'stopped short'; out.score = Math.round(30 * clamp01(reach));
+    out.short = true; out.reach = clamp01(reach); out.verdict = 'stopped short'; out.score = tenth(30 * clamp01(reach));
     return out;
   }
   var tArr = iA > 0 && s[iA].t - s[iA - 1].t < 70 && p[iA - 1] < 1 - e ? _trCross(s[iA - 1].t, p[iA - 1], s[iA].t, p[iA], 1 - e) : s[iA].t;
@@ -2567,7 +2570,7 @@ function scoreSlide(samples, a, b) {
   if (after.length < 5) after = s.filter(function (q) { return q.t >= tArr; });
   var endErr = (median(after.map(function (q) { return q.m; })) - B) * 100;
   var end = clamp01(1 - (Math.abs(endErr) - 15) / 75), start = clamp01(1 - (Math.abs(out.startErr) - 30) / 90);
-  out.score = Math.round(100 * (0.7 * glide + (0.2 * end + 0.1 * start) * (0.3 + 0.7 * pace)));
+  out.score = tenth(100 * (0.7 * glide + (0.2 * end + 0.1 * start) * (0.3 + 0.7 * pace)));
   out.durMs = Math.round(dur); out.pace = pace; out.even = even; out.mono = mono; out.smooth = smooth; out.cont = cont; out.breaks = breaks;
   out.rough = Math.round(rough); out.endErr = Math.round(endErr); out.end = end; out.start = start; out.glide = glide; out.tLeave = tLeave; out.tLand = tArr;
   out.verdict = pace < 0.5 ? 'jumped' : breaks ? 'sudden jump' : cont < 0.6 ? 'gaps' : even < 0.6 ? 'uneven' : mono < 0.6 ? 'went back' : smooth < 0.6 ? 'shaky'
@@ -2706,7 +2709,7 @@ function bridgeVolume(samples, t0, t1) {
 // microphone change the level too.
 function scoreBridgeSlide(samples, a, b) {
   var R = scoreSlide(samples, a, b);
-  var out = { kind: 'slide', a: a, b: b, slide: R, octave: R.octave || 0, score: R.score, events: [], cross: 1, vol: null, verdict: R.verdict };
+  var out = { kind: 'slide', a: a, b: b, slide: R, octave: R.octave || 0, score: Math.round(R.score), events: [], cross: 1, vol: null, verdict: R.verdict };
   if (R.none || R.noStart || R.short || R.verdict === 'jumped') return out;   // a jump is not a slide with a flip in it: scoreSlide gives it next to nothing
   var rate = Math.abs(b - a) / (R.durMs / 1000), pen = 0;
   out.events = bridgeEvents(samples, R.tLeave - 100, R.tLand + 100, rate);
@@ -3151,7 +3154,7 @@ function tonePart(N, high) {
   o.steady = (o.sLoud + o.sRough + o.sPitch) / 3;
   // one word for a vibrato: even, or what stands out about it (its speed, its width or its evenness)
   o.vibWord = !(o.vibP >= 0.5) ? null : vm.q >= 0.7 ? 'even' : vm.rate <= vm.depth && vm.rate <= vm.even ? (N.vib.rate < 5.5 ? 'slow' : 'fast') : vm.depth <= vm.even ? 'wide' : 'uneven';
-  o.score = Math.round(100 * o.hold * (W.clarity * o.clarity + W.steadiness * o.steady) / (W.clarity + W.steadiness));
+  o.score = tenth(100 * o.hold * (W.clarity * o.clarity + W.steadiness * o.steady) / (W.clarity + W.steadiness));
   return o;
 }
 // notes: toneNote() results for the low, middle and high note (null = not heard).
@@ -3193,7 +3196,7 @@ function scoreTone(notes, opt) {
   var even = ((1 - _lin(sHnr, C.evenHnr[0], C.evenHnr[1])) + (1 - _lin(sLev, C.evenLevel[0], C.evenLevel[1])) + (1 - _lin(sSte, C.evenSteady[0], C.evenSteady[1]))) / 3;
   // evenness only means something across different notes: the same note three times earns half
   var cons = even * (heard.length / n) * (0.5 + 0.5 * Math.min(1, span / 6));
-  var parts = { clarity: Math.round(W.clarity * cl / n), steadiness: Math.round(W.steadiness * st / n), consistency: Math.round(W.consistency * cons) };
+  var parts = { clarity: tenth(W.clarity * cl / n), steadiness: tenth(W.steadiness * st / n), consistency: tenth(W.consistency * cons) };
   var avg = function (k) { var v = heard.map(function (N) { return N[k]; }).filter(function (x) { return x != null; }); return v.length ? mean(v) : null; };
   var prof = { hnr: avg('hnr'), spr: avg('spr'), rich: avg('rich'), shim: avg('shim'), wobble: avg('wobble'), pitch: avg('pitch'), clip: avg('clip') };
   // ring line: 0 = little ring, 1 = strong ring (null when no note reached up to the ring band)
@@ -3212,9 +3215,9 @@ function scoreTone(notes, opt) {
   prof.words = toneWords(prof);
   var vq = 0;
   heard.forEach(function (N) { if (N.vib && N.vib.p >= 0.5) vq += N.vib.p * toneVibMark(N.vib).q; });
-  var bonus = { ring: Math.round(C.bonus.ring * (prof.ring || 0)), vibrato: Math.round(C.bonus.vibrato * clamp01(vq / n)) };
-  var base = parts.clarity + parts.steadiness + parts.consistency;
-  return { score: Math.min(100, base + bonus.ring + bonus.vibrato), base: base, bonus: bonus, parts: parts, notes: per, heard: heard.length, span: span, high: high,
+  var bonus = { ring: tenth(C.bonus.ring * (prof.ring || 0)), vibrato: tenth(C.bonus.vibrato * clamp01(vq / n)) };
+  var base = tenth(parts.clarity + parts.steadiness + parts.consistency);
+  return { score: Math.min(100, tenth(base + bonus.ring + bonus.vibrato)), base: base, bonus: bonus, parts: parts, notes: per, heard: heard.length, span: span, high: high,
     spread: { hnr: sHnr, level: sLev, steady: sSte }, levels: levels, profile: prof };
 }
 // Plain words for a tone profile: its colour (left out when it could not be measured), its body and its texture.
@@ -3772,7 +3775,8 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     return { prev: prev, isNew: isNew, overallWas: was, overall: overallRank(), invWas: invWas, inv: invTop() };   // invTop: a new rank joins the inventory
   }
   // ---------- ranks ----------
-  // Scores out of 100. Range uses octaves instead (RANGE_OCT, Hasan's steps).
+  // Scores out of 100, to one decimal. Range uses octaves instead (RANGE_OCT, Hasan's steps).
+  // Master starts at 97.5 (Hasan, 2026-12-26; it was 98 while the scores were whole numbers).
   var RANKS = [
     { name: 'Rookie', min: 0, hi: '#e6ebf2', base: '#9aa4b3', dark: '#4d5666', ink: '#20262f', line: '#5d8a72' },   // line: a flat card outline, no shine (the green of the Rookie banner)
     { name: 'Bronze', min: 40, hi: '#ffd6ae', base: '#c47b42', dark: '#6b3612', ink: '#351704' },
@@ -3780,11 +3784,16 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     { name: 'Gold', min: 75, hi: '#fff7bf', base: '#f2b72a', dark: '#955a00', ink: '#462900' },
     { name: 'Platinum', min: 85, hi: '#f2fffd', base: '#7ddbd2', dark: '#1a7480', ink: '#07343a' },
     { name: 'Diamond', min: 93, hi: '#eaf8ff', base: '#58a6ff', dark: '#1838b8', ink: '#081a5c' },
-    { name: 'Master', min: 98, hi: '#ff9a9a', base: '#e0192c', dark: '#3a0208', ink: '#0a0002' }
+    { name: 'Master', min: 97.5, hi: '#ff9a9a', base: '#e0192c', dark: '#3a0208', ink: '#0a0002' }
   ];
   var RANGE_OCT = [0, 1.5, 2, 3, 4, 5, 6]; // octaves needed for each rank in the range test
   function rankFor(score) { var r = RANKS[0]; RANKS.forEach(function (x) { if (score >= x.min) r = x; }); return r; }
   function rankForRange(st) { var o = Math.round(st / 12 * 10) / 10, r = RANKS[0]; RANKS.forEach(function (x, i) { if (o >= RANGE_OCT[i]) r = x; }); return r; }
+  // A score as it is shown: always one decimal, so 64 reads 64.0; only 0 and 100 stay plain.
+  function scoreDec(v) { return v > 0 && v < 100 ? 1 : 0; }
+  function scoreTxt(v) { return v.toFixed(scoreDec(v)); }
+  // the highest score of a rank (its place in RANKS): one tenth under the next rank
+  function rankTop(i) { return i < RANKS.length - 1 ? tenth(RANKS[i + 1].min - 0.1) : 100; }
   function f1(v) { return Math.round(v * 10) / 10; }
   function star(cx, cy, R, r, n) { n = n || 5; var p = []; for (var i = 0; i < 2 * n; i++) { var a = -Math.PI / 2 + i * Math.PI / n, d = i % 2 ? r : R; p.push(f1(cx + d * Math.cos(a)) + ',' + f1(cy + d * Math.sin(a))); } return p.join(' '); }
   // The colours of each rank (rim, plate, highlight, ink). They colour the celebrations; the rank pictures are RANK_ART below.
@@ -3996,8 +4005,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
   function drawRankList() {
     achDrawList();
     $('rankList').innerHTML = $('rankListAbout').innerHTML = RANKS.map(function (r, i) {
-      var hi = i < RANKS.length - 1 ? RANKS[i + 1].min - 1 : 100;
-      return '<div>' + rankBanner(r) + '<b>' + r.name + '</b><span>' + r.min + (i === RANKS.length - 1 ? '+' : '–' + hi) + '</span></div>';
+      return '<div>' + rankBanner(r) + '<b>' + r.name + '</b><span>' + r.min + (i === RANKS.length - 1 ? '+' : '–' + rankTop(i)) + '</span></div>';
     }).join('');
     $('rankNote').textContent = 'Range finder ranks by octaves: Bronze from ' + RANGE_OCT[1] + ', Silver ' + RANGE_OCT[2] + ', Gold ' + RANGE_OCT[3] + ', Platinum ' + RANGE_OCT[4] + ', Diamond ' + RANGE_OCT[5] + ', Master ' + RANGE_OCT[6] + ' octaves or more. In your overall rank, your range counts as the top score of its rank: '
       + RANKS.slice().reverse().map(function (r) { return r.name + ' ' + rangePoints(RANGE_OCT[RANKS.indexOf(r)] * 12); }).join(', ') + '.';
@@ -4009,7 +4017,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     var isR = k === 'range', val = isR ? Math.round(v / 12 * 10) / 10 : v, r = isR ? rankForRange(v) : rankFor(v), i = RANKS.indexOf(r);
     if (i === RANKS.length - 1) return { frac: 1, text: 'Master · top rank reached' };
     var lo = isR ? RANGE_OCT[i] : r.min, hi = isR ? RANGE_OCT[i + 1] : RANKS[i + 1].min, left = hi - val;
-    var amount = isR ? (Math.round(left * 10) / 10) + (left === 1 ? ' octave' : ' octaves') : left + (left === 1 ? ' point' : ' points');
+    var amount = isR ? (Math.round(left * 10) / 10) + (left === 1 ? ' octave' : ' octaves') : tenth(left) + (tenth(left) === 1 ? ' point' : ' points');
     return { frac: clamp01((val - lo) / (hi - lo)), text: r.name + ' · ' + amount + ' to ' + RANKS[i + 1].name };
   }
   // The six voice types offered in the home page picker (the user's pick is kept in pitchlab.voice)
@@ -4042,12 +4050,12 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
   // (the tests that count toward the overall rank)
   var SCORED = ['tone', 'pitch', 'scale', 'trans', 'long'], PB_ROUTE = { pitch: 'pitch-match', range: 'range-finder', long: 'long-tone', scale: 'scale-match', trans: 'note-transition', tone: 'tone-quality' };
   // What a range counts for in the overall average: the top score of its rank (Hasan, 2026-12-14),
-  // so Master 100, Diamond 97, Platinum 92, Gold 84, Silver 74, Bronze 59, Rookie 39.
-  function rangePoints(st) { var i = RANKS.indexOf(rankForRange(st)); return i < RANKS.length - 1 ? RANKS[i + 1].min - 1 : 100; }
+  // so Master 100, Diamond 97.4, Platinum 92.9, Gold 84.9, Silver 74.9, Bronze 59.9, Rookie 39.9.
+  function rangePoints(st) { return rankTop(RANKS.indexOf(rankForRange(st))); }
   // the average of the best scores of every test (the range as rangePoints), or null until every test has a result
   function overallScore() {
     var rb = pbGet('range'), have = SCORED.filter(function (k) { return pbGet(k) != null; });
-    return have.length === SCORED.length && rb != null ? Math.round(mean(have.map(pbGet).concat(rangePoints(rb)))) : null;
+    return have.length === SCORED.length && rb != null ? tenth(mean(have.map(pbGet).concat(rangePoints(rb)))) : null;
   }
   // the overall rank, or null until every test has a result
   function overallRank() { var s = overallScore(); return s == null ? null : rankFor(s); }
@@ -4057,7 +4065,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     var done = have.length + (rangeBest != null ? 1 : 0), total = SCORED.length + 1;
     if (done === total) { // the overall rank appears only once every test has a result
       var avg = overallScore(), r = rankFor(avg);
-      top = rankBanner(r) + '<div><small>Overall rank</small><span class="opn rkw rk' + RANKS.indexOf(r) + '">' + BRUSH + '<i>' + r.name + '</i></span><p>Average Score: <strong>' + avg + '</strong></p></div>';
+      top = rankBanner(r) + '<div><small>Overall rank</small><span class="opn rkw rk' + RANKS.indexOf(r) + '">' + BRUSH + '<i>' + r.name + '</i></span><p>Average Score: <strong>' + scoreTxt(avg) + '</strong></p></div>';
     } else if (done) top = '<div><small>Overall rank</small><b>' + done + ' of ' + total + ' tests done</b><p>Complete all ' + total + ' tests to get your overall rank.</p></div>';
     else top = '<div><small>Your voice</small><b>Welcome</b><p>' + (voiceTypeFor() ? 'Your voice type is set, so the tests use notes that fit you.' : 'Start with the Voice Type test: press Voice type, then Take the test. It finds your voice type and sets the notes the tests use.') + ' Complete all ' + total + ' tests to get your overall rank.</p></div>';
     var vt = voiceTypeFor(), picked = chosenVoice(), comfort = comfortRange(), tone = store.get('pitchlab.tone');
@@ -4104,8 +4112,8 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
       var pg = nextRank(k, v), bar = b.querySelector('.prog .bar'), lab = b.querySelector('.prog small');
       bar.hidden = v == null; bar.firstChild.style.width = Math.round(pg.frac * 100) + '%'; lab.textContent = pg.text;
       if (v == null) { el.textContent = '–'; b.removeAttribute('aria-label'); return; }
-      el.textContent = k === 'range' ? octaves(v) : String(v);
-      b.setAttribute('aria-label', b.querySelector('h3').textContent + ', personal best ' + (k === 'range' ? octaves(v) + ' octaves' : v + ' out of 100') + ', ' + (k === 'range' ? rankForRange(v) : rankFor(v)).name + ' rank');
+      el.textContent = k === 'range' ? octaves(v) : scoreTxt(v);
+      b.setAttribute('aria-label', b.querySelector('h3').textContent + ', personal best ' + (k === 'range' ? octaves(v) + ' octaves' : scoreTxt(v) + ' out of 100') + ', ' + (k === 'range' ? rankForRange(v) : rankFor(v)).name + ' rank');
     });
     // exercises: best score only, no rank
     document.querySelectorAll('.xt[data-go]').forEach(function (b) {
@@ -4143,7 +4151,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
       // a range result whose best is already gone (reset before 2026-12-23) can still be cleared here
       var left = k === 'range' && v == null && !!store.get('pitchlab.range');
       el.hidden = v == null && !left;
-      el.innerHTML = '<button class="btn ghost">Reset personal best</button><span class="muted" style="font-size:13px">' + (left ? 'Clears your range results.' : 'Current best: ' + (k === 'range' ? octaves(v || 0) + ' octaves' : v)) + '</span>';
+      el.innerHTML = '<button class="btn ghost">Reset personal best</button><span class="muted" style="font-size:13px">' + (left ? 'Clears your range results.' : 'Current best: ' + (k === 'range' ? octaves(v || 0) + ' octaves' : scoreTxt(v || 0))) + '</span>';
       el.querySelector('button').onclick = ask;
     });
   }
@@ -4171,7 +4179,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
       b[1].focus();
     };
   }
-  function bestLine(r, unit) { return r.isNew ? 'New personal best!' : 'Personal best: ' + r.prev + (unit || ''); }
+  function bestLine(r) { return r.isNew ? 'New personal best!' : 'Personal best: ' + scoreTxt(r.prev); }
 
   // ---------- celebrations ----------
   // An animation and a sound for four moments:
@@ -4451,11 +4459,11 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
   function celebrate(k, v, pbr, el) {
     var isR = k === 'range', rk = function (x) { return isR ? rankForRange(x) : rankFor(x); }, ix = function (r) { return RANKS.indexOf(r); };
     var r = rk(v), was = pbr && pbr.prev != null ? rk(pbr.prev) : null, scenes = [], here = tab, gen = celGen;
-    if (pbr && pbr.isNew && was && ix(r) > ix(was)) scenes.push({ kind: 'up', kicker: 'Rank up', from: was, to: r, sub: PB_NAMES[k], num: isR ? +octaves(v) : v, dec: isR ? 1 : 0, unit: isR ? ' octaves' : '/100', note: 'New personal best' });
+    if (pbr && pbr.isNew && was && ix(r) > ix(was)) scenes.push({ kind: 'up', kicker: 'Rank up', from: was, to: r, sub: PB_NAMES[k], num: isR ? +octaves(v) : v, dec: isR ? 1 : scoreDec(v), unit: isR ? ' octaves' : '/100', note: 'New personal best' });
     if (pbr && pbr.isNew && pbr.overall) {
       var avg = overallScore();
-      if (!pbr.overallWas) scenes.push({ kind: 'all', kicker: 'All tests complete', to: pbr.overall, sub: 'Your overall rank', num: avg, dec: 0, unit: '/100', note: 'The average of your best scores' });
-      else if (ix(pbr.overall) > ix(pbr.overallWas)) scenes.push({ kind: 'up', big: true, kicker: 'Overall rank up', from: pbr.overallWas, to: pbr.overall, sub: 'Overall rank', num: avg, dec: 0, unit: '/100', note: 'The average of your best scores' });
+      if (!pbr.overallWas) scenes.push({ kind: 'all', kicker: 'All tests complete', to: pbr.overall, sub: 'Your overall rank', num: avg, dec: scoreDec(avg), unit: '/100', note: 'The average of your best scores' });
+      else if (ix(pbr.overall) > ix(pbr.overallWas)) scenes.push({ kind: 'up', big: true, kicker: 'Overall rank up', from: pbr.overallWas, to: pbr.overall, sub: 'Overall rank', num: avg, dec: scoreDec(avg), unit: '/100', note: 'The average of your best scores' });
     }
     var ranked = scenes.length > 0;   // a rank scene follows: the result box stays quiet and the scene comes at once
     if (pbr) for (var b = pbr.invWas + 1; b <= pbr.inv; b++) scenes.push({ kind: 'bird', to: RANKS[b] });   // one scene for each bird just acquired, lowest first
@@ -5004,7 +5012,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
   function drawCards() {
     $('gCards').innerHTML = game.notes.map(function (n, i) {
       var r = game.results[i], cls = 'nc', s = '·', l = '&nbsp;';
-      if (r) { cls += r.score >= 75 ? ' g' : r.score >= 50 ? ' w' : ' b'; s = r.score; l = verdict(r); }
+      if (r) { cls += r.score >= 75 ? ' g' : r.score >= 50 ? ' w' : ' b'; s = scoreTxt(r.score); l = verdict(r); }
       if (i === game.idx && !r) cls += ' now';
       return '<div class="' + cls + '"><div class="n">' + noteName(n) + '</div><div class="s">' + s + '</div><div class="l">' + l + '</div></div>';
     }).join('');
@@ -5043,7 +5051,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
         if (tok !== game.token) return;
       }
       var r = scoreNote(samples, game.target, GAME_NEED); game.results.push(r); drawCards();
-      $('gMsg').textContent = r.none ? 'No voice heard on that one. Sing a bit louder next time.' : verdict(r) === 'bullseye' ? 'Bullseye!' : 'Scored ' + r.score + '. ' + capital(verdict(r)) + '.';
+      $('gMsg').textContent = r.none ? 'No voice heard on that one. Sing a bit louder next time.' : verdict(r) === 'bullseye' ? 'Bullseye!' : 'Scored ' + scoreTxt(r.score) + '. ' + capital(verdict(r)) + '.';
       setPhase('rest', 900); await sleep(900);
     }
     game.running = false; game.idx = -1; game.target = null; setPhase('idle', 1); drawModes();
@@ -5063,7 +5071,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     el.textContent = { listen: 'Listen', sing: 'Sing now', rest: 'Nice', idle: 'Ready' }[p];
   }
   function showFinal() {
-    var rs = game.results, total = Math.round(mean(rs.map(function (r) { return r.score; })));
+    var rs = game.results, total = tenth(mean(rs.map(function (r) { return r.score; })));
     var heard = rs.filter(function (r) { return !r.none; });
     var tips = [];
     if (heard.length) {
@@ -5076,7 +5084,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
       if (heard.some(function (r) { return r.octave; })) tips.push('Some notes were sung an octave away from the reference. That still counts; it just means the reference sits outside your natural octave.');
     } else tips.push('No singing was detected. Check that the mic level bar moves when you sing.');
     var pbr = game.practice ? null : pbSet('pitch', total);
-    $('gFinal').innerHTML = '<div class="final"><div><div class="big">' + total + '<span style="font-size:24px">/100</span></div><div class="muted" style="font-size:13px">' + (pbr ? bestLine(pbr) : practiceLine()) + '</div>' + rankHTML(rankFor(total)) + '</div><div><h3>' + (total >= 90 ? 'Perfect pitch territory' : total >= 75 ? 'Great ear' : total >= 55 ? 'Getting there' : 'Warm-up round') + '</h3><ul class="tips"><li>' + tips.join('</li><li>') + '</li></ul></div></div>';
+    $('gFinal').innerHTML = '<div class="final"><div><div class="big">' + scoreTxt(total) + '<span style="font-size:24px">/100</span></div><div class="muted" style="font-size:13px">' + (pbr ? bestLine(pbr) : practiceLine()) + '</div>' + rankHTML(rankFor(total)) + '</div><div><h3>' + (total >= 90 ? 'Perfect pitch territory' : total >= 75 ? 'Great ear' : total >= 55 ? 'Getting there' : 'Warm-up round') + '</h3><ul class="tips"><li>' + tips.join('</li><li>') + '</li></ul></div></div>';
     $('gFinal').hidden = false; celebrate('pitch', total, pbr, $('gFinal'));
     if (heard.length) planDone('pitch-match');
   }
@@ -5527,7 +5535,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     if (!ex.running) {
       var best = pbGet(ex.kind);
       $('exBig').textContent = '–'; $('exStart').textContent = 'Start';
-      $('exMsg').textContent = best != null ? 'Your personal best: ' + best + ' out of 100. Press start to try to beat it.' : 'Press start.';
+      $('exMsg').textContent = best != null ? 'Your personal best: ' + scoreTxt(best) + ' out of 100. Press start to try to beat it.' : 'Press start.';
       $('exResult').hidden = true; $('exCards').hidden = !exSeq(); exPhase('idle'); ex.hold = null;
       if (ex.kind === 'scale') exScaleNew();
       if (ex.kind === 'maqam') mqOpen(ex.mqId || MAQAMAT[0].id);
@@ -5621,11 +5629,11 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     if ((!best || sec > best.sec) && sec > 0.5) store.set('pitchlab.ex.long', { sec: sec, note: Math.round(L.lock) }); // longest hold (kept; the bar no longer uses it)
     var sc = scoreLongTone(sec, wob, full), pbr = pbSet('long', sc.score);
     planDone('long-tone');
-    exStop(); exPhase('done'); $('exBig').textContent = sc.score;
-    $('exMsg').textContent = 'You held ' + noteName(L.lock) + ' for ' + sec.toFixed(1) + ' seconds. Score: ' + sc.score + ' out of 100.';
+    exStop(); exPhase('done'); $('exBig').textContent = scoreTxt(sc.score);
+    $('exMsg').textContent = 'You held ' + noteName(L.lock) + ' for ' + sec.toFixed(1) + ' seconds. Score: ' + scoreTxt(sc.score) + ' out of 100.';
     var tip = sec < 10 ? 'Most adults manage 10–20 seconds at first. Breathe low into your belly, not your shoulders, and let the air out slowly.' : sec < 20 ? 'A good, solid breath. Practising this daily usually adds a few seconds every week.' : sec < full ? 'A strong breath: most adults stop between 15 and 25 seconds. Full marks for length need ' + full + ' seconds.' : 'Excellent breath control. ' + full + ' seconds or more is the level of a trained singer.';
     var tip2 = wob >= 12 ? ' Your pitch moved a bit while holding; try a softer, relaxed sound and keep the volume even.' : '';
-    exResult('<div class="final"><div><div class="big">' + sc.score + '<span style="font-size:24px">/100</span></div><div class="muted" style="font-size:13px">' + bestLine(pbr) + '</div>' + rankHTML(rankFor(sc.score)) + '</div><div><h3>' + sec.toFixed(1) + ' seconds, ' + steady + '</h3><ul class="tips"><li>Length: ' + sc.duration + '/100. Steadiness: ' + sc.steadiness + '/100.</li><li>Your pitch stayed within about ±' + Math.round(wob) + ' cents (100 cents = one semitone).</li><li>' + tip + tip2 + '</li></ul></div></div>'); celebrate('long', sc.score, pbr, $('exResult'));
+    exResult('<div class="final"><div><div class="big">' + scoreTxt(sc.score) + '<span style="font-size:24px">/100</span></div><div class="muted" style="font-size:13px">' + bestLine(pbr) + '</div>' + rankHTML(rankFor(sc.score)) + '</div><div><h3>' + sec.toFixed(1) + ' seconds, ' + steady + '</h3><ul class="tips"><li>Length: ' + scoreTxt(sc.duration) + '/100. Steadiness: ' + scoreTxt(sc.steadiness) + '/100.</li><li>Your pitch stayed within about ±' + Math.round(wob) + ' cents (100 cents = one semitone).</li><li>' + tip + tip2 + '</li></ul></div></div>'); celebrate('long', sc.score, pbr, $('exResult'));
   }
 
   // --- Maqam match: five notes from an Arabic maqam that changes every run ---
@@ -5682,7 +5690,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     $('exCards').hidden = false; $('exCards').className = 'cards' + (notes.length === 5 ? '' : ' n' + notes.length);
     $('exCards').innerHTML = notes.map(function (n, i) {
       var r = res[i], cls = 'nc', s = '·', l = '&nbsp;';
-      if (r) { cls += r.score >= 75 ? ' g' : r.score >= 50 ? ' w' : ' b'; s = r.score; l = r.none ? 'not heard' : (Math.abs(r.bias) < 15 ? 'spot on' : Math.round(Math.abs(r.bias)) + '¢ ' + (r.bias > 0 ? 'sharp' : 'flat')); }
+      if (r) { cls += r.score >= 75 ? ' g' : r.score >= 50 ? ' w' : ' b'; s = ex.kind === 'maqam' ? r.score : scoreTxt(r.score); l = r.none ? 'not heard' : (Math.abs(r.bias) < 15 ? 'spot on' : Math.round(Math.abs(r.bias)) + '¢ ' + (r.bias > 0 ? 'sharp' : 'flat')); }
       if (i === now) cls += sing ? ' now sing' : ' now';   // blue while the piano plays it, orange when it is the singer's turn
       return '<div class="' + cls + '"><div class="n">' + noteHTML(ex.run.names[i]) + '</div><div class="s">' + s + '</div><div class="l">' + l + '</div></div>';
     }).join('');
@@ -5724,14 +5732,15 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     await sleep(SCALE_LAG[1] + 150);
     if (tok !== ex.token) return;
     var sc = scoreScale(eng.trail.slice(), notes, T0, SCALE_BEAT);
-    res = sc.res; exScaleCards(notes, res, -1);
+    res = sc.res; if (M) res.forEach(function (r) { r.score = Math.round(r.score); });   // Maqamat training, an exercise, counts in whole points
+    exScaleCards(notes, res, -1);
     ex.segs.forEach(function (sg) { sg.t0 += sc.lag; sg.t1 += sc.lag; });   // the picture shows each note where it was scored
     if (M) { mqFinish(res, Math.round(mean(res.map(function (r) { return r.score; })))); return; }
-    var total = Math.round(mean(res.map(function (r) { return r.score; }))), pbr = ex.practice ? null : pbSet('scale', total);
+    var total = tenth(mean(res.map(function (r) { return r.score; }))), pbr = ex.practice ? null : pbSet('scale', total);
     ex.scaleSung = true; // the next start draws a different maqam
     if (res.some(function (r) { return !r.none; })) planDone('scale-match');
-    exStop(); exPhase('done'); ex.target = null; $('exBig').textContent = total;
-    $('exMsg').textContent = 'Score: ' + total + ' out of 100, the average of the 5 notes.';
+    exStop(); exPhase('done'); ex.target = null; $('exBig').textContent = scoreTxt(total);
+    $('exMsg').textContent = 'Score: ' + scoreTxt(total) + ' out of 100, the average of the 5 notes.';
     var heard = res.filter(function (r) { return !r.none; }), bias = heard.length ? mean(heard.map(function (r) { return r.bias; })) : 0;
     var tips = [];
     tips.push(total >= 90 ? 'Excellent. Press start for a different maqam.' : total >= 60 ? 'Good. Each note scores how close you landed (70%) and how steady you held it (30%).' : 'Keep at it. Hum the note quietly first, then open into the vowel.');
@@ -5739,7 +5748,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     // a quarter tone sung as the piano key next to it: 50 cents off, the most common slip in a maqam
     var slip = -1; res.forEach(function (r, k) { if (slip < 0 && !r.none && notes[k] !== Math.round(notes[k]) && Math.abs(r.bias) >= 35 && Math.abs(r.bias) <= 65) slip = k; });
     if (slip >= 0) tips.push(noteHTML(names[slip].replace(/-?\d+$/, '')) + ' is a quarter tone, between two piano keys. You sang it close to the key ' + (res[slip].bias > 0 ? 'above' : 'below') + ' it. Use Practice to see the line settle in between.');
-    exResult('<div class="final"><div><div class="big">' + total + '<span style="font-size:24px">/100</span></div><div class="muted" style="font-size:13px">' + (pbr ? bestLine(pbr) : practiceLine()) + '</div>' + rankHTML(rankFor(total)) + '</div><div><h3>' + (total >= 90 ? 'Spot-on maqam' : total >= 60 ? 'Nice work' : 'Warming up') + '</h3><ul class="tips"><li>' + tips.join('</li><li>') + '</li></ul></div></div>'); celebrate('scale', total, pbr, $('exResult'));
+    exResult('<div class="final"><div><div class="big">' + scoreTxt(total) + '<span style="font-size:24px">/100</span></div><div class="muted" style="font-size:13px">' + (pbr ? bestLine(pbr) : practiceLine()) + '</div>' + rankHTML(rankFor(total)) + '</div><div><h3>' + (total >= 90 ? 'Spot-on maqam' : total >= 60 ? 'Nice work' : 'Warming up') + '</h3><ul class="tips"><li>' + tips.join('</li><li>') + '</li></ul></div></div>'); celebrate('scale', total, pbr, $('exResult'));
   }
 
   // --- Maqamat training: one maqam at a time (maqamLesson in the core) ---
@@ -6411,7 +6420,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
       if (mv.kind === 'arp') return '<div class="ntm">' + bar('Notes', r.hit + ' of ' + r.legs.length, r.hit / r.legs.length) + bar('Landing', r.landMs == null ? '–' : ntSec(r.landMs), r.L) + bar('Unbroken', r.gaps ? (r.gaps === 1 ? '1 gap' : r.gaps + ' gaps') : 'yes', 1 - r.gaps / r.legs.length * 2) + '</div>';
       var S = r.slide; if (S.noStart || S.short) return '';
       var n = r.events.length, v = r.vol ? Math.abs(r.vol.db) : null;
-      return '<div class="ntm">' + bar('Glide', S.score + '/100', S.score / 100) + bar('Crossing', n ? (n === 1 ? '1 break' : n + ' breaks') : 'clean', r.cross)
+      return '<div class="ntm">' + bar('Glide', Math.round(S.score) + '/100', S.score / 100) + bar('Crossing', n ? (n === 1 ? '1 break' : n + ' breaks') : 'clean', r.cross)
         + bar('Volume', v == null ? '–' : (Math.round(v) ? (r.vol.db < 0 ? '−' : '+') : '') + Math.round(v) + ' dB', v == null ? 0 : 1 - (v - 4) / 8) + '</div>';
     };
     var items = rb.moves.map(function (mv, i) {
@@ -6420,7 +6429,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
         + (heard(r) ? '<canvas class="ntplot" data-i="' + i + '" role="img" aria-label="Pitch line of ' + mv.name.toLowerCase() + ': ' + r.verdict + '"></canvas>' : '') + metrics(mv, r) + '<p>' + rbLine(mv, r, true) + '</p></div>';
     }).join('');
     var key = function (c, t, ring) { return '<span><i style="background:' + (ring ? 'none;box-shadow:inset 0 0 0 2px ' + c + ';width:10px;height:10px;border-radius:50%' : c) + '"></i>' + t + '</span>'; };
-    $('rbFinal').innerHTML = '<div class="final"><div><div class="big">' + total + '<span style="font-size:24px">/100</span></div><div class="muted" style="font-size:13px">' + bestLine(pbr) + '</div></div>'
+    $('rbFinal').innerHTML = '<div class="final"><div><div class="big">' + total + '<span style="font-size:24px">/100</span></div><div class="muted" style="font-size:13px">' + (pbr.isNew ? 'New personal best!' : 'Personal best: ' + pbr.prev) + '</div></div>'
       + '<div><h3>' + (total >= 90 && !ev.length && !arp.gaps ? 'One voice, no seam' : total >= 75 ? 'Almost seamless' : total >= 55 ? 'The bridge is building' : 'The break is showing') + '</h3><div class="parts">'
       + part('Slides', sAvg, 'The average of your three slides: an even, steady glide, with marks taken off for every flip or gap on the way across.')
       + part('Arpeggio', arp.score, 'The average of its six changes of note (landing, overshoot and settling), sung in one unbroken sound.')
@@ -7253,7 +7262,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
   function tqCards() {
     $('tqCards').innerHTML = tq.notes.map(function (n, i) {
       var r = tq.res[i], cls = 'nc', s = '·', l = TQ_LABEL[i] + ' note', name = noteName(n);
-      if (r) { cls += r.score >= 75 ? ' g' : r.score >= 50 ? ' w' : ' b'; s = r.score; l = tqNoteWord(r); name = noteName(r.m); }
+      if (r) { cls += r.score >= 75 ? ' g' : r.score >= 50 ? ' w' : ' b'; s = scoreTxt(r.score); l = tqNoteWord(r); name = noteName(r.m); }
       else if (r === null) { cls += ' b'; s = '–'; l = 'not heard'; }
       if (i === tq.idx && r === undefined) cls += ' now';
       return '<div class="' + cls + '"><div class="n">' + name + '</div><div class="s">' + s + '</div><div class="l">' + l + '</div></div>';
@@ -7268,14 +7277,14 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     if (S) {
       tq.notes = S.notes; tq.res = S.res; tq.idx = -1; tqCards(); tqPhase('idle');
       $('tqTarget').textContent = '–'; $('tqStart').textContent = 'Try again';
-      $('tqMsg').textContent = 'Your last result: ' + S.score + ' out of 100. Your tone: ' + S.words.join(', ') + '.';
-      tqDraw(S, 'Personal best: ' + best); tq.done = true; tq.at = S.at;
+      $('tqMsg').textContent = 'Your last result: ' + scoreTxt(S.score) + ' out of 100. Your tone: ' + S.words.join(', ') + '.';
+      tqDraw(S, 'Personal best: ' + scoreTxt(best)); tq.done = true; tq.at = S.at;
       return;
     }
     tq.at = null;
     tq.notes = tqNotes(); tq.res = []; tq.idx = -1; tqCards(); tqPhase('idle');
     $('tqTarget').textContent = '–'; $('tqStart').textContent = 'Start'; $('tqFinal').hidden = true;
-    $('tqMsg').textContent = (best != null ? 'Your personal best: ' + best + ' out of 100. ' : '') + 'Press start. You hear a note, then sing "ah" on it and hold it for 4 seconds. Three notes: low, middle, high.';
+    $('tqMsg').textContent = (best != null ? 'Your personal best: ' + scoreTxt(best) + ' out of 100. ' : '') + 'Press start. You hear a note, then sing "ah" on it and hold it for 4 seconds. Three notes: low, middle, high.';
   }
   function tqStop(msg) {
     tq.token++; tq.running = false; tq.frames = null; tq.idx = -1; tqPhase('idle'); $('tqStart').textContent = 'Start'; tqCards();
@@ -7320,7 +7329,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     if (!R) { $('tqMsg').textContent = 'Not enough singing was heard to score your tone. Check that the mic level bar moves when you sing, then try again.'; return; }
     tq.done = true; planDone('tone-quality');
     var pbr = pbSet('tone', R.score), P = R.profile, p = R.parts, C = TONE_CAL, W = C.w;
-    $('tqMsg').textContent = 'Score: ' + R.score + ' out of 100. Your tone: ' + P.words.join(', ') + '.';
+    $('tqMsg').textContent = 'Score: ' + scoreTxt(R.score) + ' out of 100. Your tone: ' + P.words.join(', ') + '.';
     var heardIdx = tq.raw.map(function (N, i) { return N ? i : -1; }).filter(function (i) { return i >= 0; });
     var lowest = function (k) { return TQ_LABEL[heardIdx.slice().sort(function (a, b) { return tq.raw[a][k] - tq.raw[b][k]; })[0]].toLowerCase(); };
     var fc = p.clarity / W.clarity, fk = p.consistency / W.consistency, fs = p.steadiness / W.steadiness;
@@ -7392,11 +7401,11 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     tips.push('<li><b>Vibrato:</b> ' + txt(S.vibText) + '.</li>');
     if (S.clip) tips.push('<li>The microphone was overloading, which changes the reading. Sing a little further from it next time.</li>');
     var line = function (cls, pos, label, ends, name, tag) {
-      return '<div class="tonehead"><span>' + name + '</span><span class="pill' + (/^\+[1-9]/.test(tag) ? ' bonus' : '') + '">' + tag + '</span></div>'
+      return '<div class="tonehead"><span>' + name + '</span><span class="pill' + (/^\+(0\.)?[1-9]/.test(tag) ? ' bonus' : '') + '">' + tag + '</span></div>'
         + '<div class="toneslider' + cls + '" role="img" aria-label="' + label + '"><i style="left:' + Math.round(pos * 100) + '%"></i></div><div class="tonescale">' + ends.map(function (e) { return '<span>' + e + '</span>'; }).join('') + '</div>';
     };
     var pos = S.pos == null ? null : clamp01(+S.pos), ring = S.ring == null ? null : clamp01(+S.ring), vib = clamp01(+S.vib || 0);
-    $('tqFinal').innerHTML = '<div class="final"><div><div class="big">' + score + '<span style="font-size:24px">/100</span></div><div class="muted" style="font-size:13px">' + txt(best) + '</div>' + rankHTML(rankFor(score)) + '</div>'
+    $('tqFinal').innerHTML = '<div class="final"><div><div class="big">' + scoreTxt(score) + '<span style="font-size:24px">/100</span></div><div class="muted" style="font-size:13px">' + txt(best) + '</div>' + rankHTML(rankFor(score)) + '</div>'
       + '<div><h3>' + (score >= 90 ? 'A polished tone' : score >= 75 ? 'A strong, clear tone' : score >= 55 ? 'A good base to build on' : 'Room to grow') + '</h3><div class="parts">'
       + part('Clarity', S.parts[0], S.max[0], S.text[0]) + part('Steadiness', S.parts[1], S.max[1], S.text[1]) + part('Consistency', S.parts[2], S.max[2], S.text[2]) + '</div>'
       + '<p class="muted" style="font-size:12px;margin-top:12px">Measured: ' + txt(S.measured) + '. Microphones colour the sound, so compare runs made on the same device.</p></div>'
@@ -7758,7 +7767,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
   function ntCards() {
     $('ntCards').innerHTML = nt.items.map(function (it, i) {
       var r = nt.res[i], cls = 'nc', s = '·', l = capital(it.name);
-      if (r) { cls += ' ' + ntClass(r); s = r.score; l = r.verdict; }
+      if (r) { cls += ' ' + ntClass(r); s = scoreTxt(r.score); l = r.verdict; }
       if (i === nt.idx && !r) cls += ' now';
       return '<div class="' + cls + '"><div class="k">' + NT_KIND[it.kind] + '</div><div class="n">' + noteName(it.a) + ' ' + ntArrow(it) + ' ' + noteName(it.b) + '</div><div class="s">' + s + '</div><div class="l">' + l + '</div></div>';
     }).join('');
@@ -7773,7 +7782,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     var best = pbGet('trans');
     ntNew(); ntCards(); ntPhase('idle'); ntTarget(nt.items[0]);
     $('ntStart').textContent = 'Start'; $('ntFinal').hidden = true;
-    $('ntMsg').textContent = (best != null ? 'Your personal best: ' + best + ' out of 100. ' : '') + 'Press start. First you hear how each move should sound, then you sing it the same way: hold the first note, then jump or slide to the second. You can sing an octave lower or higher.';
+    $('ntMsg').textContent = (best != null ? 'Your personal best: ' + scoreTxt(best) + ' out of 100. ' : '') + 'Press start. First you hear how each move should sound, then you sing it the same way: hold the first note, then jump or slide to the second. You can sing an octave lower or higher.';
     if (!eng.on) renderTrans(performance.now());
   }
   function ntStop(msg) {
@@ -7835,7 +7844,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
       var r = slide ? scoreSlide(samples, it.a, it.b) : scoreJump(samples, it.a, it.b);
       var shown = trClean(samples);   // the line that stays up: without flicks, like the one that was scored
       nt.res.push(r); nt.rec.push(shown); nt.trial.res = r; nt.trial.samples = shown; ntCards(); ntTarget(it);
-      ntPhase('rest', 2200, 'Scored ' + r.score); $('ntMsg').textContent = ntLine(it, r);
+      ntPhase('rest', 2200, 'Scored ' + scoreTxt(r.score)); $('ntMsg').textContent = ntLine(it, r);
       await sleep(2200); if (tok !== nt.token) return;
     }
     nt.running = false; nt.sung = true; nt.idx = -1; nt.trial = null; ntPhase('idle'); $('ntStart').textContent = 'Try again'; ntTarget(null); drawModes();
@@ -7944,9 +7953,9 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     var ji = idx('jump'), si = idx('slide'), main = ji.concat(si);
     if (main.every(function (i) { return nt.res[i].none; })) { $('ntMsg').textContent = 'No singing was heard. Check that the mic level bar moves when you sing, then try again.'; return; }
     nt.done = true; planDone('note-transition');
-    var avg = function (list) { return Math.round(mean(list.map(function (i) { return nt.res[i].score; }))); };
+    var avg = function (list) { return tenth(mean(list.map(function (i) { return nt.res[i].score; }))); };
     var jAvg = avg(ji), sAvg = avg(si), total = avg(main), pbr = nt.practice ? null : pbSet('trans', total);
-    $('ntMsg').textContent = 'Score: ' + total + ' out of 100, the average of the ' + main.length + ' moves.';
+    $('ntMsg').textContent = 'Score: ' + scoreTxt(total) + ' out of 100, the average of the ' + main.length + ' moves.';
     // what to work on, from the jumps that were measured
     var jm = ji.map(function (i) { return nt.res[i]; }).filter(function (r) { return r.landMs != null; }), tips = [];
     if (jm.length) {
@@ -7961,7 +7970,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
       if (up.length && dn.length) { var du = mean(up.map(function (r) { return r.score; })) - mean(dn.map(function (r) { return r.score; })); if (Math.abs(du) >= 15) tips.push('Jumps ' + (du > 0 ? 'down' : 'up') + ' were harder for you than jumps ' + (du > 0 ? 'up' : 'down') + '.'); }
     }
     if (ji.concat(si).some(function (i) { return nt.res[i].octave; })) tips.push('Some notes were sung an octave away from the piano. That still counts.');
-    var part = function (name, v, max, text, plus) { return '<div class="part"><div class="top"><span>' + name + '</span><b>' + (plus ? '+' : '') + v + '/' + max + '</b></div><div class="bar"><i style="width:' + Math.round(100 * v / max) + '%"></i></div><p>' + text + '</p></div>'; };
+    var part = function (name, v, max, text, plus) { return '<div class="part"><div class="top"><span>' + name + '</span><b>' + (plus ? '+' : '') + scoreTxt(v) + '/' + max + '</b></div><div class="bar"><i style="width:' + Math.round(100 * v / max) + '%"></i></div><p>' + text + '</p></div>'; };
     var bar = function (label, value, f) { return '<div><span>' + label + '</span><b>' + value + '</b><i><em style="width:' + Math.round(clamp01(f) * 100) + '%;background:' + (f >= 0.75 ? C.good : f >= 0.5 ? C.warn : C.bad) + '"></em></i></div>'; };
     var metrics = function (it, r) {
       if (r.none || r.noStart || r.missed || r.short) return '';
@@ -7971,11 +7980,11 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     var count = { jump: 0, slide: 0 };
     var items = nt.items.map(function (it, i) {
       var r = nt.res[i], label = NT_KIND[it.kind] + ' ' + (++count[it.kind]);
-      return '<div class="ntitem"><div class="head"><div><small>' + label + ' · ' + it.name + '</small><b>' + noteName(it.a) + ' ' + ntArrow(it) + ' ' + noteName(it.b) + '</b></div><span class="sc ' + ntClass(r) + '">' + r.score + '</span></div>'
+      return '<div class="ntitem"><div class="head"><div><small>' + label + ' · ' + it.name + '</small><b>' + noteName(it.a) + ' ' + ntArrow(it) + ' ' + noteName(it.b) + '</b></div><span class="sc ' + ntClass(r) + '">' + scoreTxt(r.score) + '</span></div>'
         + (r.none ? '' : '<canvas class="ntplot" data-i="' + i + '" role="img" aria-label="Pitch line of ' + label.toLowerCase() + ': ' + r.verdict + '"></canvas>') + metrics(it, r) + '<p>' + ntLine(it, r) + '</p></div>';
     }).join('');
     var key = function (c, t) { return '<span><i style="background:' + c + '"></i>' + t + '</span>'; };
-    $('ntFinal').innerHTML = '<div class="final"><div><div class="big">' + total + '<span style="font-size:24px">/100</span></div><div class="muted" style="font-size:13px">' + (pbr ? bestLine(pbr) : practiceLine()) + '</div>' + rankHTML(rankFor(total)) + '</div>'
+    $('ntFinal').innerHTML = '<div class="final"><div><div class="big">' + scoreTxt(total) + '<span style="font-size:24px">/100</span></div><div class="muted" style="font-size:13px">' + (pbr ? bestLine(pbr) : practiceLine()) + '</div>' + rankHTML(rankFor(total)) + '</div>'
       + '<div><h3>' + (total >= 90 ? 'Clean, confident moves' : total >= 75 ? 'Smooth mover' : total >= 55 ? 'Getting there' : 'Warm-up round') + '</h3><div class="parts">'
       + part('Jumps', jAvg, 100, 'The average of your ' + ji.length + ' jumps: landing speed (40%), overshoot (30%) and settling (30%).')
       + part('Slides', sAvg, 100, 'The average of your ' + si.length + ' slides: an even, unbroken glide that ends on the note.')
@@ -8174,13 +8183,23 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
   function stripRescored(S, from) {
     for (var v = from + 1; v <= PB_VERSION; v++) (PB_RESCORED[v] || []).forEach(function (k) { if (S && S.pb) delete S.pb[k]; });
   }
-  // this person's row on the leaderboard
+  // This person's row on the leaderboard. The service's rules from before 2026-12-26 take whole scores
+  // only and refuse 64.1. Until the new firestore.rules are published there, the row goes out in whole
+  // points that keep the rank (97.5 as 98, everything else rounded down), and the exact scores are
+  // offered again ten minutes later (wholeUntil), so they show by themselves once the rules are in.
+  var wholeUntil = 0;
   function boardRow(name, key) {
-    var d = { name: name, key: key }, o = overallScore(), r = pbGet('range');
-    SCORED.forEach(function (k) { var v = pbGet(k); if (v != null) d[k] = Math.max(0, Math.min(100, Math.round(v))); });
+    var d = { name: name, key: key }, o = overallScore(), r = pbGet('range'), whole = Date.now() < wholeUntil;
+    var put = function (k, v) { v = Math.max(0, Math.min(100, tenth(v))); d[k] = !whole ? v : v >= 97.5 ? Math.ceil(v) : Math.floor(v); };
+    SCORED.forEach(function (k) { var v = pbGet(k); if (v != null) put(k, v); });
     if (r != null) d.range = Math.max(0, Math.min(96, r));
-    if (o != null) d.overall = Math.max(0, Math.min(100, o));
+    if (o != null) put('overall', o);
     return d;
+  }
+  // was this row refused for its decimals? Then the next one goes out in whole points.
+  function rowRefused(e, row) {
+    if (!e || e.code !== 'PERMISSION_DENIED' || !SCORED.concat('overall').some(function (k) { return row[k] != null && !Number.isInteger(row[k]); })) return false;
+    wholeUntil = Date.now() + 600000; return true;
   }
 
   // --- profile picture and rank inventory ---
@@ -8311,6 +8330,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
       if (!writes.length) { done(); return; }
       return fsCommit(writes, tok).then(done, function (e) {
         if (changed) afterApply();
+        if (rowRefused(e, row)) return syncOnce(tries);
         if (/^(FAILED_PRECONDITION|ABORTED)$/.test(e.code) && tries < 2) return syncOnce(tries + 1);   // another device saved in between: join again
         throw e;
       });
@@ -8333,20 +8353,20 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
   function nameFree(n) { return fsGet('names/' + nameKey(n)).then(function (doc) { return !doc || (!!acct && fsPlain(doc).uid === acct.uid); }); }
   // takes the display name for the signed-in person (rejects with ALREADY_EXISTS when someone has it)
   function claimName(name) {
-    name = nameTidy(name); var key = nameKey(name), uid = acct.uid, tok;
+    name = nameTidy(name); var key = nameKey(name), uid = acct.uid, tok, row;
     return idToken().then(function (t) { tok = t; return Promise.all([fsGet('users/' + uid, tok), fsGet('names/' + key)]); }).then(function (got) {
       var doc = got[0], mine = got[1] && fsPlain(got[1]).uid === uid, old = doc ? fsPlain(doc).key : null, writes = [];
       if (got[1] && !mine) throw { code: 'ALREADY_EXISTS' };
       writes.push({ update: { name: docName('names/' + key), fields: fsFields({ uid: uid, name: name }) }, currentDocument: { exists: !!mine } });
       if (old && old !== key) writes.push({ delete: docName('names/' + old) });
       writes.push(doc ? fsWrite('users/' + uid, { name: name, key: key }, { exists: true }, ['name', 'key']) : fsWrite('users/' + uid, { state: '{}', pbv: PB_VERSION, name: name, key: key }, { exists: false }));
-      writes.push(fsWrite('board/' + uid, boardRow(name, key)));
+      row = boardRow(name, key); writes.push(fsWrite('board/' + uid, row));
       return fsCommit(writes, tok);
     }).then(function () {
       if (!acct || acct.uid !== uid) return;
       acct.name = name; acct.key = key; acctSave(); lb.cache = {};
-      var m = syncMeta(); if (m) { m.row = boardRow(name, key); rawSet(SYNC_KEY, m); }
-    });
+      var m = syncMeta(); if (m) { m.row = row; rawSet(SYNC_KEY, m); }
+    }, function (e) { if (row && rowRefused(e, row)) return claimName(name); throw e; });
   }
 
   // --- signing in and out ---
@@ -8670,7 +8690,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
   // A row: place, profile picture, name with the rank of the score, and the score in white. The rank bird
   // beside the score went when the profile pictures came; rank-coloured scores were tried and dropped (Hasan, 2026-12-23).
   function lbRowHtml(r, place, k, you) {
-    var rk = k === 'range' ? rankForRange(r.v) : rankFor(r.v), val = k === 'range' ? octaves(r.v) + '<i>oct</i>' : String(Math.round(r.v));
+    var rk = k === 'range' ? rankForRange(r.v) : rankFor(r.v), val = k === 'range' ? octaves(r.v) + '<i>oct</i>' : scoreTxt(r.v);
     return '<li class="lbrow' + (place <= 3 ? ' p' + place : '') + (you ? ' you' : '') + '"><span class="pl">' + place + '</span>' + pfpHtml(r.name, you ? myPic() : picOf(r.uid))
       + '<span class="nm"><b>' + escH(r.name) + '</b><small>' + rk.name + '</small></span><span class="sc">' + val + '</span></li>';
   }
