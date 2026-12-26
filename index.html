@@ -205,6 +205,35 @@ ul.tips{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:
 .mqmode .bs small{font:600 9px/1.4 var(--body);text-transform:uppercase;letter-spacing:.1em}
 .mqmode:disabled{cursor:default;opacity:.55} .mqmode[aria-pressed="true"]:disabled{opacity:1}
 .mqnext{margin-top:12px}
+/* Quran recitation examples: short clips of the old reciters in each maqam. A row for each clip: a
+   round play button, the surah and verses, the reciter, and a thin line that fills as it plays.
+   On the examples page the rows sit in a box in the maqam's own colour; on a maqam's page in a panel. */
+.qulist{display:grid;gap:8px}
+.qurow{appearance:none;font:inherit;color:inherit;text-align:left;cursor:pointer;border:0;position:relative;overflow:hidden;display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 14px 10px 10px;border-radius:12px;background:var(--qb,var(--panel))}
+.qurow:hover{filter:brightness(1.08)}
+.qurow:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.qurow:disabled{cursor:default;opacity:.55;filter:none}
+.qurow .qub{width:40px;height:40px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center}
+.qurow .qub svg{width:16px;height:16px;fill:currentColor}
+.qurow .qub .pa,.qurow.playing .qub .pl{display:none}
+.qurow.playing .qub .pa{display:block}
+.qurow .qut{min-width:0;display:grid;gap:1px}
+.qurow .qut b{font:600 15px/1.3 var(--display);display:flex;flex-wrap:wrap;column-gap:10px;align-items:baseline}
+.qurow .qut b span{font:500 15px/1.3 var(--body);opacity:.85}
+.qurow .qut small{font-size:12.5px;line-height:1.35;color:var(--qm,var(--muted))}
+.qurow .qud{font:500 13px var(--mono);color:var(--qm,var(--muted));font-variant-numeric:tabular-nums}
+.qurow .qup{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--accent);transform-origin:left;transform:scaleX(var(--p,0))}
+.qurow.failed .qut small{color:var(--warn)}
+.mqqur{background:var(--panel2);border-radius:14px;padding:14px;display:grid;gap:10px}
+.mqqur h3{font-size:16px}
+.mqqur p{font-size:13px;margin:-6px 0 0}
+.qugroups{display:grid;gap:10px;margin-top:14px}
+.qugroup{background:var(--mc);color:#fff;border-radius:16px;padding:12px;display:grid;gap:10px;--qb:rgba(255,255,255,.12);--qm:rgba(255,255,255,.78)}
+.qugroup .quhead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:0 2px}
+.qugroup h3{font-size:18px;font-weight:700}
+.qugroup .quhead p{font-size:13px;color:rgba(255,255,255,.84)}
+.qugroup .chip{background:rgba(255,255,255,.14);color:#fff;box-shadow:none;white-space:nowrap}
+.qunote{font-size:13px;margin-top:14px}
 /* Maqam ear training. "Name the maqam": a bar for each question of the round, and the maqamat to
    choose from in their own colours. "Hear the difference": two maqamat on two lines, the notes
    that differ in the line's colour and joined by a dashed line */
@@ -2931,6 +2960,7 @@ var KV_ARP = (function () {
     <div class="xlist">
       <button class="tile xt" data-go="name-the-maqam" id="meTile"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 12v8"/><path d="M9 8v16"/><path d="M14 13v6" opacity=".5"/><path d="M21 13.5a3.6 3.6 0 1 1 5 3.3c-1.3.6-1.5 1.5-1.5 2.9"/><circle cx="24.5" cy="24.5" r="1.4" fill="currentColor" stroke="none"/></svg></span><div><h3>Name the maqam</h3><p>Hear a maqam and pick which of the 8 it is.</p></div><span class="pb"><small>Best</small><b>–</b></span></button>
       <button class="tile xt" data-go="hear-the-difference"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 10h26" opacity=".4"/><path d="M3 22h26" opacity=".4"/><circle cx="7" cy="10" r="2.6" fill="currentColor" stroke="none"/><circle cx="25" cy="10" r="2.6" fill="currentColor" stroke="none"/><circle cx="7" cy="22" r="2.6" fill="currentColor" stroke="none"/><circle cx="25" cy="22" r="2.6" fill="currentColor" stroke="none"/><circle cx="14" cy="10" r="2.6"/><circle cx="18" cy="22" r="2.6"/><path d="M14.8 13l2.4 6" stroke-dasharray="1 3"/></svg></span><div><h3>Hear the difference</h3><p>Two maqamat that are easy to mix up, side by side, with the note that differs marked.</p></div><span class="pb"><small>Pairs</small><b id="mpCount"></b></span></button>
+      <button class="tile xt" data-go="quran-examples" id="quTile" hidden><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 9c-2.6-1.9-6-2.6-11-2.4v17c5-.2 8.4.5 11 2.4"/><path d="M16 9c2.6-1.9 6-2.6 11-2.4v17c-5-.2-8.4.5-11 2.4"/><path d="M16 9v17.4"/><path d="M8.5 12.2c1.6 0 3 .3 4.2.8" opacity=".5"/><path d="M8.5 16.2c1.6 0 3 .3 4.2.8" opacity=".5"/></svg></span><div><h3>Hear it in the Quran</h3><p>Each maqam in the voice of the old reciters, such as Al-Minshawi and Abdul Basit.</p></div><span class="pb"><small>Clips</small><b id="quCount"></b></span></button>
     </div>
     <h2 class="eyebrow">Perform each maqam</h2>
     <p class="muted mqsub">Pick a maqam and perform its eight notes: in Maqam practice with your pitch line on screen, or in Maqam by ear with the line hidden. Each card shows your best score by ear.</p>
@@ -2991,6 +3021,14 @@ var KV_ARP = (function () {
     <div class="mptext" id="mpText"></div>
     <div class="row"><button class="btn ghost" id="mpBoth">Play one after the other</button><button class="btn ghost" id="mpDiff"></button></div>
     <div class="row mpquiz" id="mpBack" hidden><button class="btn sky" id="mpQuiz">Back to your round</button></div>
+  </section>
+
+  <!-- HEAR IT IN THE QURAN: short clips of the old reciters, grouped by maqam (no microphone) -->
+  <section class="card" id="v-mqur" hidden>
+    <h2>Hear it in the Quran</h2>
+    <p class="muted" style="font-size:14px">Short clips of the old reciters, one maqam at a time. Listen for the colour of each maqam, then recite its notes on the maqam's own page.</p>
+    <div class="qugroups" id="quGroups"></div>
+    <p class="muted qunote" id="quNote"></p>
   </section>
 
   <!-- RANGE SIRENS: sirens to a target note that starts inside the singer's best and moves past it a semitone at a time -->
@@ -3146,6 +3184,7 @@ var KV_ARP = (function () {
     <div class="modes" id="exModes" hidden><div class="row"><button class="chip" data-ear="1" aria-pressed="true">Test · by ear</button><button class="chip" data-ear="0" aria-pressed="false">Practice · with pitch line</button></div><p class="muted"></p></div>
     <div class="mqbox" id="mqBox" hidden>
       <div class="mqinfo"><div><h3 id="mqName"></h3><p class="muted" id="mqAbout"></p></div><div class="mqruler" id="mqRuler" role="img"></div><p class="muted" id="mqKey"></p></div>
+      <div class="mqqur" id="mqQur" hidden></div>
       <div class="mqmodes" id="mqModes"></div>
     </div>
     <div class="stage" id="exStage">
@@ -5745,7 +5784,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     srcs[0].onended = function () { var i = liveSound.indexOf(e); if (i >= 0) liveSound.splice(i, 1); };
   }
   function stopSound() {
-    soundGen++;
+    soundGen++; quStop();
     if (!liveSound.length || !eng.ctx) return;
     var t = eng.ctx.currentTime;
     liveSound.splice(0).forEach(function (e) {
@@ -5917,7 +5956,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
   // Each card on the home page opens a view; the address (#pitch-match etc.) follows it so the
   // phone's back button returns home.
   var ROUTES = { 'live-pitch': ['tuner'], 'pitch-match': ['game'], 'range-finder': ['range'], 'long-tone': ['ex', 'long'],
-    'scale-match': ['ex', 'scale'], 'maqam-training': ['maqs'], 'name-the-maqam': ['mear'], 'hear-the-difference': ['mpair'], 'note-transition': ['trans'], 'tone-quality': ['tone'], 'voice-type': ['vtype'], 'analyze-clip': ['file'], 'daily-practice': ['plan'] };
+    'scale-match': ['ex', 'scale'], 'maqam-training': ['maqs'], 'name-the-maqam': ['mear'], 'hear-the-difference': ['mpair'], 'quran-examples': ['mqur'], 'note-transition': ['trans'], 'tone-quality': ['tone'], 'voice-type': ['vtype'], 'analyze-clip': ['file'], 'daily-practice': ['plan'] };
   MAQAMAT.forEach(function (m) { ROUTES['maqam-' + m.id] = ['ex', 'maqam', m.id]; });   // a page for each maqam of the training
   ROUTES['range-sirens'] = ['rsir'];
   ROUTES['register-bridge'] = ['bridge'];   // the Register bridge exercise has a page of its own
@@ -6704,17 +6743,18 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     if (br.running && tab !== 'breath') brStop();
     $('v-breath').hidden = tab !== 'breath'; if (tab === 'breath') brShow();
     eng.keep = tab === 'ex' && ex.kind === 'maqam' ? 14000 : 0;
-    ['home', 'tests', 'exs', 'tools', 'achv', 'board', 'acct', 'maqs', 'mear', 'mpair', 'tuner', 'game', 'range', 'vtype', 'ex', 'rsir', 'tone', 'trans', 'file'].forEach(function (t) { $('v-' + t).hidden = t !== tab; });
+    ['home', 'tests', 'exs', 'tools', 'achv', 'board', 'acct', 'maqs', 'mear', 'mpair', 'mqur', 'tuner', 'game', 'range', 'vtype', 'ex', 'rsir', 'tone', 'trans', 'file'].forEach(function (t) { $('v-' + t).hidden = t !== tab; });
     $('v-deep').hidden = tab !== 'deep';
     if (tab !== 'wm') wmLeave();
     $('v-wm').hidden = tab !== 'wm'; if (tab === 'wm') wmShow();
-    var ear = tab === 'mear' || tab === 'mpair';   // the two ear training pages: the piano only, no microphone
+    var ear = tab === 'mear' || tab === 'mpair' || tab === 'mqur';   // the ear training pages and the Quran examples: no microphone
     $('backHome').hidden = tab === 'home'; $('micBar').hidden = tab === 'home' || !!HUBS[tab] || tab === 'file' || tab === 'maqs' || tab === 'board' || tab === 'acct' || ear;
     if (tab === 'maqs') mqListDraw();
     if (tab === 'board') lbShow();
     if (tab === 'acct') acShow();
     if (tab === 'mear') meShow();
     if (tab === 'mpair') mpShow();
+    if (tab === 'mqur') quShow();
     $('v-bridge').hidden = tab !== 'bridge'; if (tab === 'bridge') rbShow();
     if (tab === 'ex') exShow();
     if (tab === 'rsir') rxShow();
@@ -6753,7 +6793,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     var route = routeFromHash(), r = ROUTES[route];
     if (!r) return '';
     if (!$('planTip').hidden) return 'daily-practice';
-    if (r[1] === 'maqam' || r[0] === 'mear' || r[0] === 'mpair' || r[0] === 'wm') return 'maqam-training';
+    if (r[1] === 'maqam' || r[0] === 'mear' || r[0] === 'mpair' || r[0] === 'mqur' || r[0] === 'wm') return 'maqam-training';
     var card = document.querySelector('.hubpage [data-go="' + route + '"]'), page = card && card.closest('.hubpage');
     return page ? page.dataset.route : '';
   }
@@ -8000,6 +8040,10 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     }).join('');
     ex.run = S; if (!ex.running) exScaleCards(S.notes, [], -1);
     mqRuler();
+    var clips = quClips(L.id);
+    $('mqQur').hidden = !clips.length;
+    $('mqQur').innerHTML = clips.length ? '<h3>Maqam ' + L.name + ' in the Quran</h3><p class="muted">' + (clips.length > 1 ? 'Short clips' : 'A short clip') + ' of the old reciters in this maqam.</p><div class="qulist">' + quRows(L.id, ex.running) + '</div>' : '';
+    quMark();
   }
   // The picture of the maqam: its eight notes on a line, spaced by their real steps, with the size of
   // every step, a bracket above for the lower jins and one below for the upper jins. `nowDeg` is the
@@ -8079,6 +8123,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     var eb = earBest(); $('meTile').querySelector('.pb b').textContent = eb != null ? eb + '/' + EAR_ROUND : '–';
     if (eb != null) $('meTile').setAttribute('aria-label', 'Name the maqam, best score ' + eb + ' out of ' + EAR_ROUND); else $('meTile').removeAttribute('aria-label');
     $('mpCount').textContent = MAQAM_PAIRS.length;
+    $('quTile').hidden = !quTotal(); $('quCount').textContent = quTotal();
     var el = $('mqResetAll'), some = mqScored() > 0 || earAny();
     el.hidden = !some && !mqResetDone;
     if (!some) { el.innerHTML = mqResetDone ? '<p class="muted">All training progress was reset.</p>' : ''; mqResetDone = false; return; }
@@ -8092,6 +8137,104 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     };
   }
   $('mqList').onclick = function (e) { var b = e.target.closest('button[data-mq]'); if (!b) return; location.hash = 'maqam-' + b.dataset.mq; window.scrollTo(0, 0); };
+
+  // --- Quran recitation examples ("Hear it in the Quran") ---
+  // Short clips of the old Egyptian reciters, one or more for each maqam, so the maqam can be heard
+  // in recitation and not only on the piano. They are on their own page under Maqamat (#quran-examples)
+  // and on each maqam's page. The clips are the files in the folder quran/ (see quran/README.md for
+  // where each one comes from). by: a key of QURAN_RECITERS; kind: Murattal or Mujawwad; n: the
+  // surah's number; v: the first and last verse; dur: the clip's length in seconds.
+  var QURAN_DIR = 'quran/';
+  var QURAN_RECITERS = {
+    minshawi: { name: 'Muhammad Siddiq Al-Minshawi', years: '1920–1969' },
+    abdulbasit: { name: 'Abdul Basit Abdus Samad', years: '1927–1988' },
+    husary: { name: 'Mahmoud Khalil Al-Husary', years: '1917–1980' },
+    ismail: { name: 'Mustafa Ismail', years: '1905–1978' } };
+  var QURAN_EX = {
+    rast: [
+      { f: 'rast-minshawi-059-024.mp3', by: 'minshawi', kind: 'Murattal', surah: 'Al-Hashr', ar: 'الحشر', n: 59, v: [24, 24], dur: 18 },
+      { f: 'rast-ismail-067-030.mp3', by: 'ismail', kind: 'Murattal', surah: 'Al-Mulk', ar: 'الملك', n: 67, v: [30, 30], dur: 14 }],
+    bayati: [
+      { f: 'bayati-minshawi-012-004.mp3', by: 'minshawi', kind: 'Murattal', surah: 'Yusuf', ar: 'يوسف', n: 12, v: [4, 4], dur: 18 },
+      { f: 'bayati-abdulbasit-019-044.mp3', by: 'abdulbasit', kind: 'Murattal', surah: 'Maryam', ar: 'مريم', n: 19, v: [44, 44], dur: 12 }],
+    hijaz: [
+      { f: 'hijaz-minshawi-012-019.mp3', by: 'minshawi', kind: 'Murattal', surah: 'Yusuf', ar: 'يوسف', n: 12, v: [19, 19], dur: 26 }],
+    nahawand: [
+      { f: 'nahawand-husary-012-039.mp3', by: 'husary', kind: 'Murattal', surah: 'Yusuf', ar: 'يوسف', n: 12, v: [39, 39], dur: 18 }],
+    kurd: [
+      { f: 'kurd-husary-078-017.mp3', by: 'husary', kind: 'Murattal', surah: 'An-Naba', ar: 'النبأ', n: 78, v: [17, 18], dur: 19 }],
+    ajam: [
+      { f: 'ajam-minshawi-014-028.mp3', by: 'minshawi', kind: 'Murattal', surah: 'Ibrahim', ar: 'إبراهيم', n: 14, v: [28, 28], dur: 12 }],
+    saba: [
+      { f: 'saba-minshawi-019-043.mp3', by: 'minshawi', kind: 'Murattal', surah: 'Maryam', ar: 'مريم', n: 19, v: [43, 43], dur: 17 },
+      { f: 'saba-abdulbasit-067-013.mp3', by: 'abdulbasit', kind: 'Murattal', surah: 'Al-Mulk', ar: 'الملك', n: 67, v: [13, 13], dur: 12 }],
+    sikah: [
+      { f: 'sikah-minshawi-019-025.mp3', by: 'minshawi', kind: 'Murattal', surah: 'Maryam', ar: 'مريم', n: 19, v: [25, 25], dur: 12 }] };
+  var qu = { a: null, key: null };
+  function quClips(id) { return QURAN_EX[id] || []; }
+  function quTotal() { return MAQAMAT.reduce(function (n, m) { return n + quClips(m.id).length; }, 0); }
+  function quArabic(n) { return String(n).replace(/\d/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
+  function quClock(sec) { sec = Math.round(sec); return Math.floor(sec / 60) + ':' + ('0' + sec % 60).slice(-2); }
+  // The rows of a maqam's clips. A row is a button: press to play, press again to stop.
+  function quRows(id, off) {
+    return quClips(id).map(function (c, i) {
+      var who = QURAN_RECITERS[c.by], one = c.v[0] === c.v[1], vs = one ? c.v[0] : c.v[0] + '–' + c.v[1];
+      return '<button class="qurow" data-qu="' + id + ':' + i + '" aria-pressed="false"' + (off ? ' disabled' : '') + ' aria-label="Surah ' + c.surah + ', verse' + (one ? ' ' : 's ') + (one ? c.v[0] : c.v[0] + ' to ' + c.v[1]) + ', recited by ' + who.name + ', ' + c.kind.toLowerCase() + '">' +
+        '<span class="qub" aria-hidden="true"><svg class="pl" viewBox="0 0 16 16"><path d="M4 2.2v11.6L14 8z"/></svg><svg class="pa" viewBox="0 0 16 16"><path d="M3 2h3.6v12H3zM9.4 2H13v12H9.4z"/></svg></span>' +
+        '<span class="qut"><b>' + c.surah + ' ' + vs + '<span lang="ar" dir="rtl">' + c.ar + ' ' + quArabic(c.v[0]) + (one ? '' : '–' + quArabic(c.v[1])) + '</span></b><small data-who="' + who.name + ' · ' + c.kind + '">' + who.name + ' · ' + c.kind + '</small></span>' +
+        '<span class="qud">' + quClock(c.dur) + '</span><span class="qup"></span></button>';
+    }).join('');
+  }
+  // Every row on the page shows whether its clip is the one playing.
+  function quMark() {
+    document.querySelectorAll('.qurow').forEach(function (b) {
+      var on = b.dataset.qu === qu.key;
+      b.classList.toggle('playing', on); b.setAttribute('aria-pressed', on);
+      if (!on) b.style.removeProperty('--p');
+    });
+  }
+  function quStop() {
+    if (!qu.key) return;
+    qu.key = null; if (qu.a) qu.a.pause();
+    quMark();
+  }
+  function quFail(key) {
+    if (qu.key !== key) return;
+    quStop();
+    document.querySelectorAll('.qurow[data-qu="' + key + '"]').forEach(function (b) { b.classList.add('failed'); b.querySelector('small').textContent = 'This clip did not load. Check your connection and try again.'; });
+  }
+  function quPlay(key) {
+    if (ex.running) return;
+    if (qu.key === key) { quStop(); return; }
+    var p = key.split(':'), c = quClips(p[0])[+p[1]]; if (!c) return;
+    celQuiet();   // one sound at a time: the piano and any other clip stop
+    if (!qu.a) {
+      qu.a = new Audio(); qu.a.preload = 'auto';
+      qu.a.addEventListener('timeupdate', function () {
+        if (!qu.key || !qu.a.duration) return;
+        var f = Math.min(1, qu.a.currentTime / qu.a.duration);
+        document.querySelectorAll('.qurow.playing').forEach(function (b) { b.style.setProperty('--p', f.toFixed(3)); });
+      });
+      qu.a.addEventListener('ended', quStop);
+      qu.a.addEventListener('error', function () { quFail(qu.key); });
+    }
+    document.querySelectorAll('.qurow.failed').forEach(function (b) { b.classList.remove('failed'); var sm = b.querySelector('small'); sm.textContent = sm.dataset.who; });
+    qu.key = key; qu.a.src = /^https?:/.test(c.f) ? c.f : QURAN_DIR + c.f; quMark();
+    var pr = qu.a.play(); if (pr && pr.catch) pr.catch(function (e) { if (!e || e.name !== 'AbortError') quFail(key); });
+  }
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('.qurow'); if (b && !b.disabled) quPlay(b.dataset.qu); });
+  // The examples page: a box for each maqam that has clips, in the maqam's colour, with a way to its page.
+  function quShow() {
+    var used = {};
+    $('quGroups').innerHTML = MAQAMAT.filter(function (m) { return quClips(m.id).length; }).map(function (m) {
+      quClips(m.id).forEach(function (c) { used[c.by] = 1; });
+      return '<div class="qugroup" style="--mc:' + MQ_COLOR[m.id] + '"><div class="quhead"><div><h3>' + m.name + '</h3><p>' + MAQAM_LEARN[m.id].short + '</p></div><button class="chip" data-sing="' + m.id + '">Recite it</button></div><div class="qulist">' + quRows(m.id) + '</div></div>';
+    }).join('');
+    var names = Object.keys(QURAN_RECITERS).filter(function (k) { return used[k]; }).map(function (k) { return QURAN_RECITERS[k].name + ' (' + QURAN_RECITERS[k].years + ')'; });
+    $('quNote').textContent = names.length ? 'The reciters: ' + names.join(', ') + '. The clips are from their murattal recordings of the 1960s. A recitation moves between maqamat, so each clip is a passage whose notes stay close to one.' : '';
+    quMark();
+  }
+  $('quGroups').onclick = function (e) { var b = e.target.closest('[data-sing]'); if (!b) return; location.hash = 'maqam-' + b.dataset.sing; window.scrollTo(0, 0); };
 
   // --- Maqam ear training: "Name the maqam" and "Hear the difference" ---
   // Two pages under Maqamat training that only play the piano: the microphone is not used. The
