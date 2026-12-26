@@ -209,6 +209,23 @@ ul.tips{margin:6px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:
    choose from in their own colours. "Hear the difference": two maqamat on two lines, the notes
    that differ in the line's colour and joined by a dashed line */
 .mqsub{font-size:14px;margin-top:-4px}
+/* What maqam am I using: a bar for each maqam, then the maqamat in the order they were sung */
+#wmResult{display:flex;flex-direction:column;gap:12px}
+.wmhead .muted{font-size:13px;overflow-wrap:anywhere}
+.wmbars{display:grid;gap:10px}
+.wmbar{display:grid;grid-template-columns:86px minmax(0,1fr) 52px;align-items:center;gap:10px}
+.wmbar .n{font:600 16px var(--display)}
+.wmbar .b{height:16px;border-radius:8px;background:var(--panel2);overflow:hidden}
+.wmbar .b i{display:block;height:100%;border-radius:8px;background:var(--c)}
+.wmbar b{font:700 19px var(--display);text-align:end}
+.wmsub{margin-top:6px}
+.wmline{display:flex;gap:2px;height:14px;border-radius:7px;overflow:hidden}
+.wmline i{display:block;min-width:3px}
+.wmruns{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px}
+.wmruns li{display:grid;grid-template-columns:42px 10px auto minmax(0,1fr);align-items:center;gap:8px}
+.wmruns .t{font:500 13px var(--mono);color:var(--muted)}
+.wmruns i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.wmnote{font-size:13px}
 .target.mename{font-size:clamp(34px,10.5vw,56px)}
 .medots{display:flex;gap:5px}
 .medots i{flex:1;height:8px;border-radius:99px;background:var(--panel2)}
@@ -728,7 +745,9 @@ footer .btn{padding:8px 16px;font-size:14px}
    cut out of its own background, and the cockatoo's crest (a taller picture) over it all */
 .pfx{position:relative;display:block;width:100%;height:100%}
 .pfx img{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
-.pfx .bg{position:absolute;left:0;top:0;width:100%;height:100%;-webkit-clip-path:polygon(50.0% 9.5%,53.5% 9.6%,57.0% 10.1%,60.5% 10.9%,63.9% 11.9%,67.1% 13.3%,70.3% 14.9%,73.3% 16.7%,76.2% 18.8%,78.9% 21.1%,81.5% 23.6%,83.7% 26.4%,85.8% 29.3%,87.5% 32.5%,88.9% 35.8%,90.1% 39.3%,90.9% 42.8%,91.4% 46.4%,91.6% 50.0%,91.5% 53.6%,91.0% 57.2%,90.3% 60.8%,89.2% 64.3%,87.8% 67.6%,86.2% 70.9%,84.2% 74.0%,82.0% 76.8%,79.5% 79.5%,76.8% 82.0%,74.0% 84.2%,70.9% 86.2%,67.7% 87.9%,64.3% 89.2%,60.8% 90.3%,57.3% 91.1%,53.6% 91.6%,50.0% 91.8%,46.4% 91.6%,42.7% 91.1%,39.2% 90.3%,35.7% 89.2%,32.3% 87.9%,29.1% 86.2%,26.0% 84.2%,23.2% 82.0%,20.5% 79.5%,18.0% 76.8%,15.8% 74.0%,13.8% 70.9%,12.2% 67.6%,10.8% 64.3%,9.7% 60.8%,9.0% 57.2%,8.5% 53.6%,8.4% 50.0%,8.6% 46.4%,9.1% 42.8%,9.9% 39.3%,11.1% 35.8%,12.5% 32.5%,14.2% 29.3%,16.3% 26.4%,18.5% 23.6%,21.1% 21.1%,23.8% 18.8%,26.7% 16.7%,29.7% 14.9%,32.9% 13.3%,36.1% 11.9%,39.5% 10.9%,43.0% 10.1%,46.5% 9.6%);clip-path:polygon(50.0% 9.5%,53.5% 9.6%,57.0% 10.1%,60.5% 10.9%,63.9% 11.9%,67.1% 13.3%,70.3% 14.9%,73.3% 16.7%,76.2% 18.8%,78.9% 21.1%,81.5% 23.6%,83.7% 26.4%,85.8% 29.3%,87.5% 32.5%,88.9% 35.8%,90.1% 39.3%,90.9% 42.8%,91.4% 46.4%,91.6% 50.0%,91.5% 53.6%,91.0% 57.2%,90.3% 60.8%,89.2% 64.3%,87.8% 67.6%,86.2% 70.9%,84.2% 74.0%,82.0% 76.8%,79.5% 79.5%,76.8% 82.0%,74.0% 84.2%,70.9% 86.2%,67.7% 87.9%,64.3% 89.2%,60.8% 90.3%,57.3% 91.1%,53.6% 91.6%,50.0% 91.8%,46.4% 91.6%,42.7% 91.1%,39.2% 90.3%,35.7% 89.2%,32.3% 87.9%,29.1% 86.2%,26.0% 84.2%,23.2% 82.0%,20.5% 79.5%,18.0% 76.8%,15.8% 74.0%,13.8% 70.9%,12.2% 67.6%,10.8% 64.3%,9.7% 60.8%,9.0% 57.2%,8.5% 53.6%,8.4% 50.0%,8.6% 46.4%,9.1% 42.8%,9.9% 39.3%,11.1% 35.8%,12.5% 32.5%,14.2% 29.3%,16.3% 26.4%,18.5% 23.6%,21.1% 21.1%,23.8% 18.8%,26.7% 16.7%,29.7% 14.9%,32.9% 13.3%,36.1% 11.9%,39.5% 10.9%,43.0% 10.1%,46.5% 9.6%);background-image:radial-gradient(circle closest-side,rgba(0,0,0,0) 70.5%,rgba(0,0,0,.17) 76%,rgba(0,0,0,.2) 84%)}
+/* the opening of the ring: a circle, and a lower one that leaves the ring's shadow at the top. A soft mask, not a
+   clip-path: many graphics cards cut a clip-path with 4 samples a pixel, which looks jagged on White and Cream */
+.pfx .bg{position:absolute;left:0;top:0;width:100%;height:100%;-webkit-mask-image:radial-gradient(ellipse 41.65% 41.65% at 50% 50.15%,#000 calc(100% - .8px),transparent calc(100% + .2px)),radial-gradient(ellipse 42.2% 42.2% at 50% 51.8%,#000 calc(100% - .8px),transparent calc(100% + .2px));-webkit-mask-composite:source-in;mask-image:radial-gradient(ellipse 41.65% 41.65% at 50% 50.15%,#000 calc(100% - .8px),transparent calc(100% + .2px)),radial-gradient(ellipse 42.2% 42.2% at 50% 51.8%,#000 calc(100% - .8px),transparent calc(100% + .2px));mask-composite:intersect;background-image:radial-gradient(circle closest-side,rgba(0,0,0,0) 70.5%,rgba(0,0,0,.17) 76%,rgba(0,0,0,.2) 84%)}
 .pfx img.up{top:-7.61%;height:107.61%}
 .pfx .lt{position:absolute;left:8.1%;top:8.1%;right:8.1%;bottom:8.1%;border-radius:50%;display:grid;place-items:center;color:var(--accent);font-size:.9em;line-height:1}
 .lbrow .pfx .lt{color:var(--fg)} .lbrow.you .pfx .lt{color:var(--accent)}
@@ -932,7 +951,11 @@ footer .btn{padding:8px 16px;font-size:14px}
 
   <!-- MAQAMAT TRAINING: the list of maqamat; each card opens that maqam's page (the EXERCISES view) -->
   <section class="home" id="v-maqs" hidden>
-    <div class="mqlead"><h2>Maqamat</h2><p class="muted">Train your ear to tell the maqamat apart, and learn to sing each one.</p></div>
+    <div class="mqlead"><h2>Maqamat</h2><p class="muted">Find out which maqamat you use, train your ear to tell them apart, and learn to sing each one.</p></div>
+    <h2 class="eyebrow">Find your maqam</h2>
+    <div class="xlist">
+      <button class="tile xt" data-go="what-maqam"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="12" y="3" width="8" height="14" rx="4"/><path d="M7 14a9 9 0 0 0 18 0"/><path d="M16 23v5"/><path d="M4 28h5" opacity=".5"/><path d="M12.5 28h7"/><path d="M23 28h5" opacity=".5"/></svg></span><div><h3>What maqam am I using?</h3><p>Recite Quran, or sing a nasheed or a song, and see every maqam you used and its percentage.</p></div></button>
+    </div>
     <h2 class="eyebrow">Train your ear</h2>
     <div class="xlist">
       <button class="tile xt" data-go="name-the-maqam" id="meTile"><span class="ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 12v8"/><path d="M9 8v16"/><path d="M14 13v6" opacity=".5"/><path d="M21 13.5a3.6 3.6 0 1 1 5 3.3c-1.3.6-1.5 1.5-1.5 2.9"/><circle cx="24.5" cy="24.5" r="1.4" fill="currentColor" stroke="none"/></svg></span><div><h3>Name the maqam</h3><p>Hear a maqam and pick which of the 8 it is.</p></div><span class="pb"><small>Best</small><b>–</b></span></button>
@@ -942,6 +965,24 @@ footer .btn{padding:8px 16px;font-size:14px}
     <p class="muted mqsub">Pick a maqam and sing its eight notes: in Maqam practice with your pitch line on screen, or in Maqam by ear with the line hidden. Each card shows your best score by ear.</p>
     <div class="tlist" id="mqList"></div>
     <div class="pbreset homereset" id="mqResetAll" hidden></div>
+  </section>
+
+  <!-- WHAT MAQAM AM I USING: recite or sing freely, see which maqamat it moved through -->
+  <section class="card" id="v-wm" hidden>
+    <h2>What maqam am I using?</h2>
+    <p class="muted" style="font-size:14px">Recite Quran, sing a nasheed or any song, in your own way and at your own pitch. The page lists every maqam it hears and how much of your singing was in each.</p>
+    <div class="stage">
+      <div>
+        <div class="phase" id="wmPhase">Ready</div>
+        <div class="target mename" id="wmBig">–</div>
+        <p class="muted" id="wmMsg" aria-live="polite">Press start, then recite or sing.</p>
+      </div>
+      <div class="row"><button class="btn" id="wmStart">Start</button></div>
+    </div>
+    <canvas class="trail" id="cWm" role="img" aria-label="Your pitch line"></canvas>
+    <div id="wmResult" hidden></div>
+    <label class="drop" id="wmDrop" for="wmFile">Or use a recording: drop it here or <b style="color:var(--accent);white-space:nowrap">choose one</b><input type="file" id="wmFile" accept="audio/*,video/*" hidden></label>
+    <div class="pbreset" id="wmClear" hidden></div>
   </section>
 
   <!-- NAME THE MAQAM: listen to a phrase, pick its maqam (no microphone) -->
@@ -1311,6 +1352,8 @@ footer .btn{padding:8px 16px;font-size:14px}
       <p>Not scored. Tone colour comes from the first two formants of your "ah", the overtone bands your mouth and throat strengthen: the overtones below about 2 kHz are matched against a model voice with two formant peaks, with the source's slope (which is what loudness changes) fitted separately, and the result is compared with the usual "ah" for your voice type (averages from Peterson and Barney 1952 and Hillenbrand and others 1995). Low notes count most, because the overtones of high notes are too far apart to place a formant well. Microphones colour the sound, so treat that score as a guide.</p>
       <h3>Note transition</h3>
       <p>A jump is timed from the moment your voice moves 50 cents away from the first note until it comes within 25 cents of the second; the detector needs about 50 ms to follow even an instant jump, and full marks start well above that.</p>
+      <h3>What maqam am I using</h3>
+      <p>Your singing is cut into phrases at the breaths. For each phrase all eight maqamat are tried on every possible home note, in steps of 10 cents, against the notes you stay on and the note you come to rest on. The page then takes the line of maqamat that fits all your phrases best with the fewest changes. Percentages are shares of the time you were singing; a maqam under 5% is left out. Sikah also covers Huzam. It is an estimate: on 208 full recordings of Turkish makam music that were not used to set it up, in the six maqamat whose notes are close to the Arabic ones (all but Rast and Sikah), the maqam it heard most was the right one in about 3 of 4.</p>
       <h3>Piano sound</h3>
       <p>Salamander Grand Piano by Alexander Holm (CC BY 3.0).</p>
     </div>
@@ -1690,6 +1733,195 @@ function maqamCompare(aId, bId, n) {
   var diff = [], more = [];
   A.steps.forEach(function (o, i) { if (o !== B.steps[i]) (i < n ? diff : more).push(i); });
   return { root: root, n: n, span: Math.max(A.steps[n - 1], B.steps[n - 1]), a: side(A), b: side(B), diff: diff, more: more };
+}
+
+
+// ---- What maqam am I using: which maqamat a free recitation or song moves through ----
+// The singer recites or sings freely; nothing is played and no home note is given. From the pitch
+// line alone the page works out which of the eight maqamat each phrase is in, and reports the share
+// of the singing time spent in each.
+//
+// How: (1) the pitch line is smoothed over about 0.2 s, so a vibrato counts as its middle and a
+// glide between two notes counts for little; (2) the line is cut into phrases at the breaths (a
+// long phrase is cut every few seconds); (3) for each phrase, every maqam on every possible home
+// note (in steps of 10 cents: a singer is not tuned to a piano) is tried against the notes the
+// phrase dwells on, and against the note the phrase comes to rest on, which is most often the
+// home note; (4) one path is chosen through all the phrases that fits them best while changing
+// maqam or home note as seldom as possible, so one odd phrase does not become a maqam of its own.
+//
+// MAQAM_USE: for each maqam the notes a singer may dwell on, in semitones above the home note,
+// each with a weight (how much of the time is usually spent there). They hold more than the eight
+// climbing notes of MAQAMAT: the notes used on the way down (Rast and Nahawand with the lowered
+// seventh), and for Sikah the notes of Huzam, which is recited under the same name.
+var MAQAM_USE = {
+  rast: [[0, 19], [2, 8], [3.5, 8], [5, 7], [7, 12], [9, 4], [10.5, 3], [10, 3]],
+  bayati: [[0, 13], [1.5, 6], [3, 9], [5, 16], [7, 7], [8, 5], [8.5, 2], [10, 6]],
+  hijaz: [[0, 17], [1, 5], [4, 6], [5, 13], [7, 9], [8, 4], [8.5, 3], [10, 6]],
+  nahawand: [[0, 14], [2, 6], [3, 7], [5, 6], [7, 14], [8, 5], [10, 5], [11, 5]],
+  kurd: [[0, 17], [1, 5], [3, 7], [5, 8], [7, 8], [8, 7], [10, 7]],
+  ajam: [[0, 16], [2, 8], [4, 8], [5, 5], [7, 10], [9, 6], [11, 6]],
+  saba: [[0, 11], [1.5, 6], [3, 16], [4.1, 7], [7, 5], [8, 5], [10, 6]],
+  sikah: [[0, 15], [1.5, 7], [3.5, 13], [5.5, 4], [4.5, 3], [7, 4], [7.5, 2], [8.5, 9], [10.5, 4]]
+};
+// bin: the step of the home note search, in semitones. sigma: how far from a note of the maqam a
+// sung note may sit and still count as that note (semitones, one standard deviation). noise: the
+// share of the singing allowed to fall between the notes. rate: how many separate observations a
+// second of singing counts as (neighbouring frames repeat each other). gap: a silence this long
+// (ms) ends a phrase. maxSeg: a phrase without a breath is cut into pieces of at most this length.
+// swMaqam, swTonic: what changing maqam (on the same home note) and changing home note cost.
+// drift: how far the home note may wander between two phrases at no cost (bins). rest: the weight of
+// the note a phrase ends on, and restHome: how often that note is the home note.
+// minSec: singing time needed before anything is said. minShare: a maqam below this share of the
+// time is left out of the list (its time goes to its neighbours in time).
+var WM = { bin: 0.1, sigma: 0.24, noise: 0.07, rate: 3, gap: 450, maxSeg: 9000, win: 90, swMaqam: 8, swTonic: 12, drift: 2, rest: 4, restHome: 0.5, restMin: 220, minSec: 6, minShare: 0.05, flat: 0.6 };
+
+// The steady part of a pitch line. For every voiced reading: the mean of the voiced readings within
+// WM.win ms on both sides (p) and a weight (w): 1 where the voice stays within 0.9 semitone there (a
+// held note, with or without vibrato), 0.3 up to 2 semitones (a wide vibrato or a slow turn), 0 in a
+// glide or where the voice has only just begun. Returns [{ t, p, w, dt: seconds this reading stands for }].
+function wmSteady(trace) {
+  var out = [], a = 0, b = 0, n = trace.length;
+  for (var i = 0; i < n; i++) {
+    var q = trace[i]; if (q.m == null) continue;
+    while (trace[a].t < q.t - WM.win) a++;
+    while (b < n - 1 && trace[b + 1].t <= q.t + WM.win) b++;
+    var lo = Infinity, hi = -Infinity, s = 0, k = 0;
+    for (var j = a; j <= b; j++) { var m = trace[j].m; if (m == null) continue; if (m < lo) lo = m; if (m > hi) hi = m; s += m; k++; }
+    var dt = i > 0 ? Math.min(50, q.t - trace[i - 1].t) : 16.7, full = k >= 0.6 * (b - a + 1) && k >= 4, sp = hi - lo;
+    out.push({ t: q.t, p: s / k, w: !full ? 0 : sp < 0.9 ? 1 : sp < 2 ? 0.3 : 0, dt: dt / 1000 });
+  }
+  return out;
+}
+// Cut the steady readings into phrases: at every silence of WM.gap ms or more, and a phrase longer
+// than WM.maxSeg into equal pieces. Each phrase: { t0, t1, sec (voiced seconds), h: time spent at each
+// pitch class (bins of WM.bin semitones, 12 / WM.bin of them), rest: the pitch the phrase ends on when
+// it ends with a breath and a note held for WM.restMin ms (else null), lo: its lowest held pitch }.
+function wmPhrases(st) {
+  var nb = Math.round(12 / WM.bin), out = [], groups = [], cur = [];
+  for (var i = 0; i < st.length; i++) {
+    if (cur.length && st[i].t - cur[cur.length - 1].t >= WM.gap) { groups.push({ f: cur, breath: true }); cur = []; }
+    cur.push(st[i]);
+  }
+  if (cur.length) groups.push({ f: cur, breath: true });
+  groups.forEach(function (g) {
+    var f = g.f, dur = f[f.length - 1].t - f[0].t, parts = Math.max(1, Math.ceil(dur / WM.maxSeg)), len = dur / parts, k0 = 0;
+    for (var p = 0; p < parts; p++) {
+      var end = f[0].t + (p + 1) * len, k1 = k0;
+      while (k1 < f.length && (p === parts - 1 || f[k1].t <= end)) k1++;
+      if (k1 > k0) out.push(wmPhrase(f.slice(k0, k1), p === parts - 1, nb));
+      k0 = k1;
+    }
+  });
+  return out;
+}
+function wmPhrase(f, breath, nb) {
+  var h = new Float64Array(nb), sec = 0, i;
+  for (i = 0; i < f.length; i++) {
+    sec += f[i].dt;
+    if (!f[i].w) continue;
+    var x = f[i].p / WM.bin, b0 = Math.floor(x), fr = x - b0, w = f[i].w * f[i].dt;   // shared between the two nearest bins
+    h[((b0 % nb) + nb) % nb] += w * (1 - fr); h[(((b0 + 1) % nb) + nb) % nb] += w * fr;
+  }
+  // the note the phrase comes to rest on: the last stretch of steady readings that stay within half a semitone
+  var rest = null;
+  if (breath) {
+    var e = f.length - 1; while (e >= 0 && f[e].w < 1) e--;
+    if (e >= 0 && f[f.length - 1].t - f[e].t < 400) {
+      var s = e, sum = 0, cnt = 0;
+      while (s >= 0 && f[s].w === 1 && Math.abs(f[s].p - f[e].p) < 0.5 && (s === e || f[s + 1].t - f[s].t < 120)) { sum += f[s].p; cnt++; s--; }
+      if (cnt && f[e].t - f[s + 1].t >= WM.restMin) rest = sum / cnt;
+    }
+  }
+  return { t0: f[0].t, t1: f[f.length - 1].t, sec: sec, h: h, rest: rest };
+}
+// For each maqam, two tables over the pitch classes (bins above the home note): the log of how
+// likely a held note is to sit there, and the same for the note a phrase rests on.
+var _wmTab = null;
+function wmTables() {
+  if (_wmTab) return _wmTab;
+  var nb = Math.round(12 / WM.bin), g = function (d, s) { d = Math.abs(d); if (d > 6) d = 12 - d; return Math.exp(-d * d / (2 * s * s)) / (s * 2.5066); };
+  _wmTab = {};
+  Object.keys(MAQAM_USE).forEach(function (id) {
+    var notes = MAQAM_USE[id].map(function (n) { return [n[0], Math.pow(n[1], WM.flat)]; }), tot = notes.reduce(function (s, n) { return s + n[1]; }, 0), rest = notes.reduce(function (s, n) { return s + (n[0] ? n[1] : 0); }, 0);
+    var a = new Float64Array(nb), r = new Float64Array(nb);
+    for (var b = 0; b < nb; b++) {
+      var x = b * WM.bin, pa = 0, pr = 0;
+      notes.forEach(function (n) {
+        var d = g(x - n[0], WM.sigma);
+        pa += n[1] / tot * d;
+        pr += (n[0] === 0 ? WM.restHome : (1 - WM.restHome) * n[1] / rest) * g(x - n[0], WM.sigma * 1.2);
+      });
+      a[b] = Math.log((1 - WM.noise) * pa + WM.noise / 12);
+      r[b] = Math.log(0.9 * pr + 0.1 / 12);
+    }
+    _wmTab[id] = { a: a, r: r };
+  });
+  return _wmTab;
+}
+// trace: [{ t: ms, m: MIDI pitch or null }]. Returns { sec: seconds of singing heard, enough: there
+// was enough of it, parts: [{ id, sec, share }] from the most used maqam down (shares add up to 1),
+// runs: [{ t0, t1, id, tonic: the home note as a pitch class 0..12, sec }] in time order }.
+function maqamUsage(trace) {
+  var ph = wmPhrases(wmSteady(trace)), ids = Object.keys(MAQAM_USE), nq = ids.length, nb = Math.round(12 / WM.bin), T = wmTables();
+  var total = ph.reduce(function (s, p) { return s + p.sec; }, 0);
+  var res = { sec: total, enough: total >= WM.minSec, parts: [], runs: [] };
+  if (!ph.length || !res.enough) return res;
+  var ns = nq * nb, V = new Float64Array(ns), back = [], q, t, b, i;
+  for (i = 0; i < ph.length; i++) {
+    var p = ph[i], ll = new Float64Array(ns), nz = [];
+    for (b = 0; b < nb; b++) if (p.h[b] > 0) nz.push(b);
+    var rb = p.rest == null ? -1 : ((Math.round(p.rest / WM.bin) % nb) + nb) % nb;
+    for (q = 0; q < nq; q++) {
+      var ta = T[ids[q]].a, tr = T[ids[q]].r;
+      for (t = 0; t < nb; t++) {
+        var s = 0;
+        for (var k = 0; k < nz.length; k++) s += p.h[nz[k]] * ta[(nz[k] - t + nb) % nb];
+        s *= WM.rate;
+        if (rb >= 0) s += WM.rest * tr[(rb - t + nb) % nb];
+        ll[q * nb + t] = s;
+      }
+    }
+    if (i === 0) { V = ll; back.push(null); continue; }
+    // best earlier state: staying (same maqam, home note within the drift), same home note with another maqam, or anything
+    var V2 = new Float64Array(ns), bp = new Int32Array(ns), anyV = -Infinity, anyI = 0, tonV = new Float64Array(nb).fill(-Infinity), tonI = new Int32Array(nb);
+    for (var x = 0; x < ns; x++) { if (V[x] > anyV) { anyV = V[x]; anyI = x; } var tt = x % nb; if (V[x] > tonV[tt]) { tonV[tt] = V[x]; tonI[tt] = x; } }
+    for (q = 0; q < nq; q++) for (t = 0; t < nb; t++) {
+      var bestV = anyV - WM.swTonic, bestI = anyI;
+      for (var d = -WM.drift; d <= WM.drift; d++) {
+        var t2 = (t + d + nb) % nb, v1 = V[q * nb + t2];
+        if (v1 > bestV) { bestV = v1; bestI = q * nb + t2; }
+        var v2 = tonV[t2] - WM.swMaqam; if (v2 > bestV) { bestV = v2; bestI = tonI[t2]; }
+      }
+      V2[q * nb + t] = bestV + ll[q * nb + t]; bp[q * nb + t] = bestI;
+    }
+    V = V2; back.push(bp);
+  }
+  var st = 0; for (i = 1; i < ns; i++) if (V[i] > V[st]) st = i;
+  var path = new Array(ph.length);
+  for (i = ph.length - 1; i >= 0; i--) { path[i] = st; if (back[i]) st = back[i][st]; }
+  // a maqam heard for less than WM.minShare of the time is taken for a slip: its phrases go to the maqam sung before them (after them at the very start)
+  var lab = path.map(function (s) { return ids[Math.floor(s / nb)]; }), by = {};
+  ph.forEach(function (p, k) { by[lab[k]] = (by[lab[k]] || 0) + p.sec; });
+  var top = ids.slice().sort(function (a, b) { return (by[b] || 0) - (by[a] || 0); })[0];
+  var small = function (id) { return id !== top && by[id] / total < WM.minShare; };
+  for (i = 0; i < ph.length; i++) if (small(lab[i])) { var j = i - 1; while (j >= 0 && small(lab[j])) j--; if (j < 0) { j = i + 1; while (j < ph.length && small(lab[j])) j++; } lab[i] = j < ph.length ? lab[j] : top; path[i] = -1; }
+  var runs = [];
+  for (i = 0; i < ph.length; i++) {
+    var last = runs[runs.length - 1];
+    if (!last || last.id !== lab[i]) { last = { t0: ph[i].t0, t1: ph[i].t1, id: lab[i], tonic: null, sec: 0, big: 0 }; runs.push(last); }
+    last.t1 = ph[i].t1; last.sec += ph[i].sec;
+    if (path[i] >= 0 && ph[i].sec > last.big) { last.big = ph[i].sec; last.tonic = (path[i] % nb) * WM.bin; }
+  }
+  by = {}; runs.forEach(function (r) { by[r.id] = (by[r.id] || 0) + r.sec; delete r.big; });
+  res.parts = ids.filter(function (id) { return by[id]; }).map(function (id) { return { id: id, sec: by[id], share: by[id] / total }; }).sort(function (a, b) { return b.sec - a.sec; });
+  res.runs = runs;
+  return res;
+}
+// Whole percentages that add up to 100 (the largest remainders are rounded up).
+function wmPercents(parts) {
+  var raw = parts.map(function (p) { return p.share * 100; }), out = raw.map(Math.floor), left = 100 - out.reduce(function (s, v) { return s + v; }, 0);
+  raw.map(function (v, i) { return [v - out[i], i]; }).sort(function (a, b) { return b[0] - a[0]; }).slice(0, Math.max(0, left)).forEach(function (x) { out[x[1]]++; });
+  return out;
 }
 
 
@@ -3315,6 +3547,7 @@ function rsirenNote(m, dir) { return m == null ? null : dir > 0 ? Math.floor(m +
 
 if (typeof module !== 'undefined' && module.exports) module.exports = { RSIREN: RSIREN, rsirenPlan: rsirenPlan, rsirenBack: rsirenBack, rsirenFrom: rsirenFrom, rsirenReach: rsirenReach, rsirenSpan: rsirenSpan, rsirenHit: rsirenHit, rsirenNote: rsirenNote, trClean: trClean, smoothFlicks: smoothFlicks, FLICK: FLICK, SCALE_PLAY: SCALE_PLAY, SCALE_BEAT: SCALE_BEAT, SCALE_LAG: SCALE_LAG, scoreScale: scoreScale, LONG_FULL: LONG_FULL, LONG_DRIFT: LONG_DRIFT, isHighVoice: isHighVoice, comfortZoneOf: comfortZoneOf, voiceTypeFromComfort: voiceTypeFromComfort, comfortNotes: comfortNotes, scoreJump: scoreJump, scoreSlide: scoreSlide, pickTransitions: pickTransitions, transOctave: transOctave, intervalName: intervalName, LONG_NOTES: LONG_NOTES, toneFrame: toneFrame, toneNote: toneNote, toneVibrato: toneVibrato, toneVibMark: toneVibMark, toneFormants: toneFormants, toneRef: toneRef, tonePart: tonePart, scoreTone: scoreTone, toneWords: toneWords, TONE_CAL: TONE_CAL, highPass: highPass, MAQAM_LEARN: MAQAM_LEARN, maqamHome: maqamHome, maqamLesson: maqamLesson, MAQAM_PAIRS: MAQAM_PAIRS, EAR_ROUND: EAR_ROUND, maqamPair: maqamPair, earPhrase: earPhrase, earRound: earRound, maqamCompare: maqamCompare, MAQAMAT: MAQAMAT, SCALE_SHAPES: SCALE_SHAPES, scaleOffsets: scaleOffsets, spellMaqam: spellMaqam, pickScale: pickScale, scoreLongTone: scoreLongTone, VoiceGate: VoiceGate, voiceBandLevel: voiceBandLevel, harmonicRichness: harmonicRichness, classifyRegister: classifyRegister, heldNoteInfo: heldNoteInfo, tessitura: tessitura, pyinCandidates: pyinCandidates, PitchTracker: PitchTracker, yinDiff: yinDiff, pyinBand: pyinBand, voiceTypeLikelihood: voiceTypeLikelihood, yin: yin, rms: rms, f2m: f2m, m2f: m2f, noteName: noteName, scoreNote: scoreNote, heldNote: heldNote, guessVoiceType: guessVoiceType, median: median };
 
+if (typeof module !== 'undefined' && module.exports) Object.assign(module.exports, { MAQAM_USE: MAQAM_USE, WM: WM, maqamUsage: maqamUsage, wmPercents: wmPercents, wmSteady: wmSteady, wmPhrases: wmPhrases });
 if (typeof module !== 'undefined' && module.exports) Object.assign(module.exports, { BRIDGE_BREAK: BRIDGE_BREAK, BRIDGE_T: BRIDGE_T, BRIDGE_CUT: BRIDGE_CUT, bridgeBreak: bridgeBreak, bridgeMoves: bridgeMoves, bridgeGuide: bridgeGuide, bridgeEvents: bridgeEvents, bridgeVolume: bridgeVolume, scoreBridgeSlide: scoreBridgeSlide, scoreBridgeArp: scoreBridgeArp });
 // ---- App (browser only) ----
 (function () {
@@ -4117,6 +4350,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     });
     // exercises: best score only, no rank
     document.querySelectorAll('.xt[data-go]').forEach(function (b) {
+      if (!b.querySelector('.pb')) return;   // What maqam am I using has no score
       if (b.dataset.go === 'breath-control') {   // Breath control: the best time of the long hiss, in seconds
         var bh = brBestHiss(); b.querySelector('.pb b').textContent = bh == null ? '–' : bh.toFixed(1) + ' s';
         if (bh == null) b.removeAttribute('aria-label'); else b.setAttribute('aria-label', 'Breath control exercise, longest hiss ' + bh.toFixed(1) + ' seconds');
@@ -4501,6 +4735,8 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     eng.keep = tab === 'ex' && ex.kind === 'maqam' ? 14000 : 0;
     ['home', 'tests', 'exs', 'tools', 'achv', 'board', 'acct', 'maqs', 'mear', 'mpair', 'tuner', 'game', 'range', 'vtype', 'ex', 'rsir', 'tone', 'trans', 'file'].forEach(function (t) { $('v-' + t).hidden = t !== tab; });
     $('v-deep').hidden = tab !== 'deep';
+    if (tab !== 'wm') wmLeave();
+    $('v-wm').hidden = tab !== 'wm'; if (tab === 'wm') wmShow();
     var ear = tab === 'mear' || tab === 'mpair';   // the two ear training pages: the piano only, no microphone
     $('backHome').hidden = tab === 'home'; $('micBar').hidden = tab === 'home' || !!HUBS[tab] || tab === 'file' || tab === 'maqs' || tab === 'board' || tab === 'acct' || ear;
     if (tab === 'maqs') mqListDraw();
@@ -4546,7 +4782,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     var route = routeFromHash(), r = ROUTES[route];
     if (!r) return '';
     if (!$('planTip').hidden) return 'daily-practice';
-    if (r[1] === 'maqam' || r[0] === 'mear' || r[0] === 'mpair') return 'maqam-training';
+    if (r[1] === 'maqam' || r[0] === 'mear' || r[0] === 'mpair' || r[0] === 'wm') return 'maqam-training';
     var card = document.querySelector('.hubpage [data-go="' + route + '"]'), page = card && card.closest('.hubpage');
     return page ? page.dataset.route : '';
   }
@@ -4572,6 +4808,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     else if (tab === 'trans') renderTrans(now);
     else if (tab === 'vtype') renderVt(now);
     else if (tab === 'deep') renderDeep(now);
+    else if (tab === 'wm') renderWm(now);
   }
 
   // ---------- daily practice ----------
@@ -6082,6 +6319,185 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
   $('mpPairs').onclick = function (e) { var b = e.target.closest('[data-pi]'); if (!b) return; stopSound(); mp.pair = +b.dataset.pi; earSave('ppair', MAQAM_PAIRS[mp.pair].a + '-' + MAQAM_PAIRS[mp.pair].b); mpDraw(); };
   $('mpKinds').onclick = function (e) { var b = e.target.closest('[data-kd]'); if (!b) return; stopSound(); mp.kind = b.dataset.kd; earSave('pkind', mp.kind); mpDraw(); };
   $('mpQuiz').onclick = function () { location.hash = 'name-the-maqam'; window.scrollTo(0, 0); };
+
+  // ---------- What maqam am I using ----------
+  // #what-maqam (a card at the top of the Maqamat page opens it). The singer presses Start and
+  // recites Quran, sings a nasheed or any song; nothing is played and nothing is scored. The page
+  // keeps the whole pitch line of the run, works out which maqamat it moved through (maqamUsage in
+  // the pitch core) and lists them with their share of the singing time, a strip that shows them in
+  // order, and the home note of each stretch. While it listens the list is redrawn once a second
+  // ("so far"). A recording can be loaded instead of singing live. The last result stays on the
+  // page (pitchlab.whatMaqam: { at, sec, file: it came from a recording, parts: [{ id, pct }],
+  // runs: [{ id, t0, t1, tonic }] }) until it is cleared or a new one is made.
+  ROUTES['what-maqam'] = ['wm'];
+  // one clear colour for each maqam (the cards' forest greens are too close to tell apart in a strip)
+  var WM_COLOR = { rast: '#ffd23f', bayati: '#3ddc97', hijaz: '#ff5d73', nahawand: '#4cc3ff', kurd: '#b79bff', ajam: '#ff9a3d', saba: '#7ee8e2', sikah: '#ff9ed8' };
+  var WM_MAX = 600, WM_FILE_MAX = 300, WM_SHORT = 20;   // seconds: the longest live run, how much of a recording is read, and the singing under which a result is called a rough guess
+  var wm = { running: false, token: 0, tr: [], t0: 0, lastT: 0, at: 0, res: null, live: null, busy: false };
+  function wmClock(sec) { sec = Math.round(sec); return Math.floor(sec / 60) + ':' + ('0' + sec % 60).slice(-2); }
+  function wmHome(tonic) { return tonic == null ? '' : NOTE_NAMES[((Math.round(tonic) % 12) + 12) % 12]; }
+  function wmSaved() { var d = store.get('pitchlab.whatMaqam'); return d && Array.isArray(d.parts) && d.parts.length && Array.isArray(d.runs) ? d : null; }
+  // what the result block shows, from a fresh analysis (r) of a run or a recording
+  function wmPack(r, name) {
+    var pct = wmPercents(r.parts);
+    return { at: Date.now(), sec: Math.round(r.sec), file: !!name, parts: r.parts.map(function (p, i) { return { id: p.id, pct: pct[i] }; }),
+      runs: r.runs.map(function (x) { return { id: x.id, t0: Math.round(x.t0), t1: Math.round(x.t1), tonic: x.tonic == null ? null : f1(x.tonic) }; }) };
+  }
+  function wmResultHTML(d, soFar) {
+    var known = function (x) { return !!maqamById(x.id); }, parts = d.parts.filter(known), runs = d.runs.filter(known);
+    if (!parts.length) return '';
+    var head = soFar ? 'So far' : d.file ? 'Maqamat in the recording' : 'Maqamat you used';
+    var words = parts.map(function (p) { return maqamById(p.id).name + ' ' + p.pct + '%'; }).join(', ');
+    var h = '<div class="row between wmhead"><h3>' + head + '</h3><span class="muted">' + wmClock(d.sec) + ' of singing' + '</span></div>';
+    h += '<div class="wmbars" role="list" aria-label="' + words + '">' + parts.map(function (p) {
+      return '<div class="wmbar" role="listitem" style="--c:' + WM_COLOR[p.id] + '"><span class="n">' + maqamById(p.id).name + '</span><span class="b"><i style="width:' + p.pct + '%"></i></span><b>' + p.pct + '%</b></div>';
+    }).join('') + '</div>';
+    if (runs.length) {
+      var end = runs[runs.length - 1].t1, from = runs[0].t0;
+      h += '<h3 class="wmsub">In order</h3><div class="wmline" aria-hidden="true">' + runs.map(function (x, i) {
+        var till = i < runs.length - 1 ? runs[i + 1].t0 : end;
+        return '<i style="flex:' + Math.max(1, till - x.t0) + ';background:' + WM_COLOR[x.id] + '"></i>';
+      }).join('') + '</div><ol class="wmruns">' + runs.map(function (x) {
+        return '<li style="--c:' + WM_COLOR[x.id] + '"><span class="t">' + wmClock((x.t0 - from) / 1000) + '</span><i></i><b>' + maqamById(x.id).name + '</b>' + (x.tonic != null ? '<span class="muted">home note near ' + wmHome(x.tonic) + '</span>' : '') + '</li>';
+      }).join('') + '</ol>';
+    }
+    if (!soFar) h += '<p class="muted wmnote">' + (d.sec < WM_SHORT ? '<b>Only ' + d.sec + ' seconds were heard, so take this as a rough guess.</b> ' : '') + 'This is an estimate from the notes alone. It is surest after half a minute or more. Some maqamat share almost all their notes, such as Bayati and the Rast one tone below it: only the note the phrases come to rest on tells them apart, so those can be mixed up.</p>';
+    return h;
+  }
+  function wmResultDraw() {
+    var el = $('wmResult'), d = wm.running ? wm.live : wm.res || wmSaved();
+    var html = d ? wmResultHTML(d, wm.running) : '';
+    if (el.dataset.html !== html) { el.innerHTML = html; el.dataset.html = html; }
+    el.hidden = !html;
+    var cl = $('wmClear'); cl.hidden = wm.running || wm.busy || !d;
+    if (!cl.hidden && !cl.innerHTML) cl.innerHTML = '<button class="btn ghost">Clear this result</button>';
+  }
+  function wmPhase(p) { var el = $('wmPhase'); el.className = 'phase' + (p === 'go' ? ' sing' : ''); el.textContent = p === 'go' ? 'Listening' : p === 'read' ? 'Reading' : 'Ready'; }
+  function wmShow() {
+    if (wm.running || wm.busy) return;
+    var d = wm.res || wmSaved();
+    wmPhase('idle'); $('wmStart').textContent = 'Start';
+    $('wmBig').textContent = d && maqamById(d.parts[0].id) ? maqamById(d.parts[0].id).name : '–';
+    if (!wm.said) $('wmMsg').textContent = d ? 'Your last result is below. Press start to listen again.' : 'Press start, then recite or sing.';
+    wm.said = false;
+    wmResultDraw(); wmPic();
+  }
+  function wmStop(msg) {
+    wm.token++; wm.running = false; wm.live = null;
+    if (msg) { $('wmMsg').textContent = msg; wm.said = true; }
+    wmShow();
+  }
+  // the page is left: a run or a reading in progress is dropped
+  function wmLeave() {
+    if (!wm.running && !wm.busy) return;
+    wm.token++; wm.running = wm.busy = false; wm.live = null; $('wmStart').disabled = false; $('wmStart').textContent = 'Start';
+  }
+  // another device of the account brought a newer result, or signing out took this one away
+  function wmSynced() {
+    var d = wmSaved(); if (wm.running || wm.busy || (d ? d.at : null) === (wm.res ? wm.res.at : null)) return;
+    wm.res = wm.pic = null; if (tab === 'wm') wmShow();
+  }
+  // the run is over: the whole line is read once more and the result stays
+  function wmFinish(why) {
+    if (!wm.running) return;
+    eng.trail.forEach(function (p) { if (p.t > wm.lastT) { wm.tr.push({ t: p.t - wm.t0, m: p.m }); wm.lastT = p.t; } });
+    var r = maqamUsage(wm.tr);
+    if (!r.sec) return wmStop('No singing was heard. Check the microphone, then try again.');
+    if (!r.enough || !r.parts.length) return wmStop('That was too short to tell: ' + Math.round(r.sec) + ' seconds of notes. Sing or recite for at least ' + WM.minSec + ' seconds, longer is better.');
+    wm.res = wmPack(r, null); wm.pic = { tr: wm.tr, runs: wm.res.runs }; store.set('pitchlab.whatMaqam', wm.res);
+    wmStop((why ? why + ' ' : '') + wmSummary(wm.res));
+  }
+  function wmSummary(d) {
+    var p = d.parts.filter(function (x) { return maqamById(x.id); });
+    return p.length === 1 ? 'All of it was in ' + maqamById(p[0].id).name + '.' : 'You moved through ' + p.length + ' maqamat, mostly ' + maqamById(p[0].id).name + '.';
+  }
+  $('wmStart').onclick = async function () {
+    celQuiet();
+    if (wm.busy) return;
+    if (wm.running) { wmFinish(); return; }
+    if (!(await ensureMic())) return;
+    if (tab !== 'wm' || wm.running) return;   // the page was left, or Start was tapped twice, while the microphone opened
+    wm.running = true; wm.token++; wm.tr = []; wm.t0 = wm.lastT = performance.now(); wm.at = 0; wm.every = 1000; wm.live = null; wm.pic = null;
+    wmPhase('go'); $('wmStart').textContent = 'Finish'; $('wmBig').textContent = '–';
+    $('wmMsg').textContent = 'Recite or sing. Press Finish when you are done.';
+    $('cWm').hidden = false; wmResultDraw();
+  };
+  $('wmClear').onclick = function (e) {
+    if (!e.target.closest('button')) return;
+    wm.res = null; wm.pic = null; store.set('pitchlab.whatMaqam', null); wmShow();
+  };
+  // every frame while the page is open and the microphone is on
+  function renderWm(now) {
+    if (!wm.running) { if (!wm.pic) { $('cWm').hidden = false; drawTrail($('cWm'), eng.trail, liveWindow(now, 8)); } return; }
+    // the tracker still corrects its newest readings, so a reading is copied once it is 0.4 s old
+    for (var i = 0; i < eng.trail.length; i++) { var p = eng.trail[i]; if (p.t > wm.lastT && p.t <= now - 400) { wm.tr.push({ t: p.t - wm.t0, m: p.m }); wm.lastT = p.t; } }
+    drawTrail($('cWm'), eng.trail, liveWindow(now, 8));
+    if (now - wm.t0 >= WM_MAX * 1000) return wmFinish('Ten minutes is the most one run can hold.');
+    if (now - wm.at < wm.every) return;
+    wm.at = now;
+    var c0 = performance.now(), r = maqamUsage(wm.tr); wm.every = Math.max(1000, (performance.now() - c0) * 25);   // a long run on a slow phone is read less often
+    if (r.enough && r.parts.length) {
+      wm.live = wmPack(r, null);
+      $('wmBig').textContent = maqamById(r.runs[r.runs.length - 1].id).name;   // the maqam of the moment
+      $('wmMsg').textContent = wmClock(r.sec) + ' of singing heard. Press Finish when you are done.';
+    } else $('wmMsg').textContent = r.sec >= 1 ? 'Listening… keep going, a few more notes are needed.' : 'Recite or sing. Press Finish when you are done.';
+    wmResultDraw();
+  }
+  // The picture at rest: the whole pitch line of the run or the recording, on a background coloured
+  // by the maqam of each stretch. Nothing is kept of the line itself after the page is closed, so a
+  // result from an earlier visit shows only its list.
+  function wmPic() {
+    var cv = $('cWm'), P = wm.pic;
+    cv.hidden = !P && !eng.on && !!(wm.res || wmSaved());
+    if (cv.hidden) return;
+    if (!P) { if (!eng.on) drawTrail(cv, [], { t0: 0, t1: 6000, lo: 45, hi: 65 }); return; }
+    var v = P.tr.filter(function (p) { return p.m != null; }).map(function (p) { return p.m; }).sort(function (a, b) { return a - b; });
+    var lo = Math.floor(v[Math.floor(v.length * 0.02)]) - 2, hi = Math.ceil(v[Math.floor(v.length * 0.98)]) + 2, t0 = Math.max(0, P.runs[0].t0 - 300), t1 = P.runs[P.runs.length - 1].t1 + 300;   // without the silence before and after
+    drawTrail(cv, P.tr, { t0: t0, t1: t1, lo: lo, hi: hi });
+    var F = fit(cv), g = F.g, padL = 40, x = function (t) { return padL + (t - t0) / (t1 - t0) * (F.w - padL - 8); };
+    g.globalCompositeOperation = 'destination-over';   // behind the line that was just drawn
+    P.runs.forEach(function (r, i) {
+      var a = x(i ? r.t0 : t0), b = x(i < P.runs.length - 1 ? P.runs[i + 1].t0 : t1);
+      g.fillStyle = hexA(WM_COLOR[r.id], 0.2); g.fillRect(a, 0, b - a, F.h);
+      g.fillStyle = WM_COLOR[r.id]; g.fillRect(a, F.h - 5, b - a, 5);
+    });
+    g.globalCompositeOperation = 'source-over';
+  }
+  // a recording instead of live singing
+  async function wmLoad(file) {
+    if (!file || wm.busy) return;
+    if (wm.running) wmStop();
+    wm.busy = true; wmPhase('read'); $('wmBig').textContent = '–'; $('wmMsg').textContent = 'Opening ' + file.name + '…'; $('wmStart').disabled = true; wmResultDraw();
+    var tok = ++wm.token, msg = null;
+    try {
+      var ab = await file.arrayBuffer(), c = ctx();
+      var buf = await new Promise(function (res, rej) { var p = c.decodeAudioData(ab, res, rej); if (p && p.catch) p.catch(rej); });
+      var SR = 22050, len = Math.ceil(Math.min(buf.duration, WM_FILE_MAX) * SR);
+      var OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext, oc = new OAC(1, len, SR);
+      var src = oc.createBufferSource(); src.buffer = buf; src.connect(oc.destination); src.start();
+      var rendered = await oc.startRendering();
+      var tr = await analyze(rendered.getChannelData(0), SR, function (p) { if (tok !== wm.token) throw 0; $('wmMsg').textContent = 'Listening to the recording… ' + Math.round(p * 100) + '%'; }, WM_FILE_MAX);
+      if (tok !== wm.token) return;
+      var r = maqamUsage(tr);
+      if (r.sec >= 1 && !r.enough) msg = 'This recording is too short to tell: ' + Math.round(r.sec) + ' seconds of notes. It needs at least ' + WM.minSec + ', and longer is better.';
+      else if (!r.parts.length) msg = 'No clear singing was found in this recording. A single voice without instruments works best.';
+      else {
+        wm.res = wmPack(r, file.name); wm.pic = { tr: tr, runs: wm.res.runs }; store.set('pitchlab.whatMaqam', wm.res);
+        msg = (buf.duration > WM_FILE_MAX ? 'The first ' + WM_FILE_MAX / 60 + ' minutes were read. ' : '') + wmSummary(wm.res).replace('You moved', 'It moves').replace('All of it was', 'All of it is');
+      }
+    } catch (e) { if (tok === wm.token) msg = 'Could not read that file. Try an .m4a, .mp3 or .wav recording.'; }
+    if (tok !== wm.token) return;   // the page was left while the recording was read
+    wm.busy = false; $('wmStart').disabled = false;
+    $('wmMsg').textContent = msg; wm.said = true; wmShow();
+  }
+  $('wmFile').onchange = function (e) { wmLoad(e.target.files[0]); e.target.value = ''; };
+  (function () {
+    var d = $('wmDrop');
+    d.addEventListener('dragover', function (e) { e.preventDefault(); d.classList.add('over'); });
+    d.addEventListener('dragleave', function () { d.classList.remove('over'); });
+    d.addEventListener('drop', function (e) { e.preventDefault(); d.classList.remove('over'); wmLoad(e.dataTransfer.files[0]); });
+  })();
+  window.addEventListener('resize', function () { if (tab === 'wm' && !wm.running) wmPic(); });
 
   [].forEach.call(document.querySelectorAll('.modes .chip'), function (b) {
     b.onclick = function () {
@@ -8081,9 +8497,10 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
   // --- what is saved in the account ---
   // One object: { pb: { pitch: 92, ... }, voice, comfort, range, abs, tone, exLong, exSiren, plan,
   // breath, deep, rsiren, bridge (the exercises' own keys, as they keep them), pic (the profile
-  // picture, a setting) and inv (the rank inventory: the highest rank ever reached),
+  // picture, a setting) and inv (the rank inventory: the highest rank ever reached), wmaqam (the last
+  // What maqam am I using result),
   // maqam: { best: { rast: 86 }, mode }, maqamEar: { best, ppair, pkind } }. Nothing empty is kept.
-  var SYNC_STORE = { voice: 'pitchlab.voice', comfort: 'pitchlab.comfort', range: 'pitchlab.range', abs: 'pitchlab.abs', tone: 'pitchlab.tone', exLong: 'pitchlab.ex.long', exSiren: 'pitchlab.ex.siren', plan: 'pitchlab.plan', breath: 'pitchlab.breath', deep: 'pitchlab.deep', rsiren: 'pitchlab.rsiren', bridge: 'pitchlab.bridge', pic: 'pitchlab.pic', inv: 'pitchlab.inv', ach: 'pitchlab.ach' };
+  var SYNC_STORE = { voice: 'pitchlab.voice', comfort: 'pitchlab.comfort', range: 'pitchlab.range', abs: 'pitchlab.abs', tone: 'pitchlab.tone', exLong: 'pitchlab.ex.long', exSiren: 'pitchlab.ex.siren', plan: 'pitchlab.plan', breath: 'pitchlab.breath', deep: 'pitchlab.deep', rsiren: 'pitchlab.rsiren', bridge: 'pitchlab.bridge', pic: 'pitchlab.pic', inv: 'pitchlab.inv', ach: 'pitchlab.ach', wmaqam: 'pitchlab.whatMaqam' };
   var SYNC_WATCH = { 'pitchlab.pb': 1, 'pitchlab.maqam': 1, 'pitchlab.maqamEar': 1 }; Object.keys(SYNC_STORE).forEach(function (k) { SYNC_WATCH[SYNC_STORE[k]] = 1; });
   var PB_ALL = ['pitch', 'range', 'long', 'scale', 'trans', 'tone', 'siren'];
   function isObj(v) { return !!v && typeof v === 'object' && !Array.isArray(v); }
@@ -8124,6 +8541,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     if (!tq.running && (ts ? ts.at : null) !== tq.at) { tq.done = false; if (tab === 'tone') toneShow(); }
     if (tab === 'home' || HUBS[tab]) drawHome();
     if (tab === 'maqs') mqListDraw();
+    wmSynced();
     if (tab === 'home' || tab === 'plan') planShow();   // the daily practice card, or its page
   }
   // Joining this device (L) with the account (C). B is what both held after the last join on this
@@ -8137,6 +8555,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     if (/^(pb\.|maqam\.best\.|maqamEar\.best$|plan\.best$)/.test(path) && typeof L === 'number' && typeof C === 'number') return Math.max(L, C);
     if (path === 'exLong' && isObj(L) && isObj(C)) return (C.sec || 0) > (L.sec || 0) ? C : L;
     if (path === 'tone' && isObj(L) && isObj(C)) return (C.at || 0) > (L.at || 0) ? C : L;   // the Tone quality result of the later run
+    if (path === 'wmaqam' && isObj(L) && isObj(C)) return (C.at || 0) > (L.at || 0) ? C : L;   // the later What maqam am I using result
     if (path === 'exSiren' && isObj(L) && isObj(C) && typeof L.lo === 'number' && typeof C.lo === 'number') return { lo: Math.min(L.lo, C.lo), hi: Math.max(L.hi, C.hi) };
     // the exercises: the longest hiss, the best steady note, the lowest note of a day, the furthest ends of the sirens
     if (path === 'breath.hiss' && isObj(L) && isObj(C)) return (C.sec || 0) > (L.sec || 0) ? C : L;
@@ -8746,8 +9165,8 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
 
   // ---------- offline analysis (file + demo) ----------
   var fileTrace = null, fileName = '';
-  async function analyze(x, sr, onProgress) {
-    var buf = Math.round(sr * 0.14), hop = Math.round(sr / 60), out = [], peak = 0, n = Math.min(x.length, sr * 60), i;
+  async function analyze(x, sr, onProgress, maxSec) {   // maxSec: how much of the clip is read, 60 s unless told otherwise
+    var buf = Math.round(sr * 0.14), hop = Math.round(sr / 60), out = [], peak = 0, n = Math.min(x.length, sr * (maxSec || 60)), i;
     for (i = buf; i <= n; i += hop * 4) peak = Math.max(peak, rms(x.subarray(i - Math.round(sr * 0.05), i)));
     var gate = Math.max(0.002, peak * 0.05), tr = new PitchTracker();
     // background level of the clip (its quietest stretches), so steady noise is ignored from the start
