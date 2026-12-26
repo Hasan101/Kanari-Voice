@@ -1189,8 +1189,8 @@ var KV_AR = {
 "Reach 3 octaves in one Full siren": "ابلغ 3 أوكتافات في انزلاق كامل واحد",
 "3 octaves in one Full siren": "3 أوكتافات في انزلاق كامل واحد",
 "African grey parrot": "الببغاء الرمادي الأفريقي",
-"Score 95 or more on Scale match, or get all 10 right in Name the maqam": "احصل على 95 أو أكثر في مطابقة المقام، أو أجب عن العشرة كلها صحيحة في «سمِّ المقام»",
-"Scale match 95 or Name the maqam 10 of 10": "مطابقة المقام 95 أو «سمِّ المقام» 10 من 10",
+"Score 95 or more on Maqam match": "احصل على 95 أو أكثر في مطابقة المقام",
+"Maqam match 95": "مطابقة المقام 95",
 "Blue-and-gold macaw": "المكاو الأزرق والذهبي",
 "Reach Gold or higher on all six tests": "ابلغ الرتبة الذهبية أو أعلى في الاختبارات الستة كلها",
 "Gold on all six tests": "ذهبي في الاختبارات الستة كلها",
@@ -6088,7 +6088,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     { k: 'g', name: 'Great horned owl', goal: 'Hold a Long tone for the full 30 seconds, or a Long hiss for 45 seconds', short: 'Long tone 30 s or Long hiss 45 s', bg: 'c', col: '#5a4fcf', glow: '#8f86ee', tone: 3, test: function (F) { return F.long >= LONG_FULL - 0.2 || F.hiss >= 45; } },
     { k: 'h', name: 'Nightingale', goal: 'Perform all 8 maqamat in Maqamat training', short: 'Perform all 8 maqamat', bg: 'c', col: '#22a39a', tone: 3, test: function (F) { return F.maqs >= MAQAMAT.length; }, prog: function (F) { return F.maqs + ' of ' + MAQAMAT.length; } },
     { k: 'i', name: 'Common loon', goal: 'Reach 3 octaves in one Full siren', short: '3 octaves in one Full siren', bg: 'b', col: '#3a3f45', glow: '#a9bccb', tone: 3, test: function (F) { return F.slide >= 3; } },
-    { k: 'j', name: 'African grey parrot', goal: 'Score 95 or more on Scale match, or get all 10 right in Name the maqam', short: 'Scale match 95 or Name the maqam 10 of 10', bg: 'a', col: '#e8e4da', tone: 4, test: function (F) { return F.pb('scale') >= 95 || F.ear >= EAR_ROUND; } },
+    { k: 'j', name: 'African grey parrot', goal: 'Score 95 or more on Maqam match', short: 'Maqam match 95', bg: 'a', col: '#e8e4da', tone: 4, test: function (F) { return F.pb('scale') >= 95; } },
     { k: 'k', name: 'Blue-and-gold macaw', goal: 'Reach Gold or higher on all six tests', short: 'Gold on all six tests', bg: 'a', col: '#2f7fe0', tone: 4, test: function (F) { return F.at(3) === 6; }, prog: function (F) { return F.at(3) + ' of 6 tests'; } },
     { k: 'l', name: 'Bald eagle', goal: 'Keep a 30-day streak in Daily practice', short: '30-day streak', bg: 'a', col: '#2a4a9a', glow: '#6f8fe0', tone: 5, test: function (F) { return F.streak >= 30; }, prog: function (F) { return Math.min(F.streak, 30) + ' of 30 days'; } },
     { k: 'm', name: 'Peacock', goal: 'Reach Diamond or higher on every test', short: 'Diamond on every test', bg: 'a', col: '#1f5fd0', glow: '#4f9ff0', tone: 5, test: function (F) { return F.at(5) === 6; }, prog: function (F) { return F.at(5) + ' of 6 tests'; } },
@@ -6135,10 +6135,10 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
   // what the goals are measured on, read from what the tests and exercises keep
   function achFacts(d) {
     var rb = pbGet('range'), tests = SCORED.map(function (k) { var v = pbGet(k); return v == null ? -1 : RANKS.indexOf(rankFor(v)); }).concat(rb == null ? -1 : RANKS.indexOf(rankForRange(rb)));
-    var lt = exBest('long'), full = rxData().full, mb = mqData().best, ear = earBest();
+    var lt = exBest('long'), full = rxData().full, mb = mqData().best;
     return { d: d, streak: planData().best, pb: function (k) { var v = pbGet(k); return v == null ? -1 : v; }, at: function (r) { return tests.filter(function (t) { return t >= r; }).length; },
       long: lt && typeof lt.sec === 'number' ? lt.sec : 0, hiss: brBestHiss() || 0, maqs: MAQAMAT.filter(function (m) { return d.mq[m.id] || mb[m.id] != null; }).length,
-      slide: full && typeof full.hi === 'number' && typeof full.lo === 'number' ? Math.round((full.hi - full.lo) / 12 * 10) / 10 : 0, ear: ear == null ? -1 : ear };
+      slide: full && typeof full.hi === 'number' && typeof full.lo === 'number' ? Math.round((full.hi - full.lo) / 12 * 10) / 10 : 0 };
   }
   // the birds whose goal is reached and that were not won yet: they join the inventory now
   function achScan() {
