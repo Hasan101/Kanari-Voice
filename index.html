@@ -9023,10 +9023,14 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
   //                       day }                  the day of the last session (YYYY-MM-DD)
   // RX_DEMO: the slide that is played first (s); RX_FULL: the one of a Full siren, which does not
   // come back, and RX_FULL_TRIES the slides a Full siren run allows. RX_INTRO: the pause before a run (ms).
-  // RX_SING: the longest a siren may take (ms; the pitch line keeps 8 s). RX_WAIT: how long the
-  // exercise waits for the singer to start. RX_ECHO: extra time the microphone stays shut after the
-  // played slide, because phone speakers and Bluetooth play late.
-  var RX_DEMO = { hold: 0.3, travel: 1.4, top: 0.5, tail: 0.3 }, RX_FULL = { hold: 0.4, travel: 2.6, top: 0.6, tail: 0.2, oneWay: true }, RX_FULL_TRIES = 3, RX_INTRO = 2600, RX_SING = 7000, RX_WAIT = 5500, RX_ECHO = 350;
+  // RX_SING: the longest a siren may take (ms). RX_WAIT: how long the exercise waits for the singer to
+  // start. RX_PAUSE: how long the voice may stop before the turn is over, so that a breath or a flip
+  // does not end it. RX_AFTER: the time to go on after the target was reached (RX_AFTER_FULL: in a full
+  // siren, which does not come back). The pitch line is kept for a whole turn (eng.keep in rxBegin).
+  // (Longer since 26 Dec 2026, on Hasan's ask: they were 7000, 5500, 900, 2500 and 1500.)
+  // RX_ECHO: extra time the microphone stays shut after the played slide, because phone speakers and
+  // Bluetooth play late.
+  var RX_DEMO = { hold: 0.3, travel: 1.4, top: 0.5, tail: 0.3 }, RX_FULL = { hold: 0.4, travel: 2.6, top: 0.6, tail: 0.2, oneWay: true }, RX_FULL_TRIES = 3, RX_INTRO = 2600, RX_SING = 12000, RX_WAIT = 8000, RX_PAUSE = 1600, RX_AFTER = 4000, RX_AFTER_FULL = 2500, RX_ECHO = 350;
   var rx = { mode: 'hi', ran: 'hi', running: false, done: false, token: 0, phase: 'idle', ps: 0, plen: 1, dir: 1, target: null, from: null, hit: false, hitLo: false, guide: null, sing: null, steps: [], was: null, foundWas: null, plans: null, ended: null, miss: null, fry: false, dropped: false };
   function rxData() { var d = store.get('pitchlab.rsiren'); return d && typeof d === 'object' ? d : {}; }
   function rxToday() { var n = new Date(), p = function (x) { return (x < 10 ? '0' : '') + x; }; return n.getFullYear() + '-' + p(n.getMonth() + 1) + '-' + p(n.getDate()); }
@@ -9161,9 +9165,9 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
       $('rxMsg').textContent = 'You reached ' + noteName(S.target) + '.' + (full ? '' : ' Slide back ' + (S.dir > 0 ? 'down' : 'up') + '.');
     }
     var quiet = now - (S.lastV || S.t0), heard = R.voiced >= RSIREN.heard;
-    // over: after the target, when the voice stops (or 2.5 s later); without it, when the singer has
+    // over: after the target, when the voice stops (or RX_AFTER later); without it, when the singer has
     // sung and stopped, when nobody started, or when the time is up
-    if (S.hitAt ? (quiet > 500 && now - S.hitAt > 300) || now - S.hitAt > (full ? 1500 : 2500) : (heard && quiet > 900) || (!heard && now - S.t0 > RX_WAIT) || now - S.t0 > RX_SING) {
+    if (S.hitAt ? (quiet > 500 && now - S.hitAt > 300) || now - S.hitAt > (full ? RX_AFTER_FULL : RX_AFTER) : (heard && quiet > RX_PAUSE) || (!heard && now - S.t0 > RX_WAIT) || now - S.t0 > RX_SING) {
       rx.sing = null;
       S.done(full ? { hit: !!S.hitAt, hitLo: rx.hitLo, lo: R.lo, hi: R.hi, voiced: R.voiced, fry: R.fry, breaks: R.breaks } : { hit: !!S.hitAt, m: R.m, voiced: R.voiced, fry: R.fry });
     }
@@ -9287,7 +9291,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     rxFinish(false);
   }
   function rxHalt() {
-    rx.token++; rx.running = false; var S = rx.sing; rx.sing = null; if (S) S.done(null);
+    rx.token++; rx.running = false; eng.keep = 0; var S = rx.sing; rx.sing = null; if (S) S.done(null);
     rx.target = null; rx.guide = null; rx.hit = false; rx.hitLo = false; $('rxStart').textContent = 'Start';
   }
   // The run is over (all sirens sung, stopped, or the page was left): keep what was reached and
@@ -9368,6 +9372,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     if (!(await ensureMic())) return;
     rx.running = true; rx.done = false; $('rxStart').textContent = 'Stop'; $('rxResult').hidden = true; rxResetDraw(); rxModeDraw();
     if ($('cRx').getBoundingClientRect().bottom > window.innerHeight) $('rxStage').scrollIntoView({ block: 'start', behavior: 'smooth' });   // keep the note and the picture on screen on a phone
+    eng.keep = RX_SING + RX_AFTER + 1000;
     rxRun(++rx.token);
   }
   $('rxStart').onclick = function () { if (rx.running) { celQuiet(); rxFinish(false); } else rxBegin(); };
