@@ -2596,7 +2596,7 @@ var KV_ARP = (function () {
     ['20+ minutes', '20 دقيقة أو أكثر'],
     ['Complete all {n1} tests to get your overall rank.', 'أكمل الاختبارات الستة كلها لتحصل على رتبتك العامة.'],
     ['{n1} of {n2} tests done', 'اكتمل {1} من {2} اختبارات'],
-    ['octaves or more. In your overall rank, your range counts as the top score of its rank: {1}.', function (a) { return 'أوكتافات أو أكثر. وفي رتبتك العامة يُحسب مداك بأعلى نتيجة في رتبته: ' + a.split(', ').map(function (x) { var m = /^(\w+) ([\d.]+)$/.exec(x); return m ? the(m[1]) + ' ' + m[2] : x; }).join('، ') + '.'; }],
+    ['octaves or more. In your overall rank, your range counts as the top score of its rank: {1}', function (a) { return 'أوكتافات أو أكثر. وفي رتبتك العامة يُحسب مداك بأعلى نتيجة في رتبته: ' + a.replace(/\.$/, '').split(', ').map(function (x) { var m = /^(\w+) ([\d.]+)$/.exec(x); return m ? the(m[1]) + ' ' + m[2] : x; }).join('، ') + '.'; }],
     ['home note near {1}', 'نوتة القرار قرب {1}'],
     ['Only {n1} seconds were heard, so take this as a rough guess.', function (n) { return 'لم نسمع سوى ' + U.sec(n) + '، فاعتبر هذا تخميناً تقريبياً.'; }],
     ['That was too short to tell: {n1} seconds of notes. Sing or recite for at least {n2} seconds, longer is better.', function (a, b) { return 'كان ذلك أقصر من أن نحكم عليه: ' + U.sec(a) + ' من النوتات. غنِّ أو رتّل مدة لا تقل عن ' + U.sec(b) + '، والأطول أفضل.'; }],
