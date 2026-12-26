@@ -1768,7 +1768,7 @@ var MAQAM_USE = {
 // the note a phrase ends on, and restHome: how often that note is the home note.
 // minSec: singing time needed before anything is said. minShare: a maqam below this share of the
 // time is left out of the list (its time goes to its neighbours in time).
-var WM = { bin: 0.1, sigma: 0.24, noise: 0.07, rate: 3, gap: 450, maxSeg: 9000, win: 90, swMaqam: 8, swTonic: 12, drift: 2, rest: 4, restHome: 0.5, restMin: 220, minSec: 10, minShare: 0.05, flat: 0.6 };
+var WM = { bin: 0.1, sigma: 0.24, noise: 0.07, rate: 3, gap: 450, maxSeg: 9000, win: 90, swMaqam: 8, swTonic: 12, drift: 2, rest: 4, restHome: 0.5, restMin: 220, minSec: 6, minShare: 0.05, flat: 0.6 };
 
 // The steady part of a pitch line. For every voiced reading: the mean of the voiced readings within
 // WM.win ms on both sides (p) and a weight (w): 1 where the voice stays within 0.9 semitone there (a
@@ -6321,7 +6321,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
   ROUTES['what-maqam'] = ['wm'];
   // one clear colour for each maqam (the cards' forest greens are too close to tell apart in a strip)
   var WM_COLOR = { rast: '#ffd23f', bayati: '#3ddc97', hijaz: '#ff5d73', nahawand: '#4cc3ff', kurd: '#b79bff', ajam: '#ff9a3d', saba: '#7ee8e2', sikah: '#ff9ed8' };
-  var WM_MAX = 600, WM_FILE_MAX = 300;   // seconds: the longest live run, and how much of a recording is read
+  var WM_MAX = 600, WM_FILE_MAX = 300, WM_SHORT = 20;   // seconds: the longest live run, how much of a recording is read, and the singing under which a result is called a rough guess
   var wm = { running: false, token: 0, tr: [], t0: 0, lastT: 0, at: 0, res: null, live: null, busy: false };
   function wmClock(sec) { sec = Math.round(sec); return Math.floor(sec / 60) + ':' + ('0' + sec % 60).slice(-2); }
   function wmHome(tonic) { return tonic == null ? '' : NOTE_NAMES[((Math.round(tonic) % 12) + 12) % 12]; }
@@ -6350,7 +6350,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
         return '<li style="--c:' + WM_COLOR[x.id] + '"><span class="t">' + wmClock((x.t0 - from) / 1000) + '</span><i></i><b>' + maqamById(x.id).name + '</b>' + (x.tonic != null ? '<span class="muted">home note near ' + wmHome(x.tonic) + '</span>' : '') + '</li>';
       }).join('') + '</ol>';
     }
-    if (!soFar) h += '<p class="muted wmnote">This is an estimate from your notes alone. It is surest after half a minute or more. Some maqamat share almost all their notes, such as Bayati and the Rast one tone below it: only the note your phrases come to rest on tells them apart, so those can be mixed up.</p>';
+    if (!soFar) h += '<p class="muted wmnote">' + (d.sec < WM_SHORT ? '<b>Only ' + d.sec + ' seconds were heard, so take this as a rough guess.</b> ' : '') + 'This is an estimate from the notes alone. It is surest after half a minute or more. Some maqamat share almost all their notes, such as Bayati and the Rast one tone below it: only the note the phrases come to rest on tells them apart, so those can be mixed up.</p>';
     return h;
   }
   function wmResultDraw() {
@@ -6468,7 +6468,8 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
       var tr = await analyze(rendered.getChannelData(0), SR, function (p) { if (tok !== wm.token) throw 0; $('wmMsg').textContent = 'Listening to the recording… ' + Math.round(p * 100) + '%'; }, WM_FILE_MAX);
       if (tok !== wm.token) return;
       var r = maqamUsage(tr);
-      if (!r.enough || !r.parts.length) msg = 'Not enough clear singing was found in this recording. A single voice without instruments works best.';
+      if (r.sec >= 1 && !r.enough) msg = 'This recording is too short to tell: ' + Math.round(r.sec) + ' seconds of notes. It needs at least ' + WM.minSec + ', and longer is better.';
+      else if (!r.parts.length) msg = 'No clear singing was found in this recording. A single voice without instruments works best.';
       else {
         wm.res = wmPack(r, file.name); wm.pic = { tr: tr, runs: wm.res.runs }; store.set('pitchlab.whatMaqam', wm.res);
         msg = (buf.duration > WM_FILE_MAX ? 'The first ' + WM_FILE_MAX / 60 + ' minutes were read. ' : '') + wmSummary(wm.res).replace('You moved', 'It moves').replace('All of it was', 'All of it is');
