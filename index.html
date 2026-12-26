@@ -5959,9 +5959,13 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
   // Each card on the home page opens a view; the address (#pitch-match etc.) follows it so the
   // phone's back button returns home.
   var ROUTES = { 'live-pitch': ['tuner'], 'pitch-match': ['game'], 'range-finder': ['range'], 'long-tone': ['ex', 'long'],
-    'scale-match': ['ex', 'scale'], 'maqam-training': ['maqs'], 'name-the-maqam': ['mear'], 'hear-the-difference': ['mpair'], 'quran-examples': ['mqur'], 'note-transition': ['trans'], 'tone-quality': ['tone'], 'voice-type': ['vtype'], 'analyze-clip': ['file'], 'daily-practice': ['plan'] };
+    'scale-match': ['ex', 'scale'], 'maqam-training': ['maqs'], 'name-the-maqam': ['mear'], 'hear-the-difference': ['mpair'], 'note-transition': ['trans'], 'tone-quality': ['tone'], 'voice-type': ['vtype'], 'analyze-clip': ['file'], 'daily-practice': ['plan'] };
   MAQAMAT.forEach(function (m) { ROUTES['maqam-' + m.id] = ['ex', 'maqam', m.id]; });   // a page for each maqam of the training
   ROUTES['range-sirens'] = ['rsir'];
+  // Hear it in the Quran is hidden since 26 Dec 2026 (Hasan: some clips may be in the wrong maqam).
+  // true shows it again: its card, its page and the clips on each maqam's page.
+  var QURAN_ON = false;
+  if (QURAN_ON) ROUTES['quran-examples'] = ['mqur'];
   ROUTES['register-bridge'] = ['bridge'];   // the Register bridge exercise has a page of its own
   ROUTES['deepening'] = ['deep'];   // the Deepening routine exercise
   // The section pages: lists of cards that open the pages above. The home page has one rectangle for
@@ -8174,7 +8178,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     sikah: [
       { f: 'sikah-minshawi-019-025.mp3', by: 'minshawi', kind: 'Murattal', surah: 'Maryam', ar: 'مريم', n: 19, v: [25, 25], dur: 12 }] };
   var qu = { a: null, key: null };
-  function quClips(id) { return QURAN_EX[id] || []; }
+  function quClips(id) { return QURAN_ON && QURAN_EX[id] || []; }
   function quTotal() { return MAQAMAT.reduce(function (n, m) { return n + quClips(m.id).length; }, 0); }
   function quArabic(n) { return String(n).replace(/\d/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; }); }
   function quClock(sec) { sec = Math.round(sec); return Math.floor(sec / 60) + ':' + ('0' + sec % 60).slice(-2); }
