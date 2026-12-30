@@ -4690,6 +4690,30 @@ function _trVoiced(samples, t0, t1) {
   samples.forEach(function (s) { if (s.t > t0 && s.t < t1) { n++; if (s.m != null) v++; } });
   return n ? v / n : 1;
 }
+// The level the first note was held at before the move. v: [{t, x}] readings on the first note's side,
+// up to the middle of the move; w: how wide one semitone is in x. It is the level where the voice spent
+// the most time (the fullest band one semitone wide), so neither the start of the note, when the voice
+// is still finding it, nor the beginning of the move counts. (It used to be the middle of the first
+// 0.6 s: a note reached from below was then taken to be flat, the landing clock started while the note
+// was still being held, and a slide lost its marks for the first note.)
+function _trHold(v, w) {
+  var x = v.map(function (q) { return q.x; }).sort(function (p, q) { return p - q; }), n = 0, from = 0, i, j = 0;
+  if (!x.length) return null;
+  for (i = 0; i < x.length; i++) {
+    while (j < x.length && x[j] - x[i] <= w) j++;
+    if (j - i > n) { n = j - i; from = i; }
+  }
+  return median(x.slice(from, from + n));
+}
+// The first reading that is past the middle between the two notes and stays there. y: 0 or more is past it.
+function _trMiddle(s, y, i) {
+  for (; i < s.length; i++) {
+    if (y(i) < 0) continue;
+    for (var j = i, n = 0, ok = 0; j < s.length && s[j].t <= s[i].t + 120; j++) { n++; if (y(j) >= 0) ok++; }
+    if (ok >= n / 2) return i;
+  }
+  return s.length;
+}
 // Where a line through (ta, ua) and (tb, ub) crosses level u.
 function _trCross(ta, ua, tb, ub, u) { return ub === ua ? tb : ta + (u - ua) / (ub - ua) * (tb - ta); }
 
@@ -4697,13 +4721,17 @@ function _trCross(ta, ua, tb, ub, u) { return ub === ua ? tb : ta + (u - ua) / (
 //  L landing   time from leaving the first note (50 cents away from where it was held) to reaching
 //              25 cents short of the second. Full marks up to 160 ms + 8 ms per semitone (the detector
 //              itself needs about 50 ms to follow a jump), none 400 ms later.
-//  O overshoot how far past the second note the voice went in the 0.7 s after landing: up to 15
-//              cents is free, 115 cents or more scores nothing.
+//  O overshoot how far past the second note the voice went as it arrived: the swings above it that
+//              start within 0.2 s of landing (followed for 0.7 s). A wobble that starts later is not an
+//              overshoot, it counts in settling only. A wide jump swings further than a narrow one, so
+//              15 cents + 2 per semitone are free (a third 21 to 23, a fifth 29, an octave 39) and
+//              100 cents more than that scores nothing.
 //  S settling  time from landing until the note stays within 25 cents for 0.4 s (on a line smoothed
 //              over about 0.12 s, so vibrato is not punished): up to 120 ms is free, 1 s scores nothing.
 // Score = 40% landing + 30% overshoot + 30% settling. A voice that comes to rest between 25 and 50
 // cents off is measured against a 50 cent band instead and loses up to 40% of the score, more the
 // further off it rests; one that never gets within 50 cents is a miss.
+var JUMP_OVER = { free: 15, perSt: 2, zero: 100, start: 200 };
 function scoreJump(samples, a, b, opt) {
   opt = opt || {};
   var s = _trSeries(samples);
@@ -4717,9 +4745,9 @@ function scoreJump(samples, a, b, opt) {
   if (iStart < 0) { out.noStart = true; out.verdict = 'first note missing'; return out; }
   var tail = s.filter(function (p) { return p.t >= s[s.length - 1].t - 500; }).map(function (p) { return (p.m - B) * 100; });
   out.endErr = Math.round(median(tail));   // where the voice ended, in cents (+ sharp, - flat)
-  var first = [];
-  for (i = 0; i < s.length && s[i].t <= s[0].t + 600; i++) if (u[i] <= -iv / 2) first.push(u[i]);
-  var thr = Math.min((first.length ? median(first) : -iv) + 0.5, -iv / 2);   // 50 cents away from where the first note was held
+  var iMid = _trMiddle(s, function (n) { return u[n] + iv / 2; }, iStart + 1), tMid = iMid < s.length ? s[iMid].t : s[s.length - 1].t, first = [];
+  for (i = 0; i < iMid; i++) if (u[i] <= -iv / 2 && s[i].t >= tMid - 1000) first.push({ t: s[i].t, x: u[i] });   // the last second before the move
+  var held = _trHold(first, 1), thr = Math.min((held == null ? -iv : held) + 0.5, -iv / 2);   // 50 cents away from where the first note was held
   var measure = function (band) {
     var iL = -1, q, r, n, ok;
     for (q = iStart + 1; q < s.length && iL < 0; q++) {
@@ -4734,7 +4762,11 @@ function scoreJump(samples, a, b, opt) {
     for (q = iL - 1; q > 0; q--) if (u[q] <= thr) break;
     M.tLeave = Math.min(M.tLand, q + 1 <= iL && s[q + 1].t - s[q].t < 70 && u[q + 1] > thr && u[q] <= thr ? _trCross(s[q].t, u[q], s[q + 1].t, u[q + 1], thr) : s[q].t);
     M.landMs = M.tLand - M.tLeave; M.over = 0;
-    for (q = iL; q < s.length && s[q].t <= M.tLand + 700; q++) if (u[q] * 100 > M.over) M.over = u[q] * 100;
+    var up = null;   // when the swing the voice is in now began (more than 10 cents past the note)
+    for (q = iL; q < s.length && s[q].t <= M.tLand + 700; q++) {
+      if (u[q] <= 0.1) up = null; else if (up == null) up = s[q].t;
+      if ((up == null ? s[q].t : up) <= M.tLand + JUMP_OVER.start && u[q] * 100 > M.over) M.over = u[q] * 100;
+    }
     // settling: the first moment from which the smoothed line stays inside the band for 0.4 s
     var sm = [];
     for (q = iL; q < s.length; q++) {
@@ -4763,12 +4795,12 @@ function scoreJump(samples, a, b, opt) {
     out.score = tenth(25 * clamp01(1 - (Math.abs(out.endErr) - 50) / 150));
     return out;
   }
-  var fullL = 160 + 8 * iv;
-  var L = clamp01(1 - (M.landMs - fullL) / 400), O = clamp01(1 - (M.over - 15) / 100), S = M.settleMs == null ? 0 : clamp01(1 - (M.settleMs - 120) / 880);
+  var fullL = 160 + 8 * iv, freeO = JUMP_OVER.free + JUMP_OVER.perSt * iv;
+  var L = clamp01(1 - (M.landMs - fullL) / 400), O = clamp01(1 - (M.over - freeO) / JUMP_OVER.zero), S = M.settleMs == null ? 0 : clamp01(1 - (M.settleMs - 120) / 880);
   var gap = M.landMs > 250 && _trVoiced(samples, M.tLeave, M.tLand) < 0.4;   // the voice stopped between the notes
   var acc = relaxed ? 1 - 0.4 * clamp01((Math.abs(out.endErr) - 25) / 25) : 1;
   out.score = tenth(100 * (0.4 * L + 0.3 * O + 0.3 * S) * acc);
-  out.landMs = Math.round(M.landMs); out.over = Math.round(M.over); out.settleMs = M.settleMs == null ? null : Math.round(M.settleMs);
+  out.landMs = Math.round(M.landMs); out.over = Math.round(M.over); out.overFree = freeO; out.settleMs = M.settleMs == null ? null : Math.round(M.settleMs);
   out.L = L; out.O = O; out.S = S; out.acc = acc; out.tLeave = M.tLeave; out.tLand = M.tLand; out.tSettle = M.tSettle; out.relaxed = relaxed; out.gap = gap; out.band = M.band;
   var worst = Math.min(L, O, S);
   out.verdict = worst >= 0.75 ? (acc < 0.9 ? (out.endErr > 0 ? 'landed sharp' : 'landed flat') : 'clean')
@@ -4804,9 +4836,9 @@ function scoreSlide(samples, a, b) {
     for (j = i; j < s.length && s[j].t <= s[i].t + 120; j++) { n++; if (p[j] > 0.5) ok++; }
     if (ok >= n / 2) iA = i;
   }
-  var t0 = s[0].t, first = [];
-  for (i = 0; i < s.length && s[i].t <= t0 + 600; i++) if (p[i] <= 0.5) first.push(p[i]);
-  var hold = first.length ? median(first) : 0;
+  var iMid = _trMiddle(s, function (n) { return p[n] - 0.5; }, iStart + 1), first = [];
+  for (i = 0; i < iMid; i++) if (p[i] <= 0.5) first.push({ t: s[i].t, x: p[i] });
+  var hold = _trHold(first, 1 / iv) || 0;
   out.startErr = Math.round(hold * (B - A) * 100);
   if (iA < 0) {
     var reach = 0; for (i = iStart; i < s.length; i++) if (p[i] > reach) reach = p[i];
@@ -10373,7 +10405,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     if (r.noStart) return 'The first note was not heard. Hold ' + noteName(it.a) + ' first, then move.';
     if (it.kind === 'jump') {
       if (r.missed) return 'You did not reach ' + noteName(it.b) + ': you ended ' + (Math.abs(r.endErr) >= 150 ? (Math.abs(r.endErr) / 100).toFixed(1) + ' semitones ' + (r.endErr > 0 ? 'high' : 'low') : ntCents(r.endErr)) + '.';
-      var t = 'Landed in ' + ntSec(r.landMs) + (r.over > 25 ? ', shot past by ' + r.over + ' cents' : '') + (r.settleMs == null ? ', and the note never settled' : r.settleMs > 120 ? ', settled after ' + ntSec(r.settleMs) : ', and it sat still straight away') + '.';
+      var t = 'Landed in ' + ntSec(r.landMs) + (r.over > Math.max(25, r.overFree) ? ', shot past by ' + r.over + ' cents' : '') + (r.settleMs == null ? ', and the note never settled' : r.settleMs > 120 ? ', settled after ' + ntSec(r.settleMs) : ', and it sat still straight away') + '.';
       if (r.relaxed) t += ' You came to rest ' + ntCents(r.endErr) + '.';
       var tip = { 'scooped': ' You slid up into the note. Hear it in your head before you leave the first one, then go straight to it.', 'slow slide down': ' You slid down into the note. Think of stepping onto it, not sinking into it.',
         'gap between notes': ' The sound stopped between the notes. Keep performing through the jump.', 'overshot': ' You went past the note and came back. Aim at the note itself, with even air, not above it.',
