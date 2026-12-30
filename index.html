@@ -565,9 +565,7 @@ footer .btn{padding:8px 16px;font-size:14px}
 .vtbig{font-family:var(--display);font-weight:800;font-size:clamp(34px,10vw,58px);line-height:1.05;text-transform:capitalize}
 .vtype a{color:var(--accent)}
 .vtask{display:grid;gap:10px}.vtask .chip{padding:11px 18px;font-size:15px}
-#vtBoxes.three{grid-template-columns:repeat(3,minmax(0,1fr))}
-@media (max-width:480px){#vtBoxes.three{gap:6px}#vtBoxes.three .step{padding:10px}#vtBoxes.three .v{font-size:28px}#vtBoxes.three .step>.muted{font-size:10px!important}[dir=rtl] #vtBoxes.three .step>.muted{font-size:12px!important}#vtSteps{gap:8px}#vtSteps li{font-size:11px}}
-#vtRun.idle :is(#vtBoxes,#cVt,.nowrow,.tessbox){display:none}
+#vtRun.idle :is(.steps,#cVt,.nowrow,.tessbox){display:none}
 /* Daily practice: the card on the home page, the plan's own page (streak, today's steps, goals) and
    the two strips shown on an exercise that is one of today's steps */
 .ptile{display:grid;grid-template-columns:46px minmax(0,1fr) auto;align-items:center;gap:12px;padding:12px 14px 12px 12px;border-radius:16px;color:var(--fg);background:var(--panel);border:1px solid var(--line)}
@@ -1050,28 +1048,21 @@ var KV_AR = {
 "Is it a man's or a woman's voice?": "هل الصوت لرجل أم لامرأة؟",
 "Man's voice": "صوت رجل",
 "Woman's voice": "صوت امرأة",
-"End of strong voice": "نهاية الصوت القوي",
-"END OF STRONG VOICE": "نهاية الصوت القوي",
 "Choose the voice first, then press start.": "اختر الصوت أولاً، ثم اضغط «ابدأ».",
 "Press start and perform on \"ah\". Hold each note steady for 3 seconds.": "اضغط «ابدأ» وأدِّ على «آه». امسك كل نوتة 3 ثوانٍ.",
-"Step 2: go up in your strong voice, the one you speak with. Stop at the last note before it turns light or flips to falsetto, without pushing. Hold it steady for 3 seconds.": "الخطوة 2: اصعد بصوتك القوي، الصوت الذي تتكلم به. توقف عند آخر نوتة قبل أن يصبح خفيفاً أو يتحول إلى الفالسيتو، دون ضغط. امسكها 3 ثوانٍ.",
-"Step 3: now the highest note that still feels easy. Falsetto counts here. Hold it steady for 3 seconds. If nothing higher feels easy, press Show my voice type.": "الخطوة 3: الآن أعلى نوتة ما زالت سهلة. الفالسيتو محسوب هنا. امسكها 3 ثوانٍ. إن لم تكن هناك نوتة أعلى سهلة، فاضغط «اعرض نوع صوتي».",
-"Next: end of strong voice": "التالي: نهاية الصوت القوي",
 "That sounded creaky (vocal fry), so it does not count. Come up to the lowest note that still sounds full and hold that one instead.": "بدا الصوت متشققاً (قرقرة صوتية)، لذلك لم يُحسب. اصعد إلى أدنى نوتة ما زال صوتها ممتلئاً وامسكها بدلاً منها.",
-"No note set yet. Go up in your strong voice and hold the last strong note for 3 seconds.": "لم تُحدَّد أي نوتة بعد. اصعد بصوتك القوي وامسك آخر نوتة قوية 3 ثوانٍ.",
-"Strong voice up to": "الصوت القوي حتى",
 "This result is from an older version of the test, which only looked at the middle of your range. Take the test again for a better answer.": "هذه النتيجة من نسخة أقدم من الاختبار كانت تنظر إلى منتصف مداك فقط. أعد الاختبار لتحصل على جواب أدق.",
 "Contralto profondo is not an official name. Many teachers just say contralto.": "كونترالتو بروفوندو ليس اسماً رسمياً. كثير من المعلمين يقولون كونترالتو فقط.",
 "You could also perform as a countertenor": "يمكنك أيضاً الأداء ككاونترتينور",
 "Countertenors perform around E3 to E5, mostly in falsetto.": "الكاونترتينور يؤدي نحو E3 إلى E5، غالباً بالفالسيتو.",
 "It is a way of performing, so your voice type stays the same.": "هو أسلوب أداء، لذلك يبقى نوع صوتك كما هو.",
 "A voice this low is usually a bass.": "من يؤدي بهذا الانخفاض يكون صوته عادةً من نوع باص.",
-"A bass goes down to G2 or lower, and the strong voice ends by D4.": "الباص ينزل إلى G2 أو أدنى، وينتهي صوته القوي عند D4 أو قبلها.",
-"A tenor starts at B2 or higher, and the strong voice reaches F4 or higher.": "التينور يبدأ من B2 أو أعلى، ويصل صوته القوي إلى F4 أو أعلى.",
+"A bass goes down to G2 or lower, and usually up to about D4.": "الباص ينزل إلى G2 أو أدنى، ويصعد عادةً إلى نحو D4.",
+"A tenor starts at B2 or higher, and reaches F4 or higher.": "التينور يبدأ من B2 أو أعلى، ويصل إلى F4 أو أعلى.",
 "A bass goes down to G2 or lower.": "الباص ينزل إلى G2 أو أدنى.",
-"That is low enough for a bass, but the strong voice of a bass ends by D4.": "هذا منخفض بما يكفي للباص، لكن الصوت القوي للباص ينتهي عند D4 أو قبلها.",
+"That is low enough for a bass, but a bass usually goes up to about D4.": "هذا منخفض بما يكفي للباص، لكن الباص يصعد عادةً إلى نحو D4 فقط.",
 "A tenor starts at B2 or higher.": "التينور يبدأ من B2 أو أعلى.",
-"The strong voice of a tenor reaches F4 or higher.": "الصوت القوي للتينور يصل إلى F4 أو أعلى.",
+"A tenor reaches F4 or higher.": "التينور يصل إلى F4 أو أعلى.",
 "A contralto goes down to G3 or lower, and up to about E5.": "الكونترالتو ينزل إلى G3 أو أدنى، ويصعد إلى نحو E5.",
 "A soprano starts at A3 or higher, and reaches G5 or higher.": "السوبرانو يبدأ من A3 أو أعلى، ويصل إلى G5 أو أعلى.",
 "That is low enough for a contralto, but a contralto goes up to about E5.": "هذا منخفض بما يكفي للكونترالتو، لكن الكونترالتو يصعد إلى نحو E5 فقط.",
@@ -2634,11 +2625,8 @@ var KV_ARP = (function () {
     ['{1} is also close: {2}.', function (a, b) { return the(a) + ' قريب أيضاً: ' + also(b) + '.'; }],
     ['{1} are also close: {2}.', function (a, b) { return a.split(' and ').map(the).join(' و') + ' قريبان أيضاً: ' + also(b) + '.'; }],
     ['{1} is set as your lowest comfortable note. Hold another note for 3 seconds to change it.', '{1} هي الآن أدنى نوتة مريحة لك. امسك نوتة أخرى 3 ثوانٍ لتغييرها.'],
-    ['strong {1}', 'قوي {1}'],
-    ['{1} is set as the end of your strong voice. Hold another note for 3 seconds to change it.', '{1} هي الآن نهاية صوتك القوي. امسك نوتة أخرى 3 ثوانٍ لتغييرها.'],
     ['Your lowest comfortable note is {1}.', 'أدنى نوتة مريحة لك هي {1}.'],
     ['Your highest comfortable note is {1}.', 'أعلى نوتة مريحة لك هي {1}.'],
-    ['Your strong voice ends at {1}.', 'ينتهي صوتك القوي عند {1}.'],
     ['You are comfortable up to {1}.', 'أنت مرتاح حتى {1}.'],
     ['{1} is not far enough above your lowest note ({2}). Go higher and hold that note for 3 seconds.', '{1} ليست أعلى بما يكفي من أدنى نوتة لك ({2}). اصعد أكثر وامسك تلك النوتة 3 ثوانٍ.'],
     ['{1} is set as your highest comfortable note. Hold another note for 3 seconds to change it.', '{1} هي الآن أعلى نوتة مريحة لك. امسك نوتة أخرى 3 ثوانٍ لتغييرها.'],
@@ -3176,11 +3164,10 @@ var KV_ARP = (function () {
     <p class="muted" id="vtDesc" style="font-size:14px;margin:0">Find the notes that feel easy for you, without pushing or straining. They decide your voice type and the notes the tests use. This one is not scored.</p>
     <div id="vtRun" class="run" style="border-top:0;padding-top:0">
       <div class="vtask" id="vtAsk" role="group" aria-labelledby="vtAskT"><b id="vtAskT">Is it a man's or a woman's voice?</b><div class="row"><button class="chip" data-voice="m" aria-pressed="false">Man's voice</button><button class="chip" data-voice="w" aria-pressed="false">Woman's voice</button></div></div>
-      <ol class="rsteps" id="vtSteps"><li>Lowest comfortable</li><li id="vtLiTop">End of strong voice</li><li>Highest comfortable</li><li>Voice type</li></ol>
+      <ol class="rsteps" id="vtSteps" style="grid-template-columns:repeat(3,1fr)"><li>Lowest comfortable</li><li>Highest comfortable</li><li>Voice type</li></ol>
       <p id="vtMsg"></p>
-      <div class="steps" id="vtBoxes">
+      <div class="steps">
         <div class="step" id="vtStepLo"><div class="muted" style="font-size:12px">LOWEST COMFORTABLE</div><div class="v" id="vtLo">–</div><div class="reg" id="vtLoHz">&nbsp;</div></div>
-        <div class="step" id="vtStepTop"><div class="muted" style="font-size:12px">END OF STRONG VOICE</div><div class="v" id="vtTop">–</div><div class="reg" id="vtTopHz">&nbsp;</div></div>
         <div class="step" id="vtStepHi"><div class="muted" style="font-size:12px">HIGHEST COMFORTABLE</div><div class="v" id="vtHi">–</div><div class="reg" id="vtHiHz">&nbsp;</div></div>
       </div>
       <canvas class="trail" id="cVt"></canvas>
@@ -3576,35 +3563,34 @@ var RARE_TYPES = {
   'basso profondo': { name: 'basso profondo', rare: true, lo: 36, hi: 64, about: 'a rare and very deep bass, comfortable at C2 or lower' },
   'contralto profondo': { name: 'contralto profondo', rare: true, lo: 48, hi: 72, about: 'a rare and very low contralto, comfortable at C3 or lower' }
 };
-// The voice type from the three things the Voice Type test asks (MIDI). voice: 'm' (a man's voice) or
-// 'w' (a woman's). lo, hi: the lowest and the highest comfortable note. top (men only): where the
-// strong voice ends, before it turns light or flips to falsetto.
+// The voice type from what the Voice Type test asks (MIDI). voice: 'm' (a man's voice) or 'w' (a
+// woman's). lo, hi: the lowest and the highest comfortable note.
 // Most voices are medium, so the middle type is the answer unless the notes show a low or a high one:
-//   man    bass: F2 or lower, or G2 or lower with a strong voice that ends by D4
-//          tenor: B2 or higher, with a strong voice up to F4 or higher
+//   man    bass: F2 or lower, or G2 or lower with nothing comfortable above D4
+//          tenor: B2 or higher, and comfortable at F4 or higher
 //   woman  contralto: G3 or lower, and nothing comfortable above E5
 //          soprano: A3 or higher, and comfortable at G5 or higher
-// The limits follow the ranges of the Harvard and Grove dictionaries of music and, for the strong
-// voice, the upper register change of each male voice (Richard Miller).
-function voiceTypeName(voice, lo, hi, top) {
+// The limits follow the ranges of the Harvard and Grove dictionaries of music and, for the high notes
+// of men, the upper register change of each male voice (Richard Miller). The test does not ask where
+// the strong voice ends (Hasan, 2026-12-30: that step was built and left out), so a man's high note can
+// be falsetto. That is why the type below is named as close too in the cases where it may hide one.
+function voiceTypeName(voice, lo, hi) {
   if (voice === 'm') {
     if (lo <= 36) return 'basso profondo';
-    if (lo <= 41 || (lo <= 43 && top <= 62)) return 'bass';
-    return lo >= 47 && top >= 65 ? 'tenor' : 'baritone';
+    if (lo <= 41 || (lo <= 43 && hi <= 62)) return 'bass';
+    return lo >= 47 && hi >= 65 ? 'tenor' : 'baritone';
   }
   if (lo <= 48) return 'contralto profondo';
   if (lo <= 55 && hi <= 76) return 'contralto';
   return lo >= 57 && hi >= 79 ? 'soprano' : 'mezzo-soprano';
 }
-// { type, alts: the types one semitone away, counter: also comfortable where countertenors perform }
-function voiceTypeOf(voice, lo, hi, top) {
-  if (top == null) top = hi;
+// { type, alts: the types that are close, counter: also comfortable where countertenors perform }
+function voiceTypeOf(voice, lo, hi) {
   var find = function (n) { return RARE_TYPES[n] || VOICE_TYPES.filter(function (v) { return v.name === n; })[0]; };
-  var name = voiceTypeName(voice, lo, hi, top), alts = [];
-  [[-1, 0], [1, 0], [0, -1], [0, 1]].forEach(function (d) {
-    var n = voiceTypeName(voice, lo + d[0], hi + d[1], top + d[1]);
-    if (n !== name && alts.indexOf(n) < 0) alts.push(n);
-  });
+  var name = voiceTypeName(voice, lo, hi), alts = [], add = function (n) { if (n !== name && alts.indexOf(n) < 0) alts.push(n); };
+  if (name === 'baritone' && lo <= 43) add('bass');
+  if (name === 'tenor' && lo <= 50 && hi > 69) add('baritone');   // above A4 it may be falsetto
+  [[-1, 0], [1, 0], [0, -1], [0, 1]].forEach(function (d) { add(voiceTypeName(voice, lo + d[0], hi + d[1])); });   // one semitone away
   return { type: find(name), alts: alts.slice(0, 2).map(find), counter: voice === 'm' && hi >= 76 };
 }
 // Results from before 2026-12-30 have only the two comfortable notes. They keep the type they got until
@@ -6414,14 +6400,14 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
   // The six voice types offered in the home page picker (the user's pick is kept in pitchlab.voice)
   var PICK_TYPES = ['bass', 'baritone', 'tenor', 'contralto', 'mezzo-soprano', 'soprano'].map(function (n) { return VOICE_TYPES.filter(function (v) { return v.name === n; })[0]; });
   var voiceOpen = false;
-  var vtest = { step: 'idle', voice: null, lo: null, top: null, hi: null, cur: null, stepT0: 0 };   // the Voice Type test (see further down)
+  var vtest = { step: 'idle', voice: null, lo: null, hi: null, cur: null, stepT0: 0 };   // the Voice Type test (see further down)
   function chosenVoice() { var n = store.get('pitchlab.voice'); return PICK_TYPES.filter(function (v) { return v.name === n; })[0] || null; }
   // The Voice Type test decides the voice type: the comfortable range it measured is kept in
-  // pitchlab.comfort ({lo, hi, top, voice}, MIDI; see voiceTypeOf). The singer can also choose a type from the list
+  // pitchlab.comfort ({lo, hi, voice}, MIDI; see voiceTypeOf). The singer can also choose a type from the list
   // (pitchlab.voice): then that type is shown and the tests use its usual notes, even when it is
   // the same type the test found. "Use test result" (no choice stored) goes back to the test.
   function comfortRange() { var c = store.get('pitchlab.comfort'); return c && c.hi > c.lo ? c : null; }
-  function testedResult() { var c = comfortRange(); return !c ? null : c.voice ? voiceTypeOf(c.voice, c.lo, c.hi, c.top) : voiceTypeFromComfort(c.lo, c.hi); }
+  function testedResult() { var c = comfortRange(); return !c ? null : c.voice ? voiceTypeOf(c.voice, c.lo, c.hi) : voiceTypeFromComfort(c.lo, c.hi); }
   function testedVoice() { var r = testedResult(); return r && r.type; }
   function voiceTypeFor() { return chosenVoice() || testedVoice(); }
   // The singer's own comfortable range, which the tests take their notes from while "Use test
@@ -7760,22 +7746,18 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
   showResults(); rngReset();
 
   // ---------- Voice Type test ----------
-  // First: a man's or a woman's voice. Then hold the lowest comfortable note, for a man the note where
-  // the strong voice ends, and the highest comfortable note, 3 seconds each. Unlike Range finder the
-  // LAST note held in a step counts, so the singer can settle on the note that feels right instead of
+  // First: a man's or a woman's voice. Then hold the lowest comfortable note and the highest
+  // comfortable note, 3 seconds each. Unlike Range finder the LAST note held in a step counts, so the singer can settle on the note that feels right instead of
   // being stuck with the furthest one reached. Not scored. The result (pitchlab.comfort) decides the
   // voice type (voiceTypeOf) and its lowest to highest note is where the tests take their notes from.
   var VT_HOLD = 3000;
-  var VT_BOX = { lo: 'Lo', top: 'Top', hi: 'Hi' };
+  var VT_BOX = { lo: 'Lo', hi: 'Hi' };
   var VT_MSG = {
     ask: 'Choose the voice first, then press start.',
     idle: 'Press start and perform on "ah". Hold each note steady for 3 seconds.',
     lo: 'Step 1: slide down to the lowest note that still feels easy and sounds full. Not the very bottom of your voice. Hold it steady for 3 seconds.',
-    top: 'Step 2: go up in your strong voice, the one you speak with. Stop at the last note before it turns light or flips to falsetto, without pushing. Hold it steady for 3 seconds.',
-    hi: 'Step 2: now go up to the highest note you can hold without straining or pushing louder. Hold it steady for 3 seconds.',
-    hi3: 'Step 3: now the highest note that still feels easy. Falsetto counts here. Hold it steady for 3 seconds. If nothing higher feels easy, press Show my voice type.'
+    hi: 'Step 2: now go up to the highest note you can hold without straining or pushing louder. Hold it steady for 3 seconds.'
   };
-  function vtSeq() { return vtest.voice === 'w' ? ['lo', 'hi'] : ['lo', 'top', 'hi']; }
   var vtPlaying = false;
   function vtHoldUI(p, txt) {
     $('vtHoldBar').style.width = Math.round(Math.min(1, p) * 100) + '%';
@@ -7783,31 +7765,29 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     $('vtHoldMsg').textContent = txt || 'Hold one note steady for 3 seconds to set it.';
   }
   function vtUI() {
-    var st = vtest.step, man = vtest.voice !== 'w', at = vtSeq().indexOf(st);
+    var st = vtest.step, at = ['lo', 'hi'].indexOf(st);
     Object.keys(VT_BOX).forEach(function (k) {
       var g = vtest[k], id = 'vt' + VT_BOX[k];
       $(id).textContent = g ? noteName(g.n) : '–'; $(id + 'Hz').innerHTML = g ? m2f(g.m).toFixed(0) + ' Hz' : '&nbsp;';
       $('vtStep' + VT_BOX[k]).classList.toggle('active', st === k);
     });
-    $('vtStepTop').hidden = $('vtLiTop').hidden = !man; $('vtBoxes').classList.toggle('three', man);
-    $('vtSteps').style.gridTemplateColumns = 'repeat(' + (man ? 4 : 3) + ',minmax(0,1fr))';
-    document.querySelectorAll('#vtSteps li:not([hidden])').forEach(function (li, i) { li.className = i === at ? 'on' : i < at ? 'done' : ''; });
+    document.querySelectorAll('#vtSteps li').forEach(function (li, i) { li.className = i === at ? 'on' : i < at ? 'done' : ''; });
     $('vtAsk').hidden = st !== 'idle'; $('vtRun').classList.toggle('idle', st === 'idle');
     document.querySelectorAll('#vtAsk [data-voice]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.voice === vtest.voice); });
-    $('vtNext').textContent = st === 'idle' ? 'Start' : st === 'hi' ? 'Show my voice type' : vtSeq()[at + 1] === 'top' ? 'Next: end of strong voice' : 'Next: highest comfortable note';
+    $('vtNext').textContent = st === 'idle' ? 'Start' : st === 'hi' ? 'Show my voice type' : 'Next: highest comfortable note';
     $('vtNext').className = st === 'idle' ? 'btn' : 'btn sky'; $('vtNext').disabled = st === 'idle' && !vtest.voice;
     $('vtCancel').hidden = st === 'idle'; $('vtCancel').textContent = 'Start over';
   }
   function vtReset() {
     var c = comfortRange();
-    vtest.step = 'idle'; vtest.lo = vtest.top = vtest.hi = vtest.cur = null;
+    vtest.step = 'idle'; vtest.lo = vtest.hi = vtest.cur = null;
     if (!vtest.voice && c && c.voice) vtest.voice = c.voice;   // the answer of the last test is filled in
     $('vtMsg').textContent = vtest.voice ? VT_MSG.idle : VT_MSG.ask; $('vtNow').textContent = '–'; $('vtWarn').hidden = true; vtHoldUI(0); vtUI();
   }
   document.querySelectorAll('#vtAsk [data-voice]').forEach(function (b) { b.onclick = function () { vtest.voice = b.dataset.voice; vtReset(); }; });
   function vtStep(k) {
     vtest.step = k; vtest.cur = null; vtest.stepT0 = performance.now();
-    $('vtMsg').textContent = VT_MSG[k === 'hi' && vtest.top ? 'hi3' : k]; $('vtNow').textContent = '–'; $('vtWarn').hidden = true; vtHoldUI(0); vtUI();
+    $('vtMsg').textContent = VT_MSG[k]; $('vtNow').textContent = '–'; $('vtWarn').hidden = true; vtHoldUI(0); vtUI();
   }
   // back to the start of the page, with the question on top
   function vtBegin() {
@@ -7822,7 +7802,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
   }
   eng.subs.push(function (m, now) {
     if (tab !== 'vtype' || vtest.step === 'idle') return;
-    var k = vtest.step, word = k === 'lo' ? 'your lowest comfortable note' : k === 'hi' ? 'your highest comfortable note' : 'the end of your strong voice', got = vtest[k];
+    var k = vtest.step, word = k === 'lo' ? 'your lowest comfortable note' : 'your highest comfortable note', got = vtest[k];
     var setTxt = function (g) { return noteName(g.n) + ' is set as ' + word + '. Hold another note for 3 seconds to change it.'; };
     var h = heldNoteInfo(eng.trail, now, 500);   // what you are on right now
     $('vtNow').textContent = h ? noteName(h.m) : '–';
@@ -7845,21 +7825,17 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
   });
   $('vtNext').onclick = async function () {
     if (!(await ensureMic())) return;
-    var k = vtest.step, seq = vtSeq(), got = vtest[k];
+    var k = vtest.step, got = vtest[k];
     if (k === 'idle') { if (vtest.voice) vtStep('lo'); return; }
-    if (k === 'hi' && !got && vtest.top) got = vtest.hi = vtest.top;   // nothing higher feels easy
-    if (!got) { $('vtMsg').textContent = k === 'lo' ? 'No note set yet. Perform a low, easy note and hold it steady on that one note for 3 seconds.' : k === 'top' ? 'No note set yet. Go up in your strong voice and hold the last strong note for 3 seconds.' : 'No high note set yet. Go up to a high note that still feels easy and hold it steady for 3 seconds.'; return; }
-    if (k !== 'lo' && got.n - vtest.lo.n < 5) { $('vtMsg').textContent = noteName(got.n) + ' is not far enough above your lowest note (' + noteName(vtest.lo.n) + '). Go higher and hold that note for 3 seconds.'; return; }
+    if (!got) { $('vtMsg').textContent = k === 'lo' ? 'No note set yet. Perform a low, easy note and hold it steady on that one note for 3 seconds.' : 'No high note set yet. Go up to a high note that still feels easy and hold it steady for 3 seconds.'; return; }
+    if (k === 'hi' && got.n - vtest.lo.n < 5) { $('vtMsg').textContent = noteName(got.n) + ' is not far enough above your lowest note (' + noteName(vtest.lo.n) + '). Go higher and hold that note for 3 seconds.'; return; }
     if (k === 'hi') { vtFinish(); return; }
-    if (k === 'lo') view.c = got.m + 9;
-    vtStep(seq[seq.indexOf(k) + 1]);
+    view.c = got.m + 9; vtStep('hi');
   };
   $('vtAgain').onclick = vtBegin;
   $('vtCancel').onclick = vtBegin;
   function vtFinish() {
-    var out = { voice: vtest.voice, lo: vtest.lo.n, hi: vtest.hi.n };
-    if (vtest.top) { out.top = vtest.top.n; out.hi = Math.max(out.hi, out.top); }
-    store.set('pitchlab.comfort', out);
+    store.set('pitchlab.comfort', { voice: vtest.voice, lo: vtest.lo.n, hi: vtest.hi.n });
     store.set('pitchlab.voice', null);   // a fresh test decides the voice type; it can be changed by hand again afterwards
     vtReset(); voiceChanged(); window.scrollTo(0, 0);
   }
@@ -7869,15 +7845,15 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
   }
   // Why this type and not the one next to it, in the limits of voiceTypeName
   function vtReasons(name, c) {
-    var lo = noteName(c.lo), hi = noteName(c.hi), top = noteName(c.top != null ? c.top : c.hi), out = [];
-    var low = 'Your lowest comfortable note is ' + lo + '.', high = 'Your highest comfortable note is ' + hi + '.', strong = 'Your strong voice ends at ' + top + '.';
+    var lo = noteName(c.lo), hi = noteName(c.hi), out = [];
+    var low = 'Your lowest comfortable note is ' + lo + '.', high = 'Your highest comfortable note is ' + hi + '.';
     if (name === 'basso profondo' || name === 'contralto profondo') out = [low];
-    else if (name === 'bass') out = c.lo <= 41 ? [low, 'A voice this low is usually a bass.'] : [low, strong, 'A bass goes down to G2 or lower, and the strong voice ends by D4.'];
-    else if (name === 'tenor') out = [low, strong, 'A tenor starts at B2 or higher, and the strong voice reaches F4 or higher.'];
+    else if (name === 'bass') out = c.lo <= 41 ? [low, 'A voice this low is usually a bass.'] : [low, high, 'A bass goes down to G2 or lower, and usually up to about D4.'];
+    else if (name === 'tenor') out = [low, high, 'A tenor starts at B2 or higher, and reaches F4 or higher.'];
     else if (name === 'baritone') {
-      out = c.lo > 43 ? [low, 'A bass goes down to G2 or lower.'] : [low, 'That is low enough for a bass, but the strong voice of a bass ends by D4.'];
+      out = c.lo > 43 ? [low, 'A bass goes down to G2 or lower.'] : [low, 'That is low enough for a bass, but a bass usually goes up to about D4.'];
       if (c.lo > 43 && c.lo < 47) out.push('A tenor starts at B2 or higher.');
-      else out.push(strong, c.lo >= 47 ? 'The strong voice of a tenor reaches F4 or higher.' : '');
+      else out.push(high, c.lo >= 47 ? 'A tenor reaches F4 or higher.' : '');
     } else if (name === 'contralto') out = [low, high, 'A contralto goes down to G3 or lower, and up to about E5.'];
     else if (name === 'soprano') out = [low, high, 'A soprano starts at A3 or higher, and reaches G5 or higher.'];
     else out = [low, c.lo <= 55 ? 'That is low enough for a contralto, but a contralto goes up to about E5.' : 'A contralto goes down to G3 or lower.', high, c.hi < 79 ? 'A soprano reaches G5 or higher.' : 'A soprano starts at A3 or higher.'];
@@ -7889,8 +7865,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     var c = comfortRange(); if (!c) return;
     var R = testedResult(), tested = R.type, vt = tested, U = saved.use, z = comfortZoneOf(vt);
     $('vtFinal').innerHTML = '<div><div class="muted" style="font:600 11px var(--body);letter-spacing:.14em;text-transform:uppercase">Your voice type</div><div class="vtbig">' + vt.name + '</div>'
-      + '<div class="muted" style="font-size:13px;margin-top:4px">' + 'Comfortable range ' + noteName(c.lo) + ' to ' + noteName(c.hi) + ' · ' + octaves(c.hi - c.lo) + ' octaves</div>'
-      + (c.top != null ? '<div class="muted" style="font-size:13px">Strong voice up to ' + noteName(c.top) + '</div>' : '') + '</div>';
+      + '<div class="muted" style="font-size:13px;margin-top:4px">' + 'Comfortable range ' + noteName(c.lo) + ' to ' + noteName(c.hi) + ' · ' + octaves(c.hi - c.lo) + ' octaves</div></div>';
     $('vtPlayLo').textContent = '▶ Lowest (' + noteName(c.lo) + ')'; $('vtPlayHi').textContent = '▶ Highest (' + noteName(c.hi) + ')';
     $('vtCap').textContent = 'Blue keys: your comfortable range.' + (U ? ' Yellow keys: the rest of your full range from Range finder.' : '') + ' Grey line: where a ' + vt.name + ' is usually most at ease (' + noteName(z.lo) + '–' + noteName(z.hi) + ').';
     var html = '<h3>Why ' + tested.name + '</h3><p>' + (c.voice ? vtReasons(tested.name, c) : 'This result is from an older version of the test, which only looked at the middle of your range. Take the test again for a better answer.') + '</p><p>' + 'A ' + tested.name + ' is ' + tested.about + '.</p>';
@@ -7934,8 +7909,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     if (vtest.step === 'idle') return;
     var w = liveWindow(now, 10), marks = [];
     if (vtest.lo) marks.push({ m: vtest.lo.m, color: C.sky, label: 'low ' + noteName(vtest.lo.n) });
-    if (vtest.top) marks.push({ m: vtest.top.m, color: C.good, label: 'strong ' + noteName(vtest.top.n) });
-    if (vtest.hi && vtest.hi !== vtest.top) marks.push({ m: vtest.hi.m, color: C.coral, label: 'high ' + noteName(vtest.hi.n) });
+    if (vtest.hi) marks.push({ m: vtest.hi.m, color: C.coral, label: 'high ' + noteName(vtest.hi.n) });
     drawTrail($('cVt'), eng.trail, Object.assign(w, { marks: marks }));
   }
   vtReset();
