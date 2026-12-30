@@ -1139,7 +1139,8 @@ var KV_AR = {
 "the lowest of the three usual male voices: dark, heavy and resonant, at home around E2 to E4": "أدنى الأصوات الرجالية الثلاثة المعتادة: داكن وثقيل ورنّان، ومجاله المريح نحو E2 إلى E4",
 "the most common male voice: warm and full, sitting between bass and tenor, around A2 to A4": "أكثر الأصوات الرجالية شيوعاً: دافئ وممتلئ، يقع بين الباص والتينور، نحو A2 إلى A4",
 "the highest common male voice: bright and ringing, around C3 to C5": "أعلى الأصوات الرجالية الشائعة: ساطع ورنّان، نحو C3 إلى C5",
-"a male voice performing mostly in head voice or falsetto, roughly alto territory, around G3 to F5": "صوت رجالي يؤدي غالباً بصوت الرأس أو الفالسيتو، في مجال الألتو تقريباً، نحو G3 إلى F5",
+"a rare and very high male voice, performing mostly in falsetto, around E3 to E5": "صوت رجالي نادر وعالٍ جداً، يؤدي غالباً بالفالسيتو، نحو E3 إلى E5",
+"A countertenor starts at about E3, and reaches E5 or higher.": "الكاونترتينور يبدأ من نحو E3، ويصل إلى E5 أو أعلى.",
 "the lowest and rarest of the three usual female voices: rich and dark, around F3 to F5": "أدنى الأصوات النسائية الثلاثة المعتادة وأندرها: غني وداكن، نحو F3 إلى F5",
 "the middle female voice: warm with a strong middle register, around A3 to A5": "الصوت النسائي الأوسط: دافئ وله طبقة وسطى قوية، نحو A3 إلى A5",
 "the highest female voice: light and bright, around C4 to C6": "أعلى الأصوات النسائية: خفيف وساطع، نحو C4 إلى C6",
@@ -3532,7 +3533,7 @@ var VOICE_TYPES = [
   { name: 'bass', lo: 40, hi: 64, about: 'the lowest of the three usual male voices: dark, heavy and resonant, at home around E2 to E4' },
   { name: 'baritone', lo: 45, hi: 69, about: 'the most common male voice: warm and full, sitting between bass and tenor, around A2 to A4' },
   { name: 'tenor', lo: 48, hi: 72, about: 'the highest common male voice: bright and ringing, around C3 to C5' },
-  { name: 'countertenor', lo: 55, hi: 77, about: 'a male voice performing mostly in head voice or falsetto, roughly alto territory, around G3 to F5' },
+  { name: 'countertenor', lo: 52, hi: 76, about: 'a rare and very high male voice, performing mostly in falsetto, around E3 to E5' },
   { name: 'contralto', lo: 53, hi: 77, about: 'the lowest and rarest of the three usual female voices: rich and dark, around F3 to F5' },
   { name: 'mezzo-soprano', lo: 57, hi: 81, about: 'the middle female voice: warm with a strong middle register, around A3 to A5' },
   { name: 'soprano', lo: 60, hi: 84, about: 'the highest female voice: light and bright, around C4 to C6' }];
@@ -3568,6 +3569,7 @@ var RARE_TYPES = {
 // Most voices are medium, so the middle type is the answer unless the notes show a low or a high one:
 //   man    bass: F2 or lower, or G2 or lower with nothing comfortable above D4
 //          tenor: B2 or higher, and comfortable at F4 or higher
+//          countertenor: E3 or higher, and comfortable at E5 or higher
 //   woman  contralto: G3 or lower, and nothing comfortable above E5
 //          soprano: A3 or higher, and comfortable at G5 or higher
 // The limits follow the ranges of the Harvard and Grove dictionaries of music and, for the high notes
@@ -3578,6 +3580,7 @@ function voiceTypeName(voice, lo, hi) {
   if (voice === 'm') {
     if (lo <= 36) return 'basso profondo';
     if (lo <= 41 || (lo <= 43 && hi <= 62)) return 'bass';
+    if (lo >= 52 && hi >= 76) return 'countertenor';
     return lo >= 47 && hi >= 65 ? 'tenor' : 'baritone';
   }
   if (lo <= 48) return 'contralto profondo';
@@ -3591,7 +3594,7 @@ function voiceTypeOf(voice, lo, hi) {
   if (name === 'baritone' && lo <= 43) add('bass');
   if (name === 'tenor' && lo <= 50 && hi > 69) add('baritone');   // above A4 it may be falsetto
   [[-1, 0], [1, 0], [0, -1], [0, 1]].forEach(function (d) { add(voiceTypeName(voice, lo + d[0], hi + d[1])); });   // one semitone away
-  return { type: find(name), alts: alts.slice(0, 2).map(find), counter: voice === 'm' && hi >= 76 };
+  return { type: find(name), alts: alts.slice(0, 2).map(find), counter: voice === 'm' && hi >= 76 && name !== 'countertenor' };
 }
 // Results from before 2026-12-30 have only the two comfortable notes. They keep the type they got until
 // the test is taken again: the one whose comfortable zone has its middle closest to the middle of
@@ -7850,6 +7853,7 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     if (name === 'basso profondo' || name === 'contralto profondo') out = [low];
     else if (name === 'bass') out = c.lo <= 41 ? [low, 'A voice this low is usually a bass.'] : [low, high, 'A bass goes down to G2 or lower, and usually up to about D4.'];
     else if (name === 'tenor') out = [low, high, 'A tenor starts at B2 or higher, and reaches F4 or higher.'];
+    else if (name === 'countertenor') out = [low, high, 'A countertenor starts at about E3, and reaches E5 or higher.'];
     else if (name === 'baritone') {
       out = c.lo > 43 ? [low, 'A bass goes down to G2 or lower.'] : [low, 'That is low enough for a bass, but a bass usually goes up to about D4.'];
       if (c.lo > 43 && c.lo < 47) out.push('A tenor starts at B2 or higher.');
