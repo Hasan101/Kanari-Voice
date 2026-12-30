@@ -1237,7 +1237,7 @@ var KV_AR = {
 "Flamingo": "الفلامنغو",
 "Score 90 or more on Register bridge": "احصل على 90 أو أكثر في جسر الطبقات",
 "Register bridge 90": "جسر الطبقات 90",
-"Great horned owl": "البومة",
+"Owl": "البومة",
 "Hold a Long tone for the full 30 seconds, or a Long hiss for 45 seconds": "امسك النوتة الطويلة 30 ثانية كاملة، أو الهسهسة الطويلة 45 ثانية",
 "Long tone 30 s or Long hiss 45 s": "النوتة الطويلة 30 ث أو الهسهسة الطويلة 45 ث",
 "Nightingale": "العندليب",
@@ -1253,7 +1253,7 @@ var KV_AR = {
 "Reach Gold or higher on all six tests": "ابلغ الرتبة الذهبية أو أعلى في الاختبارات الستة كلها",
 "Gold on all six tests": "ذهبي في الاختبارات الستة كلها",
 "of 6 tests": "من 6 اختبارات",
-"Bald eagle": "النسر",
+"Eagle": "النسر",
 "Keep a 30-day streak in Daily practice": "حافظ على سلسلة 30 يوماً في التمرين اليومي",
 "30-day streak": "سلسلة 30 يوماً",
 "of 30 days": "من 30 يوماً",
@@ -6144,7 +6144,8 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
   // Hasan, 2026-12-23: more birds for the profile picture, each won by reaching a goal in training or in
   // a test ("having a streak of 30 days gives you the eagle"). His own six (parakeet, cockatiel, African
   // grey, blue-and-gold macaw, great horned owl, bald eagle) and eight more; the goals are his, with his
-  // three changes (10 Range sirens only, Register bridge 90, Diamond in every test).
+  // three changes (10 Range sirens only, Register bridge 90, Diamond in every test). On 2026-12-30 he
+  // shortened two names: Owl and Eagle.
   // k: the letter saved and shared; it never changes and is the bird's place in this list (a to n).
   // bg: the background its frame is drawn with (BGS). col: the colour of its frame (glow: a lighter one
   // for the scene when the frame is dark). tone: how high its sound sits (sBird, 0 to 6). test: is the
@@ -6157,12 +6158,12 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
     { k: 'd', name: 'Cockatiel', goal: 'Score 90 or more on Pitch match', short: 'Pitch match 90', bg: 'a', col: '#f39a2b', tone: 2, test: function (F) { return F.pb('pitch') >= 90; } },
     { k: 'e', name: 'Lyrebird', goal: 'Score 90 or more on Note transition', short: 'Note transition 90', bg: 'a', col: '#a98be0', tone: 2, test: function (F) { return F.pb('trans') >= 90; } },
     { k: 'f', name: 'Flamingo', goal: 'Score 90 or more on Register bridge', short: 'Register bridge 90', bg: 'a', col: '#ff8fb1', tone: 2, test: function (F) { return F.pb('register-bridge') >= 90; } },
-    { k: 'g', name: 'Great horned owl', goal: 'Hold a Long tone for the full 30 seconds, or a Long hiss for 45 seconds', short: 'Long tone 30 s or Long hiss 45 s', bg: 'c', col: '#5a4fcf', glow: '#8f86ee', tone: 3, test: function (F) { return F.long >= LONG_FULL - 0.2 || F.hiss >= 45; } },
+    { k: 'g', name: 'Owl', goal: 'Hold a Long tone for the full 30 seconds, or a Long hiss for 45 seconds', short: 'Long tone 30 s or Long hiss 45 s', bg: 'c', col: '#5a4fcf', glow: '#8f86ee', tone: 3, test: function (F) { return F.long >= LONG_FULL - 0.2 || F.hiss >= 45; } },
     { k: 'h', name: 'Nightingale', goal: 'Perform all 8 maqamat in Maqamat training', short: 'Perform all 8 maqamat', bg: 'c', col: '#22a39a', tone: 3, test: function (F) { return F.maqs >= MAQAMAT.length; }, prog: function (F) { return F.maqs + ' of ' + MAQAMAT.length; } },
     { k: 'i', name: 'Common loon', goal: 'Reach 3 octaves in one Full siren', short: '3 octaves in one Full siren', bg: 'b', col: '#3a3f45', glow: '#a9bccb', tone: 3, test: function (F) { return F.slide >= 3; } },
     { k: 'j', name: 'African grey parrot', goal: 'Score 95 or more on Maqam match', short: 'Maqam match 95', bg: 'a', col: '#e8e4da', tone: 4, test: function (F) { return F.pb('scale') >= 95; } },
     { k: 'k', name: 'Blue-and-gold macaw', goal: 'Reach Gold or higher on all six tests', short: 'Gold on all six tests', bg: 'a', col: '#2f7fe0', tone: 4, test: function (F) { return F.at(3) === 6; }, prog: function (F) { return F.at(3) + ' of 6 tests'; } },
-    { k: 'l', name: 'Bald eagle', goal: 'Keep a 30-day streak in Daily practice', short: '30-day streak', bg: 'a', col: '#2a4a9a', glow: '#6f8fe0', tone: 5, test: function (F) { return F.streak >= 30; }, prog: function (F) { return Math.min(F.streak, 30) + ' of 30 days'; } },
+    { k: 'l', name: 'Eagle', goal: 'Keep a 30-day streak in Daily practice', short: '30-day streak', bg: 'a', col: '#2a4a9a', glow: '#6f8fe0', tone: 5, test: function (F) { return F.streak >= 30; }, prog: function (F) { return Math.min(F.streak, 30) + ' of 30 days'; } },
     { k: 'm', name: 'Peacock', goal: 'Reach Diamond or higher on every test', short: 'Diamond on every test', bg: 'a', col: '#1f5fd0', glow: '#4f9ff0', tone: 5, test: function (F) { return F.at(5) === 6; }, prog: function (F) { return F.at(5) + ' of 6 tests'; } },
     { k: 'n', name: 'Phoenix', goal: 'Reach Master on every test', short: 'Master on every test', bg: 'c', col: '#ff9a1f', tone: 6, secret: true, test: function (F) { return F.at(6) === 6; } }
   ];
@@ -6212,10 +6213,15 @@ if (typeof module !== 'undefined' && module.exports) Object.assign(module.export
       long: lt && typeof lt.sec === 'number' ? lt.sec : 0, hiss: brBestHiss() || 0, maqs: MAQAMAT.filter(function (m) { return d.mq[m.id] || mb[m.id] != null; }).length,
       slide: full && typeof full.hi === 'number' && typeof full.lo === 'number' ? Math.round((full.hi - full.lo) / 12 * 10) / 10 : 0 };
   }
-  // the birds whose goal is reached and that were not won yet: they join the inventory now
+  // Birds given to an account without reaching their goal: the account's uid (public already, in names/ and
+  // board/) and the letters of its birds. Hasan, 2026-12-30: the Falcon and the Eagle for his own account,
+  // Hmba. They come with their frames; the goals stay as they are for everyone else.
+  var ACH_GIFT = { JUCXl1r8IaVRrHXzSLJebboeHBf1: 'bl' };
+  // the birds whose goal is reached, or that were given to this account, and that it does not have yet: they
+  // join the inventory now
   function achScan() {
-    var d = achData(), F = achFacts(d), news = [];
-    ACH.forEach(function (a) { if (!d.got[a.k] && a.test(F)) { d.got[a.k] = Date.now(); news.push(a); } });
+    var d = achData(), F = achFacts(d), gift = (acct && ACH_GIFT[acct.uid]) || '', news = [];
+    ACH.forEach(function (a) { if (!d.got[a.k] && (gift.indexOf(a.k) >= 0 || a.test(F))) { d.got[a.k] = Date.now(); news.push(a); } });
     if (news.length) store.set(ACH_KEY, d);
     return news;
   }
