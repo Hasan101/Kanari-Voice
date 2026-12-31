@@ -5326,18 +5326,25 @@ function toneVibrato(u) {
 // trust it, 1 = low note with many overtones, 0.1 = high note) } or null (under 4 overtones to go on).
 function _res(f, F, B) { var b = B * B / 4, n = F * F + b; return 10 * Math.log10(n * n / (((f - F) * (f - F) + b) * ((f + F) * (f + F) + b))); }
 function toneFormants(N, ref) {
-  var C = TONE_CAL.formant, f = [], y = [], w = [], i, pmax = 0;
+  var C = TONE_CAL.formant, f = [], y = [], w = [], i, pmax = 0, L;
   if (!N || !N.ot || !(N.f0 > 0)) return null;
   for (i = 0; i < N.ot.length; i++) if ((i + 1) * N.f0 <= ref.top && N.ot[i] > pmax) pmax = N.ot[i];
   for (i = 0; i < N.ot.length; i++) {
     var fh = (i + 1) * N.f0;
-    if (fh > ref.top || !(N.ot[i] > pmax * 1e-6)) continue;
-    // the lowest overtone depends on how the vocal folds close (breathy or pressed), so it counts less
-    f.push(fh); y.push(10 * Math.log10(N.ot[i]) - _res(fh, ref.F3, C.bw[2])); w.push(i === 0 ? C.w1 : 1);
+    if (fh > ref.top || !(pmax > 0)) continue;
+    L = Math.max(-60, 10 * Math.log10(Math.max(N.ot[i], pmax * 1e-6) / pmax));   // dB against the loudest
+    // Every overtone counts by how loud it is. In a dark voice everything past the second formant is
+    // 30 dB or more below the loudest overtone, and what is left there is the foot of the singer's ring
+    // and room noise. Counted fully, that foot pulled the second formant up to it, and the darkest
+    // notes came out as the brightest (Hasan's opera "ah" of 2026-12-31 read 863 and 1898 Hz).
+    // The lowest overtone also depends on how the vocal folds close (breathy or pressed), so on low
+    // notes it counts less; on high notes it sits on the first formant itself and counts fully.
+    f.push(fh); y.push(L - _res(fh, ref.F3, C.bw[2]));
+    w.push((i === 0 ? C.w1 + (1 - C.w1) * _lin(N.f0, C.w1at[0], C.w1at[1]) : 1) * Math.max(C.quiet, Math.min(1, 1 + L / C.heard)));
   }
   var n = f.length; if (n < 4) return null;
   var lf = f.map(function (v) { return Math.log2(v / 500); }), best = null, step = Math.pow(2, 1 / 36), usual = Math.log2(ref.F2 / ref.F1), z = new Float64Array(n);
-  for (var F1 = ref.F1 * C.span[0]; F1 <= ref.F1 * C.span[1]; F1 *= step) {
+  for (var F1 = ref.F1 * C.low1; F1 <= ref.F1 * C.span[1]; F1 *= step) {
     var r1 = f.map(function (v) { return _res(v, F1, C.bw[0]); });
     for (var F2 = Math.max(F1 * 1.18, ref.F2 * C.span[0]); F2 <= ref.F2 * C.span[1]; F2 *= step) {
       var sw = 0, sx = 0, sy = 0, sxx = 0, sxy = 0;
@@ -5482,9 +5489,15 @@ var TONE_CAL = {
   colour: 0.35,        // tone colour line: this many octaves below the usual "ah" is fully dark, above it fully bright
   formant: {
     bw: [110, 130, 150], // widths (Hz) of the three formant peaks in the model voice
-    w1: 0.3,             // weight of the lowest overtone in the fit
+    // The next seven were set on 2026-12-31 on recordings of professional singers (VocalSet: 11 men and
+    // women on "ah", "eh", "oh" and "oo"), so that dark vowels read dark and bright ones bright.
+    w1: 0.3,             // weight of the lowest overtone in the fit on low notes
+    w1at: [170, 300],    // Hz: from the first note on it counts more, from the second on fully
+    heard: 25,           // an overtone this many dB below the loudest one hardly counts any more
+    quiet: 0.05,         // the least any overtone counts
     span: [0.55, 1.6],   // how far below and above the usual place each formant is looked for
-    slope: [-24, 2],     // allowed slope of the source in dB per octave
+    low1: 0.42,          // the same for the first formant downwards: a dark, covered "ah" can go very low
+    slope: [-18, 2],     // allowed slope of the source in dB per octave
     pull: 20,            // strength of the pull towards the usual gap between the two formants
     mix: 0.4,            // share of the first formant in the colour (the second moves more between dark and bright)
     trust: 170           // Hz: notes up to here count fully, higher ones less (their overtones are too far apart)
